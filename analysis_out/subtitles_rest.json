@@ -1,0 +1,74 @@
+{
+ "07_This_Shape_Saved_Roller_Coasters.mp4": {
+  "frames_with_caption": 590,
+  "y_center_median": 0.703125,
+  "glyph_h_median": 0.0205078125,
+  "width_median": 0.2361111111111111
+ },
+ "08_The_Pink_Prison_Cell_Experiment.mp4": {
+  "frames_with_caption": 605,
+  "y_center_median": 0.703125,
+  "glyph_h_median": 0.0205078125,
+  "width_median": 0.2604166666666667
+ },
+ "09_Why_Perfect_Railroads_Dont_Work.mp4": {
+  "frames_with_caption": 612,
+  "y_center_median": 0.705078125,
+  "glyph_h_median": 0.0205078125,
+  "width_median": 0.25607638888888884
+ },
+ "10_Why_Sailors_Carried_Storm_Oil.mp4": {
+  "frames_with_caption": 559,
+  "y_center_median": 0.703125,
+  "glyph_h_median": 0.0205078125,
+  "width_median": 0.2309027777777778
+ },
+ "11_How_a_Mirror_Rigged_a_Horse_Race.mp4": {
+  "frames_with_caption": 568,
+  "y_center_median": 0.703125,
+  "glyph_h_median": 0.0205078125,
+  "width_median": 0.2456597222222222
+ },
+ "12_The_Town_Built_Around_a_Button.mp4": {
+  "frames_with_caption": 620,
+  "y_center_median": 0.703125,
+  "glyph_h_median": 0.0205078125,
+  "width_median": 0.24479166666666666
+ },
+ "15_What_the_Grave_Bell_Really_Meant.mp4": {
+  "frames_with_caption": 570,
+  "y_center_median": 0.703125,
+  "glyph_h_median": 0.0205078125,
+  "width_median": 0.2282986111111111
+ },
+ "16_The_Ancient_Jar_That_Warned_an_Empires.mp4": {
+  "frames_with_caption": 639,
+  "y_center_median": 0.70654296875,
+  "glyph_h_median": 0.0205078125,
+  "width_median": 0.22569444444444445
+ },
+ "17_The_Pickpocket_Who_Gave_Everything_Back.mp4": {
+  "frames_with_caption": 572,
+  "y_center_median": 0.70654296875,
+  "glyph_h_median": 0.013671875,
+  "width_median": 0.20833333333333334
+ },
+ "18_An_Unstoppable_Spear_vs_an_Unbreakable_S.mp4": {
+  "frames_with_caption": 428,
+  "y_center_median": 0.703125,
+  "glyph_h_median": 0.0205078125,
+  "width_median": 0.2248263888888889
+ },
+ "19_How_Painkillers_Actually_Work.mp4": {
+  "frames_with_caption": 336,
+  "y_center_median": 0.70361328125,
+  "glyph_h_median": 0.0205078125,
+  "width_median": 0.21354166666666666
+ },
+ "20_The_Window_That_Breaks_Japans_Gambling_L.mp4": {
+  "frames_with_caption": 438,
+  "y_center_median": 0.70654296875,
+  "glyph_h_median": 0.0205078125,
+  "width_median": 0.22743055555555555
+ }
+}

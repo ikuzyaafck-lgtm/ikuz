@@ -1,0 +1,56 @@
+{{Short description|Fictitious street on a map}}
+{{Redirect|Trap Street|the 2013 film|Trap Street (film){{!}}''Trap Street'' (film)}}
+
+In [[cartography]], a '''trap street''' is a [[fictitious entry]] in the form of a misrepresented street on a map, often outside the area the map nominally covers, for the purpose of "trapping" plagiarists of the map who, if caught, would be unable to explain the inclusion of the "trap street" on their map as innocent. On maps that are not of streets, other "trap" features (such as [[Phantom_settlement|nonexistent towns]], or mountains with the wrong elevations) may be inserted or altered for the same purpose.<ref>Cecil Adams. [http://www.straightdope.com/columns/read/1058/do-maps-have-copyright-traps-to-permit-detection-of-unauthorized-copies ''Do maps have 'copyright traps' to permit detection of unauthorized copies?''] ''The Straight Dope'', August 16, 1991.</ref>
+
+Trap streets are often nonexistent streets, but sometimes, rather than actually depicting a street where none exists, a map will misrepresent the nature of a street in a fashion that can still be used to detect [[Copyright infringement|copyright violators]] but is less likely to interfere with navigation. For instance, a map might add nonexistent bends to a street, or depict a major street as a narrow lane, without changing its location or its connections to other streets, or the trap street might be placed in an obscure location of a map that is unlikely to be referenced.
+
+Trap streets are rarely acknowledged by publishers. One exception is a popular driver's atlas for the city of [[Athens]], [[Greece]], which has a warning inside its front cover that potential copyright violators should beware of trap streets.<ref>"{{lang|el|Αττική}}" Greek-language map book published by Nik. & Ioan Fotis O.E. {{clarify|date=August 2014}} (Νικ. & Ιωάν. Φωτής Ο.Ε. {{clarify|date=August 2014}}, http://www.fotismaps.gr {{webarchive|url=https://web.archive.org/web/20121107170139/http://www.fotismaps.gr/ |date=2012-11-07 }}), Greek-language warning inside front cover</ref>
+
+== Legal issues ==
+
+=== In the United States ===
+In ''Nester's Map & Guide Corp. v. Hagstrom Map Co.'' (1992), the [[United States District Court for the Eastern District of New York]] held that trap streets are not [[copyright]]able under the federal law of the [[United States]].<ref name="Nester">{{cite court|litigants=Nester's Map & Guide Corp. v. Hagstrom Map Co.|vol=796|reporter=F.Supp.|opinion=729|court=E.D.N.Y.|year=1992|url=https://scholar.google.com/scholar_case?case=11869883667572656348}}</ref> The court stated:<blockquote>To treat "false" facts interspersed among actual facts and represented as actual facts as fiction would mean that no one could ever reproduce or copy actual facts without risk of reproducing a false fact and thereby violating a copyright{{nbsp}}... If such were the law, information could never be reproduced or widely disseminated."<ref name="Nester"/>{{rp|733}}</blockquote>
+
+=== In the United Kingdom ===
+In a 2001 case, [[The Automobile Association]] in the [[United Kingdom]] agreed to settle a case for £20,000,000 when it was caught copying [[Ordnance Survey]] maps. In this case, the identifying "fingerprints" were not deliberate errors but rather stylistic features such as the width of roads.<ref>{{cite web| url=https://www.theguardian.com/uk/2001/mar/06/andrewclark| title=Copying maps costs AA £20m| last=Clark| first=Andrew| date=2001-03-06| work=[[The Guardian]] | access-date=2007-09-24}}</ref>
+
+=== In Singapore ===
+In another case, the [[Singapore Land Authority]] sued [[Streetdirectory.com|Virtual Map]], an online publisher of maps, for infringing on its copyright. The Singapore Land Authority stated in its case that there were deliberate errors in maps they had provided to Virtual Map years earlier. Virtual Map denied this and insisted that it had done its own [[cartography]].<ref>{{cite web|last1=Hin|first1=Peh Aik|title=Virtual Map (Singapore) Pte Ltd v Singapore Land Authority and another application[2009] 2 SLR(R) 558; [2009] SGCA 2|url=http://www.singaporelaw.sg/sglaw/laws-of-singapore/case-law/cases-in-articles/intellectual-property/1571-virtual-map-singapore-pte-ltd-v-singapore-land-authority-and-another-application-2009-2-slr-r-558-2009-sgca-2|website=www.singaporelaw.sg|url-status=dead|archive-url=https://web.archive.org/web/20150924102018/http://www.singaporelaw.sg/sglaw/laws-of-singapore/case-law/cases-in-articles/intellectual-property/1571-virtual-map-singapore-pte-ltd-v-singapore-land-authority-and-another-application-2009-2-slr-r-558-2009-sgca-2|archive-date=2015-09-24}}</ref>
+
+== Cultural references ==
+{{one source section|date=September 2026}}
+The 1979 science fiction novel ''[[Berserker (novel series)|The Ultimate Enemy]]'' by [[Fred Saberhagen]] includes the short story "The Annihilation of Angkor Apeiron" in which a salesman allows a draft of a new ''[[Encyclopedia Galactica]]'' to be captured by alien war machines. It leads them to believe there is a nearby planet ripe for attack, but the planet is actually a copyright trap and the aliens are led away from inhabited worlds, saving millions of lives.
+
+The 2010 novel ''[[Kraken (novel)|Kraken]]'' by [[China Miéville]] features the trap streets of the ''[[Geographers' A–Z Street Atlas|London A–Z]]'' being places where the magical denizens of the city can exist without risk of being disturbed by normal folk.
+
+A 2013 film, ''[[Trap Street (film)|Trap Street]]'', inverts the usual meaning of a ''trap street'', becoming a real street which is deliberately obscured or removed from a map—and anyone who attempts to identify it by placing it on public record is then "trapped".<ref>{{cite magazine|url=https://variety.com/2013/film/reviews/trap-street-review-venice-toronto-1200601404|magazine=[[Variety (magazine)|Variety]]|title=Venice Film Review: 'Trap Street'|author=Chang, Justin|access-date=2014-05-11|date=2013-09-06}}</ref>
+
+The 2015 ''[[Doctor Who]]'' episode "[[Face the Raven]]" features a hidden street where alien asylum seekers have taken shelter. Due to a psychic field that subconsciously makes observers ignore it, outsiders consider it a trap street when they see it on maps. One scene involves the character [[Clara Oswald]] discussing the definition of "trap street". The episode's working title was also "Trap Street".
+
+== See also ==
+* {{annotated link|Agloe, New York}}
+* {{annotated link|Argleton}}
+* {{annotated link|Beatosu and Goblu|Beatosu and Goblu, Ohio}}
+* {{annotated link|Fictitious entry}}
+* {{annotated link|Ghost town}}
+* {{annotated link|Honeytoken}}
+* {{annotated link|Paper street}}
+* {{annotated link|Phantom settlement}}
+* {{annotated link|Phantom island}}
+* {{annotated link|Watermark}}
+
+== References ==
+{{reflist}}
+
+== External links ==
+* {{cite web|title=The Straight Dope: Do maps have "copyright traps" to permit detection of unauthorized copies?|url=http://www.straightdope.com/classics/a4_165.html|website=www.straightdope.com|date=16 August 1991|publisher=[[The Straight Dope]]}}
+* [https://wiki.openstreetmap.org/index.php/Copyright_Easter_Eggs Copyright Easter Eggs] at OpenStreetMap
+
+[[Category:Fictitious entries]]
+[[Category:Intellectual property law]]
+[[Category:Cartography]]
+[[Category:Streets]]
+[[Category:Fictional streets and roads]]
+[[Category:Plagiarism detectors]]
+[[Category:Phantom geographical features]]

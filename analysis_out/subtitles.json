@@ -1,0 +1,50 @@
+{
+ "01_Why_Astronauts_Cant_Flush_in_Space_.mp4": {
+  "frames_with_caption": 561,
+  "y_center_median": 0.703125,
+  "glyph_h_median": 0.0205078125,
+  "width_median": 0.3159722222222222
+ },
+ "02_The_Prisoner_Who_Tunneled_Into_a_Bank.mp4": {
+  "frames_with_caption": 509,
+  "y_center_median": 0.703125,
+  "glyph_h_median": 0.0205078125,
+  "width_median": 0.24305555555555555
+ },
+ "03_Why_Samurai_Feared_The_Flying_Thunder.mp4": {
+  "frames_with_caption": 515,
+  "y_center_median": 0.703125,
+  "glyph_h_median": 0.0205078125,
+  "width_median": 0.2760416666666667
+ },
+ "04_The_Instinct_That_Makes_You_Crash.mp4": {
+  "frames_with_caption": 548,
+  "y_center_median": 0.703125,
+  "glyph_h_median": 0.0205078125,
+  "width_median": 0.2065972222222222
+ },
+ "05_How_Mine_Salting_Worked.mp4": {
+  "frames_with_caption": 512,
+  "y_center_median": 0.703125,
+  "glyph_h_median": 0.0205078125,
+  "width_median": 0.234375
+ },
+ "06_Why_Drivers_Started_Filming_The_Road.mp4": {
+  "frames_with_caption": 533,
+  "y_center_median": 0.703125,
+  "glyph_h_median": 0.0205078125,
+  "width_median": 0.2690972222222222
+ },
+ "13_Why_the_Second_Draw_Always_Wins.mp4": {
+  "frames_with_caption": 546,
+  "y_center_median": 0.703125,
+  "glyph_h_median": 0.0205078125,
+  "width_median": 0.22395833333333334
+ },
+ "14_Every_Memory_Has_a_Price.mp4": {
+  "frames_with_caption": 758,
+  "y_center_median": 0.7060546875,
+  "glyph_h_median": 0.0205078125,
+  "width_median": 0.2048611111111111
+ }
+}

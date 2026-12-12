@@ -1,0 +1,11 @@
+03_Why_Samurai_Feared_The_Flying_Thunder cuts=9 soft=12 static=0.08 L=32.5 C=17.4 S=37.6 sharp=787 outline1080=5.134875029325485
+02_The_Prisoner_Who_Tunneled_Into_a_Bank cuts=3 soft=25 static=0.04 L=49.1 C=22.1 S=33.3 sharp=852 outline1080=5.134875029325485
+01_Why_Astronauts_Cant_Flush_in_Space_ cuts=9 soft=24 static=0.05 L=25.7 C=25.1 S=53.4 sharp=1214 outline1080=3.581249937415123
+04_The_Instinct_That_Makes_You_Crash cuts=14 soft=22 static=0.04 L=46.1 C=20.6 S=28.5 sharp=599 outline1080=7.162499874830246
+05_How_Mine_Salting_Worked cuts=19 soft=20 static=0.09 L=41.9 C=20.7 S=54.8 sharp=920 outline1080=7.162499874830246
+06_Why_Drivers_Started_Filming_The_Road cuts=10 soft=15 static=0.23 L=43.2 C=23.3 S=45.8 sharp=1180 outline1080=5.134875029325485
+08_The_Pink_Prison_Cell_Experiment cuts=8 soft=22 static=0.06 L=56.3 C=19.5 S=37.6 sharp=516 outline1080=3.581249937415123
+07_This_Shape_Saved_Roller_Coasters cuts=2 soft=26 static=0.08 L=45.0 C=19.2 S=49.4 sharp=1512 outline1080=3.581249937415123
+09_Why_Perfect_Railroads_Dont_Work cuts=2 soft=38 static=0.04 L=49.0 C=20.5 S=48.8 sharp=768 outline1080=7.162499874830246
+10_Why_Sailors_Carried_Storm_Oil cuts=7 soft=31 static=0.01 L=44.8 C=22.3 S=65.0 sharp=951 outline1080=3.581249937415123
+11_How_a_Mirror_Rigged_a_Horse_Race cuts=6 soft=32 static=0.07 L=48.8 C=21.4 S=45.0 sharp=974 outline1080=3.581249937415123

@@ -1,0 +1,2188 @@
+[
+ {
+  "name": "01_Why_Astronauts_Cant_Flush_in_Space_",
+  "words": 204,
+  "speech_start": 0.0,
+  "speech_end": 60.88,
+  "video_dur": 61.23,
+  "wps": 3.35,
+  "wps_windows": [
+   3.8,
+   3.0,
+   3.6,
+   3.6,
+   3.2,
+   3.0,
+   3.2,
+   3.2,
+   3.2,
+   3.2,
+   3.4,
+   4.0,
+   0.4
+  ],
+  "n_pauses": 7,
+  "pauses_per_10s": 1.15,
+  "pause_mean": 0.29,
+  "pause_max": 0.34,
+  "pauses": [
+   [
+    0.28,
+    3.68,
+    "Earth."
+   ],
+   [
+    0.26,
+    11.46,
+    "eyes."
+   ],
+   [
+    0.28,
+    13.4,
+    "do?"
+   ],
+   [
+    0.28,
+    17.24,
+    "flushes."
+   ],
+   [
+    0.34,
+    23.24,
+    "ship."
+   ],
+   [
+    0.28,
+    25.14,
+    "map."
+   ],
+   [
+    0.32,
+    35.1,
+    "flush?"
+   ]
+  ],
+  "n_sent": 18,
+  "sent_len_mean": 11.3,
+  "sent_len_median": 12.0,
+  "first": {
+   "text": "If you flush the toilet on a spaceship, you'll never make it back to Earth.",
+   "n": 15,
+   "s": 0.0,
+   "e": 3.68
+  },
+  "first_words": 15,
+  "first_secs": 3.68,
+  "last": {
+   "text": "And because there's no GPS out here, the only way to find home is by lining up the real stars.",
+   "n": 20,
+   "s": 55.5,
+   "e": 60.88
+  },
+  "last_words": 20,
+  "questions": 3,
+  "you_per_100": 2.0,
+  "numbers": 0,
+  "top_repeats": [
+   [
+    "flush",
+    4
+   ],
+   [
+    "stars",
+    4
+   ],
+   [
+    "toilet",
+    3
+   ],
+   [
+    "ship",
+    3
+   ],
+   [
+    "spaceship",
+    2
+   ],
+   [
+    "back",
+    2
+   ]
+  ],
+  "tail_silence": 0.35
+ },
+ {
+  "name": "02_The_Prisoner_Who_Tunneled_Into_a_Bank",
+  "words": 217,
+  "speech_start": 0.0,
+  "speech_end": 55.3,
+  "video_dur": 55.33,
+  "wps": 3.92,
+  "wps_windows": [
+   4.0,
+   3.8,
+   4.6,
+   3.6,
+   3.8,
+   4.2,
+   3.4,
+   3.4,
+   4.2,
+   3.6,
+   4.6,
+   0.2
+  ],
+  "n_pauses": 4,
+  "pauses_per_10s": 0.72,
+  "pause_mean": 0.29,
+  "pause_max": 0.34,
+  "pauses": [
+   [
+    0.26,
+    17.58,
+    "bill."
+   ],
+   [
+    0.34,
+    28.04,
+    "mattress,"
+   ],
+   [
+    0.28,
+    39.86,
+    "Clean!"
+   ],
+   [
+    0.26,
+    52.4,
+    "lunchboxes,"
+   ]
+  ],
+  "n_sent": 15,
+  "sent_len_mean": 14.5,
+  "sent_len_median": 15,
+  "first": {
+   "text": "He dug a tunnel under his prison cell, yet it didn't lead out to freedom.",
+   "n": 15,
+   "s": 0.0,
+   "e": 3.8
+  },
+  "first_words": 15,
+  "first_secs": 3.8,
+  "last": {
+   "text": "So every morning, his cash rides out the front gate in their lunchboxes, half for them and half for him to collect the day he gets out.",
+   "n": 27,
+   "s": 48.98,
+   "e": 55.3
+  },
+  "last_words": 27,
+  "questions": 1,
+  "you_per_100": 0.9,
+  "numbers": 0,
+  "top_repeats": [
+   [
+    "back",
+    4
+   ],
+   [
+    "under",
+    3
+   ],
+   [
+    "prison",
+    3
+   ],
+   [
+    "cell",
+    3
+   ],
+   [
+    "guards",
+    3
+   ],
+   [
+    "every",
+    3
+   ]
+  ],
+  "tail_silence": 0.03
+ },
+ {
+  "name": "03_Why_Samurai_Feared_The_Flying_Thunder",
+  "words": 213,
+  "speech_start": 0.0,
+  "speech_end": 58.88,
+  "video_dur": 59.1,
+  "wps": 3.62,
+  "wps_windows": [
+   3.8,
+   3.4,
+   3.6,
+   4.0,
+   3.0,
+   3.8,
+   3.8,
+   3.8,
+   3.0,
+   3.8,
+   3.6,
+   3.0
+  ],
+  "n_pauses": 4,
+  "pauses_per_10s": 0.68,
+  "pause_mean": 0.34,
+  "pause_max": 0.48,
+  "pauses": [
+   [
+    0.48,
+    4.2,
+    "see,"
+   ],
+   [
+    0.26,
+    8.42,
+    "sunrise."
+   ],
+   [
+    0.26,
+    24.74,
+    "Then,"
+   ],
+   [
+    0.38,
+    35.16,
+    "snaps."
+   ]
+  ],
+  "n_sent": 15,
+  "sent_len_mean": 14.2,
+  "sent_len_median": 14,
+  "first": {
+   "text": "He rolled the bomb into the enemy camp, but made sure it wouldn't go off.",
+   "n": 15,
+   "s": 0.0,
+   "e": 3.74
+  },
+  "first_words": 15,
+  "first_secs": 3.74,
+  "last": {
+   "text": "So instead of burning through in seconds, it's been creeping around that tube this whole time, and right as the biggest guy in camp lifts a hammer over his head, it finally reaches the powder.",
+   "n": 35,
+   "s": 49.48,
+   "e": 58.88
+  },
+  "last_words": 35,
+  "questions": 2,
+  "you_per_100": 0.5,
+  "numbers": 2,
+  "top_repeats": [
+   [
+    "camp",
+    4
+   ],
+   [
+    "bomb",
+    3
+   ],
+   [
+    "captain",
+    3
+   ],
+   [
+    "guy",
+    3
+   ],
+   [
+    "samurai",
+    2
+   ],
+   [
+    "right",
+    2
+   ]
+  ],
+  "tail_silence": 0.22
+ },
+ {
+  "name": "04_The_Instinct_That_Makes_You_Crash",
+  "words": 217,
+  "speech_start": 0.0,
+  "speech_end": 59.14,
+  "video_dur": 59.47,
+  "wps": 3.67,
+  "wps_windows": [
+   3.8,
+   3.4,
+   3.4,
+   4.2,
+   4.0,
+   3.6,
+   4.4,
+   3.4,
+   3.4,
+   2.8,
+   4.0,
+   3.0
+  ],
+  "n_pauses": 3,
+  "pauses_per_10s": 0.51,
+  "pause_mean": 0.31,
+  "pause_max": 0.32,
+  "pauses": [
+   [
+    0.32,
+    9.96,
+    "somehow,"
+   ],
+   [
+    0.32,
+    29.88,
+    "furious,"
+   ],
+   [
+    0.28,
+    48.86,
+    "lighthouse,"
+   ]
+  ],
+  "n_sent": 14,
+  "sent_len_mean": 15.5,
+  "sent_len_median": 16.0,
+  "first": {
+   "text": "If you plant a tree beside an empty road, cars will steer right into it.",
+   "n": 15,
+   "s": 0.0,
+   "e": 4.12
+  },
+  "first_words": 15,
+  "first_secs": 4.12,
+  "last": {
+   "text": "So every driver's eyes lock onto it and won't let go, and while they stare, their hands slowly turn the wheel toward it, even when it's just a stump.",
+   "n": 29,
+   "s": 51.68,
+   "e": 59.14
+  },
+  "last_words": 29,
+  "questions": 1,
+  "you_per_100": 0.9,
+  "numbers": 1,
+  "top_repeats": [
+   [
+    "tree",
+    3
+   ],
+   [
+    "road",
+    3
+   ],
+   [
+    "miles",
+    3
+   ],
+   [
+    "tow",
+    3
+   ],
+   [
+    "truck",
+    3
+   ],
+   [
+    "beside",
+    2
+   ]
+  ],
+  "tail_silence": 0.33
+ },
+ {
+  "name": "05_How_Mine_Salting_Worked",
+  "words": 231,
+  "speech_start": 0.0,
+  "speech_end": 60.96,
+  "video_dur": 61.09,
+  "wps": 3.79,
+  "wps_windows": [
+   4.2,
+   3.2,
+   3.6,
+   4.2,
+   4.4,
+   3.6,
+   3.2,
+   3.6,
+   3.0,
+   4.2,
+   4.2,
+   3.8,
+   1.0
+  ],
+  "n_pauses": 7,
+  "pauses_per_10s": 1.15,
+  "pause_mean": 0.33,
+  "pause_max": 0.56,
+  "pauses": [
+   [
+    0.32,
+    6.4,
+    "rock."
+   ],
+   [
+    0.26,
+    27.44,
+    "wall,"
+   ],
+   [
+    0.34,
+    31.98,
+    "glass,"
+   ],
+   [
+    0.3,
+    33.38,
+    "flat."
+   ],
+   [
+    0.28,
+    37.04,
+    "laughs."
+   ],
+   [
+    0.56,
+    41.42,
+    "nods."
+   ],
+   [
+    0.26,
+    56.04,
+    "clears,"
+   ]
+  ],
+  "n_sent": 22,
+  "sent_len_mean": 10.5,
+  "sent_len_median": 9.5,
+  "first": {
+   "text": "He loaded the shotgun with gold and fired it into the walls of the mine.",
+   "n": 15,
+   "s": 0.0,
+   "e": 3.58
+  },
+  "first_words": 15,
+  "first_secs": 3.58,
+  "last": {
+   "text": "And when the dust clears, there's a vein of real gold as thick as your arm, ten feet past where the last guy gave up.",
+   "n": 25,
+   "s": 54.8,
+   "e": 60.96
+  },
+  "last_words": 25,
+  "questions": 2,
+  "you_per_100": 0.9,
+  "numbers": 0,
+  "top_repeats": [
+   [
+    "gold",
+    9
+   ],
+   [
+    "guy",
+    5
+   ],
+   [
+    "rich",
+    4
+   ],
+   [
+    "mine",
+    3
+   ],
+   [
+    "he's",
+    3
+   ],
+   [
+    "wall",
+    3
+   ]
+  ],
+  "tail_silence": 0.13
+ },
+ {
+  "name": "06_Why_Drivers_Started_Filming_The_Road",
+  "words": 238,
+  "speech_start": 0.0,
+  "speech_end": 61.96,
+  "video_dur": 62.25,
+  "wps": 3.84,
+  "wps_windows": [
+   3.8,
+   3.6,
+   3.8,
+   4.2,
+   4.0,
+   4.0,
+   3.0,
+   3.8,
+   4.2,
+   4.0,
+   4.4,
+   3.2,
+   1.6
+  ],
+  "n_pauses": 4,
+  "pauses_per_10s": 0.65,
+  "pause_mean": 0.3,
+  "pause_max": 0.34,
+  "pauses": [
+   [
+    0.26,
+    4.44,
+    "bumper."
+   ],
+   [
+    0.34,
+    22.1,
+    "license,"
+   ],
+   [
+    0.28,
+    32.4,
+    "Eventually,"
+   ],
+   [
+    0.3,
+    43.78,
+    "Then,"
+   ]
+  ],
+  "n_sent": 16,
+  "sent_len_mean": 14.9,
+  "sent_len_median": 15.0,
+  "first": {
+   "text": "He slammed the brakes on the highway and the car behind him smashes right into his bumper.",
+   "n": 17,
+   "s": 0.0,
+   "e": 4.44
+  },
+  "first_words": 17,
+  "first_secs": 4.44,
+  "last": {
+   "text": "And that's how the dash cam was invented.",
+   "n": 8,
+   "s": 60.04,
+   "e": 61.96
+  },
+  "last_words": 8,
+  "questions": 0,
+  "you_per_100": 1.7,
+  "numbers": 0,
+  "top_repeats": [
+   [
+    "car",
+    5
+   ],
+   [
+    "guy",
+    5
+   ],
+   [
+    "neck",
+    4
+   ],
+   [
+    "brakes",
+    2
+   ],
+   [
+    "behind",
+    2
+   ],
+   [
+    "right",
+    2
+   ]
+  ],
+  "tail_silence": 0.29
+ },
+ {
+  "name": "07_This_Shape_Saved_Roller_Coasters",
+  "words": 237,
+  "speech_start": 0.0,
+  "speech_end": 62.92,
+  "video_dur": 63.18,
+  "wps": 3.77,
+  "wps_windows": [
+   4.0,
+   3.4,
+   3.8,
+   4.0,
+   3.4,
+   3.8,
+   3.8,
+   3.6,
+   4.0,
+   4.2,
+   3.8,
+   3.4,
+   2.2
+  ],
+  "n_pauses": 3,
+  "pauses_per_10s": 0.48,
+  "pause_mean": 0.29,
+  "pause_max": 0.32,
+  "pauses": [
+   [
+    0.26,
+    2.22,
+    "shape."
+   ],
+   [
+    0.28,
+    6.66,
+    "everything."
+   ],
+   [
+    0.32,
+    18.04,
+    "long,"
+   ]
+  ],
+  "n_sent": 15,
+  "sent_len_mean": 15.8,
+  "sent_len_median": 19,
+  "first": {
+   "text": "He bent the roller coaster's loop out of shape.",
+   "n": 9,
+   "s": 0.0,
+   "e": 2.22
+  },
+  "first_words": 9,
+  "first_secs": 2.22,
+  "last": {
+   "text": "So he floats over without a scratch, just as the rival's cart hits the bottom of that perfect circle.",
+   "n": 19,
+   "s": 57.54,
+   "e": 62.92
+  },
+  "last_words": 19,
+  "questions": 1,
+  "you_per_100": 0.8,
+  "numbers": 2,
+  "top_repeats": [
+   [
+    "cart",
+    5
+   ],
+   [
+    "loop",
+    4
+   ],
+   [
+    "bottom",
+    4
+   ],
+   [
+    "first",
+    3
+   ],
+   [
+    "rival",
+    3
+   ],
+   [
+    "rival's",
+    3
+   ]
+  ],
+  "tail_silence": 0.26
+ },
+ {
+  "name": "08_The_Pink_Prison_Cell_Experiment",
+  "words": 237,
+  "speech_start": 0.0,
+  "speech_end": 65.06,
+  "video_dur": 65.27,
+  "wps": 3.64,
+  "wps_windows": [
+   3.2,
+   4.0,
+   3.4,
+   3.0,
+   4.6,
+   3.4,
+   3.8,
+   3.0,
+   3.8,
+   4.0,
+   4.0,
+   3.6,
+   3.6,
+   0.0
+  ],
+  "n_pauses": 6,
+  "pauses_per_10s": 0.92,
+  "pause_mean": 0.34,
+  "pause_max": 0.42,
+  "pauses": [
+   [
+    0.32,
+    12.42,
+    "thrilled."
+   ],
+   [
+    0.34,
+    25.12,
+    "building,"
+   ],
+   [
+    0.32,
+    35.82,
+    "seconds."
+   ],
+   [
+    0.34,
+    37.14,
+    "Well,"
+   ],
+   [
+    0.42,
+    39.26,
+    "year,"
+   ],
+   [
+    0.28,
+    59.78,
+    "prisoners."
+   ]
+  ],
+  "n_sent": 18,
+  "sent_len_mean": 13.2,
+  "sent_len_median": 10.5,
+  "first": {
+   "text": "They painted the jail cell pink, and not just any pink.",
+   "n": 11,
+   "s": 0.0,
+   "e": 3.2
+  },
+  "first_words": 11,
+  "first_secs": 3.2,
+  "last": {
+   "text": "Leave someone in any longer, and it does the exact opposite.",
+   "n": 11,
+   "s": 62.42,
+   "e": 65.06
+  },
+  "last_words": 11,
+  "questions": 1,
+  "you_per_100": 0.4,
+  "numbers": 7,
+  "top_repeats": [
+   [
+    "minutes",
+    5
+   ],
+   [
+    "pink",
+    4
+   ],
+   [
+    "scientist",
+    3
+   ],
+   [
+    "guard",
+    3
+   ],
+   [
+    "he's",
+    3
+   ],
+   [
+    "cell",
+    2
+   ]
+  ],
+  "tail_silence": 0.21
+ },
+ {
+  "name": "09_Why_Perfect_Railroads_Dont_Work",
+  "words": 218,
+  "speech_start": 0.0,
+  "speech_end": 64.94,
+  "video_dur": 65.18,
+  "wps": 3.36,
+  "wps_windows": [
+   3.0,
+   3.8,
+   3.8,
+   3.2,
+   3.2,
+   3.2,
+   3.4,
+   2.6,
+   4.2,
+   3.0,
+   4.2,
+   2.6,
+   3.4
+  ],
+  "n_pauses": 6,
+  "pauses_per_10s": 0.92,
+  "pause_mean": 0.27,
+  "pause_max": 0.32,
+  "pauses": [
+   [
+    0.26,
+    11.44,
+    "business."
+   ],
+   [
+    0.28,
+    35.8,
+    "trains."
+   ],
+   [
+    0.26,
+    42.46,
+    "July,"
+   ],
+   [
+    0.32,
+    45.42,
+    "thrilled."
+   ],
+   [
+    0.26,
+    45.94,
+    "See?"
+   ],
+   [
+    0.26,
+    49.52,
+    "railroad,"
+   ]
+  ],
+  "n_sent": 22,
+  "sent_len_mean": 9.9,
+  "sent_len_median": 8.0,
+  "first": {
+   "text": "He sawed gaps into a railroad every 39 feet.",
+   "n": 9,
+   "s": 0.0,
+   "e": 3.22
+  },
+  "first_words": 9,
+  "first_secs": 3.22,
+  "last": {
+   "text": "And halfway across the canyon, the perfect railroad kicks sideways like a snake, right as a train rolls onto it.",
+   "n": 20,
+   "s": 59.46,
+   "e": 64.94
+  },
+  "last_words": 20,
+  "questions": 1,
+  "you_per_100": 2.8,
+  "numbers": 1,
+  "top_repeats": [
+   [
+    "railroad",
+    5
+   ],
+   [
+    "gaps",
+    4
+   ],
+   [
+    "every",
+    3
+   ],
+   [
+    "see",
+    3
+   ],
+   [
+    "canyon",
+    3
+   ],
+   [
+    "rail",
+    3
+   ]
+  ],
+  "tail_silence": 0.24
+ },
+ {
+  "name": "10_Why_Sailors_Carried_Storm_Oil",
+  "words": 247,
+  "speech_start": 0.0,
+  "speech_end": 64.42,
+  "video_dur": 64.58,
+  "wps": 3.83,
+  "wps_windows": [
+   4.2,
+   3.8,
+   4.0,
+   3.8,
+   3.8,
+   4.2,
+   3.4,
+   4.0,
+   3.4,
+   3.8,
+   3.6,
+   4.4,
+   3.0
+  ],
+  "n_pauses": 3,
+  "pauses_per_10s": 0.47,
+  "pause_mean": 0.38,
+  "pause_max": 0.52,
+  "pauses": [
+   [
+    0.34,
+    17.54,
+    "is,"
+   ],
+   [
+    0.28,
+    36.9,
+    "Then,"
+   ],
+   [
+    0.52,
+    43.2,
+    "see,"
+   ]
+  ],
+  "n_sent": 17,
+  "sent_len_mean": 14.5,
+  "sent_len_median": 17,
+  "first": {
+   "text": "He poured cooking oil into the sea, with a pirate ship so close behind them, he could hear the pirates laughing.",
+   "n": 21,
+   "s": 0.0,
+   "e": 5.46
+  },
+  "first_words": 21,
+  "first_secs": 5.46,
+  "last": {
+   "text": "And 50 yards behind, it curls over and drops straight onto the pirate's deck.",
+   "n": 14,
+   "s": 60.44,
+   "e": 64.42
+  },
+  "last_words": 14,
+  "questions": 3,
+  "you_per_100": 1.2,
+  "numbers": 1,
+  "top_repeats": [
+   [
+    "oil",
+    4
+   ],
+   [
+    "pirates",
+    3
+   ],
+   [
+    "captain",
+    3
+   ],
+   [
+    "storm",
+    3
+   ],
+   [
+    "wave",
+    3
+   ],
+   [
+    "can't",
+    3
+   ]
+  ],
+  "tail_silence": 0.16
+ },
+ {
+  "name": "11_How_a_Mirror_Rigged_a_Horse_Race",
+  "words": 244,
+  "speech_start": 0.0,
+  "speech_end": 63.74,
+  "video_dur": 64.11,
+  "wps": 3.83,
+  "wps_windows": [
+   4.0,
+   3.8,
+   4.0,
+   4.2,
+   3.8,
+   3.6,
+   3.6,
+   3.8,
+   4.2,
+   3.8,
+   3.8,
+   3.8,
+   2.4
+  ],
+  "n_pauses": 12,
+  "pauses_per_10s": 1.88,
+  "pause_mean": 0.29,
+  "pause_max": 0.34,
+  "pauses": [
+   [
+    0.28,
+    10.62,
+    "mirror."
+   ],
+   [
+    0.32,
+    18.22,
+    "find."
+   ],
+   [
+    0.26,
+    22.48,
+    "fifth,"
+   ],
+   [
+    0.3,
+    25.2,
+    "Hey,"
+   ],
+   [
+    0.26,
+    36.04,
+    "flashes,"
+   ],
+   [
+    0.26,
+    41.6,
+    "Pal,"
+   ],
+   [
+    0.26,
+    45.64,
+    "see,"
+   ],
+   [
+    0.32,
+    46.38,
+    "then,"
+   ],
+   [
+    0.3,
+    51.3,
+    "did,"
+   ],
+   [
+    0.3,
+    57.5,
+    "nose."
+   ],
+   [
+    0.26,
+    59.26,
+    "laughing,"
+   ],
+   [
+    0.34,
+    62.3,
+    "9,"
+   ]
+  ],
+  "n_sent": 18,
+  "sent_len_mean": 13.6,
+  "sent_len_median": 12.5,
+  "first": {
+   "text": "He bet his life savings on the slowest horse in the race.",
+   "n": 12,
+   "s": 0.0,
+   "e": 3.06
+  },
+  "first_words": 12,
+  "first_secs": 3.06,
+  "last": {
+   "text": "And by the time it spells out 9, nobody's laughing anymore.",
+   "n": 11,
+   "s": 60.78,
+   "e": 63.74
+  },
+  "last_words": 11,
+  "questions": 1,
+  "you_per_100": 0.4,
+  "numbers": 4,
+  "top_repeats": [
+   [
+    "horse",
+    5
+   ],
+   [
+    "race",
+    5
+   ],
+   [
+    "hill",
+    5
+   ],
+   [
+    "mirror",
+    4
+   ],
+   [
+    "bet",
+    3
+   ],
+   [
+    "betting",
+    3
+   ]
+  ],
+  "tail_silence": 0.37
+ },
+ {
+  "name": "12_The_Town_Built_Around_a_Button",
+  "words": 245,
+  "speech_start": 0.0,
+  "speech_end": 65.28,
+  "video_dur": 65.5,
+  "wps": 3.75,
+  "wps_windows": [
+   4.2,
+   3.6,
+   3.8,
+   3.8,
+   3.0,
+   3.4,
+   4.6,
+   3.6,
+   3.6,
+   4.0,
+   4.0,
+   3.6,
+   3.8,
+   0.0
+  ],
+  "n_pauses": 3,
+  "pauses_per_10s": 0.46,
+  "pause_mean": 0.28,
+  "pause_max": 0.32,
+  "pauses": [
+   [
+    0.26,
+    39.12,
+    "glass,"
+   ],
+   [
+    0.32,
+    60.1,
+    "scratches."
+   ],
+   [
+    0.26,
+    62.4,
+    "says,"
+   ]
+  ],
+  "n_sent": 16,
+  "sent_len_mean": 15.3,
+  "sent_len_median": 14.0,
+  "first": {
+   "text": "There's a button in the middle of town, and nobody's allowed to press it.",
+   "n": 14,
+   "s": 0.0,
+   "e": 3.4
+  },
+  "first_words": 14,
+  "first_secs": 3.4,
+  "last": {
+   "text": "We'll build our town right here.",
+   "n": 6,
+   "s": 63.86,
+   "e": 65.28
+  },
+  "last_words": 6,
+  "questions": 0,
+  "you_per_100": 0.0,
+  "numbers": 3,
+  "top_repeats": [
+   [
+    "button",
+    4
+   ],
+   [
+    "town",
+    4
+   ],
+   [
+    "around",
+    4
+   ],
+   [
+    "glass",
+    4
+   ],
+   [
+    "under",
+    3
+   ],
+   [
+    "guards",
+    3
+   ]
+  ],
+  "tail_silence": 0.22
+ },
+ {
+  "name": "13_Why_the_Second_Draw_Always_Wins",
+  "words": 219,
+  "speech_start": 0.0,
+  "speech_end": 55.96,
+  "video_dur": 56.08,
+  "wps": 3.91,
+  "wps_windows": [
+   3.6,
+   3.6,
+   4.4,
+   4.2,
+   3.8,
+   4.0,
+   3.4,
+   4.6,
+   4.0,
+   3.6,
+   3.8,
+   0.8
+  ],
+  "n_pauses": 3,
+  "pauses_per_10s": 0.54,
+  "pause_mean": 0.35,
+  "pause_max": 0.42,
+  "pauses": [
+   [
+    0.42,
+    2.18,
+    "rule."
+   ],
+   [
+    0.36,
+    3.46,
+    "first."
+   ],
+   [
+    0.26,
+    5.56,
+    "noon,"
+   ]
+  ],
+  "n_sent": 14,
+  "sent_len_mean": 15.6,
+  "sent_len_median": 18.0,
+  "first": {
+   "text": "The fastest gun in the West had one rule.",
+   "n": 9,
+   "s": 0.0,
+   "e": 2.18
+  },
+  "first_words": 9,
+  "first_secs": 2.18,
+  "last": {
+   "text": "Eddie never decides anything, he just waits for your hand to twitch and lets his body react on its own.",
+   "n": 20,
+   "s": 50.94,
+   "e": 55.96
+  },
+  "last_words": 20,
+  "questions": 1,
+  "you_per_100": 9.1,
+  "numbers": 0,
+  "top_repeats": [
+   [
+    "gun",
+    4
+   ],
+   [
+    "never",
+    4
+   ],
+   [
+    "down",
+    4
+   ],
+   [
+    "eddie",
+    4
+   ],
+   [
+    "even",
+    3
+   ],
+   [
+    "hand",
+    3
+   ]
+  ],
+  "tail_silence": 0.12
+ },
+ {
+  "name": "14_Every_Memory_Has_a_Price",
+  "words": 295,
+  "speech_start": 0.0,
+  "speech_end": 77.66,
+  "video_dur": 77.81,
+  "wps": 3.8,
+  "wps_windows": [
+   3.4,
+   3.8,
+   4.6,
+   4.0,
+   3.4,
+   3.6,
+   4.0,
+   3.8,
+   4.4,
+   4.0,
+   3.4,
+   4.0,
+   3.8,
+   3.6,
+   3.4,
+   1.8
+  ],
+  "n_pauses": 6,
+  "pauses_per_10s": 0.77,
+  "pause_mean": 0.29,
+  "pause_max": 0.36,
+  "pauses": [
+   [
+    0.26,
+    3.68,
+    "see,"
+   ],
+   [
+    0.3,
+    31.2,
+    "pays."
+   ],
+   [
+    0.36,
+    60.22,
+    "kid,"
+   ],
+   [
+    0.26,
+    65.42,
+    "everything."
+   ],
+   [
+    0.28,
+    68.62,
+    "says,"
+   ],
+   [
+    0.3,
+    69.28,
+    "Jerry,"
+   ]
+  ],
+  "n_sent": 23,
+  "sent_len_mean": 12.8,
+  "sent_len_median": 11,
+  "first": {
+   "text": "He sold his happiest memory to a stranger behind a counter.",
+   "n": 11,
+   "s": 0.0,
+   "e": 3.22
+  },
+  "first_words": 11,
+  "first_secs": 3.22,
+  "last": {
+   "text": "And his brother was in every single one.",
+   "n": 8,
+   "s": 75.6,
+   "e": 77.66
+  },
+  "last_words": 8,
+  "questions": 0,
+  "you_per_100": 1.4,
+  "numbers": 1,
+  "top_repeats": [
+   [
+    "every",
+    4
+   ],
+   [
+    "jerry",
+    4
+   ],
+   [
+    "brother",
+    4
+   ],
+   [
+    "sold",
+    3
+   ],
+   [
+    "there's",
+    3
+   ],
+   [
+    "rent",
+    3
+   ]
+  ],
+  "tail_silence": 0.15
+ },
+ {
+  "name": "15_What_the_Grave_Bell_Really_Meant",
+  "words": 220,
+  "speech_start": 0.0,
+  "speech_end": 59.24,
+  "video_dur": 59.51,
+  "wps": 3.71,
+  "wps_windows": [
+   3.8,
+   4.4,
+   4.0,
+   3.6,
+   3.2,
+   4.0,
+   3.4,
+   3.4,
+   4.2,
+   3.6,
+   3.4,
+   3.0
+  ],
+  "n_pauses": 13,
+  "pauses_per_10s": 2.19,
+  "pause_mean": 0.29,
+  "pause_max": 0.32,
+  "pauses": [
+   [
+    0.3,
+    12.6,
+    "morning,"
+   ],
+   [
+    0.3,
+    18.96,
+    "porches,"
+   ],
+   [
+    0.26,
+    20.18,
+    "check!"
+   ],
+   [
+    0.28,
+    24.04,
+    "goes,"
+   ],
+   [
+    0.28,
+    24.88,
+    "twitch."
+   ],
+   [
+    0.26,
+    32.54,
+    "ring."
+   ],
+   [
+    0.32,
+    35.64,
+    "practiced."
+   ],
+   [
+    0.26,
+    36.14,
+    "Wait,"
+   ],
+   [
+    0.32,
+    36.7,
+    "practiced?"
+   ],
+   [
+    0.32,
+    37.26,
+    "Well,"
+   ],
+   [
+    0.28,
+    46.4,
+    "Instead,"
+   ],
+   [
+    0.26,
+    52.42,
+    "sunrise,"
+   ],
+   [
+    0.28,
+    55.36,
+    "ground,"
+   ]
+  ],
+  "n_sent": 19,
+  "sent_len_mean": 11.6,
+  "sent_len_median": 12,
+  "first": {
+   "text": "They buried a man alive with a bell tied to his finger.",
+   "n": 12,
+   "s": 0.0,
+   "e": 3.0
+  },
+  "first_words": 12,
+  "first_secs": 3.0,
+  "last": {
+   "text": "And the house was all hers.",
+   "n": 6,
+   "s": 57.76,
+   "e": 59.24
+  },
+  "last_words": 6,
+  "questions": 1,
+  "you_per_100": 1.8,
+  "numbers": 0,
+  "top_repeats": [
+   [
+    "bell",
+    4
+   ],
+   [
+    "buried",
+    2
+   ],
+   [
+    "tied",
+    2
+   ],
+   [
+    "finger",
+    2
+   ],
+   [
+    "see",
+    2
+   ],
+   [
+    "body's",
+    2
+   ]
+  ],
+  "tail_silence": 0.27
+ },
+ {
+  "name": "16_The_Ancient_Jar_That_Warned_an_Empires",
+  "words": 235,
+  "speech_start": 0.0,
+  "speech_end": 64.82,
+  "video_dur": 64.85,
+  "wps": 3.63,
+  "wps_windows": [
+   3.8,
+   3.2,
+   3.6,
+   4.0,
+   3.4,
+   3.8,
+   3.6,
+   3.6,
+   3.6,
+   4.0,
+   3.6,
+   3.8,
+   3.0
+  ],
+  "n_pauses": 6,
+  "pauses_per_10s": 0.93,
+  "pause_mean": 0.3,
+  "pause_max": 0.36,
+  "pauses": [
+   [
+    0.28,
+    2.12,
+    "mouth,"
+   ],
+   [
+    0.28,
+    4.58,
+    "out,"
+   ],
+   [
+    0.28,
+    5.0,
+    "run."
+   ],
+   [
+    0.36,
+    28.52,
+    "city,"
+   ],
+   [
+    0.3,
+    32.72,
+    "alone."
+   ],
+   [
+    0.32,
+    33.14,
+    "Then,"
+   ]
+  ],
+  "n_sent": 18,
+  "sent_len_mean": 13.1,
+  "sent_len_median": 13.5,
+  "first": {
+   "text": "He put a bronze ball in a dragon's mouth, and told the emperor, if this ever falls out, run.",
+   "n": 19,
+   "s": 0.0,
+   "e": 5.0
+  },
+  "first_words": 19,
+  "first_secs": 5.0,
+  "last": {
+   "text": "All eight meant the biggest earthquake the empire had ever seen was right underneath them.",
+   "n": 15,
+   "s": 60.44,
+   "e": 64.82
+  },
+  "last_words": 15,
+  "questions": 1,
+  "you_per_100": 0.9,
+  "numbers": 0,
+  "top_repeats": [
+   [
+    "ball",
+    6
+   ],
+   [
+    "jar",
+    4
+   ],
+   [
+    "emperor",
+    3
+   ],
+   [
+    "eight",
+    3
+   ],
+   [
+    "rod",
+    3
+   ],
+   [
+    "bronze",
+    2
+   ]
+  ],
+  "tail_silence": 0.03
+ },
+ {
+  "name": "17_The_Pickpocket_Who_Gave_Everything_Back",
+  "words": 176,
+  "speech_start": 0.0,
+  "speech_end": 57.9,
+  "video_dur": 57.94,
+  "wps": 3.04,
+  "wps_windows": [
+   3.4,
+   2.2,
+   3.0,
+   3.0,
+   3.8,
+   1.8,
+   2.4,
+   3.6,
+   3.6,
+   4.0,
+   3.2,
+   1.2
+  ],
+  "n_pauses": 24,
+  "pauses_per_10s": 4.15,
+  "pause_mean": 0.38,
+  "pause_max": 0.52,
+  "pauses": [
+   [
+    0.34,
+    5.28,
+    "missing."
+   ],
+   [
+    0.3,
+    6.2,
+    "coin,"
+   ],
+   [
+    0.34,
+    7.1,
+    "photo,"
+   ],
+   [
+    0.26,
+    9.08,
+    "inside."
+   ],
+   [
+    0.38,
+    10.32,
+    "note."
+   ],
+   [
+    0.32,
+    11.12,
+    "this."
+   ],
+   [
+    0.26,
+    14.44,
+    "thief."
+   ],
+   [
+    0.38,
+    15.88,
+    "laughed."
+   ],
+   [
+    0.38,
+    19.88,
+    "charity."
+   ],
+   [
+    0.52,
+    25.5,
+    "by."
+   ],
+   [
+    0.46,
+    26.66,
+    "wallets."
+   ],
+   [
+    0.46,
+    27.52,
+    "200."
+   ],
+   [
+    0.48,
+    28.34,
+    "300."
+   ],
+   [
+    0.4,
+    29.02,
+    "Then,"
+   ],
+   [
+    0.36,
+    30.1,
+    "night,"
+   ],
+   [
+    0.38,
+    32.5,
+    "once."
+   ],
+   [
+    0.38,
+    33.72,
+    "windows."
+   ],
+   [
+    0.32,
+    34.94,
+    "doors."
+   ],
+   [
+    0.26,
+    42.0,
+    "see,"
+   ],
+   [
+    0.36,
+    43.4,
+    "money."
+   ],
+   [
+    0.28,
+    47.34,
+    "key."
+   ],
+   [
+    0.52,
+    51.84,
+    "evening."
+   ],
+   [
+    0.42,
+    52.92,
+    "missing,"
+   ],
+   [
+    0.5,
+    54.92,
+    "locks."
+   ]
+  ],
+  "n_sent": 26,
+  "sent_len_mean": 6.8,
+  "sent_len_median": 6.0,
+  "first": {
+   "text": "A pickpocket stole a wallet every day, and every evening, he mailed it back with nothing missing.",
+   "n": 17,
+   "s": 0.0,
+   "e": 5.28
+  },
+  "first_words": 17,
+  "first_secs": 5.28,
+  "last": {
+   "text": "300 families, robbed in one night.",
+   "n": 6,
+   "s": 55.42,
+   "e": 57.9
+  },
+  "last_words": 6,
+  "questions": 1,
+  "you_per_100": 1.1,
+  "numbers": 5,
+  "top_repeats": [
+   [
+    "every",
+    8
+   ],
+   [
+    "wallet",
+    3
+   ],
+   [
+    "back",
+    3
+   ],
+   [
+    "note",
+    3
+   ],
+   [
+    "300",
+    3
+   ],
+   [
+    "key",
+    3
+   ]
+  ],
+  "tail_silence": 0.04
+ },
+ {
+  "name": "18_An_Unstoppable_Spear_vs_an_Unbreakable_S",
+  "words": 165,
+  "speech_start": 0.0,
+  "speech_end": 44.84,
+  "video_dur": 45.02,
+  "wps": 3.68,
+  "wps_windows": [
+   3.8,
+   4.0,
+   4.0,
+   3.6,
+   3.2,
+   3.8,
+   3.2,
+   3.6,
+   3.8
+  ],
+  "n_pauses": 4,
+  "pauses_per_10s": 0.89,
+  "pause_mean": 0.33,
+  "pause_max": 0.38,
+  "pauses": [
+   [
+    0.28,
+    24.18,
+    "night,"
+   ],
+   [
+    0.38,
+    31.2,
+    "answer."
+   ],
+   [
+    0.34,
+    33.26,
+    "see,"
+   ],
+   [
+    0.3,
+    37.72,
+    "exist."
+   ]
+  ],
+  "n_sent": 12,
+  "sent_len_mean": 13.8,
+  "sent_len_median": 15.5,
+  "first": {
+   "text": "A blacksmith sold a spear that could pierce anything to one king, and a shield that nothing could pierce to his worst enemy.",
+   "n": 23,
+   "s": 0.0,
+   "e": 6.08
+  },
+  "first_words": 23,
+  "first_secs": 6.08,
+  "last": {
+   "text": "And that's how he ended the war.",
+   "n": 7,
+   "s": 43.3,
+   "e": 44.84
+  },
+  "last_words": 7,
+  "questions": 1,
+  "you_per_100": 0.6,
+  "numbers": 0,
+  "top_repeats": [
+   [
+    "king",
+    4
+   ],
+   [
+    "both",
+    4
+   ],
+   [
+    "blacksmith",
+    3
+   ],
+   [
+    "spear",
+    3
+   ],
+   [
+    "pierce",
+    3
+   ],
+   [
+    "shield",
+    3
+   ]
+  ],
+  "tail_silence": 0.18
+ },
+ {
+  "name": "19_How_Painkillers_Actually_Work",
+  "words": 137,
+  "speech_start": 0.0,
+  "speech_end": 34.26,
+  "video_dur": 34.44,
+  "wps": 4.0,
+  "wps_windows": [
+   4.0,
+   4.2,
+   3.6,
+   3.8,
+   4.0,
+   4.2,
+   3.6
+  ],
+  "n_pauses": 3,
+  "pauses_per_10s": 0.88,
+  "pause_mean": 0.29,
+  "pause_max": 0.36,
+  "pauses": [
+   [
+    0.26,
+    10.88,
+    "gone."
+   ],
+   [
+    0.36,
+    14.46,
+    "hurts?"
+   ],
+   [
+    0.26,
+    14.96,
+    "Well,"
+   ]
+  ],
+  "n_sent": 10,
+  "sent_len_mean": 13.7,
+  "sent_len_median": 15.5,
+  "first": {
+   "text": "How do painkillers know where the pain is?",
+   "n": 8,
+   "s": 0.0,
+   "e": 2.08
+  },
+  "first_words": 8,
+  "first_secs": 2.08,
+  "last": {
+   "text": "Every other alarm was already silent, so the only one you notice go quiet is the one in your head.",
+   "n": 20,
+   "s": 29.48,
+   "e": 34.26
+  },
+  "last_words": 20,
+  "questions": 4,
+  "you_per_100": 7.3,
+  "numbers": 1,
+  "top_repeats": [
+   [
+    "alarm",
+    4
+   ],
+   [
+    "every",
+    3
+   ],
+   [
+    "know",
+    2
+   ],
+   [
+    "pain",
+    2
+   ],
+   [
+    "house",
+    2
+   ],
+   [
+    "single",
+    2
+   ]
+  ],
+  "tail_silence": 0.18
+ },
+ {
+  "name": "20_The_Window_That_Breaks_Japans_Gambling_L",
+  "words": 161,
+  "speech_start": 0.0,
+  "speech_end": 45.04,
+  "video_dur": 45.07,
+  "wps": 3.57,
+  "wps_windows": [
+   3.0,
+   3.2,
+   3.4,
+   4.0,
+   3.8,
+   4.2,
+   3.6,
+   3.6,
+   3.4,
+   0.0
+  ],
+  "n_pauses": 11,
+  "pauses_per_10s": 2.44,
+  "pause_mean": 0.31,
+  "pause_max": 0.56,
+  "pauses": [
+   [
+    0.56,
+    4.28,
+    "street."
+   ],
+   [
+    0.36,
+    5.0,
+    "Inside,"
+   ],
+   [
+    0.3,
+    10.18,
+    "balls."
+   ],
+   [
+    0.26,
+    18.44,
+    "yen."
+   ],
+   [
+    0.26,
+    19.1,
+    "Instead,"
+   ],
+   [
+    0.3,
+    20.16,
+    "cookies,"
+   ],
+   [
+    0.26,
+    20.8,
+    "chocolate,"
+   ],
+   [
+    0.3,
+    30.62,
+    "see,"
+   ],
+   [
+    0.26,
+    36.78,
+    "tokens."
+   ],
+   [
+    0.26,
+    38.86,
+    "prizes,"
+   ],
+   [
+    0.32,
+    44.08,
+    "paper,"
+   ]
+  ],
+  "n_sent": 11,
+  "sent_len_mean": 14.6,
+  "sent_len_median": 15,
+  "first": {
+   "text": "Gambling is illegal in Japan, yet there's a gambling hall on almost every street.",
+   "n": 14,
+   "s": 0.0,
+   "e": 4.28
+  },
+  "first_words": 14,
+  "first_secs": 4.28,
+  "last": {
+   "text": "He slides the tokens through, a hand slides over cash, and on paper, nobody gambles.",
+   "n": 15,
+   "s": 40.76,
+   "e": 45.04
+  },
+  "last_words": 15,
+  "questions": 0,
+  "you_per_100": 4.3,
+  "numbers": 0,
+  "top_repeats": [
+   [
+    "tokens",
+    4
+   ],
+   [
+    "gambling",
+    3
+   ],
+   [
+    "hall",
+    3
+   ],
+   [
+    "nobody",
+    2
+   ],
+   [
+    "ever",
+    2
+   ],
+   [
+    "cash",
+    2
+   ]
+  ],
+  "tail_silence": 0.03
+ }
+]

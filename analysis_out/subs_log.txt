@@ -1,0 +1,12 @@
+07_This_Shape_Saved_Roller_Coa {'frames_with_caption': 590, 'y_center_median': 0.703, 'glyph_h_median': 0.021, 'width_median': 0.236}
+08_The_Pink_Prison_Cell_Experi {'frames_with_caption': 605, 'y_center_median': 0.703, 'glyph_h_median': 0.021, 'width_median': 0.26}
+09_Why_Perfect_Railroads_Dont_ {'frames_with_caption': 612, 'y_center_median': 0.705, 'glyph_h_median': 0.021, 'width_median': 0.256}
+10_Why_Sailors_Carried_Storm_O {'frames_with_caption': 559, 'y_center_median': 0.703, 'glyph_h_median': 0.021, 'width_median': 0.231}
+11_How_a_Mirror_Rigged_a_Horse {'frames_with_caption': 568, 'y_center_median': 0.703, 'glyph_h_median': 0.021, 'width_median': 0.246}
+12_The_Town_Built_Around_a_But {'frames_with_caption': 620, 'y_center_median': 0.703, 'glyph_h_median': 0.021, 'width_median': 0.245}
+15_What_the_Grave_Bell_Really_ {'frames_with_caption': 570, 'y_center_median': 0.703, 'glyph_h_median': 0.021, 'width_median': 0.228}
+16_The_Ancient_Jar_That_Warned {'frames_with_caption': 639, 'y_center_median': 0.707, 'glyph_h_median': 0.021, 'width_median': 0.226}
+17_The_Pickpocket_Who_Gave_Eve {'frames_with_caption': 572, 'y_center_median': 0.707, 'glyph_h_median': 0.014, 'width_median': 0.208}
+18_An_Unstoppable_Spear_vs_an_ {'frames_with_caption': 428, 'y_center_median': 0.703, 'glyph_h_median': 0.021, 'width_median': 0.225}
+19_How_Painkillers_Actually_Wo {'frames_with_caption': 336, 'y_center_median': 0.704, 'glyph_h_median': 0.021, 'width_median': 0.214}
+20_The_Window_That_Breaks_Japa {'frames_with_caption': 438, 'y_center_median': 0.707, 'glyph_h_median': 0.021, 'width_median': 0.227}

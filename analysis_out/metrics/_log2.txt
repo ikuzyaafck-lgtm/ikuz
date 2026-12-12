@@ -1,0 +1,9 @@
+13_Why_the_Second_Draw_Always_Wins cuts=7 soft=23 static=0.13 L=46.8 C=20.9 S=48.3 sharp=446 outline1080=7.162499874830246
+12_The_Town_Built_Around_a_Button cuts=0 soft=25 static=0.07 L=51.8 C=18.2 S=46.1 sharp=688 outline1080=5.134875029325485
+14_Every_Memory_Has_a_Price cuts=1 soft=35 static=0.11 L=38.8 C=21.3 S=52.6 sharp=492 outline1080=5.134875029325485
+15_What_the_Grave_Bell_Really_Meant cuts=0 soft=29 static=0.05 L=44.5 C=20.4 S=52.3 sharp=783 outline1080=5.134875029325485
+17_The_Pickpocket_Who_Gave_Everything_Back cuts=42 soft=7 static=0.02 L=44.1 C=20.5 S=33.9 sharp=436 outline1080=5.134875029325485
+16_The_Ancient_Jar_That_Warned_an_Empires cuts=7 soft=24 static=0.07 L=46.8 C=18.7 S=41.6 sharp=594 outline1080=3.581249937415123
+18_An_Unstoppable_Spear_vs_an_Unbreakable_S cuts=11 soft=9 static=0.09 L=53.3 C=18.3 S=44.9 sharp=607 outline1080=3.581249937415123
+19_How_Painkillers_Actually_Work cuts=3 soft=21 static=0.01 L=49.9 C=19.2 S=50.8 sharp=661 outline1080=3.581249937415123
+20_The_Window_That_Breaks_Japans_Gambling_L cuts=5 soft=8 static=0.01 L=36.0 C=22.1 S=51.8 sharp=539 outline1080=5.134875029325485
