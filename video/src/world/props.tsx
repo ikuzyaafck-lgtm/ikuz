@@ -281,11 +281,18 @@ export const Beam: React.FC<{ p: V3; r: V3; len?: number; radius?: number; color
 /** Flickering fire: emissive blobs + optional point light. phase = time in seconds. */
 export const Fire: React.FC<{ p: V3; s?: number; phase: number; light?: boolean; power?: number }> = ({ p, s = 1, phase, light = true, power = 1 }) => (
   <group position={p} scale={s}>
-    {[0, 1, 2, 3, 4, 5, 6].map((i) => {
-      const f = 0.8 + Math.sin(phase * 9 + i * 2.1) * 0.15 + Math.sin(phase * 17 + i) * 0.08;
-      const inner = i >= 5;
-      return <mesh key={i} position={[inner ? (i - 5.5) * 0.3 : (i - 2) * 0.35, (inner ? 0.35 : 0.5) * f + (i % 2) * 0.2, inner ? 0.35 : (i % 3) * 0.2]} scale={inner ? [0.35, 0.8 * f, 0.35] : [0.5, 1.1 * f, 0.5]} material={glow(inner ? "#fff0a0" : i % 2 ? "#ff7a22" : "#ffc04a", inner ? 3 : 2.4)}><sphereGeometry args={[0.5, 10, 8]} /></mesh>;
-    })}
+    {/* cartoon flame tongues: 3 layers (red-orange outside, orange, yellow core), flickering height and sway */}
+    {[
+      { n: 5, w: 0.42, h: 1.7, z: 0, col: "#ff4a12", k: 1.5, spread: 0.36 },
+      { n: 4, w: 0.34, h: 1.25, z: 0.15, col: "#ff9124", k: 1.7, spread: 0.3 },
+      { n: 3, w: 0.22, h: 0.75, z: 0.3, col: "#ffd85a", k: 1.9, spread: 0.24 },
+    ].flatMap((L, li) => Array.from({ length: L.n }).map((_, i) => {
+      const c = i - (L.n - 1) / 2;
+      const f = 0.82 + Math.sin(phase * 9 + i * 2.1 + li) * 0.14 + Math.sin(phase * 17 + i * 1.3) * 0.07;
+      const h = L.h * f * (1 - Math.abs(c) / (L.n + 1));
+      const sway = Math.sin(phase * 6 + i * 1.7 + li * 0.8) * 0.18;
+      return <mesh key={li + "-" + i} position={[c * L.spread, h / 2, L.z]} rotation={[0, 0, sway - c * 0.12]} material={glow(L.col, L.k)}><coneGeometry args={[L.w, h, 7]} /></mesh>;
+    }))}
     <mesh position={[0, 0.9, 0.4]} material={haloMat("#ff8a3a", 0.5)}><planeGeometry args={[4, 3.5]} /></mesh>
     {light && <pointLight position={[0, 1.5, 0.8]} color="#ff8a3a" intensity={30 * power * (0.85 + Math.sin(phase * 11) * 0.15)} distance={22} decay={2} />}
   </group>
