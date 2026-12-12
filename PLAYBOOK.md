@@ -51,3 +51,11 @@ After EVERY finished video: send the mp4 AND a fresh archive of the whole projec
 
 ## 8. Final grade
 `analysis/finalize.sh <raw.mp4> <final.mp4> <label>` applies the calibrated tone curve + saturation 1.42 and sets audio to -17.3 LUFS, then measures. Always use it on the raw render.
+
+## 9. User preferences (from video 1 feedback) — apply to ALL next videos
+- Length is NOT fixed at 22 s. Let the script set it: anything up to 30 s is fine. Do not speed the voice up or slow it down to hit a number (Liam at natural speed, about 1.0–1.06).
+- Ending must not be abrupt: after the last word, hold the final shot about 1–1.5 s and fade the music out smoothly (about 1.2 s fade); no hard stop.
+- Subtitles: keep exactly as in video 1 (user: "perfect"). Sound/voice/loudness: keep as is.
+- Format: vertical 9:16, 1080×1920, 60 fps (for Shorts/TikTok/Reels).
+- Render a clean version without subtitles too, so subtitle tweaks can be overlaid in minutes if ever asked.
+- Videos 1–3 (carrot, Hanoi, Agloe) are final as rendered; do not change them.
