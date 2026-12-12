@@ -5,7 +5,7 @@ import React from "react";
 import { useCurrentFrame, useVideoConfig } from "remotion";
 import { WORDS, Word } from "../shared/timeline";
 
-export const SUB_STYLE = { fontSize: 66, stroke: 13, y: 0.703, maxChars: 11 };
+export const SUB_STYLE = { fontSize: 74, stroke: 14, y: 0.703, maxChars: 11 };
 
 type Cap = { text: string; s: number; e: number };
 /** group words into captions: join short neighbours while the caption stays <= maxChars and no sentence ends */
