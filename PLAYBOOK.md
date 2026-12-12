@@ -72,3 +72,11 @@ After EVERY finished video: send the mp4 AND a fresh archive of the whole projec
 6. Project Pigeon (Skinner): pigeons guiding a bomb by pecking at the target on a screen.
 7. Ghost Army (23rd HQ Special Troops, 1944): inflatable tanks, recorded noise, fake radio traffic.
 8. Mosquito: one of the fastest bombers of the war was made of wood.
+
+## 12. Length rule (overrides the 22 s adaptation)
+- Target 25–30 s. 31–32 s is fine as is; ~35 s or more → cut the script back to ~30 s.
+- If the script comes out short (e.g. 19–25 s) and there is another strong fact, add it to reach ~27–29 s; more substance beats a shorter clip.
+- Never speed or slow the voice to hit a duration.
+
+## 13. Thumbnails
+For every short, make 2 clickable vertical thumbnails (1080×1920): a hero frame from the final video, saturated, with 2–4 huge words in German (Montserrat Black, thick black stroke, top third of the frame; the bottom is covered by the Shorts UI), plus one graphic accent (red circle / arrow / "?" ) on the key object. Script: `analysis/thumb.py`.
