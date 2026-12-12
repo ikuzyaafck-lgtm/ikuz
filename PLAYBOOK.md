@@ -48,3 +48,6 @@ For big improvements, give one agent per area its own project copy and its own f
 
 ## 7. User's standing rule
 After EVERY finished video: send the mp4 AND a fresh archive of the whole project (as `out_share/shorts_factory_backup.tar.gz`, without node_modules/mp4/wav/samples). The user attaches the latest archive in a new chat to continue.
+
+## 8. Final grade
+`analysis/finalize.sh <raw.mp4> <final.mp4> <label>` applies the calibrated tone curve + saturation 1.42 and sets audio to -17.3 LUFS, then measures. Always use it on the raw render.
