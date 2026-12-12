@@ -1,0 +1,52 @@
+{
+ "lines": [
+  {
+   "text": "Ein Pilot schoss nachts Bomber ab, die niemand sah. Angeblich dank Karotten.",
+   "shot": "airfield",
+   "transition": "cut",
+   "syl": 19
+  },
+  {
+   "text": "1940 brennt London jede Nacht.",
+   "shot": "blitz",
+   "transition": "whip",
+   "syl": 12
+  },
+  {
+   "text": "Die Presse nennt ihn Katzenauge. Sein Trick? Karotten.",
+   "shot": "press",
+   "transition": "dissolve",
+   "syl": 15
+  },
+  {
+   "text": "Also isst ganz England Karotten.",
+   "shot": "kitchen",
+   "transition": "cut",
+   "syl": 9
+  },
+  {
+   "text": "Doch wie hilft Gemüse im Dunkeln?",
+   "shot": "kitchen2",
+   "transition": "dissolve",
+   "syl": 9
+  },
+  {
+   "text": "Gar nicht. Denn im Flugzeug steckte ein geheimes Radar.",
+   "shot": "radar",
+   "transition": "flythrough",
+   "syl": 14
+  },
+  {
+   "text": "Die Karotten waren nur Tarnung.",
+   "shot": "radar2",
+   "transition": "dissolve",
+   "syl": 9
+  },
+  {
+   "text": "Das Radar fand die Bomber. Die Karotte bekam den Ruhm.",
+   "shot": "finale",
+   "transition": "dissolve",
+   "syl": 15
+  }
+ ]
+}
