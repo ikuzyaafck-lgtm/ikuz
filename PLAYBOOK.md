@@ -80,3 +80,7 @@ After EVERY finished video: send the mp4 AND a fresh archive of the whole projec
 
 ## 13. Thumbnails
 For every short, make 2 clickable vertical thumbnails (1080×1920): a hero frame from the final video, saturated, with 2–4 huge words in German (Montserrat Black, thick black stroke, top third of the frame; the bottom is covered by the Shorts UI), plus one graphic accent (red circle / arrow / "?" ) on the key object. Script: `analysis/thumb.py`.
+
+## 14. Long videos (planned, from next week)
+- 16:9, ~9 min. Before the first one: render a 5 s test at 30 and 60 fps so the user can compare smoothness; decide fps then.
+- First long video needs one-time setup (long-form structure/retention, horizontal camera, many scenes). Later shorts can be cut from long videos.
