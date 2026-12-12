@@ -1,0 +1,53 @@
+{
+ "topic": "hanoi",
+ "lines": [
+  {
+   "text": "Je mehr Ratten Hanoi tötete, desto mehr gab es. Schuld war ein Cent.",
+   "shot": "sewer",
+   "transition": "cut",
+   "syl": 18
+  },
+  {
+   "text": "1902 kriechen Ratten aus den Toiletten.",
+   "shot": "villa",
+   "transition": "whip",
+   "syl": 14
+  },
+  {
+   "text": "Die Pest droht. Die Stadt zahlt einen Cent pro Schwanz.",
+   "shot": "office",
+   "transition": "dissolve",
+   "syl": 11
+  },
+  {
+   "text": "Und die Schwänze kommen kistenweise.",
+   "shot": "office2",
+   "transition": "cut",
+   "syl": 10
+  },
+  {
+   "text": "Doch wieso rennen jetzt Ratten ohne Schwanz herum?",
+   "shot": "street",
+   "transition": "dissolve",
+   "syl": 13
+  },
+  {
+   "text": "Ganz einfach: Schwanz ab, Ratte frei.",
+   "shot": "sewer2",
+   "transition": "flythrough",
+   "syl": 8
+  },
+  {
+   "text": "Am Stadtrand standen sogar Rattenfarmen.",
+   "shot": "farm",
+   "transition": "dissolve",
+   "syl": 11
+  },
+  {
+   "text": "Die Prämie sollte Ratten töten. Sie hat Ratten gezüchtet.",
+   "shot": "finale",
+   "transition": "dissolve",
+   "syl": 16
+  }
+ ]
+}
