@@ -84,3 +84,7 @@ For every short, make 2 clickable vertical thumbnails (1080×1920): a hero frame
 ## 14. Long videos (planned, from next week)
 - 16:9, ~9 min. Before the first one: render a 5 s test at 30 and 60 fps so the user can compare smoothness; decide fps then.
 - First long video needs one-time setup (long-form structure/retention, horizontal camera, many scenes). Later shorts can be cut from long videos.
+
+## 15. Lessons from video 2
+- Always check the grade per video after finalize: dark sets (sewer/night) need a lighter curve; pass it as the 4th argument of finalize.sh.
+- Camera paths in video 2 were too calm (no near-holds, slow): add near-holds (~6% of frames static), faster accents (whips/pushes) and shorter shots to hit 4.4–6 transitions per 10 s.

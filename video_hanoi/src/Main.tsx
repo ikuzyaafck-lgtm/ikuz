@@ -1,6 +1,6 @@
 // Lead-owned composition root: 3D canvas + subtitles + audio.
 import React from "react";
-import { AbsoluteFill, useCurrentFrame, useVideoConfig, Audio, staticFile, getStaticFiles, delayRender, continueRender } from "remotion";
+import { AbsoluteFill, useCurrentFrame, useVideoConfig, Audio, staticFile, getStaticFiles, delayRender, continueRender, getInputProps } from "remotion";
 import { ThreeCanvas } from "@remotion/three";
 import * as THREE from "three";
 import { World } from "./world/Sets";
@@ -29,7 +29,7 @@ export const Main: React.FC = () => {
         <World t={t} />
         <Pipeline />
       </ThreeCanvas>
-      <Subtitles />
+      {!(getInputProps() as any).noSubs && <Subtitles />}
       {has("vo.wav") && <Audio src={staticFile("vo.wav")} />}
       {has("music.wav") && <Audio src={staticFile("music.wav")} volume={0.32} />}
       {has("sfx.wav") && <Audio src={staticFile("sfx.wav")} volume={0.8} />}

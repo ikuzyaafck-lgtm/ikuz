@@ -14,6 +14,6 @@ shots = []
 for i, l in enumerate(S):
     a = 0.0 if i == 0 else round(starts[i] - 0.05, 3)
     b = D if i == len(S) - 1 else round(starts[i + 1] - 0.05, 3)
-    shots.append({"id": l["shot"], "set": SET[l["shot"]], "from": a, "to": b, "transition": l["transition"]})
+    shots.append({"id": l["shot"], "set": l.get("set") or SET.get(l["shot"]) or l["shot"].rstrip("0123456789"), "from": a, "to": b, "transition": l["transition"]})
 json.dump({"source": al.get("source"), "words": [{"w": w["w"], "s": w["s"], "e": w["e"]} for w in words], "shots": shots}, open(sys.argv[4], "w"), indent=1, ensure_ascii=False)
 for s in shots: print(s)
