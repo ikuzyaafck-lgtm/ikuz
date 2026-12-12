@@ -59,3 +59,16 @@ After EVERY finished video: send the mp4 AND a fresh archive of the whole projec
 - Format: vertical 9:16, 1080×1920, 60 fps (for Shorts/TikTok/Reels).
 - Render a clean version without subtitles too, so subtitle tweaks can be overlaid in minutes if ever asked.
 - Videos 1–3 (carrot, Hanoi, Agloe) are final as rendered; do not change them.
+
+## 10. Stronger hook and delivery (user feedback, apply from video 4)
+- Hook in the first 1.5 s: open with the most shocking concrete detail (number, image, contradiction) as a direct claim or a "you" line; promise a payoff ("…and nobody noticed why"). No setup words.
+- Keep open loops: every 2–3 lines add a new question or a twist so the viewer has a reason to stay; the answer only comes in the turn.
+- More energy in the text: short punchy sentences, strong verbs, one exclamation-level line in the middle, a sharp final line.
+- Voice: more expressive delivery (ElevenLabs style ~0.6, stability ~0.32); write emphasis into punctuation (short sentences, dashes, question marks). Compare 2 takes and keep the more energetic one.
+
+## 11. Topic backlog (user wants all of these)
+4. Dazzle camouflage (WWI): ships painted to be impossible to miss, so they could not be aimed at.
+5. Dancing plague (Strasbourg 1518): people who could not stop dancing were "cured" with more dancing.
+6. Project Pigeon (Skinner): pigeons guiding a bomb by pecking at the target on a screen.
+7. Ghost Army (23rd HQ Special Troops, 1944): inflatable tanks, recorded noise, fake radio traffic.
+8. Mosquito: one of the fastest bombers of the war was made of wood.
