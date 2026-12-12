@@ -45,3 +45,6 @@ Everything a new session needs to make the next video without new prompts or ref
 
 ## 6. Parallel work
 For big improvements, give one agent per area its own project copy and its own files (camera / world & light / materials / characters / post-processing), then merge file by file. Shared files (`shared/`, `public/`) are edited only by the lead.
+
+## 7. User's standing rule
+After EVERY finished video: send the mp4 AND a fresh archive of the whole project (as `out_share/shorts_factory_backup.tar.gz`, without node_modules/mp4/wav/samples). The user attaches the latest archive in a new chat to continue.
