@@ -1,0 +1,54 @@
+{{Short description|Fictional place in New York state, USA}}
+{{More citations needed|date=April 2021}}
+{{Use mdy dates|date=July 2024}}
+{{infobox fictional location
+|name=Agloe
+|image=FictionalAgloeNewYork.PNG
+|imagesize=250px
+|alt=Image of a series of roads an intersections in New York State, with state routes "17" and "206," and villages or hamlets "Roscoe," "Rockland," and "Agloe."
+|caption=Fictional Agloe, New York, a [[copyright trap]], shown on a real map of New York published by [[Exxon]] in 1998.
+|series=A [[General Drafting]] map
+|creator=Otto G. Lindberg and Ernest Alpers
+|genre=[[Map]]
+|type=[[Copyright trap]]
+|locations=Agloe General Store ''(formerly)''
+|first={{Start date and age|1925}}
+|blank_label=[[U.S. state|State]]
+|blank_data=[[New York (state)|New York]]
+|blank_label1=[[List of counties in New York|County]]
+|blank_data1=[[Delaware County, New York]]
+|blank_label2=[[Delaware County, New York#Towns|Town]]
+|blank_data2=[[Colchester, New York]]
+}}
+
+'''Agloe''' was a fictional [[Administrative divisions of New York#Hamlet|hamlet]] in [[Colchester, New York|Colchester]], [[Delaware County, New York]], United States. Mapmakers fabricated the community as a [[phantom settlement]], an example of a [[fictitious entry]] added to a map to catch plagiarism. Years later, a nearby fishing lodge was renamed Agloe Lodge, making Agloe a real landmark.
+
+Agloe is also known for its role in the American romantic mystery novel ''[[Paper Towns (novel)|Paper Towns]]'' by [[John Green]] and [[Paper Towns (film)|its film adaptation]].
+
+==History==
+In the 1920s, [[General Drafting]] founder Otto G. Lindberg and an assistant, Ernest Alpers, assigned an [[anagram]] of their initials to a dirt-road intersection in the [[Catskill Mountains]]: [[New York State Route 206|NY&nbsp;206]] and Morton Hill Road, north of [[Roscoe, New York]].<ref>{{cite journal |last=Lackie |first=John |date=25 November 2006 |title=Copyright traps |url=https://www.newscientist.com/article/mg19225791.500-copyright-traps.html |url-status=live |department=The Word |journal=[[New Scientist]] |volume=192 |issue=2574 |pages=62 |doi=10.1016/S0262-4079(06)60797-5 |url-access=subscription |archive-url=https://web.archive.org/web/20081013204052/http://www.newscientist.com/article/mg19225791.500-copyright-traps.html |archive-date=13 October 2008 |access-date=1 September 2008}}</ref> The town was designed as a "copyright trap" to enable the publishers to detect others copying their maps. Agloe appeared on maps made by General Drafting for [[Esso]].
+
+In 1930, a business named Agloe Lodge Farms was incorporated,<ref>{{cite news |date=May 1, 1930 |title=Agloe Lodge Farms Files Incorporation Certificate |url=https://www.newspapers.com/article/press-and-sun-bulletin/158043114/ |work=[[Binghamton Press]] |page=30 |via=[[Newspapers.com]]}}</ref> which acquired a fishing lodge in the area and renamed it Agloe Lodge.<ref>{{cite web |last=Roberts |first=Sam |date=March 29, 2014 |title=Seeking a Town on the Border of Fiction and Reality |url=https://www.nytimes.com/2014/03/29/nyregion/in-search-of-agloe-ny-a-town-on-the-border-of-fiction-and-reality.html |work=[[The New York Times]]}}</ref> Members of the Nead family, which sold the land to Agloe Lodge Farms, told the ''[[Times Herald-Record]]'' in 2016 that the land had been sold for $1, and that they suspected the company was actually a front for [[Rand McNally]].<ref name=thr/>
+
+According to cartographer Frank Brown, the town later appeared on a map produced by Rand McNally. When General Drafting approached Rand McNally about the violation of their copyright, Rand McNally representatives said that the information about the town had come from [[Delaware County, New York|Delaware County]] records,{{cn|reason=source showing that the records were from delaware county|date=January 2025}} which showed that a business with the name Agloe existed there. When recounting this story to the Road Map Collectors' Association in 2002, Brown said that the business was a [[general store]].<ref>{{cite web |last=Byrne |first=Ian |date=19 March 2006 |title=Errors on road maps(2) |url=http://www.ianbyrne.free-online.co.uk/special/error2.htm |url-status=dead |archive-url=https://web.archive.org/web/20080928231028/http://www.ianbyrne.free-online.co.uk/special/error2.htm |archive-date=2008-09-28 |access-date=1 September 2008 |work=Petrol Maps}}</ref>{{self-published source|date=April 2026}} Longtime residents of the area have said that there was never a general store at the site although there was a fishing lodge renamed Agloe Lodge.<ref name="thr">{{Cite web |author=<!--staff byline--> |title=The strange story of Agloe, NY |url=https://www.recordonline.com/story/lifestyle/845-life/2016/10/30/the-strange-story-agloe-ny/24603254007/ |access-date=2024-05-30 |website=[[Times Herald-Record]] |language=en-US}}</ref>
+
+Agloe itself continued to appear on maps as recently as the 1990s, but has now been deleted. It briefly appeared on [[Google Maps]].<ref>{{cite web |last=Krulwich |first=Robert |date=18 March 2014 |title=An Imaginary Town Becomes Real, Then Not. True Story |url=https://www.npr.org/blogs/krulwich/2014/03/18/290236647/an-imaginary-town-becomes-real-then-not-true-story |access-date=3 June 2014 |website=[[NPR]]}}</ref> The [[United States Geological Survey]] added "Agloe (Not Official)" to the [[Geographic Names Information System]] database on February 25, 2014.<ref>{{cite gnis|id=2747085|name=Agloe (Not Official)|entrydate=25 February 2014|accessdate=15 December 2015}}</ref>
+
+== In popular culture ==
+Agloe is featured in the 2008 novel ''[[Paper Towns (novel)|Paper Towns]]'' by [[John Green]] and [[Paper Towns (film)|its 2015 film adaptation]]. During the film and in the novel, one of the main characters, [[Paper Towns (novel)#Characters|Margo]], runs away from home, leaving personal clues to her friend and neighbor [[Paper Towns (novel)#Characters|Quentin]] of where she has gone. He then discovers she is hiding in one of the US's most famous "paper towns": Agloe, New York. The book's name is based on the various ways that Quentin interprets the phrase "paper towns".
+
+Agloe is also featured in the 2022 novel ''The Cartographers'' by [[Peng Shepherd]]. In the novel, the protagonist Nell Young investigates the death of her estranged father, a renowned cartographer, and uncovers a mysterious gas station map that contains the fictional town. The story reimagines Agloe as a place that can manifest in reality under the condition of a visitor possessing the map with Agloe included, and its existence becomes key to the novel’s plot.
+
+==References==
+{{Reflist}}
+
+{{Coord|41|57|57|N|74|54|22|W|region:US_type:city|display=title}}
+
+{{authority control}}
+
+[[Category:Fictitious entries]]
+[[Category:Fictional populated places in New York (state)]]
+[[Category:Geography of Delaware County, New York]]
+[[Category:Catskills]]
+[[Category:Fictional story elements introduced in 1930]]
+[[Category:Phantom geographical features]]

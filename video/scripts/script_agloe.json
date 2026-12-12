@@ -1,0 +1,59 @@
+{
+ "topic": "agloe",
+ "lines": [
+  {
+   "text": "Ein Dorf auf der Landkarte war frei erfunden. Und trotzdem wurde es echt.",
+   "shot": "office",
+   "transition": "cut",
+   "syl": 19
+  },
+  {
+   "text": "Zwei Kartografen erfinden eine Kreuzung namens Agloe.",
+   "shot": "office2",
+   "set": "office",
+   "transition": "whip",
+   "syl": 16
+  },
+  {
+   "text": "Eine Falle: Wer sie kopiert, ist ein Dieb.",
+   "shot": "trap",
+   "set": "office",
+   "transition": "dissolve",
+   "syl": 11
+  },
+  {
+   "text": "Jahre später steht Agloe bei der Konkurrenz.",
+   "shot": "rival",
+   "transition": "cut",
+   "syl": 12
+  },
+  {
+   "text": "Erwischt? Doch die sagen: Wieso gestohlen?",
+   "shot": "rival2",
+   "set": "rival",
+   "transition": "dissolve",
+   "syl": 11
+  },
+  {
+   "text": "Denn dort stand jetzt wirklich ein Laden namens Agloe.",
+   "shot": "cross",
+   "set": "cross",
+   "transition": "flythrough",
+   "syl": 13
+  },
+  {
+   "text": "Benannt nach der falschen Karte.",
+   "shot": "store",
+   "set": "cross",
+   "transition": "dissolve",
+   "syl": 8
+  },
+  {
+   "text": "Die Lüge war so gut, dass jemand sie gebaut hat.",
+   "shot": "finale",
+   "set": "cross",
+   "transition": "dissolve",
+   "syl": 13
+  }
+ ]
+}
