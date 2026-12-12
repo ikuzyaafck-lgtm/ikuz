@@ -1,0 +1,47 @@
+# PLAYBOOK — how a short is made in the @ricksclip style
+
+Everything a new session needs to make the next video without new prompts or reference clips.
+
+## 0. What is where
+| Path | What it is |
+|---|---|
+| `STYLE_RULES.md` | style rules (text T1–T9, picture P1–P8, measurements M1–M17), every rule has a number; audited, see `STYLE_RULES_AUDIT.md` |
+| `analysis/` | measurement scripts: `measure.py`, `outline_measure.py`, `transcribe.py`, `text_analysis.py`, `compare.py`, `side_by_side.py`, `measure_ours.sh` |
+| `analysis_out/reference_aggregate.json` | reference numbers (median and p25–p75) across 20 videos, what `compare.py` compares against |
+| `research/` | facts and topic-overlap check (for video 1: `FACTS_carrot.md`, `TOPIC_CHECK.md`) |
+| `video/` | Remotion + Three.js project, renders the video |
+| `/home/user/tts/` | voice: `el_vo.py` (ElevenLabs), `tighten.py` (pauses) |
+
+## 1. Topic
+1. Check for overlap with the channel's plots: `samples/channel_titles.tsv`, `samples/tt_ricksclip.tsv` → `research/TOPIC_CHECK_<topic>.md`.
+2. 20 facts, each with a source → `research/FACTS_<topic>.md`. Mark doubtful ones with ⚠️ and keep them out of the script.
+
+## 2. Script (German, 22 s)
+- Formula: the first line is a paradox with no intro → build-up → a question around 0.63 of the length → turn ("Gar nicht.") → payoff in the last line.
+- About 60 words / about 100 syllables, 8 lines = 8 shots, 7 transitions: 4 dissolves, 1 hard cut, 1 whip pan, 1 fly-through.
+- File: `video/scripts/script_<topic>.json` (format as `script_de.json`: line text + shot id + set + transition).
+
+## 3. Voice
+- Voice Liam, `voice_id TX3LPaxmHKxFdv7VOQHJ`, model eleven_multilingual_v2. The key is added automatically by the network (do not paste it anywhere).
+- `python3 -I el_vo.py <script.json> TX3LPaxmHKxFdv7VOQHJ 1.06 vo_x`
+- `python3 -I tighten.py vo_x.mp3 vo_x_align.json vo_x_tight.wav vo_x_tight_align.json 0.16 0.22 "5:0.32,7:0.30"` (pauses before the turn and the ending)
+- Target: ≤21.8 s of speech, 4.7–4.8 syllables/s, about 2 pauses ≥0.25 s. Numbers are written out as words ("Neunzehnhundertvierzig").
+- `python3 -I video/scripts/build_vo.py <align> <tight.wav.json> <script.json> video/src/shared/vo.json` → shot timing comes from the voice.
+- Music: `python3 -I video/scripts/music.py video/public/music.wav 22.6 <radar/turn start time>`.
+- Final mix to **−17.3 LUFS** (median of all 20 originals).
+
+## 4. Picture
+- Sets live in `video/src/world/Sets.tsx` (one set every 400 units on X, order in `shared/registry.ts`), props in `props.tsx`, materials in `materials/`.
+- Characters: `characters/draw.ts` (10 expressions, smile → stunned), flat cut-outs in 3D that face the camera.
+- Camera: `camera/rig.ts`, keyframes per shot id; the camera moves in about 84 % of shots.
+- Post-processing: `post/Pipeline.tsx` + `post/look.ts` (outline from depth + normals, bloom, grade, transitions).
+- Subtitles: `post/Subtitles.tsx`, 1–3 words, centre at 0.703 of the height, Montserrat with a black outline.
+
+## 5. Check and render
+- Stills: `node video/scripts/stills.mjs <dir> <scale> <frames…>`. Check that characters are in frame, subtitles don't cover faces, and there are no artifacts.
+- Preview: `node video/scripts/render.mjs Preview out/p.mp4` (about 2 min).
+- Measure against the original: `analysis/measure_ours.sh <mp4> <label>` → table `analysis_out/ours/compare_<label>.md`.
+- Final: `node video/scripts/render.mjs Short out/<topic>_final.mp4` (1080×1920, 60 fps).
+
+## 6. Parallel work
+For big improvements, give one agent per area its own project copy and its own files (camera / world & light / materials / characters / post-processing), then merge file by file. Shared files (`shared/`, `public/`) are edited only by the lead.
