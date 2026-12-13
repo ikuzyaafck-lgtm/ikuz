@@ -88,3 +88,8 @@ For every short, make 2 clickable vertical thumbnails (1080×1920): a hero frame
 ## 15. Lessons from video 2
 - Always check the grade per video after finalize: dark sets (sewer/night) need a lighter curve; pass it as the 4th argument of finalize.sh.
 - Camera paths in video 2 were too calm (no near-holds, slow): add near-holds (~6% of frames static), faster accents (whips/pushes) and shorter shots to hit 4.4–6 transitions per 10 s.
+
+## 16. New rules (from the user, after video 3)
+- Render ALL future videos at 1080×1920, **30 fps** (no more 60 fps). Renders take about half as long.
+- A new channel theme will be chosen together with the user (old history facts are paused). Order: channel theme → 3 video ideas → for EACH idea send the German script with a Russian translation to the user and wait for approval/edits BEFORE voice and render.
+- Hooks must be stronger: the first 1–2 s must be a shocking claim or question, a direct "you", or a visual that makes the viewer stop scrolling.
