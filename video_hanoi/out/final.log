@@ -1,0 +1,41 @@
+Detected differing memory amounts:
+Memory reported by CGroup: 8796093015315.27 MB
+Memory reported by /proc/meminfo MemAvailable: 14664.20 MB
+You might have inadvertently set the --memory flag of `docker run` to a value that is higher than the global Docker memory limit.
+Using the lower amount of memory for calculation.
+Detected differing memory amounts:
+Memory reported by CGroup: 8796093015250.06 MB
+Memory reported by /proc/meminfo MemAvailable: 14604.61 MB
+You might have inadvertently set the --memory flag of `docker run` to a value that is higher than the global Docker memory limit.
+Using the lower amount of memory for calculation.
+Detected differing memory amounts:
+Memory reported by CGroup: 8796093015313.03 MB
+Memory reported by /proc/meminfo MemAvailable: 14570.36 MB
+You might have inadvertently set the --memory flag of `docker run` to a value that is higher than the global Docker memory limit.
+Using the lower amount of memory for calculation.
+Detected differing memory amounts:
+Memory reported by CGroup: 8796093015227.26 MB
+Memory reported by /proc/meminfo MemAvailable: 14540.84 MB
+You might have inadvertently set the --memory flag of `docker run` to a value that is higher than the global Docker memory limit.
+Using the lower amount of memory for calculation.
+Detected differing memory amounts:
+Memory reported by CGroup: 8796093015213.95 MB
+Memory reported by /proc/meminfo MemAvailable: 14527.83 MB
+You might have inadvertently set the --memory flag of `docker run` to a value that is higher than the global Docker memory limit.
+Using the lower amount of memory for calculation.
+Detected differing memory amounts:
+Memory reported by CGroup: 8796093015199.41 MB
+Memory reported by /proc/meminfo MemAvailable: 14520.29 MB
+You might have inadvertently set the --memory flag of `docker run` to a value that is higher than the global Docker memory limit.
+Using the lower amount of memory for calculation.
+10% 243s
+20% 488s
+30% 731s
+40% 961s
+50% 1224s
+60% 1437s
+70% 1664s
+80% 1896s
+90% 2138s
+100% 2218s
+done out/hanoi_raw.mp4 2218s

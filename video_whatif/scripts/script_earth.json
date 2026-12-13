@@ -1,0 +1,13 @@
+{"topic": "earthstop", "lines": [
+ {"text": "Stell dir vor, die Erde stoppt.", "shot": "space", "transition": "cut"},
+ {"text": "Nur eine Sekunde. Du überlebst das nicht.", "shot": "room", "transition": "whip"},
+ {"text": "Denn du rast gerade mit – in Deutschland mit rund tausend Stundenkilometern.", "shot": "globe", "set": "space", "transition": "flythrough"},
+ {"text": "Schneller als ein Flugzeug.", "shot": "globe2", "set": "space", "transition": "cut"},
+ {"text": "Bremst der Boden, fliegst du weiter – nach Osten.", "shot": "room2", "set": "room", "transition": "whip"},
+ {"text": "Du, dein Haus, dein Auto, ganze Wälder.", "shot": "sky", "transition": "cut"},
+ {"text": "Die Luft wird zum Sturm – dreimal schneller als der stärkste Hurrikan.", "shot": "sky2", "set": "sky", "transition": "whip"},
+ {"text": "Die Meere schwappen über ganze Länder.", "shot": "city", "transition": "cut"},
+ {"text": "Wer überlebt das?", "shot": "sky3", "set": "sky", "transition": "whip"},
+ {"text": "Nur die Astronauten auf der ISS. Die merken: gar nichts.", "shot": "iss", "transition": "dissolve"},
+ {"text": "Zum Glück dreht sich die Erde weiter. Noch.", "shot": "finale", "set": "space", "transition": "dissolve"}
+]}

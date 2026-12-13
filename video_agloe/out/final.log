@@ -1,0 +1,41 @@
+Detected differing memory amounts:
+Memory reported by CGroup: 8796093014974.64 MB
+Memory reported by /proc/meminfo MemAvailable: 14696.34 MB
+You might have inadvertently set the --memory flag of `docker run` to a value that is higher than the global Docker memory limit.
+Using the lower amount of memory for calculation.
+Detected differing memory amounts:
+Memory reported by CGroup: 8796093014906.50 MB
+Memory reported by /proc/meminfo MemAvailable: 14636.90 MB
+You might have inadvertently set the --memory flag of `docker run` to a value that is higher than the global Docker memory limit.
+Using the lower amount of memory for calculation.
+Detected differing memory amounts:
+Memory reported by CGroup: 8796093014969.57 MB
+Memory reported by /proc/meminfo MemAvailable: 14611.92 MB
+You might have inadvertently set the --memory flag of `docker run` to a value that is higher than the global Docker memory limit.
+Using the lower amount of memory for calculation.
+Detected differing memory amounts:
+Memory reported by CGroup: 8796093014868.50 MB
+Memory reported by /proc/meminfo MemAvailable: 14549.14 MB
+You might have inadvertently set the --memory flag of `docker run` to a value that is higher than the global Docker memory limit.
+Using the lower amount of memory for calculation.
+Detected differing memory amounts:
+Memory reported by CGroup: 8796093014868.50 MB
+Memory reported by /proc/meminfo MemAvailable: 14549.14 MB
+You might have inadvertently set the --memory flag of `docker run` to a value that is higher than the global Docker memory limit.
+Using the lower amount of memory for calculation.
+Detected differing memory amounts:
+Memory reported by CGroup: 8796093014868.50 MB
+Memory reported by /proc/meminfo MemAvailable: 14549.14 MB
+You might have inadvertently set the --memory flag of `docker run` to a value that is higher than the global Docker memory limit.
+Using the lower amount of memory for calculation.
+10% 245s
+20% 500s
+30% 722s
+40% 949s
+50% 1168s
+60% 1392s
+70% 1624s
+80% 1846s
+90% 2076s
+100% 2153s
+done out/agloe_raw.mp4 2153s

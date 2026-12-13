@@ -1,0 +1,12 @@
+{"topic": "blackhole", "lines": [
+ {"text": "Du fällst in ein Schwarzes Loch.", "shot": "bh", "transition": "cut"},
+ {"text": "Und wirst zu Spaghetti. Wirklich.", "shot": "stretch", "set": "bh", "transition": "whip"},
+ {"text": "Denn die Schwerkraft zieht an deinen Füßen viel stärker als an deinem Kopf.", "shot": "pull", "set": "bh", "transition": "cut"},
+ {"text": "Du wirst lang und dünn – Forscher nennen das Spaghettifizierung.", "shot": "noodle", "set": "bh", "transition": "whip"},
+ {"text": "Aber dein Freund draußen sieht etwas ganz anderes:", "shot": "ship", "transition": "dissolve"},
+ {"text": "Du fällst immer langsamer, wirst rot – und erstarrst für immer am Rand.", "shot": "frozen", "set": "bh", "transition": "cut"},
+ {"text": "Also, was stimmt?", "shot": "ship2", "set": "ship", "transition": "whip"},
+ {"text": "Beides. Die Zeit läuft für dich anders als für ihn.", "shot": "clocks", "transition": "dissolve"},
+ {"text": "Und ist das Schwarze Loch riesig, spürst du am Rand… gar nichts.", "shot": "giant", "transition": "flythrough"},
+ {"text": "Bis es zu spät ist.", "shot": "finale", "set": "giant", "transition": "cut"}
+]}

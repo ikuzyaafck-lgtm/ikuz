@@ -1,0 +1,36 @@
+Detected differing memory amounts:
+Memory reported by CGroup: 8796093017402.00 MB
+Memory reported by /proc/meminfo MemAvailable: 12437.81 MB
+You might have inadvertently set the --memory flag of `docker run` to a value that is higher than the global Docker memory limit.
+Using the lower amount of memory for calculation.
+Detected differing memory amounts:
+Memory reported by CGroup: 8796093017336.75 MB
+Memory reported by /proc/meminfo MemAvailable: 12385.97 MB
+You might have inadvertently set the --memory flag of `docker run` to a value that is higher than the global Docker memory limit.
+Using the lower amount of memory for calculation.
+Detected differing memory amounts:
+Memory reported by CGroup: 8796093017398.61 MB
+Memory reported by /proc/meminfo MemAvailable: 12367.46 MB
+You might have inadvertently set the --memory flag of `docker run` to a value that is higher than the global Docker memory limit.
+Using the lower amount of memory for calculation.
+Detected differing memory amounts:
+Memory reported by CGroup: 8796093017314.21 MB
+Memory reported by /proc/meminfo MemAvailable: 12368.30 MB
+You might have inadvertently set the --memory flag of `docker run` to a value that is higher than the global Docker memory limit.
+Using the lower amount of memory for calculation.
+Detected differing memory amounts:
+Memory reported by CGroup: 8796093017313.54 MB
+Memory reported by /proc/meminfo MemAvailable: 12368.30 MB
+You might have inadvertently set the --memory flag of `docker run` to a value that is higher than the global Docker memory limit.
+Using the lower amount of memory for calculation.
+10% 145s
+20% 264s
+30% 395s
+40% 535s
+50% 659s
+60% 791s
+70% 926s
+80% 1058s
+90% 1188s
+100% 1232s
+done out/bh_raw.mp4 1232s

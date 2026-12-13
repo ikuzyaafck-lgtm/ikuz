@@ -1,8 +1,8 @@
 // Single source of truth for timing. Owned by the lead (not by any topic agent).
-export const FPS = 60;
+export const FPS = 30;
 export const WIDTH = 1080;
 export const HEIGHT = 1920;
-export const DURATION_S = 22;
+export const DURATION_S = 31;
 export const DURATION = FPS * DURATION_S;
 
 export type SetId = "blitz" | "airfield" | "press" | "kitchen" | "cockpit" | "radar" | "finale";

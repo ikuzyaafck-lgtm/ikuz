@@ -11,7 +11,7 @@
 import * as THREE from "three";
 import React, { useMemo, useRef } from "react";
 import { useThree } from "@react-three/fiber";
-import { ARM, CharacterKind, Expression, EXPRESSIONS, FaceVariant, drawArm, drawBody, drawHead } from "./draw";
+import { ARM, Hold, CharacterKind, Expression, EXPRESSIONS, FaceVariant, drawArm, drawBody, drawHead } from "./draw";
 import { billboards } from "../shared/registry";
 
 /** drawn line width on screen, px at 1080 wide (silhouettes also get ~1-2 px from the post edge pass) */
@@ -38,7 +38,7 @@ const lwHead = (lvl: number) => LEVELS[lvl] * HEAD_PPU / 512;
 export const headTex = (k: CharacterKind, e: Expression, lvl = 8, v: FaceVariant = "base") =>
   tex(`h|${k}|${e}|${lvl}|${v}`, 512, 512, (c) => drawHead(c, k, e, lwHead(lvl), v));
 export const bodyTex = (k: CharacterKind, lvl = 8) => tex(`b|${k}|${lvl}`, 512, 768, (c) => drawBody(c, k, lwBody(lvl)));
-export const armTex = (k: CharacterKind, hold: "none" | "carrot" | "paper" | "tail" | "lantern", lvl = 8) =>
+export const armTex = (k: CharacterKind, hold: Hold, lvl = 8) =>
   tex(`a|${k}|${hold}|${lvl}`, ARM.w, ARM.h, (c) => drawArm(c, k, lwBody(lvl), hold));
 
 /** soft round contact shadow (radial alpha) */
@@ -76,7 +76,7 @@ export type CharacterProps = {
   expression: Expression;
   /** arm angles in radians (0 = hanging down, +pi/2 = pointing sideways out) */
   armL?: number; armR?: number;
-  holdR?: "none" | "carrot" | "paper" | "tail" | "lantern";
+  holdR?: Hold;
   /** 0..1 squash/stretch bounce phase (also used as the clock for blinks / mouth flaps) */
   bounce?: number;
   headTilt?: number;

@@ -1,0 +1,127 @@
+In physics and general relativity, gravitational redshift (known as Einstein shift in older literature) is the phenomenon that electromagnetic waves or photons travelling out of a gravitational well lose energy. This loss of energy corresponds to a decrease in the wave frequency and increase in the wavelength, known more generally as a redshift. The opposite effect, in which photons gain energy when travelling into a gravitational well, is known as a gravitational blueshift (a type of blueshift). The effect was first described by Albert Einstein in 1907, eight years before his publication of the full theory of relativity. Observing the gravitational redshift in the Solar System is one of the classical tests of general relativity.
+Gravitational redshift can be interpreted as a consequence of the equivalence principle (that gravitational effects are locally equivalent to inertial effects and the redshift is caused by the Doppler effect) or as a consequence of the mass–energy equivalence and conservation of energy ('falling' photons gain energy), though there are numerous subtleties that complicate a rigorous derivation. A gravitational redshift can also equivalently be interpreted as gravitational time dilation at the source of the radiation: if two oscillators (attached to transmitters producing electromagnetic radiation) are operating at different gravitational potentials, the oscillator at the higher gravitational potential (farther from the attracting body) will tick faster; that is, when observed from the same location, it will have a higher measured frequency than the oscillator at the lower gravitational potential (closer to the attracting body).
+
+
+== Magnitudes ==
+To first approximation, gravitational redshift is proportional to the difference in gravitational potential divided by the speed of light squared, ⁠z=ΔUc2⁠, thus resulting in a very small effect. Light escaping from the surface of the Sun was predicted by Einstein in 1911 to be redshifted by roughly 2 ppm or 2×10−6. Navigational signals from GPS satellites orbiting at 20,000 km altitude are perceived blueshifted by approximately 0.5 ppb or 5×10−10, corresponding to a (negligible) increase of less than 1 Hz in the frequency of a 1.5 GHz GPS radio signal (however, the accompanying gravitational time dilation affecting the atomic clock in the satellite is crucially important for accurate navigation). On the surface of the Earth the gravitational potential is proportional to height, ⁠ΔU=gΔh⁠, and the corresponding redshift is roughly 10−16 (0.1 ppq) per meter of change in elevation and/or altitude.
+In astronomy, the magnitude of a gravitational redshift is often expressed as the velocity that would create an equivalent shift through the relativistic Doppler effect. In such units, the 2 ppm sunlight redshift corresponds to a 633 m/s receding velocity, roughly of the same magnitude as convective motions in the Sun, thus complicating the measurement. The GPS satellite gravitational blueshift velocity equivalent is less than 0.2 m/s, which is negligible compared to the actual Doppler shift resulting from its orbital velocity. In astronomical objects with strong gravitational fields the redshift can be much greater; for example, light from the surface of a white dwarf is gravitationally redshifted on average by around 50 (km/s)/(c) (around 170 ppm).
+
+
+== Prediction of general relativity ==
+
+
+=== Uniform gravitational field or acceleration ===
+Einstein's theory of general relativity assumes the equivalence principle, which can be stated in various different ways. One such statement is that gravitational effects are locally undetectable for a free-falling observer. Therefore, in a laboratory experiment at the surface of the Earth, all gravitational effects should be equivalent to the effects that would have been observed if the laboratory had been accelerating through outer space at ⁠g⁠. One consequence is a gravitational redshift. If a light pulse is emitted at the floor of the laboratory, then a free-falling observer says that by the time it reaches the ceiling, the ceiling has accelerated away from it, and therefore when observed by a detector fixed to the ceiling, it will be observed to have been Doppler shifted toward the red end of the spectrum. This shift, which the free-falling observer considers to be a kinematical Doppler shift, is thought of by the laboratory observer as a gravitational redshift. Such an effect was verified in the 1959 Pound–Rebka experiment. In a case such as this, where the gravitational field is uniform, the change in wavelength is given by
+z=Δλλ≈gΔyc2,
+where Δy is the change in height. Since this prediction arises directly from the equivalence principle, it does not require any of the mathematical apparatus of general relativity, and its verification does not specifically support general relativity over any other theory that incorporates the equivalence principle.
+On Earth's surface (or in a spaceship accelerating at 1 g), the gravitational redshift is approximately 1.1×10−16, the equivalent of a 3.3×10−8 m/s Doppler shift for every 1 m of altitude.
+
+
+=== Spherically symmetric gravitational field ===
+When the field is not uniform, the simplest and most useful case to consider is that of a spherically symmetric field. By Birkhoff's theorem, such a field is described in general relativity by the Schwarzschild metric, ⁠dτ2=(1−rSR)dt2+…⁠, where dτ is the clock time of an observer at distance ⁠R⁠ from the center, dt is the time measured by an observer at infinity, rS is the Schwarzschild radius ⁠2GMc2⁠, "⁠…⁠" represents terms that vanish if the observer is at rest, G is the Newtonian constant of gravitation, M the mass of the gravitating body, and c the speed of light. The result is that frequencies and wavelengths are shifted according to the ratio
+1+z=λ∞λe=11−rSRe
+where
+
+λ∞is the wavelength of the light as measured by the observer at infinity;
+λe is the wavelength measured at the source of emission; and
+Re is the radius at which the photon is emitted.
+This can be related to the redshift parameter conventionally defined as ⁠z=λ∞λe−1⁠.
+In the case where neither the emitter nor the observer is at infinity, the transitivity of Doppler shifts allows us to generalize the result to
+λ1λ2=1−rSR11−rSR2.
+The redshift formula for the frequency ν=cλ is ⁠νoνe=λeλo⁠. When R1−R2 is small, these results are consistent with the equation given above based on the equivalence principle.
+The redshift ratio may also be expressed in terms of a (Newtonian) escape velocity ve at ⁠Re=2GMve2⁠, resulting in the corresponding Lorentz factor:
+1+z=γe=11−(vec)2.
+For an object compact enough to have an event horizon, the redshift is not defined for photons emitted inside the Schwarzschild radius, both because signals cannot escape from inside the horizon and because an object such as the emitter cannot be stationary inside the horizon, as was assumed above. Therefore, this formula only applies when Re is larger than ⁠rS⁠. When the photon is emitted at a distance equal to the Schwarzschild radius, the redshift will be infinitely large, and it will not escape to any finite distance from the Schwarzschild sphere. When the photon is emitted at an infinitely large distance, there is no redshift.
+
+
+==== Newtonian limit ====
+In the Newtonian limit, i.e. when Re is sufficiently large compared to the Schwarzschild radius ⁠rS⁠, the redshift can be approximated as
+z=Δλλ≈12rSRe=GMRec2=gRec2
+where g is the gravitational acceleration at ⁠Re⁠. For Earth's surface with respect to infinity, z ≈ 7×10−10 (the equivalent of a 0.2 m/s radial Doppler shift); for the Moon it is approximately 3×10−11 (about 1 cm/s). The value for the surface of the Sun is about 2×10−6, corresponding to 0.64 km/s. (For non-relativistic velocities, the radial Doppler equivalent velocity can be approximated by multiplying z with the speed of light.)
+The z-value can be expressed succinctly in terms of the escape velocity at ⁠Re⁠, since the gravitational potential is equal to half the square of the escape velocity, thus:
+z≈12(vec)2
+where ve is the escape velocity at ⁠Re⁠.
+It can also be related to the circular orbit velocity vo at ⁠Re⁠, which equals ⁠ve2⁠, thus
+z≈(voc)2.
+For example, the gravitational blueshift of distant starlight due to the gravity of the Sun, which the Earth is orbiting at about 30 km/s, would be approximately 1×10−8 or the equivalent of a 3 m/s radial Doppler shift.
+For an object in a (circular) orbit, the gravitational redshift is of comparable magnitude as the transverse Doppler effect, z≈12β2 where ⁠β=vc⁠, while both are much smaller than the radial Doppler effect, for which ⁠z≈β⁠.
+
+
+==== Prediction of the Newtonian limit using the properties of photons ====
+The formula for the gravitational red shift in the Newtonian limit can also be derived using the properties of a photon:
+In a gravitational field g→ a particle of mass m and velocity  v→ changes its  energy E according to:
+dEdt=mg→⋅v→=g→⋅p→.
+For a massless photon described by its energy E=hν=ℏω and momentum   p→=ℏk→ this equation becomes after dividing by the Planck constant ⁠ℏ⁠:
+dωdt=g→⋅k→.
+Inserting the gravitational field of a spherical body of mass M within the distance  r→,
+g→=−GMr→r3,
+and the wave vector of a photon leaving the gravitational field in radial direction
+k→=ωcr→r,
+the energy equation becomes
+dωdt=−GMcωr2.
+Using dr=cdt an ordinary differential equation which is only dependent on the radial distance r is obtained:
+dωdr=−GMc2ωr2.
+For a photon starting at the surface of a spherical body with a radius Re with a frequency ⁠ω0=2πν0⁠ the analytical solution is:
+dωdr=−GMc2ωr2⇒ω(r)=ω0exp⁡(−GMc2(1Re−1r))
+In a large distance from the body (i.e., ⁠r→∞⁠) an observer  measures the frequency as:
+ωobs=ω0exp⁡(−GMc2(1Re))≃ω0(1−GMRec2+12G2M2Re2c4−…).
+Therefore, the red shift is:
+z=ω0−ωobsωobs=1−exp⁡(−GMRec2)exp⁡(−GMRec2)=1−exp⁡(−rS2Re)exp⁡(−rS2Re).
+In the linear approximation 
+z=GMRec2−12G2M2Re2c4+…1−GMRec2+12G2M2Re2c4−…≃GMRec21−GMRec2+12G2M2Re2c4−…≃GMc2Re,
+the Newtonian limit for the gravitational red shift of General Relativity is obtained.
+
+
+== History ==
+The gravitational weakening of light from high-gravity stars was predicted by John Michell in 1783 and Pierre-Simon Laplace in 1796, using Isaac Newton's concept of light corpuscles (see: emission theory) and who predicted that some stars would have a gravity so strong that light would not be able to escape. The effect of gravity on light was then explored by Johann Georg von Soldner (1801), who calculated the amount of deflection of a light ray by the Sun, arriving at the Newtonian answer which is half the value predicted by general relativity. All of this early work assumed that light could slow down and fall, which is inconsistent with the modern understanding of light waves.
+Einstein's 1917 paper on general relativity proposed three tests: the timing of the perihelion of Mercury, the bending of light around the Sun, and the shift in frequency of light emerging from a different gravitational potential, now called the gravitational redshift. Of these, the redshift proved difficult for physicists to understand and to measure convincingly. A confusing mix of complex and subtle issues plague even famous textbook descriptions of the phenomenon.
+
+
+=== Astronomical observations ===
+
+When Ernst Öpik estimated the density of visual binary stars in 1916, he found that 40 Eridani B had a density of over 25,000 times that of the Sun, which was so high that he called it "impossible". As Eddington pointed out in 1924, densities of this order implied that, according to the theory of general relativity, the light from Sirius B should be gravitationally redshifted. A number of experimenters initially claimed to have identified the effect using astronomical measurements, and the effect was considered to have been finally identified in the spectral lines of the star Sirius B by W. S. Adams in 1925. However, measurements by Adams have been criticized as being too low and these observations are now considered to be measurements of spectra that are unusable because of scattered light from the primary, Sirius A. The first accurate measurement of the gravitational redshift of a white dwarf was done by Popper in 1954, measuring a 21 km/s gravitational redshift of 40 Eridani B. The redshift of Sirius B was finally measured by Greenstein et al. in 1971, obtaining the value for the gravitational redshift of 89±16 km/s, with more accurate measurements by the Hubble Space Telescope, showing 80.4±4.8 km/s.
+James W. Brault, a graduate student of Robert Dicke at Princeton University, measured the gravitational redshift of the sun using optical methods in 1962. In 2020, a team of scientists published the most accurate measurement of the solar gravitational redshift so far, made by analyzing iron spectral lines in sunlight reflected by the Moon; their measurement of a mean global 638±6 m/s lineshift is in agreement with the theoretical value of 633.1 m/s. Measuring the solar redshift is complicated by the Doppler shift caused by the motion of the Sun's surface, which is of similar magnitude as the gravitational effect.
+In 2011, the group of Radek Wojtak of the Niels Bohr Institute at the University of Copenhagen collected data from 8,000 galaxy clusters and found that the light coming from the cluster centers tended to be red-shifted compared to the cluster edges, confirming the energy loss due to gravity.
+In 2018, the star S2 made its closest approach to Sagittarius A*, the 4-million solar mass supermassive black hole at the centre of the Milky Way, reaching 7650 km/s or about 2.5% of the speed of light while passing the black hole at a distance of just 120 AU, or 1,400 Schwarzschild radii. Independent analyses by the GRAVITY collaboration (led by Reinhard Genzel) and the KECK/UCLA Galactic Center Group (led by Andrea Ghez) revealed a combined transverse Doppler and gravitational redshift up to 200 (km/s)/(c), in agreement with general relativity predictions.
+In 2021, Mediavilla & Jiménez-Vicente were able to use measurements of the gravitational redshift in quasars up to cosmological redshift of z ≈ 3 to confirm the predictions of Einstein's equivalence principle and the lack of cosmological evolution within 13%.
+In 2024, Padilla et al. have estimated the gravitational redshifts of supermassive black holes (SMBH) in eight thousand quasars and one hundred Seyfert Type I galaxies from the full width at half maximum (FWHM) of their emission lines, finding log z ≈ −4, compatible with SMBHs of ~1 billion solar masses (~1×109 M☉) and broadline regions of ~1 pc radius. This same gravitational redshift was directly measured by these authors in the SAMI sample of LINER galaxies, using the redshift differences between lines emitted in central and outer regions.
+
+
+=== Terrestrial tests ===
+
+Between 1925 and 1955, very few attempts were made to measure the gravitational redshift. The effect is now considered to have been definitively verified by the experiments of Pound, Rebka, and Snider between 1959 and 1965. The Pound–Rebka experiment of 1959 measured the gravitational redshift in spectral lines using a terrestrial 57Fe gamma source over a vertical height of 22.5 m. This paper was the first determination of the gravitational redshift which used measurements of the change in wavelength of gamma-ray photons generated with the Mössbauer effect, which generates radiation with a very narrow line width. The accuracy of the gamma-ray measurements was typically 1%.
+An improved experiment was done by Pound and Snider in 1965, with an accuracy better than the 1% level.
+A very accurate gravitational redshift experiment was performed in 1976, where a hydrogen maser clock on a rocket was launched to a height of 10,000 km, and its rate compared with an identical clock on the ground. It tested the gravitational redshift to 0.007%.
+Later tests can be done with the Global Positioning System (GPS), which must account for the gravitational redshift in its timing system, and physicists have analyzed timing data from the GPS to confirm other tests. When the first satellite was launched, it showed the predicted shift of 38 microseconds per day. This rate of the discrepancy is sufficient to substantially impair the function of GPS within hours if not accounted for.
+In 2010, an experiment placed two aluminum-ion quantum clocks close to each other, but with the second elevated 33 cm compared to the first, making the gravitational red shift effect visible in everyday lab scales.
+In 2020, a group at the University of Tokyo measured the gravitational redshift of two strontium-87 optical lattice clocks. The measurement took place at Tokyo Skytree where the clocks were separated by approximately 450 m and connected by telecom fibers. The gravitational redshift can be expressed as
+z=Δνν1=(1+α)ΔUc2,
+where Δν=ν2−ν1 is the gravitational redshift, ν1 is the optical clock transition frequency, ΔU=U2−U1 is the difference in gravitational potential, and α denotes the violation from general relativity. By Ramsey spectroscopy of the strontium-87 optical clock transition (429 THz, 698 nm) the group determined the gravitational redshift between the two optical clocks to be 21.18 Hz, corresponding to a z-value of approximately 5×10−14. Their measured value of ⁠α⁠, (1.4±9.1)×10−5, is an agreement with recent measurements made with hydrogen masers in elliptical orbits.
+In October 2021, a group at JILA led by physicist Jun Ye reported a measurement of gravitational redshift in the sub-millimeter scale. The measurement is done on the 87Sr clock transition between the top and the bottom of a millimeter-tall ultracold cloud of 100,000 strontium atoms in an optical lattice.
+
+
+== See also ==
+
+Tests of general relativity
+Equivalence principle
+Gravitational time dilation
+Redshift
+Gravitational wave § Redshifting (redshifting of gravitational waves due to speed or cosmic expansion)
+
+
+== References ==
+
+
+== Further reading ==
+
+
+=== Primary sources ===
+Einstein, Albert (1920) [1916]. Relativity: the Special and General Theory. Translated by Lawson, Robert. Methuen & Co. – via Project Gutenberg.
+Laplace, Pierre-Simon (1809) [1796 (original edition)]. The system of the world. Vol. 2. London: Richard Phillips. pp. 366–368.
+Michell, John (1784). "On the means of discovering the distance, magnitude etc. of the fixed stars". Philosophical Transactions of the Royal Society. 74: 35–57. Bibcode:1784RSPT...74...35M. doi:10.1098/rstl.1784.0008.
+Pound, R. V.; Rebka, G. A. Jr. (1959). "Gravitational Red-Shift in Nuclear Resonance". Phys. Rev. Lett. 3 (9): 439–441. Bibcode:1959PhRvL...3..439P. doi:10.1103/physrevlett.3.439.
+von Soldner, Johann Georg (1804). "On the deflection of a light ray from its rectilinear motion, by the attraction of a celestial body at which it nearly passes by" . Berliner Astronomisches Jahrbuch: 161–172.
+
+
+=== Other sources ===
+Misner, Charles W.; Thorne, Kip S.; Wheeler, John Archibald (1973-09-15). Gravitation. San Francisco: W. H. Freeman. ISBN 978-0-7167-0344-0.

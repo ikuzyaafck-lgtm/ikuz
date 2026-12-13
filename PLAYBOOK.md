@@ -100,3 +100,10 @@ For every short, make 2 clickable vertical thumbnails (1080×1920): a hero frame
 - He is the "du" of every script: he lives through each what-if scenario. Also the channel avatar.
 - Extras (crowd, astronauts, friends) use calm colours so Bruno always pops.
 - Design sheet: out_share/Bruno_varianten.png, renderer: video_whatif/design/lineup.ts (esbuild + playwright, 2D).
+
+## 18. Sound effects (from the user: sparing, only at fitting moments)
+- `analysis/sfx.py out.wav DUR events.json` — procedural: boom, whoosh, glass, wind, water, stretch, pop, slowdown, tick, rumble.
+- 5–8 events per short, only on key moments (window crash, cap pop, freeze...). Never a constant layer.
+- Mix: ffmpeg amix of raw render + sfx.wav at volume 0.32, BEFORE `finalize.sh` (which loudnorms to −17.3 LUFS).
+- Event lists: video_whatif/scripts/sfx_earth.json, video_blackhole/scripts/sfx_bh.json.
+- Ending: music.py END = speech end → drums stop, chord rings, cosine fade; Main.tsx fades to black over last 0.7 s.

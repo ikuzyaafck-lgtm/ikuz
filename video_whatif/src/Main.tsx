@@ -6,7 +6,7 @@ import * as THREE from "three";
 import { World } from "./world/Sets";
 import { Pipeline } from "./post/Pipeline";
 import { Subtitles } from "./post/Subtitles";
-import { FPS } from "./shared/timeline";
+import { FPS, DURATION } from "./shared/timeline";
 
 const has = (n: string) => getStaticFiles().some((f) => f.name === n);
 
@@ -30,6 +30,8 @@ export const Main: React.FC = () => {
         <Pipeline />
       </ThreeCanvas>
       {!(getInputProps() as any).noSubs && <Subtitles />}
+      {/* soft ending: fade to black over the last 0.7 s (the music fades with it) */}
+      <AbsoluteFill style={{ backgroundColor: "#000", opacity: Math.max(0, Math.min(1, (frame - (DURATION - 0.7 * fps)) / (0.7 * fps))) }} />
       {has("vo.wav") && <Audio src={staticFile("vo.wav")} />}
       {has("music.wav") && <Audio src={staticFile("music.wav")} volume={0.32} />}
       {has("sfx.wav") && <Audio src={staticFile("sfx.wav")} volume={0.8} />}

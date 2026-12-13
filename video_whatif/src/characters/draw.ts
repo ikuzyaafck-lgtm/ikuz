@@ -15,7 +15,7 @@ export type Expression = (typeof EXPRESSIONS)[number];
 /** internal per-frame micro variants (blink, mouth flap) — not part of the public face list */
 export type FaceVariant = "base" | "blink" | "flap";
 
-export type CharacterKind = "pilot" | "operator" | "newsboy" | "mum" | "kid" | "officer" | "carrot" | "official" | "inspector" | "catcher" | "rat" | "ratnt" | "drafter" | "drafter2" | "rival" | "keeper" | "bruno" | "bruno_a" | "bruno_b" | "bruno_c" | "bruno_d" | "bruno_e";
+export type CharacterKind = "pilot" | "operator" | "newsboy" | "mum" | "kid" | "officer" | "carrot" | "official" | "inspector" | "catcher" | "rat" | "ratnt" | "drafter" | "drafter2" | "rival" | "keeper" | "bruno" | "bruno_a" | "bruno_b" | "bruno_c" | "bruno_d" | "bruno_e" | "bruno_nocap" | "astro" | "astro2";
 
 export type Spec = {
   skin: string; hair: string; hairStyle: "short" | "bob" | "spiky" | "none" | "bun";
@@ -44,6 +44,9 @@ export const SPECS: Record<CharacterKind, Spec> = {
   keeper:   { skin: "#f8d9bc", hair: "#6a3a22", hairStyle: "bun", shirt: "#c86a3a", shirtDark: "#a8542a", pants: "#c86a3a", hat: "none" },
   // BRUNO — the channel hero (ALWAYS the same outfit): red hoodie (no hood) with a yellow "?", wide yellow knee shorts, red sneakers, plain cap.
   bruno:    { skin: "#f4d0ae", hair: "#2e2018", hairStyle: "short", shirt: "#e0302a", shirtDark: "#b82220", pants: "#f4d0ae", hat: "baseball", hoodie: "#ffd21e", shorts: "#ffc81e", shoes: "#e0302a", capColor: "#e0302a", capBack: true, tuft: true }, // = variant B, chosen by the user (FINAL)
+  bruno_nocap: { skin: "#f4d0ae", hair: "#2e2018", hairStyle: "spiky", shirt: "#e0302a", shirtDark: "#b82220", pants: "#f4d0ae", hat: "none", hoodie: "#ffd21e", shorts: "#ffc81e", shoes: "#e0302a" }, // Bruno after his cap flew off
+  astro:    { skin: "#f2cfae", hair: "#6a4a30", hairStyle: "short", shirt: "#2f4f8f", shirtDark: "#24406f", pants: "#3a4258", hat: "none" },
+  astro2:   { skin: "#e8c09a", hair: "#2a2020", hairStyle: "bun", shirt: "#4a6a9a", shirtDark: "#3a5680", pants: "#3a4258", hat: "none" },
   bruno_a:  { skin: "#f6d5b5", hair: "#5a3b25", hairStyle: "short", shirt: "#e0302a", shirtDark: "#b82220", pants: "#f6d5b5", hat: "baseball", hoodie: "#ffd21e", shorts: "#ffc81e", shoes: "#e0302a", capColor: "#ffd21e" },
   bruno_b:  { skin: "#f4d0ae", hair: "#2e2018", hairStyle: "short", shirt: "#e0302a", shirtDark: "#b82220", pants: "#f4d0ae", hat: "baseball", hoodie: "#ffd21e", shorts: "#ffc81e", shoes: "#e0302a", capColor: "#e0302a", capBack: true, tuft: true },
   bruno_c:  { skin: "#f6d5b5", hair: "#8a5a30", hairStyle: "short", shirt: "#e0302a", shirtDark: "#b82220", pants: "#f6d5b5", hat: "baseball", hoodie: "#ffd21e", shorts: "#ffc81e", shoes: "#e0302a", capColor: "#24345e" },
@@ -331,7 +334,8 @@ export function drawBody(c: CanvasRenderingContext2D, kind: CharacterKind, lw = 
 /** Arm canvas: 256x352 logical. Shoulder pivot = centre of the top cap at (128, 20); the hand at
  *  (128, 292). The cap has NO outline so the sleeve merges with the torso when it rotates. */
 export const ARM = { w: 256, h: 352, pivotX: 128, pivotY: 20, ppu: 512 } as const;
-export function drawArm(c: CanvasRenderingContext2D, kind: CharacterKind, lw = 8, holding: "none" | "carrot" | "paper" | "tail" | "lantern" = "none") {
+export type Hold = "none" | "carrot" | "paper" | "tail" | "lantern" | "sandwich" | "mug";
+export function drawArm(c: CanvasRenderingContext2D, kind: CharacterKind, lw = 8, holding: Hold = "none") {
   const s = SPECS[kind]; const x = ARM.pivotX, y0 = ARM.pivotY, hy = 292;
   const isCarrot = kind === "carrot";
   const sw = isCarrot ? 10 : 30; // sleeve width (thin stick limbs)
@@ -371,6 +375,15 @@ export function drawArm(c: CanvasRenderingContext2D, kind: CharacterKind, lw = 8
     outlined(c, () => c.rect(x - 22, hy + 22, 44, 34), "#ffd77a", lw * 0.8);
     outlined(c, () => c.rect(x - 26, hy + 18, 52, 8), "#3a3a3a", lw * 0.6);
     hand();
+  } else if (holding === "sandwich") { // triangle toast sandwich: bread, lettuce, cheese
+    c.save(); c.translate(x + 30, hy - 16); c.rotate(-0.3);
+    outlined(c, () => { c.moveTo(-30, 30); c.lineTo(50, 30); c.lineTo(10, -40); c.closePath(); }, "#f0c87a", lw);
+    c.fillStyle = "#5ab84a"; c.fillRect(-26, 22, 72, 7); c.fillStyle = "#ffd84a"; c.fillRect(-22, 14, 60, 6);
+    line(c, Math.max(2.5, lw * 0.5), [[-26, 22], [46, 22]]); c.restore(); hand();
+  } else if (holding === "mug") {
+    outlined(c, () => c.roundRect(x - 4, hy - 46, 52, 56, 8), "#f4f1ea", lw);
+    c.lineWidth = lw; c.strokeStyle = INK; c.beginPath(); c.arc(x + 54, hy - 18, 14, -1.4, 1.4); c.stroke();
+    c.fillStyle = "#d02a2a"; c.fillRect(x + 4, hy - 30, 36, 10); hand();
   } else hand();
 }
 

@@ -7,6 +7,9 @@ import sys, numpy as np, wave
 
 SR = 44100
 out = sys.argv[1]; DUR = float(sys.argv[2]) if len(sys.argv) > 2 else 22.0; TWIST = float(sys.argv[3]) if len(sys.argv) > 3 else 16.4
+# END = speech end: after it the drums stop, a chord rings out and everything fades smoothly (no abrupt ending)
+END = float(sys.argv[4]) if len(sys.argv) > 4 else DUR - 0.5
+HITS = [float(x) for x in sys.argv[5].split(",")] if len(sys.argv) > 5 else []
 BPM = 124; B = 60 / BPM; N = int(SR * (DUR + 0.6))
 L = np.zeros(N); R = np.zeros(N)
 rng = np.random.default_rng(7)
@@ -66,7 +69,7 @@ for b in range(beats):
     t = b * B; bar = b // 4; root, chord = prog[bar % 4]
     in_drop = TWIST - B <= t < TWIST
     intro = t < 2.3
-    if t >= DUR: break
+    if t >= END: break
     if not in_drop:
         if not intro or b % 4 == 0: add(kick(), t, 0, 0.9)
         if not intro and b % 2 == 1: add(snare(), t, 0.05, 0.8)
@@ -87,13 +90,14 @@ add(riser(2.0), 8.0 - 2.0, 0, 0.6)
 add(impact(), 8.0, 0, 0.6)
 add(riser(TWIST - B - (TWIST - B - 1.6)), TWIST - B - 1.6, 0, 0.7)
 add(impact(), TWIST, 0, 1.0)
-add(impact(), DUR - 0.5, 0, 0.8)
-# long tail chord at the end
-for m in prog[0][1]: add(saw(note(m), 1.2, 1200, 0.01, 0.6), DUR - 0.5, 0, 0.18)
+for h in HITS: add(impact(), h, 0, 0.75)
+# soft ending: one ringing chord at the speech end, no final hit
+for m in prog[0][1]: add(saw(note(m), DUR - END + 0.6, 1100, 0.02, 1.2), END, 0, 0.16)
 
 mix = np.stack([L, R], 1)
 mix /= np.max(np.abs(mix)) + 1e-9; mix *= 0.89
-fade = int(0.35 * SR); mix[-fade:] *= np.linspace(1, 0, fade)[:, None]
+i0 = int(END * SR); g = np.ones(len(mix)); k = np.arange(len(mix) - i0) / max(1, len(mix) - i0); g[i0:] = 0.5 * (1 + np.cos(np.pi * np.minimum(1, k * 1.05)))
+mix *= g[:, None]
 with wave.open(out, "wb") as w:
     w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes((mix * 32767).astype(np.int16).tobytes())
 print(out, f"{len(mix)/SR:.2f}s")
