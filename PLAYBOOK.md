@@ -121,3 +121,14 @@ For every short, make 2 clickable vertical thumbnails (1080×1920): a hero frame
 - MUSIC: a different track per video; tense, building ("нагнетающая") under action. Do not reuse the same music.py preset for every video.
 - Script approval now: Russian text first, with a description of the cold-open picture on top; German after edits.
 - GOTCHA (bug found in Earth v2): Main.tsx plays public/sfx.wav at volume 0.8 if the file exists at render time. SFX must be mixed ONLY in post (amix 0.32). Keep sfx.wav OUT of public/ while rendering (write it to out/sfx.wav instead).
+
+## 21. Lessons from planets/moon/jump (user review on phone) — MUST follow
+### A. "Floating lines over faces" (jump video, crowd close-ups)
+- Cause: the crowd material was flagged `transparent`, so Pipeline.tsx skipped it in the NORMAL pass. The outline shader then found edges of objects BEHIND the crowd (queue barriers, desks, rails) and drew them as thin brown lines across the extras' faces; when the camera moves they slide = "текстуры плывут".
+- Rule: every opaque-looking object (incl. instanced crowds/billboards) must be in the normal pass (alpha-tested cut-out normal like characters), never `transparent: true` just to skip it. Only real glass/FX may be transparent.
+- QA: for every shot with characters close to camera, look at a 100% crop (not only a half-scale sheet) of 2 consecutive frames; any line crossing a face/body = bug.
+### B. VO problems (planets video): "über über", mumbled "minus 180", unclear "176"
+- "Tagsüber über 400" = my script wording: two "über" in a row sounds like a stutter. Rule: read every line aloud for repeated sounds/words before TTS.
+- "180" clipped: ElevenLabs aligns digits to the 3 characters "180", so the word end time is ~0.2 s too early for the spoken "hundertachtzig"; tighten.py then cut the tail. Rule: tighten.py must never cut where the audio is still voiced (check energy, keep ≥0.15 s after the last voiced sample), especially after numbers.
+- "176" rushed: long German numbers spoken fast (speed 1.07, stability 0.30). Rules: write numbers as words in the TTS text (NUMS map), avoid long numbers in fast lines (round or rephrase), speed ≤1.03 and stability ≥0.38 for number-heavy lines.
+- QA: transcribe the final VO with speech recognition and diff it against the script; every number and every repeated word must match before music/render.
