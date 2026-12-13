@@ -1,0 +1,41 @@
+Detected differing memory amounts:
+Memory reported by CGroup: 8796093017482.37 MB
+Memory reported by /proc/meminfo MemAvailable: 14357.26 MB
+You might have inadvertently set the --memory flag of `docker run` to a value that is higher than the global Docker memory limit.
+Using the lower amount of memory for calculation.
+Detected differing memory amounts:
+Memory reported by CGroup: 8796093017320.86 MB
+Memory reported by /proc/meminfo MemAvailable: 14227.58 MB
+You might have inadvertently set the --memory flag of `docker run` to a value that is higher than the global Docker memory limit.
+Using the lower amount of memory for calculation.
+Detected differing memory amounts:
+Memory reported by CGroup: 8796093017355.89 MB
+Memory reported by /proc/meminfo MemAvailable: 14110.66 MB
+You might have inadvertently set the --memory flag of `docker run` to a value that is higher than the global Docker memory limit.
+Using the lower amount of memory for calculation.
+Detected differing memory amounts:
+Memory reported by CGroup: 8796093017254.27 MB
+Memory reported by /proc/meminfo MemAvailable: 14078.15 MB
+You might have inadvertently set the --memory flag of `docker run` to a value that is higher than the global Docker memory limit.
+Using the lower amount of memory for calculation.
+Detected differing memory amounts:
+Memory reported by CGroup: 8796093017253.93 MB
+Memory reported by /proc/meminfo MemAvailable: 14078.15 MB
+You might have inadvertently set the --memory flag of `docker run` to a value that is higher than the global Docker memory limit.
+Using the lower amount of memory for calculation.
+Detected differing memory amounts:
+Memory reported by CGroup: 8796093017253.93 MB
+Memory reported by /proc/meminfo MemAvailable: 14078.15 MB
+You might have inadvertently set the --memory flag of `docker run` to a value that is higher than the global Docker memory limit.
+Using the lower amount of memory for calculation.
+10% 168s
+20% 337s
+30% 493s
+40% 669s
+50% 820s
+60% 965s
+70% 1123s
+80% 1282s
+90% 1449s
+100% 1507s
+done out/planets_raw.mp4 1507s

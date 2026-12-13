@@ -1,0 +1,13 @@
+{"topic": "planets", "lines": [
+ {"text": "Was wäre, wenn du einen Tag auf jedem Planeten verbringst?", "shot": "title", "set": "space", "transition": "cut"},
+ {"text": "Mars. Ein Tag dauert hier 24 Stunden und 39 Minuten – fast wie zu Hause.", "shot": "mars", "transition": "whip"},
+ {"text": "Aber ohne Raumanzug bist du nach 15 Sekunden bewusstlos.", "shot": "mars2", "set": "mars", "transition": "cut"},
+ {"text": "Venus. 460 Grad und ein Druck wie in 900 Metern Meerestiefe.", "shot": "venus", "transition": "whip"},
+ {"text": "Und sie dreht sich so langsam, dass eine Drehung länger dauert als ihr ganzes Jahr.", "shot": "venus2", "set": "space", "transition": "cut"},
+ {"text": "Jupiter. Der kürzeste Tag: nur knapp zehn Stunden.", "shot": "jupiter", "set": "space", "transition": "whip"},
+ {"text": "Aber stehen kannst du hier nicht – es gibt keinen Boden. Du fällst einfach durch die Wolken.", "shot": "jupiter2", "set": "jupiter", "transition": "cut"},
+ {"text": "Und Merkur? Da warst du am Anfang.", "shot": "mercury", "transition": "whip"},
+ {"text": "Tagsüber über 400 Grad, nachts minus 180.", "shot": "mercury2", "set": "mercury", "transition": "cut"},
+ {"text": "Und ein Tag dauert 176 Erdtage.", "shot": "mercury3", "set": "mercury", "transition": "cut"},
+ {"text": "Der beste Ort für einen Tag? Genau da, wo du jetzt bist.", "shot": "finale", "set": "earth", "transition": "dissolve"}
+]}

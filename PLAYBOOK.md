@@ -120,3 +120,4 @@ For every short, make 2 clickable vertical thumbnails (1080×1920): a hero frame
 - VOICE: no dead pauses at all. Continuous delivery; energy via intonation (rise/fall), not via gaps. tighten.py beat pauses -> minimal.
 - MUSIC: a different track per video; tense, building ("нагнетающая") under action. Do not reuse the same music.py preset for every video.
 - Script approval now: Russian text first, with a description of the cold-open picture on top; German after edits.
+- GOTCHA (bug found in Earth v2): Main.tsx plays public/sfx.wav at volume 0.8 if the file exists at render time. SFX must be mixed ONLY in post (amix 0.32). Keep sfx.wav OUT of public/ while rendering (write it to out/sfx.wav instead).

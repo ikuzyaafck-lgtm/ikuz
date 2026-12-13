@@ -1,0 +1,12 @@
+{"topic": "moon", "lines": [
+ {"text": "Was wäre, wenn der Mond verschwindet?", "shot": "title", "set": "space", "transition": "cut"},
+ {"text": "Zuerst merkst du: Die Nächte werden viel dunkler. Nie wieder Vollmond.", "shot": "night", "transition": "whip"},
+ {"text": "Dann das Meer. Ebbe und Flut macht vor allem der Mond.", "shot": "tides", "set": "space", "transition": "cut"},
+ {"text": "Ohne ihn bleibt nur die kleine Flut der Sonne – mehr als die Hälfte ist weg.", "shot": "beach2", "set": "beach", "transition": "whip"},
+ {"text": "Korallen, die sich nach dem Mond fortpflanzen, kommen durcheinander.", "shot": "reef", "transition": "cut"},
+ {"text": "Tiere, die bei Mondlicht jagen, auch.", "shot": "owl", "set": "night", "transition": "cut"},
+ {"text": "Und in Millionen Jahren fängt die Erdachse an zu wackeln.", "shot": "wobble", "set": "space", "transition": "whip"},
+ {"text": "Der Mond hält sie stabil. Ohne ihn spielt das Klima verrückt.", "shot": "climate", "transition": "cut"},
+ {"text": "Und weißt du was? Der Mond verschwindet wirklich.", "shot": "finale", "set": "beach", "transition": "dissolve"},
+ {"text": "Er entfernt sich jedes Jahr um 3,8 Zentimeter.", "shot": "finale2", "set": "space", "transition": "cut"}
+]}

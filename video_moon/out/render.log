@@ -1,0 +1,41 @@
+Detected differing memory amounts:
+Memory reported by CGroup: 8796093017347.41 MB
+Memory reported by /proc/meminfo MemAvailable: 14704.56 MB
+You might have inadvertently set the --memory flag of `docker run` to a value that is higher than the global Docker memory limit.
+Using the lower amount of memory for calculation.
+Detected differing memory amounts:
+Memory reported by CGroup: 8796093017311.57 MB
+Memory reported by /proc/meminfo MemAvailable: 14635.20 MB
+You might have inadvertently set the --memory flag of `docker run` to a value that is higher than the global Docker memory limit.
+Using the lower amount of memory for calculation.
+Detected differing memory amounts:
+Memory reported by CGroup: 8796093017361.37 MB
+Memory reported by /proc/meminfo MemAvailable: 14621.35 MB
+You might have inadvertently set the --memory flag of `docker run` to a value that is higher than the global Docker memory limit.
+Using the lower amount of memory for calculation.
+Detected differing memory amounts:
+Memory reported by CGroup: 8796093017246.64 MB
+Memory reported by /proc/meminfo MemAvailable: 14601.43 MB
+You might have inadvertently set the --memory flag of `docker run` to a value that is higher than the global Docker memory limit.
+Using the lower amount of memory for calculation.
+Detected differing memory amounts:
+Memory reported by CGroup: 8796093017246.07 MB
+Memory reported by /proc/meminfo MemAvailable: 14601.43 MB
+You might have inadvertently set the --memory flag of `docker run` to a value that is higher than the global Docker memory limit.
+Using the lower amount of memory for calculation.
+Detected differing memory amounts:
+Memory reported by CGroup: 8796093017336.41 MB
+Memory reported by /proc/meminfo MemAvailable: 14599.71 MB
+You might have inadvertently set the --memory flag of `docker run` to a value that is higher than the global Docker memory limit.
+Using the lower amount of memory for calculation.
+10% 160s
+20% 308s
+30% 426s
+40% 569s
+50% 703s
+60% 833s
+70% 954s
+80% 1082s
+90% 1193s
+100% 1232s
+done out/moon_raw.mp4 1232s
