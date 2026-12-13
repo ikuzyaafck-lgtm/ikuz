@@ -79,7 +79,7 @@ After EVERY finished video: send the mp4 AND a fresh archive of the whole projec
 - Never speed or slow the voice to hit a duration.
 
 ## 13. Thumbnails
-For every short, make 2 clickable vertical thumbnails (1080×1920): a hero frame from the final video, saturated, with 2–4 huge words in German (Montserrat Black, thick black stroke, top third of the frame; the bottom is covered by the Shorts UI), plus one graphic accent (red circle / arrow / "?" ) on the key object. Script: `analysis/thumb.py`.
+For every short, make 2 clickable vertical thumbnails (1080×1920): a hero frame from the final video, saturated, with 2–4 huge words in German (Montserrat Black, thick black stroke, top third of the frame; the bottom is covered by the Shorts UI), plus one graphic accent (red circle / arrow / "?" ) on the key object. Script: `analysis/thumb.py`. v2 (preferred, user asked for more clickable): `analysis/thumb2.py <spec.json> <out.jpg>`, specs in `analysis/thumb_specs/`: sharp close-up from a clean NOSUBS still (pick a frame with no DOF blur), top line plain + keyword on a yellow banner, warm glow behind the subject, and one "evidence" accent (inset card / 1¢ star badge / yellow arrow). Use each video's own final grade.
 
 ## 14. Long videos (planned, from next week)
 - 16:9, ~9 min. Before the first one: render a 5 s test at 30 and 60 fps so the user can compare smoothness; decide fps then.
