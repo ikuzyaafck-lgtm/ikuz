@@ -140,3 +140,12 @@ For every short, make 2 clickable vertical thumbnails (1080×1920): a hero frame
 - Outline pass (Pipeline.tsx in all projects): transparent-but-opaque materials (alphaTest>0 or opacity≥0.95, depthWrite on) are now rendered as occluders in the normal pass; custom shaders (crowd) set `userData.normalPass="self"` + `uNormalPass` uniform. Real see-through things (glass, clouds, opacity<0.95, depthWrite false) are still skipped.
 - Template for the next video: copy video_jump (has the crowd system + both fixes), or video_whatif (has the pipeline fix).
 - Archive must also contain tts/vo_check.py.
+
+## 22. Channel direction + sidekick (user decisions, Dec 13)
+- Language stays GERMAN. Sub-niches (all still "Was wäre, wenn…"): (1) Germany-local (Bahn, Bodensee, Deutschland als Insel…), (2) a day in the past (Mittelalter, Römer — no WWII/politics), (3) money/economy (no financial advice). Space/physics only now and then.
+- New permanent sidekick WURST: female dachshund, brown, RED collar, mini RED cap BACKWARDS like Bruno, long body + short legs, floppy ears, clumsy like Bruno. Doesn't talk: barks, Bruno "translates".
+  - Shorts: sometimes one bark gag mid-video; ALWAYS at the end: "Wuff!" → Bruno bends down, listens → "Sie sagt, ihr sollt abonnieren." (≤2 s) → fade to black. Vary the punchline sometimes ("…und sie will eine Wurst").
+  - Long videos: Wurst appears more often with different gags/animations.
+  - Running gags: Wurst steals Bruno's cap; "find Wurst" hidden in one shot per video; Wurst sometimes causes the cold-open chaos; costumes per topic for both.
+- Oma (grandma) postponed — maybe later as a guest for "past" topics.
+- Reusable KIT project: /home/user/project/video_kit (Bruno anim library, Wurst, CC0 German street). New videos start from it.
