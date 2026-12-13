@@ -114,3 +114,9 @@ For every short, make 2 clickable vertical thumbnails (1080×1920): a hero frame
 - #3 "Was wäre, wenn alle Menschen gleichzeitig springen?" — Earth moves less than an atom; real chaos is everyone travelling home. Bruno stuck in the biggest traffic jam.
 - Not picked (keep as backup): falling through the Earth (~42 min), space without a suit (~15 s conscious).
 - Waiting: the user will send a new style/vibe reference before scripts are written.
+
+## 20. New format rules (user, after Earth/black-hole videos; reference: a "Wie fühlt es sich an?"-style TikTok channel)
+- COLD OPEN: first ~2 s = pure action picture, NO voice, NO subtitles. Bruno is clearly somewhere and something is happening to him, but the viewer doesn't yet get why. Not gory (YouTube rules). Then the voice starts with "Was wäre, wenn…".
+- VOICE: no dead pauses at all. Continuous delivery; energy via intonation (rise/fall), not via gaps. tighten.py beat pauses -> minimal.
+- MUSIC: a different track per video; tense, building ("нагнетающая") under action. Do not reuse the same music.py preset for every video.
+- Script approval now: Russian text first, with a description of the cold-open picture on top; German after edits.
