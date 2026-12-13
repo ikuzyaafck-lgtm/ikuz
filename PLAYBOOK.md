@@ -94,3 +94,9 @@ For every short, make 2 clickable vertical thumbnails (1080×1920): a hero frame
 - A new channel theme will be chosen together with the user (old history facts are paused). Order: channel theme → 3 video ideas → for EACH idea send the German script with a Russian translation to the user and wait for approval/edits BEFORE voice and render.
 - Hooks must be stronger: the first 1–2 s must be a shocking claim or question, a direct "you", or a visual that makes the viewer stop scrolling.
 - Channel theme chosen: **"Was wäre, wenn…?"** (what-if scenarios built on real science). Each script still rests on verified facts (sources in research/FACTS_*.md); the hypothetical part must follow from them. Shorts should be seeds for later long videos. When what-if ideas run out, pick a related sibling theme.
+
+## 17. Channel hero: BRUNO (fixed, never change)
+- Kind `bruno` in video_whatif/src/characters/draw.ts (= design variant B, chosen by the user): ~25-year-old guy, dark hair + sideburns + a tuft, RED cap worn BACKWARDS (plain, no logo), red hoodie without hood with a big yellow "?" on the chest + kangaroo pocket, wide yellow knee shorts, red sneakers with white soles. Clumsy/funny character.
+- He is the "du" of every script: he lives through each what-if scenario. Also the channel avatar.
+- Extras (crowd, astronauts, friends) use calm colours so Bruno always pops.
+- Design sheet: out_share/Bruno_varianten.png, renderer: video_whatif/design/lineup.ts (esbuild + playwright, 2D).

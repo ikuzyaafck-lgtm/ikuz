@@ -43,7 +43,7 @@ export const SPECS: Record<CharacterKind, Spec> = {
   rival:    { skin: "#f2cfae", hair: "#16161c", hairStyle: "short", shirt: "#2c2c38", shirtDark: "#22222c", pants: "#22222a", hat: "none", moustache: true },
   keeper:   { skin: "#f8d9bc", hair: "#6a3a22", hairStyle: "bun", shirt: "#c86a3a", shirtDark: "#a8542a", pants: "#c86a3a", hat: "none" },
   // BRUNO — the channel hero (ALWAYS the same outfit): red hoodie (no hood) with a yellow "?", wide yellow knee shorts, red sneakers, plain cap.
-  bruno:    { skin: "#f6d5b5", hair: "#5a3b25", hairStyle: "short", shirt: "#e0302a", shirtDark: "#b82220", pants: "#f6d5b5", hat: "baseball", hoodie: "#ffd21e", shorts: "#ffc81e", shoes: "#e0302a", capColor: "#ffd21e", tuft: true },
+  bruno:    { skin: "#f4d0ae", hair: "#2e2018", hairStyle: "short", shirt: "#e0302a", shirtDark: "#b82220", pants: "#f4d0ae", hat: "baseball", hoodie: "#ffd21e", shorts: "#ffc81e", shoes: "#e0302a", capColor: "#e0302a", capBack: true, tuft: true }, // = variant B, chosen by the user (FINAL)
   bruno_a:  { skin: "#f6d5b5", hair: "#5a3b25", hairStyle: "short", shirt: "#e0302a", shirtDark: "#b82220", pants: "#f6d5b5", hat: "baseball", hoodie: "#ffd21e", shorts: "#ffc81e", shoes: "#e0302a", capColor: "#ffd21e" },
   bruno_b:  { skin: "#f4d0ae", hair: "#2e2018", hairStyle: "short", shirt: "#e0302a", shirtDark: "#b82220", pants: "#f4d0ae", hat: "baseball", hoodie: "#ffd21e", shorts: "#ffc81e", shoes: "#e0302a", capColor: "#e0302a", capBack: true, tuft: true },
   bruno_c:  { skin: "#f6d5b5", hair: "#8a5a30", hairStyle: "short", shirt: "#e0302a", shirtDark: "#b82220", pants: "#f6d5b5", hat: "baseball", hoodie: "#ffd21e", shorts: "#ffc81e", shoes: "#e0302a", capColor: "#24345e" },
