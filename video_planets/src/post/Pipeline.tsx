@@ -152,6 +152,14 @@ const charNormalMat = (map: THREE.Texture) => new THREE.ShaderMaterial({
   vertexShader: "varying vec2 vUv; void main(){ vUv=uv; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }",
   fragmentShader: "uniform sampler2D map; varying vec2 vUv; void main(){ if(texture2D(map,vUv).a<0.5) discard; gl_FragColor=vec4(0.5,0.5,1.,1.); }",
 });
+// cut-out environment pieces (signs, boards, leaves with alpha): flat normal, alpha 0, respect the cut-out.
+// They are flagged transparent for their alpha edges but are OPAQUE occluders: if the normal pass skipped them, the
+// outline shader would draw edges of whatever is behind them across their surface (PLAYBOOK §21A).
+const cutoutEnvNormalMat = (map: THREE.Texture | null, cut: number) => new THREE.ShaderMaterial({
+  uniforms: { map: { value: map }, cut: { value: cut }, useMap: { value: map ? 1 : 0 } }, side: THREE.DoubleSide,
+  vertexShader: "#include <common>\nvarying vec2 vUv; varying vec3 vN; void main(){ vUv=uv;\n#include <beginnormal_vertex>\n#include <defaultnormal_vertex>\nvN=normalize(transformedNormal);\n#include <begin_vertex>\n#include <project_vertex>\n}",
+  fragmentShader: "uniform sampler2D map; uniform float cut; uniform float useMap; varying vec2 vUv; varying vec3 vN; void main(){ if(useMap>0.5 && texture2D(map,vUv).a<cut) discard; vec3 n=normalize(vN); if(!gl_FrontFacing) n=-n; gl_FragColor=vec4(n*0.5+0.5,0.); }",
+});
 // environment: view-space normal, alpha 0 (= "not a character"); supports instancing via three chunks
 const envNormalMat = () => new THREE.ShaderMaterial({
   side: THREE.DoubleSide,
@@ -209,7 +217,7 @@ export const Pipeline: React.FC = () => {
     const bloom = new UnrealBloomPass(new THREE.Vector2(W / 2, H / 2), 0.6, 0.5, 0.85);
     const normalMat = envNormalMat();
     const charNormals = new Map<THREE.Texture, THREE.ShaderMaterial>();
-    return { rtScene, rtNormal, rtA, rtB, rtMix, rtLDR, rtOut, rtHalf, outline, copy, dof, mix, grade, fxaa, bloom, normalMat, charNormals };
+    return { rtScene, rtNormal, rtA, rtB, rtMix, rtLDR, rtOut, rtHalf, outline, copy, dof, mix, grade, fxaa, bloom, normalMat, charNormals, cutoutNormals: new Map<any, THREE.ShaderMaterial>() };
   }, [W, H]);
 
   const renderShot = (shot: Shot, t: number, target: THREE.WebGLRenderTarget) => {
@@ -233,6 +241,14 @@ export const Pipeline: React.FC = () => {
     scene.traverseVisible((o) => {
       const m = o as THREE.Mesh; if (!m.isMesh) return;
       const mat = m.material as THREE.MeshStandardMaterial;
+      const occluder = (mat as any).transparent && (mat as any).blending !== THREE.AdditiveBlending && (mat as any).depthWrite !== false
+        && ((mat as any).alphaTest > 0 || ((mat as any).opacity ?? 1) >= 0.95) && !m.userData.cutout && !(mat as any).isShaderMaterial;
+      if (occluder) {
+        swapped.push([m, m.material]);
+        const key = (mat as any).map ?? mat;
+        if (!P.cutoutNormals.has(key)) P.cutoutNormals.set(key, cutoutEnvNormalMat((mat as any).map ?? null, Math.max(0.5, (mat as any).alphaTest || 0)));
+        m.material = P.cutoutNormals.get(key)!; return;
+      }
       if ((mat as any).blending === THREE.AdditiveBlending || (mat as any).transparent) { swapped.push([m, m.material]); m.visible = false; return; }
       swapped.push([m, m.material]);
       if (m.userData.cutout && mat.map) {

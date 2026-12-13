@@ -180,7 +180,7 @@ void main(){
   gl_Position = projectionMatrix * mv;
 }`;
 const FRAG = /* glsl */ `
-uniform sampler2D uMap; uniform vec3 uLight; uniform vec3 uFogColor; uniform float uFogNear; uniform float uFogFar; uniform float uFogOn;
+uniform sampler2D uMap; uniform float uNormalPass; uniform vec3 uLight; uniform vec3 uFogColor; uniform float uFogNear; uniform float uFogFar; uniform float uFogOn;
 varying vec2 vUv; varying float vShade; varying float vFogDepth; varying float vAlpha;
 void main(){
   #ifdef SHADOW
@@ -190,6 +190,9 @@ void main(){
   #else
     vec4 c = texture2D(uMap, vUv);
     if (c.a < 0.5) discard;
+    // normal pass of the post pipeline: flat camera-facing normal, so the outline shader sees the crowd as an
+    // occluder and does NOT draw edges of objects behind it across the faces (PLAYBOOK §21A)
+    if (uNormalPass > 0.5) { gl_FragColor = vec4(0.5, 0.5, 1.0, 0.0); return; }
     vec3 col = c.rgb * uLight * vShade;
     float f = uFogOn * smoothstep(uFogNear, uFogFar, vFogDepth);
     gl_FragColor = vec4(mix(col, uFogColor, f), 1.0);
@@ -218,11 +221,12 @@ function makeMat(shadow: boolean) {
     uniforms: {
       uMap: { value: shadow ? null : crowdAtlas() }, uT: { value: 0 }, uJc: { value: new THREE.Vector4() }, uJk: { value: new THREE.Vector4() }, uJair: { value: new THREE.Vector4(1, 1, 1, 1) }, uJh: { value: new THREE.Vector4() },
       uSpread: { value: 0 }, uCheer: { value: 0 }, uCheerH: { value: 0.5 }, uArms: { value: 0 }, uPush: { value: new THREE.Vector3() }, uPushR: { value: 3 }, uBacks: { value: 0 }, uSway: { value: 0.04 }, uWalk: { value: 0 },
-      uLight: { value: new THREE.Vector3(1, 1, 1) }, uFogColor: { value: new THREE.Color() }, uFogNear: { value: 50 }, uFogFar: { value: 200 }, uFogOn: { value: 0 },
+      uNormalPass: { value: 0 }, uLight: { value: new THREE.Vector3(1, 1, 1) }, uFogColor: { value: new THREE.Color() }, uFogNear: { value: 50 }, uFogFar: { value: 200 }, uFogOn: { value: 0 },
     },
     vertexShader: VERT, fragmentShader: FRAG, defines: shadow ? { SHADOW: 1 } : {},
     transparent: true, depthWrite: !shadow, side: THREE.DoubleSide,
   });
+  if (!shadow) m.userData.normalPass = "self"; // Pipeline renders it with uNormalPass=1 instead of skipping it
   return m;
 }
 

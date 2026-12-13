@@ -132,3 +132,11 @@ For every short, make 2 clickable vertical thumbnails (1080×1920): a hero frame
 - "180" clipped: ElevenLabs aligns digits to the 3 characters "180", so the word end time is ~0.2 s too early for the spoken "hundertachtzig"; tighten.py then cut the tail. Rule: tighten.py must never cut where the audio is still voiced (check energy, keep ≥0.15 s after the last voiced sample), especially after numbers.
 - "176" rushed: long German numbers spoken fast (speed 1.07, stability 0.30). Rules: write numbers as words in the TTS text (NUMS map), avoid long numbers in fast lines (round or rephrase), speed ≤1.03 and stability ≥0.38 for number-heavy lines.
 - QA: transcribe the final VO with speech recognition and diff it against the script; every number and every repeated word must match before music/render.
+### C. Implemented guards (after §21 A/B) — the pipeline now enforces them
+- VO chain (mandatory order):
+  1. `STAB=0.40 STYLE=0.55 python3 -I tts/el_vo.py script.json <voice> 1.03 <dir>/take1` — numbers are auto-spelled as German words for TTS (`DRYRUN=1` prints the spoken text; check it).
+  2. `python3 -I tts/tighten.py take1.mp3 take1_align.json t1.wav t1_align.json 0.12 0.16` — audio-aware: never cuts voiced audio, corrects word end times (old version clipped ~80 word endings per video!).
+  3. `python3 -I tts/vo_check.py t1.wav script.json` — faster-whisper (medium, German): script stutter check, word/number diff, per-word confidence (numbers <0.75 or words <0.5 = FAIL). Must print RESULT: OK before music/render. Re-voice failing lines.
+- Outline pass (Pipeline.tsx in all projects): transparent-but-opaque materials (alphaTest>0 or opacity≥0.95, depthWrite on) are now rendered as occluders in the normal pass; custom shaders (crowd) set `userData.normalPass="self"` + `uNormalPass` uniform. Real see-through things (glass, clouds, opacity<0.95, depthWrite false) are still skipped.
+- Template for the next video: copy video_jump (has the crowd system + both fixes), or video_whatif (has the pipeline fix).
+- Archive must also contain tts/vo_check.py.
