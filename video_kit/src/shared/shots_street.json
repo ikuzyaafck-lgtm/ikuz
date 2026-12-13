@@ -1,0 +1,15 @@
+{
+ "window": [
+  35,
+  45
+ ],
+ "shots": [
+  {
+   "id": "street_all",
+   "set": "street",
+   "from": 35,
+   "to": 45,
+   "transition": "cut"
+  }
+ ]
+}

@@ -1,0 +1,15 @@
+{
+ "window": [
+  0,
+  20
+ ],
+ "shots": [
+  {
+   "id": "bruno_all",
+   "set": "bruno",
+   "from": 0,
+   "to": 20,
+   "transition": "cut"
+  }
+ ]
+}

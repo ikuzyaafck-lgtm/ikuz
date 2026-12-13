@@ -1,0 +1,15 @@
+{
+ "window": [
+  20,
+  35
+ ],
+ "shots": [
+  {
+   "id": "wurst_all",
+   "set": "wurst",
+   "from": 20,
+   "to": 35,
+   "transition": "cut"
+  }
+ ]
+}
