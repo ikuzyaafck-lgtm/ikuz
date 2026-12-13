@@ -107,3 +107,10 @@ For every short, make 2 clickable vertical thumbnails (1080×1920): a hero frame
 - Mix: ffmpeg amix of raw render + sfx.wav at volume 0.32, BEFORE `finalize.sh` (which loudnorms to −17.3 LUFS).
 - Event lists: video_whatif/scripts/sfx_earth.json, video_blackhole/scripts/sfx_bh.json.
 - Ending: music.py END = speech end → drums stop, chord rings, cosine fade; Main.tsx fades to black over last 0.7 s.
+
+## 19. Approved next topics (user picked, scripts not yet written)
+- #5 "Was wäre, wenn du einen Tag auf jedem Planeten verbringst?" — hook: Venus day (243 d) longer than its year (225 d); Mercury +400/−170 °C; Jupiter ~10 h day, no surface. Bruno planet-hops.
+- #4 "Was wäre, wenn der Mond verschwindet?" — tides ~1/3 (solar only), dark nights, axis wobble over millennia. Bruno trips in the dark, sea pulls back.
+- #3 "Was wäre, wenn alle Menschen gleichzeitig springen?" — Earth moves less than an atom; real chaos is everyone travelling home. Bruno stuck in the biggest traffic jam.
+- Not picked (keep as backup): falling through the Earth (~42 min), space without a suit (~15 s conscious).
+- Waiting: the user will send a new style/vibe reference before scripts are written.
