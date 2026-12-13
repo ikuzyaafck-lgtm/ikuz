@@ -1,0 +1,41 @@
+Detected differing memory amounts:
+Memory reported by CGroup: 8796093020643.43 MB
+Memory reported by /proc/meminfo MemAvailable: 14840.91 MB
+You might have inadvertently set the --memory flag of `docker run` to a value that is higher than the global Docker memory limit.
+Using the lower amount of memory for calculation.
+Detected differing memory amounts:
+Memory reported by CGroup: 8796093020452.53 MB
+Memory reported by /proc/meminfo MemAvailable: 14804.64 MB
+You might have inadvertently set the --memory flag of `docker run` to a value that is higher than the global Docker memory limit.
+Using the lower amount of memory for calculation.
+Detected differing memory amounts:
+Memory reported by CGroup: 8796093020493.66 MB
+Memory reported by /proc/meminfo MemAvailable: 14785.20 MB
+You might have inadvertently set the --memory flag of `docker run` to a value that is higher than the global Docker memory limit.
+Using the lower amount of memory for calculation.
+Detected differing memory amounts:
+Memory reported by CGroup: 8796093020392.28 MB
+Memory reported by /proc/meminfo MemAvailable: 14723.08 MB
+You might have inadvertently set the --memory flag of `docker run` to a value that is higher than the global Docker memory limit.
+Using the lower amount of memory for calculation.
+Detected differing memory amounts:
+Memory reported by CGroup: 8796093020392.28 MB
+Memory reported by /proc/meminfo MemAvailable: 14723.08 MB
+You might have inadvertently set the --memory flag of `docker run` to a value that is higher than the global Docker memory limit.
+Using the lower amount of memory for calculation.
+Detected differing memory amounts:
+Memory reported by CGroup: 8796093020392.28 MB
+Memory reported by /proc/meminfo MemAvailable: 14723.08 MB
+You might have inadvertently set the --memory flag of `docker run` to a value that is higher than the global Docker memory limit.
+Using the lower amount of memory for calculation.
+10% 152s
+20% 293s
+30% 424s
+40% 556s
+50% 691s
+60% 819s
+70% 963s
+80% 1105s
+90% 1238s
+100% 1280s
+done out/earth_raw_v2.mp4 1280s
