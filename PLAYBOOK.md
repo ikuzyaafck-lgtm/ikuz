@@ -93,3 +93,4 @@ For every short, make 2 clickable vertical thumbnails (1080×1920): a hero frame
 - Render ALL future videos at 1080×1920, **30 fps** (no more 60 fps). Renders take about half as long.
 - A new channel theme will be chosen together with the user (old history facts are paused). Order: channel theme → 3 video ideas → for EACH idea send the German script with a Russian translation to the user and wait for approval/edits BEFORE voice and render.
 - Hooks must be stronger: the first 1–2 s must be a shocking claim or question, a direct "you", or a visual that makes the viewer stop scrolling.
+- Channel theme chosen: **"Was wäre, wenn…?"** (what-if scenarios built on real science). Each script still rests on verified facts (sources in research/FACTS_*.md); the hypothetical part must follow from them. Shorts should be seeds for later long videos. When what-if ideas run out, pick a related sibling theme.
