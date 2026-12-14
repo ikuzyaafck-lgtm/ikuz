@@ -157,7 +157,7 @@ export const PhoneBooth: React.FC<{ p: V3; rot?: number; display?: string; card?
   const [px, py, pz] = BOOTH.phone;
   return <group position={p} rotation={[0, rot, shake]}>
     <Merged deps={[]} build={(b) => {
-      const fr = paint(YEL, { rough: 0.55, raw: true, detail: 0.04, bump: 0.1 }), dark = paint("#3a3c42", { rough: 0.6 }), grey = paint("#8a8e94", { pattern: "stone" });
+      const fr = paint(YEL, { rough: 0.5, raw: true, detail: 0.02, bump: 0.004 }), dark = paint("#3a3c42", { rough: 0.6 }), grey = paint("#8a8e94", { pattern: "stone" });
       b.box(grey, [0, 0.07, 0], [W + 0.2, 0.14, W + 0.2]);                 // plinth
       b.box(paint("#5a5c60", { rough: 0.9 }), [0, 0.145, 0], [W - 0.1, 0.01, W - 0.1]); // floor mat
       for (const sx of [-1, 1]) for (const sz of [-1, 1]) b.box(fr, [sx * h, H / 2, sz * h], [0.11, H - 0.1, 0.11]); // corner posts
@@ -234,7 +234,7 @@ export const Fountain: React.FC<{ p: V3; t: number }> = ({ p, t }) => {
   const ringM = useMemo(() => paint("#a8d8ee", { rough: 0.3 }), []);
   return <group position={p}>
     <Merged deps={[]} build={(b) => {
-      const st = paint("#b4a48a", { pattern: "stone" }), st2 = paint("#a09078", { pattern: "stone" }), gold = paint("#c8a040", { metal: 0.6, rough: 0.35 });
+      const st = paint("#b4a48a", { pattern: "stone", detail: 0.16 }), st2 = paint("#a09078", { pattern: "stone", detail: 0.16 }), gold = paint("#c8a040", { metal: 0.6, rough: 0.35 });
       b.geo(st, octRing(R - 0.42, R, rim - 0.1));
       b.geo(st2, octRing(R - 0.5, R + 0.08, 0.12), [0, rim - 0.12, 0]);  // coping
       b.geo(st2, octRing(R - 0.05, R + 0.18, 0.12));                     // footing

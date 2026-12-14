@@ -10,6 +10,7 @@ import * as THREE from "three";
 import React, { useMemo } from "react";
 import { getInputProps } from "remotion";
 import { rng, MAT } from "../kit/build";
+import { paint } from "../materials";
 import { GradientSky } from "../world/props";
 import { setGroups, setOrigin } from "../shared/registry";
 import { SHOTS, Shot, clamp } from "../shared/timeline";
@@ -111,8 +112,10 @@ export const MarketSquare: React.FC<{ t: number; hh: number; mm: number; jolt?: 
 
 // ------------------------------------------------------------------ NIGHT poster mode (thumbnails only: inputProps.night)
 const NIGHT = !!(getInputProps() as any).night;
-if (NIGHT) { for (const [m, k] of [[MAT.glass(), 0.75], [MAT.glassShop(), 1.0]] as const) { m.emissive.set("#ffae55"); m.emissiveIntensity = k; }
-  FOG.town!.color.set("#1a2350"); FOG.town!.near = 30; FOG.town!.far = 160; HAZE.town = 0.5; }
+if (NIGHT) { for (const [m, k] of [[MAT.glass(), 0.9], [MAT.glassShop(), 1.6]] as const) { m.emissive.set("#ffae55"); m.emissiveIntensity = k; }
+  const cb = cobbles("#8e8678"); cb.roughness = 0.3; cb.color.multiplyScalar(0.8); // wet cobbles: the lights glint in them
+  const lg = paint("#efe6c8", { rough: 0.6 }); lg.emissive.set("#ffc878"); lg.emissiveIntensity = 2.6; // lantern heads glow (bloom)
+  FOG.town!.color.set("#1a2350"); FOG.town!.near = 30; FOG.town!.far = 160; HAZE.town = 0.3; }
 const LANTERNS: [number, number][] = [[-7.5, 1.5], [7.5, -1.5], [-12, -9], [12, -9], [-6, 8], [7, 8.5]];
 const GLOW = new Map<string, THREE.MeshBasicMaterial>();
 const glowMat = (col: string) => { let m = GLOW.get(col); if (!m) {
@@ -122,17 +125,46 @@ const glowMat = (col: string) => { let m = GLOW.get(col); if (!m) {
   m = new THREE.MeshBasicMaterial({ map: tx, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, toneMapped: false, fog: false }); GLOW.set(col, m); } return m; };
 const Glow: React.FC<{ p: V3; w: number; h: number; col: string }> = ({ p, w, h, col }) =>
   <Billboard p={p}><mesh material={glowMat(col)}><planeGeometry args={[w, h]} /></mesh></Billboard>;
+/** Lichterketten over the square: sagging wires with warm bulbs (HDR → bloom) + a few real lights along them */
+const STRINGS: [V3, V3][] = [[[-15.5, 6.2, -10], [15.5, 6.2, -10]], [[-15.5, 5.6, -4], [15.5, 6.0, -1]], [[-15.5, 5.2, 3], [15.5, 4.9, 6]], [[-8, 5.6, -16.5], [9, 4.8, 8.5]], [[12, 6.2, -16.5], [-6, 4.8, 8.5]]];
+const StringLights: React.FC = () => {
+  const { bulbs, wires } = useMemo(() => {
+    const bulbs: V3[] = [], wires: { p: V3; len: number; ry: number; rz: number }[] = [];
+    for (const [a, b] of STRINGS) {
+      const N = 28, sag = 0.9; let prev: V3 | null = null;
+      for (let i = 0; i <= N; i++) { const u = i / N; const p: V3 = [a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u - sag * 4 * u * (1 - u), a[2] + (b[2] - a[2]) * u];
+        if (i > 0 && i < N) bulbs.push([p[0], p[1] - 0.12, p[2]]);
+        if (prev) { const dx = p[0] - prev[0], dy = p[1] - prev[1], dz = p[2] - prev[2], len = Math.hypot(dx, dy, dz);
+          wires.push({ p: [(p[0] + prev[0]) / 2, (p[1] + prev[1]) / 2, (p[2] + prev[2]) / 2], len, ry: -Math.atan2(dz, dx), rz: Math.asin(dy / len) }); }
+        prev = p; }
+    }
+    return { bulbs, wires };
+  }, []);
+  const bm = useMemo(() => { const m = new THREE.MeshBasicMaterial({ color: "#ffd28a", toneMapped: false }); m.color.multiplyScalar(4); return m; }, []);
+  const wm = useMemo(() => new THREE.MeshBasicMaterial({ color: "#14121a" }), []);
+  const bulbMesh = useMemo(() => { const im = new THREE.InstancedMesh(new THREE.SphereGeometry(0.075, 8, 6), bm, bulbs.length); const o = new THREE.Object3D();
+    bulbs.forEach((p, i) => { o.position.set(...p); o.updateMatrix(); im.setMatrixAt(i, o.matrix); }); im.instanceMatrix.needsUpdate = true; im.computeBoundingSphere(); return im; }, [bulbs, bm]);
+  const wireMesh = useMemo(() => { const im = new THREE.InstancedMesh(new THREE.BoxGeometry(1, 0.025, 0.025), wm, wires.length); const o = new THREE.Object3D();
+    wires.forEach((w, i) => { o.position.set(...w.p); o.rotation.set(0, w.ry, w.rz, "YZX"); o.scale.set(w.len, 1, 1); o.updateMatrix(); im.setMatrixAt(i, o.matrix); }); im.instanceMatrix.needsUpdate = true; im.computeBoundingSphere(); return im; }, [wires, wm]);
+  return <>
+    <primitive object={bulbMesh} /><primitive object={wireMesh} />
+    {bulbs.filter((_, i) => i % 9 === 4).map((p, i) => <pointLight key={i} position={[p[0], p[1] - 0.3, p[2]]} color="#ffc070" intensity={3.2} distance={8} decay={1.6} />)}
+    {bulbs.map((p, i) => <Glow key={i} p={p} w={0.36} h={0.36} col="#ffcf80" />)}
+  </>;
+};
+
 const NightRig: React.FC<{ target: V3; t: number }> = ({ target }) => {
   const stars = useMemo(() => { const r = rng(7); return Array.from({ length: 140 }, () => { const a = (r() - 0.5) * 2.6, e = 0.25 + r() * 1.0; return [Math.sin(a) * Math.cos(e) * 240, Math.sin(e) * 240, -Math.cos(a) * Math.cos(e) * 240, 0.5 + r() * 1.2] as const; }); }, []);
   const starM = useMemo(() => new THREE.MeshBasicMaterial({ color: "#fff6dc", fog: false }), []);
   return <>
     <hemisphereLight args={["#3a4ca0", "#140f0c", 0.55]} />
     <SunLight target={target} dir={[10, 9, -6]} size={30} intensity={0.9} />
-    <GradientSky top="#0b1236" mid="#263a86" horizon="#ff8a3c" r={260} />
+    <GradientSky top="#0d1040" mid="#3b2f86" horizon="#ff7a4a" r={260} />
+    <StringLights />
     {stars.map(([x, y, z, k], i) => <mesh key={i} position={[x, y, z]} material={starM}><sphereGeometry args={[k * 0.35, 6, 4]} /></mesh>)}
     {LANTERNS.map(([x, z], i) => <group key={i}>
-      <pointLight position={[x, 4.7, z]} color="#ffb860" intensity={9} distance={14} decay={1.6} />
-      <Glow p={[x, 4.85, z]} w={2.6} h={2.6} col="#ffd08a" />
+      <pointLight position={[x, 5.5, z]} color="#ffb860" intensity={11} distance={15} decay={1.5} />
+      <Glow p={[x, 5.5, z]} w={3.2} h={3.2} col="#ffd08a" />
     </group>)}
     {/* the phone booth glows from inside: hero light of the poster */}
     <pointLight position={[BOOTH_P[0], 2.9, BOOTH_P[2]]} color="#ffe2a0" intensity={7} distance={9} decay={1.8} />

@@ -4,6 +4,7 @@
 //     scene colour+depth -> normals(+character mask) -> outline + depth haze -> DOF  => shot buffer
 //   transition mix -> bloom -> grade (roll-off, exposure, gamma, contrast, lift, saturation, vignette, grain) -> FXAA -> screen
 import * as THREE from "three";
+import { getInputProps } from "remotion";
 import React, { useMemo, useRef } from "react";
 import { useFrame, useThree } from "@react-three/fiber";
 import { useCurrentFrame, useVideoConfig } from "remotion";
@@ -299,7 +300,7 @@ export const Pipeline: React.FC = () => {
     }
     P.mix.run(gl, P.rtMix);
     // bloom (adds onto rtMix in place, half res)
-    P.bloom.strength = LOOK.bloom.strength; P.bloom.radius = LOOK.bloom.radius; P.bloom.threshold = LOOK.bloom.threshold;
+    const NB = (getInputProps() as any).night; P.bloom.strength = NB ? 0.45 : LOOK.bloom.strength; P.bloom.radius = NB ? 0.35 : LOOK.bloom.radius; P.bloom.threshold = NB ? 0.9 : LOOK.bloom.threshold;
     P.bloom.render(gl, null as any, P.rtMix, 0, false);
     const g = P.grade.mat.uniforms; const L = LOOK.grade;
     g.exposure.value = L.exposure; g.gamma.value = L.gamma; g.contrast.value = L.contrast; g.saturation.value = L.saturation; g.vignette.value = L.vignette; g.grain.value = L.grain; g.frame.value = f % 97; g.lift.value.set(...L.lift); g.gain.value.set(...L.gain); g.ca.value = L.ca;

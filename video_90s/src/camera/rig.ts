@@ -1,3 +1,4 @@
+import { getInputProps } from "remotion";
 // CAMERA — owned by the "camera" agent.
 // cameraAt(shot, t) is a pure function: same input -> same camera.
 //
@@ -48,6 +49,9 @@ function hermite(keys: Key[], u: number, get: (k: Key) => number): number {
 }
 
 export function cameraAt(shot: Shot, t: number): Cam {
+  const CO = (getInputProps() as any).cam; // style tests: fixed camera {pos,target,fov} (+ slow dolly along dpos per second)
+  if (CO && shot.id === (CO.shot ?? shot.id)) { const dt = t - shot.from, d = CO.dpos ?? [0, 0, 0];
+    return { pos: new THREE.Vector3(CO.pos[0] + d[0] * dt, CO.pos[1] + d[1] * dt, CO.pos[2] + d[2] * dt), target: new THREE.Vector3(...CO.target), fov: CO.fov ?? 45, roll: 0 }; }
   const keys = PATHS[shot.id] ?? FALLBACK;
   const u = clamp((t - shot.from) / (shot.to - shot.from), keys[0].u, keys[keys.length - 1].u);
   const h = (f: (k: Key) => number) => hermite(keys, u, f);
