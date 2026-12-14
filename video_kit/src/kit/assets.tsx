@@ -16,7 +16,7 @@
 // re-painted once per pack: desaturated, darks pulled to navy, whites to warm off-white (materials/tone),
 // so the comic hero's red/yellow stays the most saturated thing on screen.
 import * as THREE from "three";
-import React, { useEffect, useMemo, useState } from "react";
+import React, { useRef, useEffect, useMemo, useState } from "react";
 import { useThree } from "@react-three/fiber";
 import { continueRender, delayRender, cancelRender, staticFile } from "remotion";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
@@ -51,19 +51,22 @@ export function loadKit(name: string): Promise<THREE.Group> {
 /** hook: the source scene of a model (null until loaded). Blocks the Remotion frame until it is drawn. */
 export function useKit(name: string): THREE.Group | null {
   const advance = useThree((s) => s.advance);
-  const [handle] = useState(() => (ready.has(name) ? null : delayRender(`kit model ${name}`, { timeoutInMilliseconds: 60000 })));
+  const [handle] = useState(() => (ready.has(name) ? null : delayRender(`kit model ${name}`, { timeoutInMilliseconds: 240000 })));
   const [, setTick] = useState(0);
   const obj = ready.get(name) ?? null;
+  const released = useRef(false);
+  const release = () => { if (handle && !released.current) { released.current = true; continueRender(handle); } };
   useEffect(() => {
     if (!handle) return;
     let alive = true;
     loadKit(name).then(() => { if (alive) setTick((x) => x + 1); }).catch((e) => cancelRender(e));
-    return () => { alive = false; };
+    // unmounted before the model arrived (e.g. a car that only appears in some frames): never leave the frame blocked
+    return () => { alive = false; release(); };
   }, [name, handle]);
   useEffect(() => { // model mounted -> draw the frame again, then release the still
     if (!handle || !obj) return;
     advance(performance.now());
-    continueRender(handle);
+    release();
   }, [obj, handle, advance]);
   return obj;
 }
@@ -71,7 +74,7 @@ export function useKit(name: string): THREE.Group | null {
 /** preload many models with ONE delayRender (optional; <KitModel> also works without it) */
 export const KitPreload: React.FC<{ names: string[] }> = ({ names }) => {
   const advance = useThree((s) => s.advance);
-  const [handle] = useState(() => (names.every((n) => ready.has(n)) ? null : delayRender(`kit preload (${names.length})`, { timeoutInMilliseconds: 90000 })));
+  const [handle] = useState(() => (names.every((n) => ready.has(n)) ? null : delayRender(`kit preload (${names.length})`, { timeoutInMilliseconds: 240000 })));
   useEffect(() => {
     if (!handle) return;
     Promise.all(names.map(loadKit)).then(() => { advance(performance.now()); continueRender(handle); }).catch((e) => cancelRender(e));

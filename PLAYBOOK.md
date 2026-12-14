@@ -168,3 +168,13 @@ For every short, make 2 clickable vertical thumbnails (1080×1920): a hero frame
 - Topic chosen: "Was wäre, wenn du heute Morgen im Jahr 1997 aufwachst?" Notes + user edits: scripts_90er/NOTES_long.md. Teaser short first (project video_90s), long video later.
 - General wording rule: never "wenn du über 40 bist" or similar age-pointing phrases — offensive to the audience.
 - Viewer questions in long videos: ~3 per video, 2 s pause after each.
+
+## 26. THUMBNAIL STYLE (user APPROVED Dec 14: "дадада заебись, делай такие") — use for every video
+- Look (ref: "Nimbus Clips" grid): poster-like, EVENING/NIGHT — dark-blue sky, warm lit windows, glowing lamps / hero light source
+  (e.g. lit phone booth), warm-vs-blue contrast. Bruno in a STORY moment with a strong face (scared/shocked/sly), Wurst in frame.
+- How: render NOSUBS stills with the scene's night mode: `NOSUBS=1 NIGHT=1 node scripts/stills.mjs out/night 1 <frames>`
+  (inputProps.night → town.tsx NightRig: dusk sky + stars, lantern point lights + glows, lit booth, emissive window glass,
+  dark-blue fog; home_kit RoomLight night = moon + warm/pink lamps — weak for bright rooms, add "dark": 0.45 in thumb3 spec).
+  New sets: add the same NIGHT branch to their light rig.
+- Title: analysis/thumb3.py (Anton, yellow→orange gradient, thick black outline, tilt −3…−4, 2nd white line). Short punchy
+  German title (2–3 words or "1997?!"), title never over the face. Deliver 3 variants (N90_night_a/b/c as example).

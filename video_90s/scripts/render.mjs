@@ -8,6 +8,6 @@ const serveUrl = await bundle({ entryPoint: path.resolve("src/index.ts"), public
 const opts = { serveUrl, browserExecutable: HS, chromiumOptions: { gl: "angle" } };
 const composition = await selectComposition({ ...opts, id });
 const t0 = Date.now(); let last = 0;
-await renderMedia({ ...opts, composition, codec: "h264", crf: 16, outputLocation: out, concurrency: Number(conc), imageFormat: "jpeg", jpegQuality: 95, timeoutInMilliseconds: 120000,
+await renderMedia({ ...opts, composition, codec: "h264", crf: 16, outputLocation: out, concurrency: Number(conc), imageFormat: "jpeg", jpegQuality: 95, timeoutInMilliseconds: 300000,
   onProgress: ({ progress }) => { const p = Math.floor(progress * 10); if (p > last) { last = p; console.log(`${p * 10}% ${((Date.now() - t0) / 1000).toFixed(0)}s`); } } });
 console.log("done", out, ((Date.now() - t0) / 1000).toFixed(0) + "s");
