@@ -18,9 +18,9 @@ export function buildCaptions(words: Word[], maxChars = SUB_STYLE.maxChars): Cap
   const flush = () => { if (cur.length) caps.push({ text: cur.map((w) => w.w).join(" "), s: cur[0].s, e: cur[cur.length - 1].e, words: cur }); cur = []; };
   for (const w of words) {
     const txt = [...cur, w].map((x) => x.w).join(" ");
-    if (cur.length && (txt.length > maxChars || cur.length >= 3)) flush();
+    if (cur.length && (txt.length > maxChars || cur.length >= 3 || w.s - cur[cur.length - 1].e > 0.35)) flush(); // a pause = a new caption
     cur.push(w);
-    if (/[.!?]$/.test(w.w)) flush();
+    if (/[.!?…]$/.test(w.w)) flush();
   }
   flush();
   return caps;

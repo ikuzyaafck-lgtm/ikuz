@@ -234,7 +234,7 @@ export const Fountain: React.FC<{ p: V3; t: number }> = ({ p, t }) => {
   const ringM = useMemo(() => paint("#a8d8ee", { rough: 0.3 }), []);
   return <group position={p}>
     <Merged deps={[]} build={(b) => {
-      const st = paint("#b4a48a", { pattern: "stone", detail: 0.16 }), st2 = paint("#a09078", { pattern: "stone", detail: 0.16 }), gold = paint("#c8a040", { metal: 0.6, rough: 0.35 });
+      const st = paint("#b4a48a", { pattern: "stone", detail: 0.05, bump: 0.004, rough: 0.7 }), st2 = paint("#a09078", { pattern: "stone", detail: 0.05, bump: 0.004, rough: 0.7 }), gold = paint("#c8a040", { metal: 0.6, rough: 0.35 });
       b.geo(st, octRing(R - 0.42, R, rim - 0.1));
       b.geo(st2, octRing(R - 0.5, R + 0.08, 0.12), [0, rim - 0.12, 0]);  // coping
       b.geo(st2, octRing(R - 0.05, R + 0.18, 0.12));                     // footing
