@@ -112,10 +112,14 @@ export const MarketSquare: React.FC<{ t: number; hh: number; mm: number; jolt?: 
 
 // ------------------------------------------------------------------ NIGHT poster mode (thumbnails only: inputProps.night)
 const NIGHT = !!(getInputProps() as any).night;
+/** "90s" mood (user Dec 14): darker, damp, sodium-orange street lamps, no string lights, dimmer windows */
+const M90 = NIGHT && (getInputProps() as any).mood === "90s";
 if (NIGHT) { for (const [m, k] of [[MAT.glass(), 0.9], [MAT.glassShop(), 1.6]] as const) { m.emissive.set("#ffae55"); m.emissiveIntensity = k; }
   const cb = cobbles("#8e8678"); cb.roughness = 0.3; cb.color.multiplyScalar(0.8); // wet cobbles: the lights glint in them
   const lg = paint("#efe6c8", { rough: 0.6 }); lg.emissive.set("#ffc878"); lg.emissiveIntensity = 2.6; // lantern heads glow (bloom)
-  FOG.town!.color.set("#1a2350"); FOG.town!.near = 30; FOG.town!.far = 160; HAZE.town = 0.3; }
+  FOG.town!.color.set("#1a2350"); FOG.town!.near = 30; FOG.town!.far = 160; HAZE.town = 0.3;
+  if (M90) { MAT.glass().emissiveIntensity = 0.42; MAT.glass().emissive.set("#ff9a40"); MAT.glassShop().emissiveIntensity = 0.8; lg.emissive.set("#ff8a20"); lg.emissiveIntensity = 3.2;
+    FOG.town!.color.set("#141c26"); FOG.town!.near = 14; FOG.town!.far = 90; HAZE.town = 0.55; } }
 const LANTERNS: [number, number][] = [[-7.5, 1.5], [7.5, -1.5], [-12, -9], [12, -9], [-6, 8], [7, 8.5]];
 const GLOW = new Map<string, THREE.MeshBasicMaterial>();
 const glowMat = (col: string) => { let m = GLOW.get(col); if (!m) {
@@ -157,14 +161,14 @@ const NightRig: React.FC<{ target: V3; t: number }> = ({ target }) => {
   const stars = useMemo(() => { const r = rng(7); return Array.from({ length: 140 }, () => { const a = (r() - 0.5) * 2.6, e = 0.25 + r() * 1.0; return [Math.sin(a) * Math.cos(e) * 240, Math.sin(e) * 240, -Math.cos(a) * Math.cos(e) * 240, 0.5 + r() * 1.2] as const; }); }, []);
   const starM = useMemo(() => new THREE.MeshBasicMaterial({ color: "#fff6dc", fog: false }), []);
   return <>
-    <hemisphereLight args={["#3a4ca0", "#140f0c", 0.55]} />
+    <hemisphereLight args={M90 ? ["#2c4450", "#120e0a", 0.42] : ["#3a4ca0", "#140f0c", 0.55]} />
     <SunLight target={target} dir={[10, 9, -6]} size={30} intensity={0.9} />
-    <GradientSky top="#0d1040" mid="#3b2f86" horizon="#ff7a4a" r={260} />
-    <StringLights />
-    {stars.map(([x, y, z, k], i) => <mesh key={i} position={[x, y, z]} material={starM}><sphereGeometry args={[k * 0.35, 6, 4]} /></mesh>)}
+    {M90 ? <GradientSky top="#05080f" mid="#121c2a" horizon="#3a3030" r={260} /> : <><GradientSky top="#0d1040" mid="#3b2f86" horizon="#ff7a4a" r={260} />
+    <StringLights /></>}
+    {!M90 && stars.map(([x, y, z, k], i) => <mesh key={i} position={[x, y, z]} material={starM}><sphereGeometry args={[k * 0.35, 6, 4]} /></mesh>)}
     {LANTERNS.map(([x, z], i) => <group key={i}>
-      <pointLight position={[x, 5.5, z]} color="#ffb860" intensity={11} distance={15} decay={1.5} />
-      <Glow p={[x, 5.5, z]} w={3.2} h={3.2} col="#ffd08a" />
+      <pointLight position={[x, 5.5, z]} color={M90 ? "#ff8a2a" : "#ffb860"} intensity={M90 ? 16 : 11} distance={15} decay={1.5} />
+      <Glow p={[x, 5.5, z]} w={M90 ? 4.2 : 3.2} h={M90 ? 4.2 : 3.2} col={M90 ? "#ff9a40" : "#ffd08a"} />
     </group>)}
     {/* the phone booth glows from inside: hero light of the poster */}
     <pointLight position={[BOOTH_P[0], 2.9, BOOTH_P[2]]} color="#ffe2a0" intensity={7} distance={9} decay={1.8} />

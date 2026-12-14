@@ -193,3 +193,12 @@ For every short, make 2 clickable vertical thumbnails (1080×1920): a hero frame
 - Sets: mood light like the style test (video_90s NIGHT mode: dusk sky, string lights, glowing lanterns + bloom,
   lit windows, wet cobbles, low wide camera). Clean smooth materials (no speckle/straw textures).
 - Music: user found retro90 weak; offer 2 variants on a cue-locked mix, user picks.
+
+## 29. TWO MOODS (user Dec 14)
+- DEFAULT for fact / "what if" videos: the EVENING look (style test + Stil_Vorschau_5s): dusk sky, string lights,
+  glowing lanterns + bloom, lit windows, wet cobbles, vgrade.py default (thumbnail grade). "Это другой уровень".
+- PAST / RETRO topics (90s, old times): DARKER "90s" mood — inputProps mood:"90s" (town.tsx M90: sodium-orange lamps,
+  no string lights, dark overcast sky, dimmer windows, damp fog) + `VG_MODE=90s vgrade.py in out 1.3 1.2 0.24`
+  (rolled-off highlights, teal-green blacks, tape softness, chroma bleed, grain). Not plain/bright like before.
+- Captions must never join the end of one sentence with the start of the next (Subtitles.tsx breaks at . ! ? … and pauses;
+  vo.json display words keep the script's sentence punctuation).

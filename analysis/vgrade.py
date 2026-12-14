@@ -2,7 +2,8 @@
 teal shadows / warm highlights, vignette, soft glow (screen). No title darkening.
 Usage: python3 -I vgrade.py <in video> <out.mp4> [sat=1.55] [contrast=1.22] [glow=0.18]
 Audio is copied (loudnorm happens in finalize)."""
-import sys, subprocess, json, numpy as np
+import sys, os, subprocess, json, numpy as np
+MODE = os.environ.get("VG_MODE", "")  # "90s": darker, softer, grain, colour bleed, lifted teal-green blacks
 from PIL import Image, ImageFilter
 src, out = sys.argv[1], sys.argv[2]
 SAT = float(sys.argv[3]) if len(sys.argv) > 3 else 1.55
@@ -30,5 +31,18 @@ while True:
     small = img.resize((W // 4, H // 4), Image.BILINEAR).filter(ImageFilter.GaussianBlur(4.5)).resize((W, H), Image.BILINEAR)
     b = np.asarray(img).astype(np.float32) / 255; gl = np.asarray(small).astype(np.float32) / 255 * GLOW
     r = 1 - (1 - b) * (1 - gl)  # screen
-    enc.stdin.write((r * 255).astype(np.uint8).tobytes()); n += 1
+    if MODE == "90s":
+        rng = np.random.default_rng(n)
+        r = r - 0.16 * r ** 3                                                   # rolled-off, duller highlights
+        r = np.clip((r - 0.5) * 1.08 + 0.5, 0, 1) * 0.92 + np.array([0.014, 0.028, 0.03], np.float32) * (1 - r)  # teal-green blacks, a bit darker
+        L = r.mean(2, keepdims=True); r = L + (r - L) * 0.92                    # muted colour
+        im = Image.fromarray((np.clip(r, 0, 1) * 255).astype(np.uint8))
+        soft = np.asarray(im.filter(ImageFilter.GaussianBlur(1.3))).astype(np.float32) / 255
+        r = r * 0.65 + soft * 0.35                                              # tape softness
+        r[..., 0] = np.roll(r[..., 0], 3, axis=1) * 0.6 + r[..., 0] * 0.4      # chroma bleed (red smears right)
+        r[..., 2] = np.roll(r[..., 2], -2, axis=1) * 0.5 + r[..., 2] * 0.5
+        gr = rng.standard_normal((H // 2, W // 2)).astype(np.float32)
+        gr = np.asarray(Image.fromarray(gr).resize((W, H), Image.BILINEAR))[..., None]
+        r = r + gr * 0.022 * (0.4 + 0.6 * (1 - r))                              # grain, stronger in shadows
+    enc.stdin.write((np.clip(r, 0, 1) * 255).astype(np.uint8).tobytes()); n += 1
 enc.stdin.close(); enc.wait(); print("frames", n, "->", out)
