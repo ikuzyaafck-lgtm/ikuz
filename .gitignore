@@ -8,3 +8,4 @@ analysis_out/ours/*/sheets/
 analysis_out/ours/*.mp4
 *.mp4
 *.wav
+video_kit/out/

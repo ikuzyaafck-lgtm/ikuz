@@ -10,7 +10,13 @@
 
 export const EXPRESSIONS = [
   "smile", "grin", "smug", "neutral", "talk", "surprised", "worried", "scared", "shocked", "stunned",
-] as const; // 10 faces: from smile to stunned (ошеломление)
+  // added for the Bruno animation library (anim/bruno.ts)
+  "panic", "proud", "sly", "dizzy", "laugh", "ouch", "think", "aah", "achoo", "annoyed", "curious",
+] as const; // 21 faces (the first 10 are the original set: smile -> stunned)
+/** faces whose eyes are already closed / squeezed: no blink variant */
+export const NO_BLINK: readonly Expression[] = ["smile", "proud", "laugh", "ouch", "achoo", "dizzy"];
+/** faces that flap their mouth (FaceVariant "flap") while the clock runs */
+export const FLAP: readonly Expression[] = ["talk", "laugh"];
 export type Expression = (typeof EXPRESSIONS)[number];
 /** internal per-frame micro variants (blink, mouth flap) — not part of the public face list */
 export type FaceVariant = "base" | "blink" | "flap";
@@ -239,6 +245,71 @@ function drawFace(c: CanvasRenderingContext2D, cx: number, cy: number, R: number
       // shock spikes above the head
       for (let i = -2; i <= 2; i++) { const a = -Math.PI / 2 + i * 0.36; line(c, fl * 0.9, [[cx + Math.cos(a) * (R + 16), cy - 40 + Math.sin(a) * (R + 16)], [cx + Math.cos(a) * (R + 58), cy - 40 + Math.sin(a) * (R + 58)]]); }
       break; }
+    // ---- added faces (Bruno animation library) ----
+    case "panic": { // huge white eyes, tiny pupils looking apart, worried brows, wide screaming mouth with top teeth, two drops
+      eyesOr(() => { white(ex1, 34, 42, 6, -8, 4); white(ex2, 34, 42, 6, 8, 4); }); brow(ex1, -0.5, -34); brow(ex2, -0.5, -34);
+      const p = () => { c.moveTo(cx - 62, my - 10); c.quadraticCurveTo(cx, my - 22, cx + 62, my - 10); c.quadraticCurveTo(cx + 66, my + 60, cx, my + 66); c.quadraticCurveTo(cx - 66, my + 60, cx - 62, my - 10); c.closePath(); };
+      c.save(); c.beginPath(); p(); c.fillStyle = MOUTH; c.fill(); c.clip();
+      c.fillStyle = TONGUE; c.beginPath(); ellipse(c, cx, my + 62, 34, 18); c.fill(); c.fillStyle = "#fff"; c.fillRect(cx - 80, my - 30, 160, 26);
+      c.restore(); c.beginPath(); p(); c.lineWidth = fl; c.strokeStyle = INK; c.lineJoin = "round"; c.stroke();
+      sweat(cx + R - 44, cy - 96); sweat(cx - R + 50, cy - 80, 0.85); break; }
+    case "proud": { // eyes closed happily, brows high, big closed toothy smile, blush
+      happy(ex1); happy(ex2); archBrow(ex1, -26); archBrow(ex2, -26);
+      const p = () => { c.moveTo(cx - 72, my - 18); c.quadraticCurveTo(cx, my - 4, cx + 72, my - 18); c.quadraticCurveTo(cx + 52, my + 30, cx, my + 32); c.quadraticCurveTo(cx - 52, my + 30, cx - 72, my - 18); c.closePath(); };
+      c.save(); c.beginPath(); p(); c.fillStyle = "#fff"; c.fill(); c.clip(); line(c, fl * 0.55, [[cx - 80, my + 9], [cx + 80, my + 9]]); c.restore();
+      c.beginPath(); p(); c.lineWidth = fl; c.strokeStyle = INK; c.lineJoin = "round"; c.stroke();
+      blush(); break; }
+    case "sly": { // one eye squinted, the other lidded looking aside, angled brows, crooked toothy grin
+      eyesOr(() => { lidded(ex1, 0.62, 9); lidded(ex2, 0.42, 9); }); brow(ex1, 0.22, 2); brow(ex2, -0.12, -18);
+      const p = () => { c.moveTo(cx - 40, my + 2); c.quadraticCurveTo(cx + 10, my + 14, cx + 64, my - 20); c.quadraticCurveTo(cx + 46, my + 34, cx, my + 30); c.quadraticCurveTo(cx - 30, my + 26, cx - 40, my + 2); c.closePath(); };
+      c.save(); c.beginPath(); p(); c.fillStyle = "#fff"; c.fill(); c.clip(); line(c, fl * 0.5, [[cx - 50, my + 14], [cx + 70, my + 2]]); c.restore();
+      c.beginPath(); p(); c.lineWidth = fl; c.strokeStyle = INK; c.lineJoin = "round"; c.stroke(); break; }
+    case "dizzy": { // spiral eyes, wobbly open mouth with the tongue lolling out
+      for (const x of [ex1, ex2]) { c.lineWidth = fl * 0.62; c.strokeStyle = INK; c.lineCap = "round"; c.beginPath();
+        for (let i = 0; i <= 48; i++) { const a = i * 0.21 * (x < cx ? 1 : -1), r = 2 + i * 0.66; const px = x + Math.cos(a) * r, py = ey + Math.sin(a) * r * 1.1; if (i) c.lineTo(px, py); else c.moveTo(px, py); } c.stroke(); }
+      const p = () => { c.moveTo(cx - 44, my); c.quadraticCurveTo(cx - 20, my - 16, cx, my - 2); c.quadraticCurveTo(cx + 22, my - 16, cx + 44, my - 2); c.quadraticCurveTo(cx + 30, my + 34, cx, my + 30); c.quadraticCurveTo(cx - 30, my + 34, cx - 44, my); c.closePath(); };
+      c.save(); c.beginPath(); p(); c.fillStyle = MOUTH; c.fill(); c.restore();
+      c.beginPath(); p(); c.lineWidth = fl; c.strokeStyle = INK; c.lineJoin = "round"; c.stroke();
+      outlined(c, () => { c.moveTo(cx + 4, my + 14); c.lineTo(cx + 36, my + 12); c.quadraticCurveTo(cx + 44, my + 50, cx + 22, my + 52); c.quadraticCurveTo(cx + 2, my + 50, cx + 4, my + 14); c.closePath(); }, TONGUE, fl * 0.8);
+      break; }
+    case "laugh": { // eyes squeezed (> <), huge open laugh (flap = half closed), tears, blush
+      const sq = (x: number) => { const d = x < cx ? 1 : -1; line(c, fl * 1.2, [[x - d * 20, ey - 16], [x + d * 16, ey + 2], [x - d * 20, ey + 18]]); };
+      sq(ex1); sq(ex2); brow(ex1, -0.25, -24); brow(ex2, -0.25, -24);
+      const h = flap ? 30 : 58;
+      const p = () => { c.moveTo(cx - 74, my - 22); c.quadraticCurveTo(cx, my - 10, cx + 74, my - 22); c.quadraticCurveTo(cx + 62, my + h, cx, my + h + 4); c.quadraticCurveTo(cx - 62, my + h, cx - 74, my - 22); c.closePath(); };
+      c.save(); c.beginPath(); p(); c.fillStyle = MOUTH; c.fill(); c.clip();
+      c.fillStyle = TONGUE; c.beginPath(); ellipse(c, cx, my + h + 2, 36, 18); c.fill(); c.fillStyle = "#fff"; c.fillRect(cx - 80, my - 40, 160, 32);
+      c.restore(); c.beginPath(); p(); c.lineWidth = fl; c.strokeStyle = INK; c.lineJoin = "round"; c.stroke();
+      sweat(ex1 - 30, ey + 40, 0.7); sweat(ex2 + 30, ey + 40, 0.7); blush(); break; }
+    case "ouch": { // squeezed eyes, pained brows, gritted wavy open mouth
+      const sq = (x: number) => { const d = x < cx ? 1 : -1; line(c, fl * 1.2, [[x - d * 20, ey - 14], [x + d * 16, ey + 2], [x - d * 20, ey + 18]]); };
+      sq(ex1); sq(ex2); brow(ex1, -0.45, -14); brow(ex2, -0.45, -14);
+      const mw = 46, mh = 18;
+      outlined(c, () => c.roundRect(cx - mw, my - mh + 8, mw * 2, mh * 2, 16), "#ffffff", fl);
+      c.lineWidth = fl * 0.6; c.strokeStyle = INK; c.beginPath(); c.moveTo(cx - mw + 6, my + 8); for (let i = 1; i <= 6; i++) c.lineTo(cx - mw + 6 + i * ((mw * 2 - 12) / 6), my + 8 + (i % 2 ? -8 : 8)); c.stroke();
+      sweat(cx + R - 46, cy - 92); break; }
+    case "think": { // eyes up-aside, one brow raised, small mouth pushed to the side
+      eyesOr(() => { dot(ex1, 1, 10, -12); dot(ex2, 1, 10, -12); }); brow(ex1, 0.12, -2); archBrow(ex2, -30);
+      c.lineWidth = fl * 1.1; c.strokeStyle = INK; c.lineCap = "round"; c.beginPath(); c.moveTo(cx + 4, my + 8); c.quadraticCurveTo(cx + 30, my - 4, cx + 52, my + 4); c.stroke(); break; }
+    case "aah": { // pre-sneeze: eyes half shut squinting up, brows lifted, tall open mouth
+      eyesOr(() => { lidded(ex1, 0.7, 0); lidded(ex2, 0.7, 0); }); brow(ex1, -0.3, -28); brow(ex2, -0.3, -28);
+      const p = () => ellipse(c, cx, my + 14, 26, 36);
+      c.save(); c.beginPath(); p(); c.fillStyle = MOUTH; c.fill(); c.clip(); c.fillStyle = TONGUE; c.beginPath(); ellipse(c, cx, my + 46, 20, 12); c.fill(); c.restore();
+      c.beginPath(); p(); c.lineWidth = fl; c.strokeStyle = INK; c.stroke(); break; }
+    case "achoo": { // the sneeze: eyes squeezed shut, mouth blasted wide, spray puffs
+      const sq = (x: number) => { const d = x < cx ? 1 : -1; line(c, fl * 1.3, [[x - d * 22, ey - 12], [x + d * 18, ey + 4], [x - d * 22, ey + 20]]); };
+      sq(ex1); sq(ex2); brow(ex1, 0.3, -6); brow(ex2, 0.3, -6);
+      const p = () => { c.moveTo(cx - 80, my - 6); c.quadraticCurveTo(cx, my - 30, cx + 80, my - 6); c.quadraticCurveTo(cx + 60, my + 46, cx, my + 44); c.quadraticCurveTo(cx - 60, my + 46, cx - 80, my - 6); c.closePath(); };
+      c.save(); c.beginPath(); p(); c.fillStyle = MOUTH; c.fill(); c.clip(); c.fillStyle = TONGUE; c.beginPath(); ellipse(c, cx, my + 44, 34, 16); c.fill(); c.restore();
+      c.beginPath(); p(); c.lineWidth = fl; c.strokeStyle = INK; c.lineJoin = "round"; c.stroke();
+      for (const [x, y, r] of [[cx - 96, my + 40, 9], [cx + 100, my + 36, 11], [cx - 60, my + 76, 7], [cx + 64, my + 74, 8], [cx, my + 92, 6]] as const) outlined(c, () => ellipse(c, x, y, r, r), "#e6f6ff", fl * 0.5);
+      break; }
+    case "annoyed": { // deadpan: half-lidded eyes straight ahead, flat low brows, flat slightly-down mouth
+      eyesOr(() => { lidded(ex1, 0.55, 0); lidded(ex2, 0.55, 0); }); brow(ex1, 0.06, 12, 30); brow(ex2, 0.06, 12, 30);
+      c.lineWidth = fl * 1.1; c.strokeStyle = INK; c.lineCap = "round"; c.beginPath(); c.moveTo(cx - 34, my + 10); c.quadraticCurveTo(cx, my + 2, cx + 34, my + 10); c.stroke(); break; }
+    case "curious": { // listening: eyes looking down-aside, one brow up, small "o"
+      eyesOr(() => { dot(ex1, 1.08, -10, 8); dot(ex2, 1.08, -10, 8); }); archBrow(ex1, -24); brow(ex2, 0.1, -4);
+      outlined(c, () => ellipse(c, cx - 6, my + 10, 12, 15), MOUTH, fl); break; }
   }
   if (s.glasses) { c.lineWidth = Math.max(4, fl * 0.7); c.strokeStyle = INK; c.beginPath(); ellipse(c, ex1, ey, 44, 42); c.moveTo(ex1 + 44, ey); c.lineTo(ex2 - 44, ey); ellipse(c, ex2, ey, 44, 42); c.stroke(); }
   if (s.moustache) outlined(c, () => { c.moveTo(cx, cy + 56); c.quadraticCurveTo(cx - 70, cy + 34, cx - 96, cy + 74); c.quadraticCurveTo(cx - 40, cy + 70, cx, cy + 64); c.quadraticCurveTo(cx + 40, cy + 70, cx + 96, cy + 74); c.quadraticCurveTo(cx + 70, cy + 34, cx, cy + 56); }, s.hair, fl * 0.8);
@@ -267,7 +338,8 @@ function drawCarrotHead(c: CanvasRenderingContext2D, ex: Expression, lw: number,
 }
 
 /** Body canvas: 512x768 logical. Shoulders at y~40, feet at the bottom. Arms drawn separately. */
-export function drawBody(c: CanvasRenderingContext2D, kind: CharacterKind, lw = 8) {
+/** withLegs=false (Bruno kinds only): torso only — legs come from drawThigh/drawShin/drawPelvis. */
+export function drawBody(c: CanvasRenderingContext2D, kind: CharacterKind, lw = 8, withLegs = true) {
   const s = SPECS[kind];
   const cx = 256;
   const legW = 28, footY = 734;
@@ -290,7 +362,7 @@ export function drawBody(c: CanvasRenderingContext2D, kind: CharacterKind, lw = 
     c.fillStyle = "#c9c9d2"; c.beginPath(); ellipse(c, cx, 420, 80, 190); c.fill();
     return;
   }
-  if (s.hoodie) return drawBrunoBody(c, s, lw);
+  if (s.hoodie) return drawBrunoBody(c, s, lw, withLegs);
   legs(s.pants);
   // torso (rounded bean) — flat fill, no cel band
   const torso = () => { c.moveTo(cx - 118, 40); c.quadraticCurveTo(cx, 4, cx + 118, 40); c.quadraticCurveTo(cx + 148, 270, cx + 118, 486); c.quadraticCurveTo(cx, 516, cx - 118, 486); c.quadraticCurveTo(cx - 148, 270, cx - 118, 40); c.closePath(); };
@@ -334,7 +406,7 @@ export function drawBody(c: CanvasRenderingContext2D, kind: CharacterKind, lw = 
 /** Arm canvas: 256x352 logical. Shoulder pivot = centre of the top cap at (128, 20); the hand at
  *  (128, 292). The cap has NO outline so the sleeve merges with the torso when it rotates. */
 export const ARM = { w: 256, h: 352, pivotX: 128, pivotY: 20, ppu: 512 } as const;
-export type Hold = "none" | "carrot" | "paper" | "tail" | "lantern" | "sandwich" | "mug";
+export type Hold = "none" | "carrot" | "paper" | "tail" | "lantern" | "sandwich" | "mug" | "point" | "open";
 export function drawArm(c: CanvasRenderingContext2D, kind: CharacterKind, lw = 8, holding: Hold = "none") {
   const s = SPECS[kind]; const x = ARM.pivotX, y0 = ARM.pivotY, hy = 292;
   const isCarrot = kind === "carrot";
@@ -384,12 +456,65 @@ export function drawArm(c: CanvasRenderingContext2D, kind: CharacterKind, lw = 8
     outlined(c, () => c.roundRect(x - 4, hy - 46, 52, 56, 8), "#f4f1ea", lw);
     c.lineWidth = lw; c.strokeStyle = INK; c.beginPath(); c.arc(x + 54, hy - 18, 14, -1.4, 1.4); c.stroke();
     c.fillStyle = "#d02a2a"; c.fillRect(x + 4, hy - 30, 36, 10); hand();
+  } else if (holding === "point") { // fist with the index finger pointing along the arm (away from the shoulder)
+    outlined(c, () => c.roundRect(x - 7, hy, 14, 50, 7), isCarrot ? "#ffffff" : s.skin, lw * 0.85);
+    hand();
+    c.fillStyle = isCarrot ? "#ffffff" : s.skin; c.beginPath(); c.roundRect(x - 7 + lw * 0.45, hy + 4, 14 - lw * 0.9, 16, 4); c.fill(); // merge finger root into the fist
+    outlined(c, () => ellipse(c, x + 13, hy - 6, 8, 11, 0.5), isCarrot ? "#ffffff" : s.skin, lw * 0.75); // thumb
+  } else if (holding === "open") { // open palm with four spread fingers + thumb (wave / stop / shrug)
+    const sk = isCarrot ? "#ffffff" : s.skin;
+    for (let i = 0; i < 4; i++) { const a = (i - 1.5) * 0.3; c.save(); c.translate(x + Math.sin(a) * 14, hy + 8); c.rotate(-a); outlined(c, () => c.roundRect(-6.5, 0, 13, 34 - Math.abs(i - 1.5) * 4, 6.5), sk, lw * 0.8); c.restore(); }
+    c.save(); c.translate(x + 18, hy - 6); c.rotate(-1.0); outlined(c, () => c.roundRect(-6, 0, 12, 26, 6), sk, lw * 0.8); c.restore();
+    outlined(c, () => ellipse(c, x, hy, 21, 19), sk, lw);
   } else hand();
 }
 
+// ------------------------------------------------------------------------------------------------
+// SEPARATE LEGS (Bruno kinds = specs with a hoodie). Drawn in BODY canvas coordinates (cx = 256,
+// 512 px per unit) so that, at rest, pelvis + 2 thighs + 2 shins + the leg-less body reproduce the
+// old one-piece body exactly. Only the RIGHT leg is drawn; the left one is the mirrored mesh.
+//   thigh = one wide yellow shorts leg (outer side, hem, inner split), pivot at the hip
+//   shin  = skin shin + red sneaker with white sole, pivot at the knee (top cap hidden in the shorts)
+//   pelvis = shorts seat behind the thighs (only visible when the legs spread / the torso leans)
+/** canvas rects in body coords: [x0, y0, w, h]; pivots in body coords */
+export const LEG = {
+  thigh: [232, 380, 196, 262] as const, hip: [312, 470] as const,
+  shin: [262, 546, 136, 222] as const, knee: [308, 596] as const,
+  pelvis: [130, 386, 252, 150] as const,
+  ppu: 512,
+};
+export const hasLegs = (kind: CharacterKind) => !!SPECS[kind].hoodie;
+export function drawThigh(c: CanvasRenderingContext2D, kind: CharacterKind, lw = 8) {
+  const s = SPECS[kind], cx = 256, dl = Math.max(3, lw * 0.7);
+  c.save(); c.translate(-LEG.thigh[0], -LEG.thigh[1]);
+  const top = 392, ox = (y: number) => cx + 116 + (y - 430) * 24 / 180; // outer side, same line as the old shorts
+  c.beginPath(); c.moveTo(cx - 12, top); c.lineTo(ox(top), top); c.lineTo(cx + 140, 610); c.lineTo(cx + 12, 616); c.lineTo(cx, 520); c.lineTo(cx, 506); c.lineTo(cx - 12, 494); c.closePath();
+  c.fillStyle = s.shorts!; c.fill();
+  // ink only on the visible edges: outer side, hem, inner split up to the crotch
+  c.lineWidth = lw; c.strokeStyle = INK; c.lineJoin = "round"; c.lineCap = "round";
+  c.beginPath(); c.moveTo(ox(top), top); c.lineTo(cx + 140, 610); c.lineTo(cx + 12, 616); c.lineTo(cx, 520); c.stroke();
+  line(c, dl * 0.8, [[cx + 96, 590], [cx + 30, 596]]);
+  c.restore();
+}
+export function drawShin(c: CanvasRenderingContext2D, kind: CharacterKind, lw = 8) {
+  const s = SPECS[kind], cx = 256, footY = 728, legW = 28, sd = 1;
+  c.save(); c.translate(-LEG.shin[0], -LEG.shin[1]);
+  outlined(c, () => c.roundRect(cx + sd * 52 - legW / 2, 560, legW, footY - 560, legW / 2), s.skin, lw);
+  outlined(c, () => { c.moveTo(cx + sd * 30, footY - 24); c.quadraticCurveTo(cx + sd * 64, footY - 40, cx + sd * 104, footY - 6); c.lineTo(cx + sd * 104, footY + 10); c.lineTo(cx + sd * 22, footY + 10); c.closePath(); }, s.shoes!, lw);
+  outlined(c, () => c.roundRect(Math.min(cx + sd * 20, cx + sd * 108), footY + 6, 88, 18, 8), "#ffffff", lw * 0.8);
+  c.restore();
+}
+export function drawPelvis(c: CanvasRenderingContext2D, kind: CharacterKind, lw = 8) {
+  const s = SPECS[kind], cx = 256;
+  c.save(); c.translate(-LEG.pelvis[0], -LEG.pelvis[1]);
+  outlined(c, () => c.roundRect(cx - 110, 398, 220, 118, [8, 8, 54, 54]), s.shorts!, lw);
+  c.restore();
+}
+
 /** Bruno body: skin legs, red sneakers, wide yellow knee shorts, red hoodie (no hood) with a big yellow "?" + kangaroo pocket. */
-function drawBrunoBody(c: CanvasRenderingContext2D, s: Spec, lw: number) {
+function drawBrunoBody(c: CanvasRenderingContext2D, s: Spec, lw: number, withLegs = true) {
   const cx = 256, footY = 728, legW = 28, dl = Math.max(3, lw * 0.7);
+  if (withLegs) {
   for (const sd of [-1, 1]) outlined(c, () => c.roundRect(cx + sd * 52 - legW / 2, 560, legW, footY - 560, legW / 2), s.skin, lw);
   for (const sd of [-1, 1]) { // sneakers: red upper, white sole, white toe cap
     outlined(c, () => { c.moveTo(cx + sd * 30, footY - 24); c.quadraticCurveTo(cx + sd * 64, footY - 40, cx + sd * 104, footY - 6); c.lineTo(cx + sd * 104, footY + 10); c.lineTo(cx + sd * 22, footY + 10); c.closePath(); }, s.shoes!, lw);
@@ -398,6 +523,7 @@ function drawBrunoBody(c: CanvasRenderingContext2D, s: Spec, lw: number) {
   // wide knee shorts: flared legs with a centre split
   outlined(c, () => { c.moveTo(cx - 116, 430); c.lineTo(cx + 116, 430); c.lineTo(cx + 140, 610); c.lineTo(cx + 12, 616); c.lineTo(cx, 520); c.lineTo(cx - 12, 616); c.lineTo(cx - 140, 610); c.closePath(); }, s.shorts!, lw);
   line(c, dl * 0.8, [[cx - 96, 590], [cx - 30, 596]]); line(c, dl * 0.8, [[cx + 96, 590], [cx + 30, 596]]);
+  }
   const torso = () => { c.moveTo(cx - 124, 40); c.quadraticCurveTo(cx, 2, cx + 124, 40); c.quadraticCurveTo(cx + 156, 270, cx + 128, 478); c.quadraticCurveTo(cx, 500, cx - 128, 478); c.quadraticCurveTo(cx - 156, 270, cx - 124, 40); c.closePath(); };
   outlined(c, torso, s.shirt, lw);
   c.save(); c.beginPath(); torso(); c.clip();

@@ -1,15 +1,8 @@
 {
- "window": [
-  35,
-  45
- ],
+ "window": [35, 45],
  "shots": [
-  {
-   "id": "street_all",
-   "set": "street",
-   "from": 35,
-   "to": 45,
-   "transition": "cut"
-  }
+  { "id": "street_main", "set": "street", "from": 35, "to": 38.4, "transition": "cut" },
+  { "id": "street_bakery", "set": "street", "from": 38.4, "to": 41.4, "transition": "whip" },
+  { "id": "street_platform", "set": "street", "from": 41.4, "to": 45, "transition": "whip" }
  ]
 }

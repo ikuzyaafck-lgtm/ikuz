@@ -1,15 +1,8 @@
 {
- "window": [
-  20,
-  35
- ],
+ "window": [20, 35],
  "shots": [
-  {
-   "id": "wurst_all",
-   "set": "wurst",
-   "from": 20,
-   "to": 35,
-   "transition": "cut"
-  }
+  { "id": "wurst_intro", "set": "wurst", "from": 20, "to": 22.5, "transition": "cut" },
+  { "id": "wurst_wall", "set": "wurst", "from": 22.5, "to": 30.5, "transition": "whip" },
+  { "id": "wurst_ritual", "set": "wurst", "from": 30.5, "to": 35, "transition": "whip" }
  ]
 }

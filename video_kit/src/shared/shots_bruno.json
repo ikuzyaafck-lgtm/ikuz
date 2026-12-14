@@ -1,15 +1,8 @@
 {
- "window": [
-  0,
-  20
- ],
+ "window": [0, 20],
  "shots": [
-  {
-   "id": "bruno_all",
-   "set": "bruno",
-   "from": 0,
-   "to": 20,
-   "transition": "cut"
-  }
+  { "id": "bruno_a", "set": "bruno", "from": 0, "to": 7.5, "transition": "cut" },
+  { "id": "bruno_b", "set": "bruno", "from": 7.5, "to": 15, "transition": "whip" },
+  { "id": "bruno_story", "set": "bruno", "from": 15, "to": 20, "transition": "dissolve" }
  ]
 }

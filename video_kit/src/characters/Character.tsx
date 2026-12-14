@@ -11,7 +11,7 @@
 import * as THREE from "three";
 import React, { useMemo, useRef } from "react";
 import { useThree } from "@react-three/fiber";
-import { ARM, Hold, CharacterKind, Expression, EXPRESSIONS, FaceVariant, drawArm, drawBody, drawHead } from "./draw";
+import { ARM, LEG, Hold, CharacterKind, Expression, EXPRESSIONS, NO_BLINK, FLAP, FaceVariant, drawArm, drawBody, drawHead, drawThigh, drawShin, drawPelvis, hasLegs } from "./draw";
 import { billboards } from "../shared/registry";
 
 /** drawn line width on screen, px at 1080 wide (silhouettes also get ~1-2 px from the post edge pass) */
@@ -37,7 +37,10 @@ const lwBody = (lvl: number) => LEVELS[lvl];
 const lwHead = (lvl: number) => LEVELS[lvl] * HEAD_PPU / 512;
 export const headTex = (k: CharacterKind, e: Expression, lvl = 8, v: FaceVariant = "base") =>
   tex(`h|${k}|${e}|${lvl}|${v}`, 512, 512, (c) => drawHead(c, k, e, lwHead(lvl), v));
-export const bodyTex = (k: CharacterKind, lvl = 8) => tex(`b|${k}|${lvl}`, 512, 768, (c) => drawBody(c, k, lwBody(lvl)));
+export const bodyTex = (k: CharacterKind, lvl = 8, withLegs = true) => tex(`b|${k}|${lvl}|${withLegs ? 1 : 0}`, 512, 768, (c) => drawBody(c, k, lwBody(lvl), withLegs));
+export const thighTex = (k: CharacterKind, lvl = 8) => tex(`lt|${k}|${lvl}`, LEG.thigh[2], LEG.thigh[3], (c) => drawThigh(c, k, lwBody(lvl)));
+export const shinTex = (k: CharacterKind, lvl = 8) => tex(`ls|${k}|${lvl}`, LEG.shin[2], LEG.shin[3], (c) => drawShin(c, k, lwBody(lvl)));
+export const pelvisTex = (k: CharacterKind, lvl = 8) => tex(`lp|${k}|${lvl}`, LEG.pelvis[2], LEG.pelvis[3], (c) => drawPelvis(c, k, lwBody(lvl)));
 export const armTex = (k: CharacterKind, hold: Hold, lvl = 8) =>
   tex(`a|${k}|${hold}|${lvl}`, ARM.w, ARM.h, (c) => drawArm(c, k, lwBody(lvl), hold));
 
@@ -81,6 +84,37 @@ export type CharacterProps = {
   bounce?: number;
   headTilt?: number;
   flip?: boolean;
+  // ---- extended rig (all optional; defaults = the classic standing pose) ----
+  /** left-hand item / hand shape (right hand: holdR) */
+  holdL?: Hold;
+  /** arm length factor (1 = normal; up to ~1.3 for reaching the head) */
+  armLenL?: number; armLenR?: number;
+  /** draw the arm IN FRONT of the head (facepalm, hands on the head, covering the mouth) */
+  armLFront?: boolean; armRFront?: boolean;
+  /** separate legs (Bruno kinds only). Hip swing in radians, + = foot moves outward */
+  legL?: number; legR?: number;
+  /** knee bend, + = shin swings outward relative to the thigh */
+  kneeL?: number; kneeR?: number;
+  /** 0..1 knee toward camera: foreshortens the leg (foot rises) — steps, crouch, sit */
+  liftL?: number; liftR?: number;
+  /** draw the shins IN FRONT of the body (cross-legged sitting: crossed shins over the lap) */
+  shinsFront?: boolean;
+  /** upper body (torso + arms + head) rotation around the hips, + = leans to screen-left */
+  lean?: number;
+  /** head offset along the neck (nod / duck), units */
+  headY?: number;
+  /** whole-figure in-plane rotation (salto, falls) around y = pivotY, + = counter-clockwise */
+  roll?: number; pivotY?: number;
+  /** squash (<1) / stretch (>1) from the feet, area-preserving-ish */
+  squash?: number;
+  /** in-plane root offset (camera-facing), in character units: dx sideways, dy up (jumps) */
+  dx?: number; dy?: number;
+  /** override automatic legs (default: on for Bruno kinds) */
+  legs?: boolean;
+  /** hide the soft contact shadow */
+  noContact?: boolean;
+  /** extra objects in the camera-facing root frame (fx: stars, dust...), not rolled/squashed */
+  children?: React.ReactNode;
 };
 
 const _p = new THREE.Vector3(), _c = new THREE.Vector3(), _f = new THREE.Vector3(), _s = new THREE.Vector3();
@@ -98,23 +132,36 @@ function levelFor(root: THREE.Object3D, cam: THREE.PerspectiveCamera) {
   return Math.min(LEVELS.length - 1, Math.max(0, i));
 }
 
-export const Character: React.FC<CharacterProps> = ({ kind, position, scale = 1, expression, armL = 0.15, armR = 0.15, holdR = "none", bounce = 0, headTilt = 0, flip = false }) => {
+// rig constants (body canvas coords -> world units, 512 px per unit, feet at y = 0)
+const PX = 1 / 512, Y = (cy: number) => (768 - cy) * PX;
+const HIP_X = (LEG.hip[0] - 256) * PX, HIP_Y = Y(LEG.hip[1]);
+const KNEE = [(LEG.knee[0] - LEG.hip[0]) * PX, -(LEG.knee[1] - LEG.hip[1]) * PX] as const;
+const THIGH = { w: LEG.thigh[2] * PX, h: LEG.thigh[3] * PX, x: (LEG.thigh[0] + LEG.thigh[2] / 2 - LEG.hip[0]) * PX, y: -(LEG.thigh[1] + LEG.thigh[3] / 2 - LEG.hip[1]) * PX };
+const SHIN = { w: LEG.shin[2] * PX, h: LEG.shin[3] * PX, x: (LEG.shin[0] + LEG.shin[2] / 2 - LEG.knee[0]) * PX, y: -(LEG.shin[1] + LEG.shin[3] / 2 - LEG.knee[1]) * PX };
+const PELVIS = { w: LEG.pelvis[2] * PX, h: LEG.pelvis[3] * PX, y: Y(LEG.pelvis[1] + LEG.pelvis[3] / 2) };
+const LEAN_Y = Y(480);
+
+export const Character: React.FC<CharacterProps> = ({ kind, position, scale = 1, expression, armL = 0.15, armR = 0.15, holdR = "none", bounce = 0, headTilt = 0, flip = false,
+  holdL = "none", armLenL = 1, armLenR = 1, armLFront = false, armRFront = false, legL = 0, legR = 0, kneeL = 0, kneeR = 0, liftL = 0, liftR = 0, shinsFront = false,
+  lean = 0, headY = 0, roll = 0, pivotY = 0.8, squash = 1, dx = 0, dy = 0, legs, noContact = false, children }) => {
   const mainCam = useThree((s) => s.camera);
   const rootRef = useRef<THREE.Group | null>(null);
-  const mats = useMemo(() => ({ body: charMat(bodyTex(kind)), head: charMat(headTex(kind, "neutral")), armL: charMat(armTex(kind, "none")), armR: charMat(armTex(kind, holdR)) }), [kind, holdR]);
+  const split = (legs ?? true) && hasLegs(kind);
+  const mats = useMemo(() => ({ body: charMat(bodyTex(kind, 8, !split)), head: charMat(headTex(kind, "neutral")), armL: charMat(armTex(kind, holdL)), armR: charMat(armTex(kind, holdR)),
+    thigh: charMat(thighTex(kind)), shin: charMat(shinTex(kind)), pelvis: charMat(pelvisTex(kind)) }), [kind, holdR, holdL, split]);
   const contact = useMemo(() => new THREE.MeshBasicMaterial({ map: getContactTex(), transparent: true, depthWrite: false, color: "#000000", polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 }), []);
   const ex: Expression = EXPRESSIONS.includes(expression) ? expression : "neutral";
   // micro-variants driven by the bounce clock: short blinks, and a mouth flap while talking
   const b = bounce * 1.0;
-  const blink = ex !== "smile" && ((b * 0.43 + kind.length * 0.17) % 1) < 0.045;
-  const variant: FaceVariant = blink ? "blink" : ex === "talk" && Math.floor(b * 7) % 2 === 1 ? "flap" : "base";
-  const st = useRef({ ex, variant, holdR, lvl: 8 }); st.current.ex = ex; st.current.variant = variant; st.current.holdR = holdR;
+  const blink = !NO_BLINK.includes(ex) && ((b * 0.43 + kind.length * 0.17) % 1) < 0.045;
+  const variant: FaceVariant = blink ? "blink" : FLAP.includes(ex) && Math.floor(b * 7) % 2 === 1 ? "flap" : "base";
+  const st = useRef({ ex, variant, holdR, holdL, split, lvl: 8 }); Object.assign(st.current, { ex, variant, holdR, holdL, split });
   const apply = (lvl: number) => {
     const s = st.current; s.lvl = lvl;
-    const hm = headTex(kind, s.ex, lvl, s.variant); mats.head.map = hm; mats.head.emissiveMap = hm;
-    const bm = bodyTex(kind, lvl); mats.body.map = bm; mats.body.emissiveMap = bm;
-    const al = armTex(kind, "none", lvl); mats.armL.map = al; mats.armL.emissiveMap = al;
-    const ar = armTex(kind, s.holdR, lvl); mats.armR.map = ar; mats.armR.emissiveMap = ar;
+    const set = (m: THREE.MeshStandardMaterial, t: THREE.Texture) => { m.map = t; m.emissiveMap = t; };
+    set(mats.head, headTex(kind, s.ex, lvl, s.variant)); set(mats.body, bodyTex(kind, lvl, !s.split));
+    set(mats.armL, armTex(kind, s.holdL, lvl)); set(mats.armR, armTex(kind, s.holdR, lvl));
+    if (s.split) { set(mats.thigh, thighTex(kind, lvl)); set(mats.shin, shinTex(kind, lvl)); set(mats.pelvis, pelvisTex(kind, lvl)); }
   };
   apply(st.current.lvl);
   const onBR = (_r: THREE.WebGLRenderer, _sc: THREE.Scene, cam: THREE.Camera) => {
@@ -130,25 +177,47 @@ export const Character: React.FC<CharacterProps> = ({ kind, position, scale = 1,
   const armX = (ARM.w / 2 - ARM.pivotX) / ARM.ppu;
   // shoulder pivots sit INSIDE the torso outline so a rotated arm never detaches from the body
   const shX = 0.2, shY = 1.36;
+  const qx = Math.pow(Math.max(0.2, squash), -0.6);
+  const cut = { cutout: true };
+  const leg = (side: -1 | 1, ang: number, knee: number, lift: number) => {
+    const ts = 1 - 0.55 * lift, ss = 1 - 0.3 * lift;
+    return <group key={side} position={[side * HIP_X, HIP_Y, -0.008]} rotation={[0, 0, side * ang]} scale={[side, 1, 1]}>
+      <group scale={[1, ts, 1]}><mesh position={[THIGH.x, THIGH.y, 0]} material={mats.thigh} castShadow userData={cut} onBeforeRender={onBR}><planeGeometry args={[THIGH.w, THIGH.h]} /></mesh></group>
+      <group position={[KNEE[0], KNEE[1] * ts, shinsFront ? 0.024 + side * 0.002 : -0.003]} rotation={[0, 0, knee]} scale={[1, ss, 1]}>
+        <mesh position={[SHIN.x, SHIN.y, 0]} material={mats.shin} castShadow userData={cut} onBeforeRender={onBR}><planeGeometry args={[SHIN.w, SHIN.h]} /></mesh>
+      </group>
+    </group>;
+  };
+  const shadowK = Math.max(0.3, 1 - Math.max(0, dy) * 0.32);
   return (
     <group position={position} scale={[scale * sx, scale, scale]} ref={reg}>
-      {/* contact shadow on the ground */}
-      <mesh position={[0, 0.012, 0]} rotation={[-Math.PI / 2, 0, 0]} material={contact} renderOrder={1}><planeGeometry args={[0.95, 0.42]} /></mesh>
-      <group scale={[1 / sq, sq, 1]}>
+      {/* contact shadow on the ground (stays on the floor while the figure jumps) */}
+      {!noContact && <mesh position={[dx, 0.012, 0]} rotation={[-Math.PI / 2, 0, 0]} scale={[shadowK, shadowK, 1]} material={contact} renderOrder={1}><planeGeometry args={[0.95, 0.42]} /></mesh>}
+      <group position={[dx, dy, 0]}>
+      <group position={[0, pivotY, 0]} rotation={[0, 0, roll]}>
+      <group position={[0, -pivotY, 0]} scale={[qx / sq, squash * sq, 1]}>
+        {split && <>
+          <mesh position={[0, PELVIS.y, -0.014]} material={mats.pelvis} castShadow userData={cut} onBeforeRender={onBR}><planeGeometry args={[PELVIS.w, PELVIS.h]} /></mesh>
+          {leg(-1, legL, kneeL, liftL)}{leg(1, legR, kneeR, liftR)}
+        </>}
+        <group position={[0, LEAN_Y, 0]} rotation={[0, 0, lean]}>
+        <group position={[0, -LEAN_Y, 0]}>
         {/* body: 1.0 x 1.5, feet at y=0 */}
-        <mesh position={[0, 0.75, 0]} material={mats.body} castShadow userData={{ cutout: true }} onBeforeRender={onBR}><planeGeometry args={[1, 1.5]} /></mesh>
-        {/* arms pivot at the shoulders, a little in front of the body */}
-        <group position={[-shX, shY, 0.02]} rotation={[0, 0, -armL]} scale={[-1, 1, 1]}>
-          <mesh position={[armX, armY, 0]} material={mats.armL} castShadow userData={{ cutout: true }} onBeforeRender={onBR}><planeGeometry args={[armW, armH]} /></mesh>
+        <mesh position={[0, 0.75, 0]} material={mats.body} castShadow userData={cut} onBeforeRender={onBR}><planeGeometry args={[1, 1.5]} /></mesh>
+        {/* arms pivot at the shoulders, a little in front of the body (or in front of the head) */}
+        <group position={[-shX, shY, armLFront ? 0.06 : 0.02]} rotation={[0, 0, -armL]} scale={[-1, armLenL, 1]}>
+          <mesh position={[armX, armY, 0]} material={mats.armL} castShadow userData={cut} onBeforeRender={onBR}><planeGeometry args={[armW, armH]} /></mesh>
         </group>
-        <group position={[shX, shY, 0.025]} rotation={[0, 0, armR]}>
-          <mesh position={[armX, armY, 0]} material={mats.armR} castShadow userData={{ cutout: true }} onBeforeRender={onBR}><planeGeometry args={[armW, armH]} /></mesh>
+        <group position={[shX, shY, armRFront ? 0.065 : 0.025]} rotation={[0, 0, armR]} scale={[1, armLenR, 1]}>
+          <mesh position={[armX, armY, 0]} material={mats.armR} castShadow userData={cut} onBeforeRender={onBR}><planeGeometry args={[armW, armH]} /></mesh>
         </group>
         {/* head: 1.15 x 1.15, overlaps the shoulders, in front of the arms */}
-        <group position={[0, 1.42, 0.04]} rotation={[0, 0, headTilt]}>
-          <mesh position={[0, 0.5, 0]} material={mats.head} castShadow userData={{ cutout: true }} onBeforeRender={onBR}><planeGeometry args={[1.15, 1.15]} /></mesh>
+        <group position={[0, 1.42 + headY, 0.04]} rotation={[0, 0, headTilt]}>
+          <mesh position={[0, 0.5, 0]} material={mats.head} castShadow userData={cut} onBeforeRender={onBR}><planeGeometry args={[1.15, 1.15]} /></mesh>
         </group>
-      </group>
+        </group></group>
+      </group></group></group>
+      {children}
     </group>
   );
 };
