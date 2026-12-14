@@ -1,7 +1,7 @@
 """Procedural tense / building underscore for the "Was waere, wenn...?" shorts (numpy only, no samples).
 
 Usage: python3 -I music2.py <out.wav> <PRESET> <DUR> <COLD> <END> [HITS]
-  PRESET  cosmic | night | comedy_tense
+  PRESET  cosmic | night | comedy_tense | retro90
   DUR     total length (s)
   COLD    end of the wordless cold open: drone + riser build into a hard hit exactly at COLD
   END     speech end: drums/pulse stop, a chord rings out, cosine fade to silence at DUR
@@ -419,9 +419,55 @@ def comedy_tense(M):
     M.end_timbre = "pizz"
 
 
+def retro90(M):
+    """90s synth-pop / eurodance tension (A minor, 124 bpm): drum-machine four-on-the-floor, square-wave arpeggio,
+    detuned saw stabs, offbeat bass; builds to END (cliffhanger cut), then a short tape-stop."""
+    BPM = 124; B, beats = grid(BPM)
+    M.ramp_db = 7.0
+    M.bg = {"pizz": 10 ** (1 / 20), "drums": 10 ** (-1 / 20)}
+    prog = [(45, [57, 60, 64]), (41, [57, 60, 65]), (48, [55, 60, 64]), (43, [55, 59, 62])]  # Am F C G
+    # cold open: alarm-clock-ish square bleeps accelerating + riser into the hit
+    tt, gap = 0.0, 0.22
+    while tt < COLD - 0.05:
+        n = int(0.06 * SR); g = 0.05 + 0.25 * (tt / COLD) ** 2
+        M.add(lp(sqr_ph(phase(note(84), n), 0.5), 5000) * asr(n, 0.002, 0.02), tt, 0.3 * ((tt * 10) % 2 - 1), g, "pizz", 0.2); tt += gap; gap = max(0.05, gap * 0.88)
+    M.add(riser(COLD - 0.05, 300, 5000), 0, 0, 0.3, "fx", 0.3)
+    kicks = []
+    for b, t in beats:
+        I = inten(t); bar = b // 4; root, chord = prog[bar % 4]
+        # drums: kick builds in (half-time first), clap 2/4, offbeat open hats, 16th hats late
+        if b % 2 == 0 or I > 0.18:
+            M.add(kick(50, 150, 0.2, 0.3), t, 0, 0.85, "drums", 0.05); kicks.append(t)
+        if b % 4 in (1, 3) and I > 0.08: M.add(clap(), t, 0.05, 0.35, "drums", 0.25)
+        if I > 0.1: M.add(hat(True), t + B / 2, 0.3, 0.13 + 0.06 * I, "drums", 0.05)
+        if I > 0.6:
+            for k in (1, 3): M.add(hat(False), t + k * B / 4, -0.3, 0.07 + 0.08 * I, "drums", 0.05)
+        # offbeat octave bass
+        for k, oc in ((0.5, 0), (0.75, 12)):
+            nn = int(B * 0.22 * SR)
+            sb = lp(saw_ph(phase(note(root - 12 + oc), nn)) + 0.6 * sqr_ph(phase(note(root - 12 + oc), nn), 0.3), 520 + 500 * I) * asr(nn, 0.004, 0.05)
+            M.add(sb, t + k * B, 0, 0.3 + 0.1 * I, "bass")
+        # square-wave 16th arpeggio (Game-handheld flavour), opens up with intensity
+        if I > 0.05:
+            for k in range(4):
+                m = chord[(b * 4 + k) % 3] + (12 if (k == 3 and I > 0.5) else 0); nn = int(B / 4 * 0.8 * SR)
+                M.add(lp(sqr_ph(phase(note(m + 12), nn), 0.25), 2200 + 3000 * I) * asr(nn, 0.002, 0.03), t + k * B / 4, -0.35 + 0.7 * (k % 2), 0.10 + 0.07 * I, "pizz", 0.25)
+        # detuned saw stabs on the offbeats (eurodance), only in the second half
+        if I > 0.45 and b % 2 == 1:
+            nn = int(B * 0.35 * SR)
+            st = sum(lp(supersaw(note(m), nn, 5, 0.009), 2600) for m in chord) * asr(nn, 0.003, 0.08)
+            M.add(st, t + B / 2, 0, 0.07 + 0.06 * I, "pizz", 0.35)
+        # tension: rising noise sweep over the last 4 bars
+    M.add(riser(min(6.0, END - COLD - 0.5), 400, 7000), END - min(6.0, END - COLD - 0.5), 0, 0.28, "fx", 0.3)
+    M.auto = {"pizz": curve([(0, 1800), (COLD, 1800), (END, 6000), (DUR, 2200)])}
+    M.pump = {"pizz": pump_curve(kicks, 0.35)}
+    M.hitkind = "deep"
+    M.add(impact("deep"), COLD, 0, 0.7, "fx", 0.4); M.add(crash(1.4), COLD, 0, 0.3, "fx", 0.3)
+    M.end_chord = [(33, "tuba"), (57, "saw"), (60, "saw"), (64, "saw"), (69, "bell"), (76, "bell")]  # Am(add9)-ish, rings under the outro
+
 # ================================================================= render
 M = Mix(); M.auto = {}; M.pump = {}
-{"cosmic": cosmic, "night": night, "comedy_tense": comedy_tense}.get(PRESET, lambda m: sys.exit("unknown preset " + PRESET))(M)
+{"cosmic": cosmic, "night": night, "comedy_tense": comedy_tense, "retro90": retro90}.get(PRESET, lambda m: sys.exit("unknown preset " + PRESET))(M)
 
 # extra impacts (with a short reverse swell into each)
 for h in HITS:

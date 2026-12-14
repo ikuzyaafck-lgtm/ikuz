@@ -1,7 +1,8 @@
 """Procedural sound effects track (no third-party samples). Only a few events per video.
 Usage: python3 -I sfx.py <out.wav> <duration_s> <events.json>
 events: [["boom", t, gain], ["whoosh", t, gain, dur], ["glass", t, gain], ["wind", t0, gain, dur], ["water", t0, gain, dur],
-         ["stretch", t, gain, dur], ["pop", t, gain], ["slowdown", t, gain, dur], ["tick", t0, gain, dur, rate], ["rumble", t, gain, dur]]
+         ["stretch", t, gain, dur], ["pop", t, gain], ["slowdown", t, gain, dur], ["tick", t0, gain, dur, rate], ["rumble", t, gain, dur],
+         ["phonering", t, gain, dur], ["pager", t, gain, beeps], ["file", t, gain, "path.wav"]]
 """
 import sys, json, wave, numpy as np
 SR = 44100
@@ -80,6 +81,22 @@ def tick():
     n = int(0.05 * SR); t = np.arange(n) / SR
     return (np.sin(2 * np.pi * 3200 * t) * 0.6 + rng.standard_normal(n) * 0.3) * np.exp(-t * 160)
 
+def phonering(d=1.2):  # old electro-mechanical phone bell: two bells hammered ~20 Hz, bursts of ~1 s
+    n = int(d * SR); t = np.arange(n) / SR
+    bell = sum(a * np.sin(2 * np.pi * f * t) for f, a in ((1180, 1), (1260, 0.8), (2410, 0.35), (3550, 0.15)))
+    ham = (0.55 + 0.45 * np.sign(np.sin(2 * np.pi * 20 * t)))
+    return bell * ham * fade(n, 0.01, 0.12) * 0.35
+def pager(n_beeps=3):  # short square beeps, 2.9 kHz
+    out = np.zeros(int((n_beeps * 0.16 + 0.1) * SR))
+    for k in range(n_beeps):
+        m = int(0.09 * SR); t = np.arange(m) / SR
+        out[int(k * 0.16 * SR): int(k * 0.16 * SR) + m] += np.sign(np.sin(2 * np.pi * 2900 * t)) * fade(m, 0.003, 0.01) * 0.25
+    return lp(out, 0.55)
+def wav_file(path):  # mono wav (e.g. analysis/bark.py output), resampled to SR
+    import subprocess
+    x = np.frombuffer(subprocess.run(["ffmpeg", "-v", "error", "-i", path, "-ac", "1", "-ar", str(SR), "-f", "f32le", "-"], capture_output=True, check=True).stdout, np.float32)
+    return x.astype(np.float64)
+
 def rumble(d):
     n = int(d * SR); t = np.arange(n) / SR
     return (lp(rng.standard_normal(n), 0.008) * 6 + np.sin(2 * np.pi * 38 * t) * 0.5) * fade(n, 0.5, 1.0)
@@ -98,6 +115,9 @@ for e in ev:
         d, rate = e[3], e[4]; x = 0.0
         while x < d: add(tick(), t + x, g, -0.4 if rate < 1 else 0.4); x += 1 / rate
     elif k == "rumble": add(rumble(e[3]), t, g)
+    elif k == "phonering": add(phonering(e[3] if len(e) > 3 else 1.2), t, g, 0.15)
+    elif k == "pager": add(pager(int(e[3]) if len(e) > 3 else 3), t, g, -0.2)
+    elif k == "file": add(wav_file(e[3]), t, g)
 
 mix = np.stack([L, R], 1); mix /= np.max(np.abs(mix)) + 1e-9; mix *= 0.85
 with wave.open(out, "wb") as w:

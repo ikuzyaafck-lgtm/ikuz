@@ -2,7 +2,7 @@
 export const FPS = 30;
 export const WIDTH = 1080;
 export const HEIGHT = 1920;
-export const DURATION_S = 52;
+export const DURATION_S = 49;
 export const DURATION = FPS * DURATION_S;
 
 export type SetId = "room" | "kitchen" | "town" | "bus";

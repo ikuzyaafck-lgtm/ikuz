@@ -1,0 +1,53 @@
+{
+ "topic": "90s_teaser",
+ "lines": [
+  {
+   "text": "Was wäre, wenn du heute Morgen aufwachst … und es ist neunzehnhundertsiebenundneunzig?",
+   "shot": "hook",
+   "set": "room",
+   "transition": "cut"
+  },
+  {
+   "text": "Deine Hand sucht das Handy. Kein Handy. Nur ein Pager. Und eine Nachricht: Am Brunnen. Siebzehn Uhr. Komm allein.",
+   "shot": "pager",
+   "set": "room",
+   "transition": "cut"
+  },
+  {
+   "text": "Samstag. Neunzehnhundertsiebenundneunzig. Ein Foto davon? Womit denn?",
+   "shot": "kitchen",
+   "set": "kitchen",
+   "transition": "whip"
+  },
+  {
+   "text": "Wer hat geschrieben? Das weiß nur Jens. Also: Telefonzelle. Und dran ist … seine Mutter. „Jens ist schon weg.“ Das war's. Jetzt erreichst du ihn nicht mehr.",
+   "shot": "booth",
+   "set": "town",
+   "transition": "cut"
+  },
+  {
+   "text": "Im Walkman läuft deine Kassette, und für einen Moment bist du wieder da. Die Hand greift in die Tasche … leer.",
+   "shot": "bus",
+   "set": "bus",
+   "transition": "cut"
+  },
+  {
+   "text": "Siebzehn Uhr. Am Brunnen. Niemand. Die Minuten vergehen. Immer noch niemand …",
+   "shot": "fountain",
+   "set": "town",
+   "transition": "cut"
+  },
+  {
+   "text": "Und dann klingelt die Telefonzelle. Direkt neben ihm …",
+   "shot": "ring",
+   "set": "town",
+   "transition": "cut"
+  },
+  {
+   "text": "Sie sagt: Wie's weitergeht? Das ganze Video gibt's auf meinem Kanal!",
+   "shot": "ritual",
+   "set": "town",
+   "transition": "cut"
+  }
+ ]
+}
