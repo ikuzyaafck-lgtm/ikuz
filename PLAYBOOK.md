@@ -186,3 +186,10 @@ For every short, make 2 clickable vertical thumbnails (1080×1920): a hero frame
 - Long 16:9 videos: NO burned-in running subtitles; upload an exact German .srt (from vo.json word timings) to YouTube;
   burn in only key words/numbers as on-screen graphics.
 - VO splice check: after inserting pauses, no audio fragment may sit in a gap (the "Si… e sagt" bug, Dec 14).
+
+## 28. LOOK = THUMBNAIL GRADE + EVENING LIGHT (user Dec 14: "как превьюшки — вообще всю картинку", style test "это уже круто")
+- Every video: grade with analysis/vgrade.py (same math as thumb3: contrast 1.22, sat 1.4, teal shadows / warm
+  highlights, vignette, glow) INSTEAD of the old curves grade.txt. Then finalize (loudnorm) without extra grade.
+- Sets: mood light like the style test (video_90s NIGHT mode: dusk sky, string lights, glowing lanterns + bloom,
+  lit windows, wet cobbles, low wide camera). Clean smooth materials (no speckle/straw textures).
+- Music: user found retro90 weak; offer 2 variants on a cue-locked mix, user picks.
