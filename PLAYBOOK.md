@@ -178,3 +178,11 @@ For every short, make 2 clickable vertical thumbnails (1080×1920): a hero frame
   New sets: add the same NIGHT branch to their light rig.
 - Title: analysis/thumb3.py (Anton, yellow→orange gradient, thick black outline, tilt −3…−4, 2nd white line). Short punchy
   German title (2–3 words or "1997?!"), title never over the face. Deliver 3 variants (N90_night_a/b/c as example).
+
+## 27. SUBTITLES = KARAOKE (user, Dec 14) — all shorts from now on
+- Caption = 1–3 words as before; the word being spoken gets a RED GLOW (white fill, dark-red stroke, red text-shadow),
+  the others plain white/black. Code: src/post/Subtitles.tsx (KARAOKE, SUB_LIFT) in video_kit + video_90s.
+- SUB_LIFT [from,to,y]: move captions up when a held prop (pager, letter…) would be covered.
+- Long 16:9 videos: NO burned-in running subtitles; upload an exact German .srt (from vo.json word timings) to YouTube;
+  burn in only key words/numbers as on-screen graphics.
+- VO splice check: after inserting pauses, no audio fragment may sit in a gap (the "Si… e sagt" bug, Dec 14).

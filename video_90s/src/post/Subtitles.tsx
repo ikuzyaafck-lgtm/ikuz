@@ -6,12 +6,16 @@ import { useCurrentFrame, useVideoConfig } from "remotion";
 import { WORDS, Word } from "../shared/timeline";
 
 export const SUB_STYLE = { fontSize: 74, stroke: 14, y: 0.703, maxChars: 11 };
+/** KARAOKE (user, Dec 14): the word being spoken gets a red glow; the others stay plain white */
+export const KARAOKE = { glow: "#ff1e1e", on: true };
+/** [from, to, y]: move captions (e.g. above a held prop) for a time window */
+export const SUB_LIFT: [number, number, number][] = [[9.25, 13.85, 0.625]];
 
-type Cap = { text: string; s: number; e: number };
+type Cap = { text: string; s: number; e: number; words: Word[] };
 /** group words into captions: join short neighbours while the caption stays <= maxChars and no sentence ends */
 export function buildCaptions(words: Word[], maxChars = SUB_STYLE.maxChars): Cap[] {
   const caps: Cap[] = []; let cur: Word[] = [];
-  const flush = () => { if (cur.length) caps.push({ text: cur.map((w) => w.w).join(" "), s: cur[0].s, e: cur[cur.length - 1].e }); cur = []; };
+  const flush = () => { if (cur.length) caps.push({ text: cur.map((w) => w.w).join(" "), s: cur[0].s, e: cur[cur.length - 1].e, words: cur }); cur = []; };
   for (const w of words) {
     const txt = [...cur, w].map((x) => x.w).join(" ");
     if (cur.length && (txt.length > maxChars || cur.length >= 3)) flush();
@@ -31,11 +35,17 @@ export const Subtitles: React.FC = () => {
     if (t >= CAPS[i].s - 0.02 && t < (next ? next.s - 0.02 : CAPS[i].e + 0.4)) cap = CAPS[i];
   }
   if (!cap) return null;
-  const text = cap.text.replace(/[.,;:]+(?=\s|$)/g, "");
+  const y = SUB_LIFT.find(([a, b]) => t >= a && t < b)?.[2] ?? SUB_STYLE.y;
+  const clean = (w: string) => w.replace(/[.,;:]+$/g, "");
+  // active word: the last word of the caption that has started (stays lit through short gaps)
+  let act = -1; cap.words.forEach((w, i) => { if (t >= w.s - 0.03) act = i; });
+  const g = KARAOKE.glow, gs = (r: number) => `0 0 ${r * k}px ${g}`;
   return (
-    <div style={{ position: "absolute", left: 0, right: 0, top: `${(t >= 9.25 && t < 13.85 ? 0.625 : SUB_STYLE.y) * 100}%`, display: "flex", justifyContent: "center", transform: "translateY(-50%)" }}>
-      <span style={{ fontFamily: "SubFont, 'Arial Black', 'Liberation Sans', sans-serif", fontWeight: 900, fontSize: SUB_STYLE.fontSize * k, lineHeight: 1, color: "white",
-        WebkitTextStroke: `${SUB_STYLE.stroke * k}px #111`, paintOrder: "stroke fill", letterSpacing: 0.5 * k }}>{text}</span>
+    <div style={{ position: "absolute", left: 0, right: 0, top: `${y * 100}%`, display: "flex", justifyContent: "center", transform: "translateY(-50%)", gap: 0.3 * SUB_STYLE.fontSize * k }}>
+      {cap.words.map((w, i) => { const on = KARAOKE.on && i === act;
+        return <span key={i} style={{ fontFamily: "SubFont, 'Arial Black', 'Liberation Sans', sans-serif", fontWeight: 900, fontSize: SUB_STYLE.fontSize * k, lineHeight: 1, color: "white",
+          WebkitTextStroke: `${SUB_STYLE.stroke * k}px ${on ? "#7a0000" : "#111"}`, paintOrder: "stroke fill", letterSpacing: 0.5 * k,
+          textShadow: on ? [gs(10), gs(22), gs(36), gs(36)].join(",") : "none" }}>{clean(w.w)}</span>; })}
     </div>
   );
 };
