@@ -163,3 +163,8 @@ For every short, make 2 clickable vertical thumbnails (1080×1920): a hero frame
 - The teaser is interesting from the start (cold open rules §20 still apply) and BREAKS OFF at the most exciting moment (cliffhanger), then: "Das ganze Video findest du auf meinem Kanal!" (idea: via Wurst — "Wuff!" → Bruno: "Sie sagt, das ganze Video ist auf dem Kanal."). The break is intentional, but still end with the usual short fade to black (no hard cut to silence).
 - On upload: link the teaser to the long video with YouTube's "related video" field for Shorts.
 - Not started yet — wait for the user's go and topic.
+
+## 25. Current project: 90er (Dec 14)
+- Topic chosen: "Was wäre, wenn du heute Morgen im Jahr 1997 aufwachst?" Notes + user edits: scripts_90er/NOTES_long.md. Teaser short first (project video_90s), long video later.
+- General wording rule: never "wenn du über 40 bist" or similar age-pointing phrases — offensive to the audience.
+- Viewer questions in long videos: ~3 per video, 2 s pause after each.
