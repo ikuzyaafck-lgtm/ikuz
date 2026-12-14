@@ -90,7 +90,19 @@ export function panel(b: GeoBuilder, m: THREE.Material, p: V3, w: number, h: num
 
 // ------------------------------------------------------------------ outside view (behind a window): opaque, self-lit
 export type Outside = "street_morning" | "yard_morning";
-export const outsideMat = (kind: Outside = "street_morning") => board(`h-out|${kind}`, 512, 640, (c, W, H) => {
+const NIGHT_OUT = !!(getInputProps() as any).night;
+export const outsideMat = (kind: Outside = "street_morning") => NIGHT_OUT ? board(`h-outN|${kind}`, 512, 640, (c, W, H) => {
+  // dark November morning (90s mood): deep blue sky, dark block of flats with a few lit orange windows, sodium glow
+  const g = c.createLinearGradient(0, 0, 0, H); g.addColorStop(0, "#070b16"); g.addColorStop(0.6, "#16223a"); g.addColorStop(1, "#3a2a24");
+  c.fillStyle = g; c.fillRect(0, 0, W, H);
+  const r = rng(kind.length * 7);
+  c.fillStyle = "#1c1e26"; c.fillRect(-10, H * 0.42, W * 0.72, H);
+  c.fillStyle = "#24181a"; c.beginPath(); c.moveTo(-10, H * 0.42); c.lineTo(W * 0.36, H * 0.3); c.lineTo(W * 0.72, H * 0.42); c.fill();
+  for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) { c.fillStyle = r() < 0.35 ? "#ffb25a" : "#0e1220"; c.fillRect(24 + i * 88, H * 0.47 + j * 92, 46, 58); }
+  c.fillStyle = "#0c1410"; for (let k = 0; k < 9; k++) { c.beginPath(); c.arc(W * 0.86 + (r() - 0.5) * 120, H * 0.5 + (r() - 0.3) * 160, 50 + r() * 30, 0, 7); c.fill(); }
+  const sg = c.createRadialGradient(W * 0.8, H * 0.95, 0, W * 0.8, H * 0.95, 220); sg.addColorStop(0, "rgba(255,140,50,0.55)"); sg.addColorStop(1, "rgba(255,140,50,0)");
+  c.fillStyle = sg; c.fillRect(0, 0, W, H);
+}, 0.9) : board(`h-out|${kind}`, 512, 640, (c, W, H) => {
   const g = c.createLinearGradient(0, 0, 0, H); g.addColorStop(0, "#9ccbee"); g.addColorStop(0.55, "#d6e8f2"); g.addColorStop(1, "#f6e6c6");
   c.fillStyle = g; c.fillRect(0, 0, W, H);
   const r = rng(kind.length * 7);
@@ -244,17 +256,17 @@ export const RoomLight: React.FC<{ target: V3; sunFrom: V3; sun?: number; fill?:
     const c = l.shadow.camera as THREE.OrthographicCamera; c.left = -size; c.right = size; c.top = size; c.bottom = -size; c.near = 0.5; c.far = 60; c.updateProjectionMatrix(); return l;
   }, [size]); // eslint-disable-line react-hooks/exhaustive-deps
   const night = !!(getInputProps() as any).night; // thumbnail poster mode: moonlight + warm bedside glow
-  sunL.intensity = night ? 0.9 : sun; sunL.color.set(night ? "#7d9cff" : "#ffe0b0");
+  sunL.intensity = night ? 0.45 : sun; sunL.color.set(night ? "#7d9cff" : "#ffe0b0");
   const frontL = useMemo(() => new THREE.DirectionalLight("#fff1dc", front), []); // eslint-disable-line react-hooks/exhaustive-deps
-  frontL.intensity = night ? front * 0.3 : front;
+  frontL.intensity = night ? front * 0.12 : front; frontL.color.set(night ? "#ffb070" : "#fff1dc");
   const sp: V3 = [target[0] + sunFrom[0], target[1] + sunFrom[1], target[2] + sunFrom[2]];
   return <>
     <primitive object={sunL} position={sp} /><primitive object={sunL.target} position={target} />
     <primitive object={frontL} position={[target[0] + frontFrom[0], target[1] + frontFrom[1], target[2] + frontFrom[2]]} /><primitive object={frontL.target} position={target} />
     {night ? <>
-      <hemisphereLight args={["#4a5ab0", "#1a1210", hemi * 0.22]} />
-      <pointLight args={["#ffb060", fill * 14, 6, 1.6]} position={[target[0] + 1.3, target[1] + 0.9, target[2] + 1.3]} />
-      <pointLight args={["#ff5ab4", fill * 4, 5, 1.6]} position={[target[0] - 1.6, target[1] + 0.6, target[2] + 0.6]} />
+      <hemisphereLight args={["#3a4a70", "#120c08", hemi * 0.1]} />
+      <pointLight args={["#ffb060", fill * 3.2, 6, 1.6]} position={[target[0] + 1.3, target[1] + 0.9, target[2] + 1.3]} />
+      <pointLight args={["#ff9a50", fill * 1.0, 5, 1.6]} position={[target[0] - 1.6, target[1] + 0.6, target[2] + 0.6]} />
     </> : <>
     <hemisphereLight args={["#fff2de", "#8a6a54", hemi]} />
     <pointLight args={["#ffcf9a", fill * 6, 9, 1.6]} position={[target[0], target[1] + 1.2, target[2] + 1.5]} /></>}

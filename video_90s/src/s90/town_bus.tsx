@@ -2,6 +2,8 @@
 // ad cards, open sliding windows with the old town passing by (houses move along +x = fake drive).
 // Bus-local frame: aisle along x (front of the bus at −x), window wall at z = −BUS.hw, floor y = 0.
 import * as THREE from "three";
+import { getInputProps } from "remotion";
+import { GradientSky } from "../world/props";
 import React, { useMemo } from "react";
 import { paint } from "../materials";
 import { GeoBuilder, board } from "../kit/build";
@@ -124,7 +126,14 @@ export const BusInterior: React.FC<{ stopOn?: boolean }> = ({ stopOn = true }) =
 </group>;
 
 /** bus lighting: daylight outside + soft interior fill */
-export const BusLights: React.FC = () => <>
+export const BusLights: React.FC = () => (getInputProps() as any).night ? <>
+  {/* dark November morning: greenish fluorescent tubes inside, deep blue outside */}
+  <hemisphereLight args={["#2a3a58", "#140f0a", 0.35]} />
+  <pointLight position={[0, 3.0, 0.4]} intensity={7} distance={9} decay={1.4} color="#e6f4e8" />
+  <pointLight position={[2.5, 3.0, 0.4]} intensity={4} distance={7} decay={1.5} color="#e6f4e8" />
+  <pointLight position={[-1.5, 1.4, -2.6]} intensity={3} distance={6} decay={1.6} color="#ff9a40" />
+  <GradientSky top="#05080f" mid="#132036" horizon="#3a3a48" r={260} />
+</> : <>
   <hemisphereLight args={["#e8eeff", "#9a8a74", 1.25]} />
   <SunLight target={[0, 0, -10]} dir={[-6, 14, -10]} size={40} intensity={2.3} />
   <pointLight position={[0, 3.0, 0.4]} intensity={6} distance={9} decay={1.4} color="#fff0d8" />

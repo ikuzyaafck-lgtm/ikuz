@@ -333,7 +333,7 @@ export function kitchenRadio(b: GeoBuilder, at: V3, rot = 0, s = 1) {
   b.pop();
 }
 /** Abreißkalender (tear-off day calendar) — big readable weekday + year */
-export const calendarMat = (day = "14", month = "JUNI", weekday = "Samstag", year = "1997") => board(`h-cal|${day}|${month}|${weekday}|${year}`, 600, 820, (c, W, H) => {
+export const calendarMat = (day = "15", month = "NOVEMBER", weekday = "Samstag", year = "1997") => board(`h-cal|${day}|${month}|${weekday}|${year}`, 600, 820, (c, W, H) => {
   c.fillStyle = "#6a4a32"; c.fillRect(0, 0, W, H); // wooden backboard
   c.fillStyle = "#f6f0e2"; c.fillRect(34, 120, W - 68, H - 160);
   c.fillStyle = "#c8281e"; c.fillRect(34, 120, W - 68, 150);

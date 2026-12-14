@@ -357,7 +357,7 @@ export const Kiosk: React.FC<{ p: V3; rot?: number }> = ({ p, rot = 0 }) => {
 // ------------------------------------------------------------------ LITFASSSÄULE
 const posters = () => board("litfass", 1024, 512, (c, W, H) => {
   c.fillStyle = "#d8d0c0"; c.fillRect(0, 0, W, H);
-  const P: [string, string, string, string][] = [["#2a4a8a", "#f0d050", "DISCO", "Samstag 21 Uhr"], ["#c84a3a", "#f4efe2", "Stadtfest", "28.–30. Juni"], ["#3a7a5a", "#f4efe2", "Flohmarkt", "jeden Sonntag"], ["#e8c040", "#2a2a30", "ZIRKUS", "auf der Festwiese"], ["#7a4a8a", "#f4efe2", "Kirmes", "Riesenrad & Autoscooter"]];
+  const P: [string, string, string, string][] = [["#2a4a8a", "#f0d050", "DISCO", "Samstag 21 Uhr"], ["#c84a3a", "#f4efe2", "Weihnachtsmarkt", "ab 27. November"], ["#3a7a5a", "#f4efe2", "Flohmarkt", "jeden Sonntag"], ["#e8c040", "#2a2a30", "ZIRKUS", "auf der Festwiese"], ["#7a4a8a", "#f4efe2", "Kirmes", "Riesenrad & Autoscooter"]];
   P.forEach(([bg, fg, a, b], i) => { const x = i * (W / 5) + 8, w = W / 5 - 16; c.fillStyle = bg; c.fillRect(x, 30, w, H - 60); c.fillStyle = fg; c.textAlign = "center";
     fitText(c, a, w - 20, 64, (s) => `900 ${s}px "Arial Black", Arial`); c.fillText(a, x + w / 2, 130); c.font = `bold 24px Arial`; fitText(c, b, w - 20, 26, (s) => `bold ${s}px Arial`); c.fillText(b, x + w / 2, 180);
     c.globalAlpha = 0.5; c.beginPath(); c.arc(x + w / 2, 320, 60, 0, 7); c.fill(); c.globalAlpha = 1; });
