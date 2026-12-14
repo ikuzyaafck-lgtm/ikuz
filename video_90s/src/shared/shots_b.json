@@ -1,0 +1,40 @@
+{
+ "note": "placeholder timing; lead retimes to the voice-over later \u2014 keep scene code driven by (t - shot.from) / shot length",
+ "shots": [
+  {
+   "id": "booth",
+   "set": "town",
+   "from": 19,
+   "to": 27,
+   "transition": "cut"
+  },
+  {
+   "id": "bus",
+   "set": "bus",
+   "from": 27,
+   "to": 35,
+   "transition": "cut"
+  },
+  {
+   "id": "fountain",
+   "set": "town",
+   "from": 35,
+   "to": 45,
+   "transition": "cut"
+  },
+  {
+   "id": "ring",
+   "set": "town",
+   "from": 45,
+   "to": 47.5,
+   "transition": "cut"
+  },
+  {
+   "id": "ritual",
+   "set": "town",
+   "from": 47.5,
+   "to": 52,
+   "transition": "cut"
+  }
+ ]
+}

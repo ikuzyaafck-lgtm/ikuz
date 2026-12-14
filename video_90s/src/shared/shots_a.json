@@ -1,0 +1,33 @@
+{
+ "note": "placeholder timing; lead retimes to the voice-over later \u2014 keep scene code driven by (t - shot.from) / shot length",
+ "shots": [
+  {
+   "id": "cold",
+   "set": "room",
+   "from": 0,
+   "to": 2,
+   "transition": "cut"
+  },
+  {
+   "id": "hook",
+   "set": "room",
+   "from": 2,
+   "to": 8,
+   "transition": "cut"
+  },
+  {
+   "id": "pager",
+   "set": "room",
+   "from": 8,
+   "to": 13,
+   "transition": "cut"
+  },
+  {
+   "id": "kitchen",
+   "set": "kitchen",
+   "from": 13,
+   "to": 19,
+   "transition": "cut"
+  }
+ ]
+}
