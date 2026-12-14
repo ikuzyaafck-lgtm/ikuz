@@ -33,7 +33,7 @@ export const Subtitles: React.FC = () => {
   if (!cap) return null;
   const text = cap.text.replace(/[.,;:]+(?=\s|$)/g, "");
   return (
-    <div style={{ position: "absolute", left: 0, right: 0, top: `${SUB_STYLE.y * 100}%`, display: "flex", justifyContent: "center", transform: "translateY(-50%)" }}>
+    <div style={{ position: "absolute", left: 0, right: 0, top: `${(t >= 9.25 && t < 13.85 ? 0.625 : SUB_STYLE.y) * 100}%`, display: "flex", justifyContent: "center", transform: "translateY(-50%)" }}>
       <span style={{ fontFamily: "SubFont, 'Arial Black', 'Liberation Sans', sans-serif", fontWeight: 900, fontSize: SUB_STYLE.fontSize * k, lineHeight: 1, color: "white",
         WebkitTextStroke: `${SUB_STYLE.stroke * k}px #111`, paintOrder: "stroke fill", letterSpacing: 0.5 * k }}>{text}</span>
     </div>
