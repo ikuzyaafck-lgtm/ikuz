@@ -157,3 +157,9 @@ For every short, make 2 clickable vertical thumbnails (1080×1920): a hero frame
 - Bark: `python3 -I analysis/bark.py <dir>` → wuff / wuff_wuff / small_whine / sleepy_snore (seeded, procedural). Mix in post like other SFX (never in public/).
 - Street kit: `src/kit/street.tsx` (StreetSegment{length,seed,…}, House{fachwerk,shop:baeckerei|cafe|metzgerei|buecher|blumen}, Platform, RegionalTrain, Departures, StationClock, TownSky, SunLight, Standers/Walkers), `src/kit/assets.tsx` `<KitModel name=… recolor recolorTol sat/>`, catalogue in `src/kit/catalogue.ts` (658 Kenney CC0 models, public/kit, licences in research/LICENSES_kit.md). Extra: BanknotePile, MarketStall (not yet checked in stills).
 - Gotcha: the street loads its GLBs even when hidden (~30 s first-frame setup per tab); DOF focuses the nearest billboard in frame — hidden/stray Characters in a set can blur shots.
+
+## 24. Long-video workflow (user, Dec 14) — TEASER SHORT FIRST
+- Before making any long video: FIRST make a teaser SHORT on the same topic, in the style planned for the long video. The user reviews its style; only if he likes it, the long video is made in the same style.
+- The teaser is interesting from the start (cold open rules §20 still apply) and BREAKS OFF at the most exciting moment (cliffhanger), then: "Das ganze Video findest du auf meinem Kanal!" (idea: via Wurst — "Wuff!" → Bruno: "Sie sagt, das ganze Video ist auf dem Kanal."). The break is intentional, but still end with the usual short fade to black (no hard cut to silence).
+- On upload: link the teaser to the long video with YouTube's "related video" field for Shorts.
+- Not started yet — wait for the user's go and topic.
