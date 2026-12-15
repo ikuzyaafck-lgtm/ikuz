@@ -20,3 +20,8 @@
   At special moments crossfade to another track (tense / crazy melody), may rise a little, then crossfade BACK to the main theme.
   Cuts may follow the music changes.
 - Subtitles: unchanged (no running subs; key words + .srt).
+- INTRO detail: pleasant evening street with cars driving; Bruno + Wurst run along the road; Wurst runs on her little legs,
+  then (still running) turns her head back and barks, scared → white FLASH + white-noise burst (flashbang ring) → Bruno wakes calmly.
+- VO PAUSES RULE: never pause/breathe INSIDE a sentence. Each sentence is said in one go (fast lines read straight through).
+  Pauses/sighs only BETWEEN sentences where the timing calls for it. (Exception: out-of-breath lines while running.)
+- User: first long video, doesn't have to be perfect; learn from it.
