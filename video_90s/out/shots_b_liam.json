@@ -1,0 +1,40 @@
+{
+ "note": "final timing from the voice-over (lead, Dec 14)",
+ "shots": [
+  {
+   "id": "booth",
+   "set": "town",
+   "from": 18.2,
+   "to": 27.3,
+   "transition": "cut"
+  },
+  {
+   "id": "bus",
+   "set": "bus",
+   "from": 27.3,
+   "to": 32.5,
+   "transition": "cut"
+  },
+  {
+   "id": "fountain",
+   "set": "town",
+   "from": 32.5,
+   "to": 37.0,
+   "transition": "cut"
+  },
+  {
+   "id": "ring",
+   "set": "town",
+   "from": 37.0,
+   "to": 41.0,
+   "transition": "cut"
+  },
+  {
+   "id": "ritual",
+   "set": "town",
+   "from": 41.0,
+   "to": 49.0,
+   "transition": "cut"
+  }
+ ]
+}

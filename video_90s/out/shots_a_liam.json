@@ -1,0 +1,33 @@
+{
+ "note": "FINAL timing from the voice-over (lead, Dec 14); scene code stays driven by (t - shot.from) / shot length",
+ "shots": [
+  {
+   "id": "cold",
+   "set": "room",
+   "from": 0,
+   "to": 2.0,
+   "transition": "cut"
+  },
+  {
+   "id": "hook",
+   "set": "room",
+   "from": 2.0,
+   "to": 6.4,
+   "transition": "cut"
+  },
+  {
+   "id": "pager",
+   "set": "room",
+   "from": 6.4,
+   "to": 13.8,
+   "transition": "cut"
+  },
+  {
+   "id": "kitchen",
+   "set": "kitchen",
+   "from": 13.8,
+   "to": 18.2,
+   "transition": "cut"
+  }
+ ]
+}
