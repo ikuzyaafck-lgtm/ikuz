@@ -48,7 +48,7 @@ function getContactTex() {
   return contactTex;
 }
 function charMat() {
-  const m = new THREE.MeshStandardMaterial({ emissive: new THREE.Color("#ffffff"), emissiveIntensity: (getInputProps() as any).art ? 0.38 : 0.07,
+  const m = new THREE.MeshStandardMaterial({ emissive: new THREE.Color("#ffffff"), emissiveIntensity: (getInputProps() as any).art ? ((getInputProps() as any).night ? 0.16 : 0.38) : 0.07,
     roughness: 1, metalness: 0, alphaTest: 0.5, side: THREE.DoubleSide });
   m.onBeforeCompile = (sh) => {
     sh.fragmentShader = sh.fragmentShader.replace("#include <opaque_fragment>", `

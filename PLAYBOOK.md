@@ -204,3 +204,14 @@ For every short, make 2 clickable vertical thumbnails (1080×1920): a hero frame
   vo.json display words keep the script's sentence punctuation).
 - DELIVERY BITRATE (Dec 15): grain makes files huge (90er teaser was 43 Mbit/s, 263 MB → stutter + audio drop on the
   phone). Final mp4 must be ≤ ~14 Mbit/s: `-crf 20 -maxrate 14M -bufsize 28M -g 60 -movflags +faststart`. Check size before sending.
+
+## 30. ART BASE LOOK — ALWAYS ON (user Dec 15: "вот сейчас мясо")
+Every new video renders with `ART=1` (inputProps.art). It is the drawing style; colour moods (§29 ABEND / 90ER …) go ON TOP.
+- Thick confident ink: character lines ×1.65 (Character/Wurst lwBody/lwHead), post outline charPx 5, envPx 4.6 on the WHOLE world.
+- Clean flat surfaces (material detail/bump ×0.15); daylight cel banding (FRAG_TOON, day only — at night it crushes to black).
+- Day light: sun from the SIDE (dir [13,11,6] ×3.6, hemi 0.62) → light/shadow sides + cast shadows; grade sat ×1.3, contrast ×1.08.
+- Characters: bright (emissive 0.38 day / 0.16 night), soft shade on the side away from the sun, rim light inside the ink line.
+- Close / medium shots + strong background blur (DOF maxPx 26); vary angles (low hero shot, high shot, wide establishing).
+- Full scenes: juicy facades, flower boxes, balconies, coloured shutters, awnings, bunting, stalls, café tables, pots, pigeons,
+  crowd drawn in the SAME style as Bruno (Character rig), inked cartoon clouds + soft sun shafts (s90/town_art.tsx).
+- Known to-do: booth shadow side too brown in daylight; flower pots too crude for close-ups.

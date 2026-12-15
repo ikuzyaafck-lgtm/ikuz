@@ -61,7 +61,7 @@ function getContactTex() {
 /** ART look: soft shade on the side away from the sun (wide gradient, never a hard line across the face) */
 const ART_SHADE = !!(getInputProps() as any).art;
 function charMat(map: THREE.Texture) {
-  const m = new THREE.MeshStandardMaterial({ map, emissiveMap: map, emissive: new THREE.Color("#ffffff"), emissiveIntensity: (getInputProps() as any).art ? 0.38 : 0.07,
+  const m = new THREE.MeshStandardMaterial({ map, emissiveMap: map, emissive: new THREE.Color("#ffffff"), emissiveIntensity: (getInputProps() as any).art ? ((getInputProps() as any).night ? 0.16 : 0.38) : 0.07,
     roughness: 1, metalness: 0, alphaTest: 0.5, side: THREE.DoubleSide });
   // hue-preserving clamp: lit colour may not exceed 1.2x its albedo luminance nor 0.52 absolute (stays under the 0.8 bloom threshold -> no white blow-out)
   m.onBeforeCompile = (sh) => {
@@ -75,7 +75,7 @@ function charMat(map: THREE.Texture) {
         float aN = texture2D(map, vMapUv + vec2(0.045, 0.015)).a;
         float lT = dot(diffuseColor.rgb, vec3(.3,.59,.11));
         float rimK = (1.0 - aN) * smoothstep(0.12, 0.28, lT);
-        outgoingLight = mix(outgoingLight, outgoingLight * 1.3 + vec3(0.11, 0.10, 0.07), rimK * 0.9); }` : ""}
+        outgoingLight = mix(outgoingLight, outgoingLight * 1.3 + vec3(0.11, 0.10, 0.07), rimK * ${(getInputProps() as any).night ? "0.45" : "0.9"}); }` : ""}
       #include <opaque_fragment>`);
   };
   m.customProgramCacheKey = () => (ART_SHADE ? "char-clamp-v3-shade-rim" : "char-clamp-v3");

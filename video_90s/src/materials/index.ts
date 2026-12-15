@@ -203,7 +203,7 @@ const FRAG_TOON = `
   reflectedLight.directSpecular *= 0.35;
 }
 `;
-const TOON = !!(getInputProps() as any).art;
+const TOON = !!(getInputProps() as any).art && !(getInputProps() as any).night; // banding is calibrated for daylight; at night it crushes to black
 function inject(m: THREE.MeshStandardMaterial, d: Required<Detail>, seed: number, texBump = 0) {
   const uC = { value: new THREE.Vector4(texBump, 0, 0, 0) };
   const uA = { value: new THREE.Vector4(d.detail, d.bump, d.scale, d.sheen) };
