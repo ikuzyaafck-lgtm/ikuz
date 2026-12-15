@@ -20,7 +20,7 @@
    "transition": "whip"
   },
   {
-   "text": "Wer hat geschrieben? Das weiß nur Jens. Also: Telefonzelle. Und dran ist … seine Mutter. „Jens ist schon weg.“ Das war's. Jetzt erreichst du ihn nicht mehr.",
+   "text": "Wer hat geschrieben? Das weiß nur dein bester Kumpel Jens. Also: Telefonzelle. Und dran ist … seine Mutter. „Jens ist schon weg.“ Das war's. Jetzt erreichst du ihn nicht mehr.",
    "shot": "booth",
    "set": "town",
    "transition": "cut"
@@ -38,7 +38,7 @@
    "transition": "cut"
   },
   {
-   "text": "Und dann klingelt die Telefonzelle. Direkt neben ihm …",
+   "text": "Und dann klingelt die Telefonzelle. Direkt neben dir …",
    "shot": "ring",
    "set": "town",
    "transition": "cut"

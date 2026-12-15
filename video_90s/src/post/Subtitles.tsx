@@ -9,7 +9,7 @@ export const SUB_STYLE = { fontSize: 74, stroke: 14, y: 0.703, maxChars: 11 };
 /** KARAOKE (user, Dec 14): the word being spoken gets a red glow; the others stay plain white */
 export const KARAOKE = { glow: "#ff1e1e", on: true };
 /** [from, to, y]: move captions (e.g. above a held prop) for a time window */
-export const SUB_LIFT: [number, number, number][] = [[9.25, 13.85, 0.625]];
+export const SUB_LIFT: [number, number, number][] = [[8.6, 12.88, 0.625]];
 
 type Cap = { text: string; s: number; e: number; words: Word[] };
 /** group words into captions: join short neighbours while the caption stays <= maxChars and no sentence ends */

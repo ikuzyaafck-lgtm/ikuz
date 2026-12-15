@@ -1,5 +1,5 @@
 {
- "note": "FINAL timing from the voice-over (lead, Dec 14); scene code stays driven by (t - shot.from) / shot length",
+ "note": "timing from Ben v3 VO (Dec 15); scene code driven by (t - shot.from) / shot length",
  "shots": [
   {
    "id": "cold",
@@ -12,21 +12,21 @@
    "id": "hook",
    "set": "room",
    "from": 2.0,
-   "to": 6.4,
+   "to": 6.0,
    "transition": "cut"
   },
   {
    "id": "pager",
    "set": "room",
-   "from": 6.4,
-   "to": 13.8,
+   "from": 6.0,
+   "to": 12.88,
    "transition": "cut"
   },
   {
    "id": "kitchen",
    "set": "kitchen",
-   "from": 13.8,
-   "to": 18.2,
+   "from": 12.88,
+   "to": 17.11,
    "transition": "cut"
   }
  ]

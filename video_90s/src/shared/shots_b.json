@@ -1,31 +1,31 @@
 {
- "note": "final timing from the voice-over (lead, Dec 14)",
+ "note": "timing from Ben v3 VO (Dec 15); scene code driven by (t - shot.from) / shot length",
  "shots": [
   {
    "id": "booth",
    "set": "town",
-   "from": 18.2,
-   "to": 27.3,
+   "from": 17.11,
+   "to": 26.45,
    "transition": "cut"
   },
   {
    "id": "bus",
    "set": "bus",
-   "from": 27.3,
-   "to": 32.5,
+   "from": 26.45,
+   "to": 32.96,
    "transition": "cut"
   },
   {
    "id": "fountain",
    "set": "town",
-   "from": 32.5,
-   "to": 37.0,
+   "from": 32.96,
+   "to": 37.77,
    "transition": "cut"
   },
   {
    "id": "ring",
    "set": "town",
-   "from": 37.0,
+   "from": 37.77,
    "to": 41.0,
    "transition": "cut"
   },

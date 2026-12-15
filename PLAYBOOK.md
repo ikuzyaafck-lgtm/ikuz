@@ -215,3 +215,11 @@ Every new video renders with `ART=1` (inputProps.art). It is the drawing style; 
 - Full scenes: juicy facades, flower boxes, balconies, coloured shutters, awnings, bunting, stalls, café tables, pots, pigeons,
   crowd drawn in the SAME style as Bruno (Character rig), inked cartoon clouds + soft sun shafts (s90/town_art.tsx).
 - Known to-do: booth shadow side too brown in daylight; flower pots too crude for close-ups.
+
+## 31. NARRATOR & VOICE (user Dec 15)
+- The narrator ALWAYS talks to the viewer in "du" ("du wachst auf", "deine Hand"). Bruno on screen IS "you" (the viewer's avatar).
+  Never "er/ihm/Bruno" or "ich" about the hero. Only exception: the end ritual ("Sie sagt…").
+- Every named person must be introduced in the same sentence ("dein bester Kumpel Jens"), never a bare name.
+- Voice: ElevenLabs "Ben – Effortless and Casual" (aTTiK3YzK3dXETpuDE2h), model eleven_v3, stability 0.0,
+  with audio tags per phrase ([whispers] [excited] [shouting] [sarcastic] [nervous] [sighs] …): dynamic, whisper ↔ shout.
+  v3 adds long dramatic pauses → always tighten (gaps ≤ ~0.25 s) and run vo_check / whisper.
