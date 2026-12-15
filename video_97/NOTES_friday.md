@@ -8,3 +8,15 @@
 - 6 scene agents (home, home2, shops, town, town2, yard) per BRIEF.md were cut off by the 5h limit mid-work; their partial
   files are in src/s97/* and src/camera/paths_*.ts. On Friday: resume them (or restart with BRIEF.md), review, then render.
 - Then: music per section, sfx, render (~10 h), srt, thumbnails, YouTube texts.
+
+## USER REQUEST Dec 15 evening (apply on Friday)
+- TikTok ref for VO vibe: https://vm.tiktok.com/ZGd4n7gNq/ (analyse pace + pauses with whisper, if downloadable).
+- VO: NOT rushed. Natural pauses, sighs, whispers, shouts (Ben v3 tags), breathing room. Loosen tighten (bigger MAXGAP/KEEP).
+- LENGTH 10–11 min: add more text/gags (now ~7 min).
+- NO silent cold open in long videos. Start = INTRO ~3–5 s: light pleasant EVENING, Bruno + Wurst RUN from someone
+  (clickbait tease, never resolved), VO starts at 0 s with a strange/unexpected hook line (do NOT repeat the title),
+  scary tense music → FLASH / white-out → 1 s calm → fade from black: Bruno wakes in bed in DAY light, alarm → normal start.
+- MUSIC: one calm, interesting MAIN theme, QUIETER than in shorts (under the voice almost inaudible, heard in pauses), constant level.
+  At special moments crossfade to another track (tense / crazy melody), may rise a little, then crossfade BACK to the main theme.
+  Cuts may follow the music changes.
+- Subtitles: unchanged (no running subs; key words + .srt).
