@@ -9,3 +9,5 @@ analysis_out/ours/*.mp4
 *.mp4
 *.wav
 video_kit/out/
+video_90s/out/mix_test.mov
+video_90s/out/raw3.mov
