@@ -1,3 +1,4 @@
+import { getInputProps } from "remotion";
 // MATERIALS — owned by the "materials" agent.
 // Every surface in the world gets its material from here, so look-dev is in one place.
 //
@@ -241,6 +242,8 @@ function autoPattern(o: PaintOpts): Pattern {
 }
 
 /** Soft "painted" PBR surface: palette-mapped albedo, painted noise/gradient, micro bump, roughness variation, rim sheen. */
+/** "art" look: clean, flat, hand-painted surfaces (no procedural speckle/bump) */
+const ARTK = (getInputProps() as any).art ? 0.15 : 1;
 export function paint(color: string, opts: PaintOpts = {}) {
   const key = `paint|${color}|${JSON.stringify(opts)}`;
   if (!cache.has(key)) {
@@ -260,7 +263,7 @@ export function paint(color: string, opts: PaintOpts = {}) {
     if (opts.transparent) { m.transparent = true; m.opacity = opts.opacity ?? 0.5; }
     inject(m, {
       pattern, worldMap: 0,
-      detail: opts.detail ?? D.detail, bump: opts.bump ?? D.bump, scale: opts.scale ?? D.scale,
+      detail: (opts.detail ?? D.detail) * ARTK, bump: (opts.bump ?? D.bump) * ARTK, scale: opts.scale ?? D.scale,
       sheen: opts.sheen ?? D.sheen, gradient: opts.gradient ?? D.gradient,
     }, hashStr(color));
     cache.set(key, m);
@@ -328,7 +331,7 @@ export function canvasTexture(key: string, w: number, h: number, draw: (c: Canva
     const pattern = o.pattern ?? "paint"; const D = DEFAULTS[pattern];
     inject(m, {
       pattern, worldMap: o.worldMap ?? 0,
-      detail: o.detail ?? D.detail * 0.6, bump: o.bump ?? D.bump * 0.7, scale: o.scale ?? D.scale,
+      detail: (o.detail ?? D.detail * 0.6) * ARTK, bump: (o.bump ?? D.bump * 0.7) * ARTK, scale: o.scale ?? D.scale,
       sheen: o.sheen ?? D.sheen * 0.7, gradient: o.gradient ?? D.gradient * 0.7,
     }, hashStr(key), (o.bumpScale ?? 0) * 0.005);
     cache.set(k, m);

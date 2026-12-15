@@ -266,7 +266,8 @@ export const Pipeline: React.FC = () => {
     for (const [m, mat] of swapped) { m.material = mat; m.visible = true; }
     for (const mat of selfNormal) { mat.uniforms.uNormalPass.value = 0; mat.blending = mat.userData._blend; }
     // 3. outline + haze composite (alpha = linear depth)
-    const O = LOOK.outline, k = W / 1080;
+    const ART = (getInputProps() as any).art; // "art" look (user refs 1+4): ink outline on the whole world + strong background blur
+    const O = ART ? { ...LOOK.outline, envPx: 3.4, envStrength: 1.0, envDepthK: 0.03, envNormalK: 0.22, farFade: 70 } : LOOK.outline, k = W / 1080;
     const u = P.outline.mat.uniforms; u.near.value = cam.near; u.far.value = cam.far;
     u.charR.value = Math.max(1, O.charPx * k / 2); u.charStr.value = O.charStrength; u.charDepthK.value = O.charDepthK;
     u.envR.value = Math.max(0.75, O.envPx * k); u.envStr.value = O.envStrength; u.envDepthK.value = O.envDepthK; u.envNormalK.value = O.envNormalK; u.farFade.value = O.farFade;
@@ -276,7 +277,7 @@ export const Pipeline: React.FC = () => {
     u.hazeCol.value.copy(_hazeC); u.hazeAmt.value = Hz.amount * (SET_HAZE[shot.set] ?? 1); u.hazeStart.value = Hz.start; u.hazeDen.value = Hz.density;
     P.outline.run(gl, P.rtOut);
     // 4. depth of field (focus = nearest visible character)
-    const D = LOOK.dof;
+    const D = (getInputProps() as any).art ? { ...LOOK.dof, maxPx: 26, range: 0.7 } : LOOK.dof;
     P.copy.run(gl, P.rtHalf);
     const du = P.dof.mat.uniforms;
     du.focus.value = nearestCharDepth(cam) ?? D.fallbackFocus; du.maxPx.value = D.maxPx * k; du.range.value = D.range; du.fgK.value = D.fgK;
