@@ -43,9 +43,11 @@ function cafeTable(b: GeoBuilder, x: number, z: number, col: string) {
 }
 function pigeon(b: GeoBuilder, x: number, z: number, a: number) {
   b.push([x, 0, z], a);
-  b.geo(P("#8a8e9a"), new THREE.SphereGeometry(0.16, 10, 8), [0, 0.17, 0], [0, 0, 0], [1.4, 1, 1]);
-  b.geo(P("#5a6a7a"), new THREE.SphereGeometry(0.09, 8, 6), [0.2, 0.3, 0]);
-  b.geo(P("#e0a020"), new THREE.ConeGeometry(0.03, 0.08, 5), [0.3, 0.29, 0], [0, 0, -Math.PI / 2]);
+  b.geo(P("#9aa0ae"), new THREE.SphereGeometry(0.15, 12, 8), [0, 0.15, 0], [0, 0, 0.25], [1.5, 0.95, 1.05]);   // body
+  b.geo(P("#6a7488"), new THREE.ConeGeometry(0.1, 0.24, 8), [-0.26, 0.18, 0], [0, 0, Math.PI / 2 + 0.3]);       // tail
+  b.geo(P("#5a6a86"), new THREE.SphereGeometry(0.085, 10, 8), [0.2, 0.3, 0]);                                     // head
+  b.geo(P("#e0a020"), new THREE.ConeGeometry(0.028, 0.08, 6), [0.3, 0.29, 0], [0, 0, -Math.PI / 2]);
+  for (const sd of [-1, 1]) b.cyl(P("#d0605a"), [0.02, 0.03, sd * 0.05], 0.015, 0.07, 0.015, 4);
   b.pop();
 }
 /** bunting: coloured pennants along a sagging line a→b */
@@ -71,9 +73,82 @@ export const ArtClutter: React.FC = () => <>
     buildBike(b, 6.4, 0.9, 1.35, "#d03030", 0.12);
     crates(b, 8.6, -1.6, -0.4);
     cafeTable(b, -2.2, -10.2, "#c8282e"); cafeTable(b, 1.8, -10.6, "#2a5ab8");
-    for (const [x, z, a] of [[-1.6, 4.6, 0.3], [-0.9, 5.3, 2.2], [3.2, 5.0, 4.0], [-4.2, 0.8, 1.0], [7.4, 3.4, 5.1]] as [number, number, number][]) pigeon(b, x, z, a);
+    for (const [x, z, a] of [[-4.6, 1.2, 0.3], [-5.2, 1.9, 2.2], [-4.0, 2.2, 4.0], [7.4, 3.4, 5.1], [6.9, 4.0, 1.4]] as [number, number, number][]) pigeon(b, x, z, a);
     bunting(b, [-15.5, 6.4, -6], [15.5, 6.6, -7]); bunting(b, [-15.5, 6.0, -12], [15.5, 6.2, -11.5]);
   }} />
   <MarketStall p={[8.0, 0, -4.6]} rot={-0.35} cloth="#d02a2a" seed={3} />
   <MarketStall p={[-7.0, 0, -4.4]} rot={0.4} cloth="#2a6ad0" seed={5} />
+</>;
+
+// ------------------------------------------------------------------ ART sky: saturated gradient, inked cartoon clouds, soft sun shafts
+import { GradientSky } from "../world/props";
+import { rng } from "../kit/build";
+let _cloudM: THREE.MeshBasicMaterial[] | null = null;
+function cloudMats() {
+  if (_cloudM) return _cloudM;
+  _cloudM = [0, 1, 2].map((v) => {
+    const cv = document.createElement("canvas"); cv.width = 512; cv.height = 256; const c = cv.getContext("2d")!; const r = rng(11 + v * 7);
+    const blobs: [number, number, number][] = [];
+    const n = 5 + v; for (let i = 0; i < n; i++) { const x = 90 + (i / (n - 1)) * 330 + (r() - 0.5) * 30; blobs.push([x, 165 - Math.sin((i / (n - 1)) * Math.PI) * (55 + r() * 25), 48 + Math.sin((i / (n - 1)) * Math.PI) * 30 + r() * 12]); }
+    blobs.push([256, 190, 70]);
+    const path = (d: number) => { c.beginPath(); for (const [x, y, rr] of blobs) { c.moveTo(x + rr + d, y); c.arc(x, y, rr + d, 0, Math.PI * 2); } };
+    c.save(); c.beginPath(); c.rect(0, 0, 512, 214); c.clip();
+    path(7); c.fillStyle = "#1a2a4a"; c.fill();           // ink outline
+    path(0); c.fillStyle = "#ffffff"; c.fill();
+    c.globalCompositeOperation = "source-atop"; const g = c.createLinearGradient(0, 120, 0, 214); g.addColorStop(0, "rgba(160,190,235,0)"); g.addColorStop(1, "rgba(150,180,230,0.75)"); c.fillStyle = g; c.fillRect(0, 0, 512, 256);
+    c.restore();
+    c.fillStyle = "#1a2a4a"; c.fillRect(70, 207, 372, 7); // flat inked bottom
+    const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace;
+    return new THREE.MeshBasicMaterial({ map: t, alphaTest: 0.5, side: THREE.DoubleSide, fog: false, toneMapped: false, color: new THREE.Color(0.92, 0.92, 0.92) });
+  });
+  return _cloudM;
+}
+let _shaftM: THREE.MeshBasicMaterial | null = null;
+function shaftMat() {
+  if (_shaftM) return _shaftM;
+  const cv = document.createElement("canvas"); cv.width = 64; cv.height = 256; const c = cv.getContext("2d")!;
+  const g = c.createLinearGradient(0, 0, 64, 0); g.addColorStop(0, "rgba(255,240,200,0)"); g.addColorStop(0.5, "rgba(255,240,200,1)"); g.addColorStop(1, "rgba(255,240,200,0)");
+  c.fillStyle = g; c.fillRect(0, 0, 64, 256);
+  const v = c.createLinearGradient(0, 0, 0, 256); v.addColorStop(0, "rgba(0,0,0,0)"); v.addColorStop(0.3, "rgba(0,0,0,1)"); v.addColorStop(1, "rgba(0,0,0,0)");
+  c.globalCompositeOperation = "destination-in"; c.fillStyle = v; c.fillRect(0, 0, 64, 256);
+  const t = new THREE.CanvasTexture(cv);
+  _shaftM = new THREE.MeshBasicMaterial({ map: t, transparent: true, opacity: 0.11, blending: THREE.AdditiveBlending, depthWrite: false, fog: false, side: THREE.DoubleSide });
+  return _shaftM;
+}
+export const ArtSky: React.FC = () => {
+  const cl = React.useMemo(() => { const r = rng(5); return Array.from({ length: 16 }, (_, i) => { const a = (i / 16) * Math.PI * 2 + r() * 0.3, R = 38 + r() * 34; return { p: [Math.sin(a) * R, 70 + r() * 28, Math.cos(a) * R] as V3, s: 36 + r() * 20, a, v: i % 3 }; }); }, []);
+  const M = cloudMats();
+  return <>
+    <GradientSky top="#2a74e0" mid="#7cbcf2" horizon="#dcecf6" r={260} />
+    {cl.map((c, i) => <mesh key={i} position={c.p} rotation={[0.9, c.a + Math.PI, 0, "YXZ"]} material={M[c.v]}><planeGeometry args={[c.s, c.s / 2]} /></mesh>)}
+    {/* soft sun shafts over the back of the square (never between camera and the heroes) */}
+    {[[-6, -9, 2.6], [2, -11, 3.6], [9, -8, 2.2], [-12, -4, 3.0]].map(([x, z, w], i) =>
+      <mesh key={`s${i}`} position={[x, 7, z]} rotation={[0, 0, 0.62]} material={shaftMat()} renderOrder={5}><planeGeometry args={[w, 22]} /></mesh>)}
+  </>;
+};
+
+// ------------------------------------------------------------------ ART crowd: passers-by drawn in the SAME style as Bruno (Character rig)
+import { Character } from "../characters/Character";
+import type { CharacterKind, Expression } from "../characters/draw";
+type Extra = { k: CharacterKind; p: V3; e: Expression; walk?: [number, number]; armL?: number; armR?: number; flip?: boolean; s?: number; ph?: number };
+const EXTRAS: Extra[] = [
+  { k: "mum", p: [-4.6, 0, -4.2], e: "talk", armR: 0.5 }, { k: "officer", p: [-3.5, 0, -4.6], e: "smile", flip: true },      // chatting pair
+  { k: "kid", p: [6.8, 0, -2.6], e: "grin", s: 0.8, armL: 2.6 },                                                               // kid at the fruit stall
+  { k: "keeper", p: [7.6, 0, -6.4], e: "smile", armR: 0.4 },                                                                    // stall keeper
+  { k: "newsboy", p: [-9.0, 0, -7.0], e: "talk", armR: 1.2 },
+  { k: "drafter", p: [-1.2, 0, -11.2], e: "neutral" }, { k: "inspector", p: [2.9, 0, -11.6], e: "smug", flip: true },            // café guests
+  { k: "operator", p: [-12, 0, -5], e: "neutral", walk: [1.05, 0.0], ph: 0.2 },
+  { k: "official", p: [12, 0, -9], e: "curious", walk: [-0.95, 0.0], ph: 0.6 },
+  { k: "pilot", p: [10.5, 0, 1.5], e: "smile", walk: [-0.6, -0.5], ph: 0.4 },
+  { k: "mum", p: [-11, 0, 3], e: "worried", walk: [0.7, -0.45], ph: 0.8 },
+];
+export const ArtCrowd: React.FC<{ t: number }> = ({ t }) => <>
+  {EXTRAS.map((x, i) => {
+    const w = x.walk, tt = t * 1.0 + (x.ph ?? 0) * 3;
+    const pos: V3 = w ? [x.p[0] + w[0] * ((tt % 14) - 7) * 0.2, 0, x.p[2] + w[1] * ((tt % 14) - 7) * 0.2] : x.p;
+    const step = w ? Math.sin(tt * 7) : 0;
+    return <Character key={i} kind={x.k} position={pos} scale={(x.s ?? 1) * 0.95} expression={x.e} flip={x.flip ?? (w ? w[0] < 0 : false)}
+      armL={x.armL ?? (w ? 0.15 - step * 0.25 : 0.08)} armR={x.armR ?? (w ? 0.15 + step * 0.25 : 0.08)} bounce={(tt * 0.9 + i * 0.37) % 1}
+      headTilt={Math.sin(tt * 1.3 + i) * 0.06} />;
+  })}
 </>;

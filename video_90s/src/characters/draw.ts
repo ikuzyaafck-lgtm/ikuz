@@ -1,3 +1,4 @@
+import { getInputProps } from "remotion";
 // CHARACTERS (drawing) — owned by the "characters" agent.
 // Flat comic characters drawn with Canvas2D: pure-black outline, clean flat fills, NO cel shadow
 // (reference P1/P2). Head, body and arms are separate textures so faces can be swapped per frame.
@@ -151,7 +152,7 @@ export function drawHead(c: CanvasRenderingContext2D, kind: CharacterKind, ex: E
  *  cx,cy = face centre, R = head radius. */
 function drawFace(c: CanvasRenderingContext2D, cx: number, cy: number, R: number, ex: Expression, lw: number, s: Spec, variant: FaceVariant) {
   // face line width: follows the outline but stays readable on close-ups and clean on far shots
-  const fl = Math.min(13, Math.max(6, lw * 1.05));
+  const fl = Math.min((getInputProps() as any).art ? 20 : 13, Math.max(6, lw * 1.05));
   const ey = cy - 8, ex1 = cx - 60, ex2 = cx + 60, my = cy + 82;
   const dot = (x: number, sc = 1, lookX = 0, lookY = 0) => {
     c.fillStyle = INK; c.beginPath(); ellipse(c, x + lookX, ey + lookY, 15 * sc, 22 * sc); c.fill();

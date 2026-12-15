@@ -28,7 +28,7 @@ import { CrowdPoint } from "../world/crowd";
 import { playB, poseB, rigPoint, wSit, wWind, wCarry, wSnap, wurstMouth } from "./clips_town";
 import { Merged, PhoneBooth, PhoneCord, Fountain, StreetClock, Kiosk, Litfass, SignPost, Car90, CAR_COLS, Billboard, Sprite,
   burstMat, noteMat, ringArcMat, lcdMat, cardMat, coinMat, receiverMat, headphoneMat, walkmanMat, BOOTH } from "./town_props";
-import { ArtClutter } from "./town_art";
+import { ArtClutter, ArtSky, ArtCrowd } from "./town_art";
 import { BusInterior, PassingTown, BusLights, BUS } from "./town_bus";
 
 export const HAZE: Record<string, number> = { town: 0.22, bus: 0.12 };
@@ -113,9 +113,9 @@ export const MarketSquare: React.FC<{ t: number; hh: number; mm: number; jolt?: 
   {[[-13.5, -12.5], [13.5, -12.5], [-13.8, 9], [13.8, 9.5]].map(([x, z], i) => <KitModel key={i} name={i % 2 ? "kenney-nature/tree_oak" : "kenney-nature/tree_default"} p={[x, 0, z]} s={6.5} sat={1.2} tint="#f4f0d8" />)}
   <KitModel name="kenney-city-suburban/planter" p={[-4.6, 0, -6.5]} s={4.2} />
   <KitModel name="kenney-city-suburban/planter" p={[5.4, 0, -7.2]} s={4.2} />
-  {ART && <ArtClutter />}
-  <Standers pts={STAND} t={t} />
-  <Walkers list={WALK} t={t} />
+  {ART && <><ArtClutter /><ArtCrowd t={t} /></>}
+  {!ART && <Standers pts={STAND} t={t} />}
+  {!ART && <Walkers list={WALK} t={t} />}
 </group>;
 
 // ------------------------------------------------------------------ NIGHT poster mode (thumbnails only: inputProps.night)
@@ -328,7 +328,7 @@ const TownWorld: React.FC<{ t: number }> = ({ t }) => {
     <SunLight target={lightT} dir={[13, 11, 6]} size={30} intensity={3.6} /></> : <>
     <hemisphereLight args={["#e4e8f8", "#8a7860", 1.0]} />
     <SunLight target={lightT} dir={[-9, 13, 11]} size={30} intensity={2.6} /></>}
-    <TownSky seed={4} /></>}
+    {ART ? <ArtSky /> : <TownSky seed={4} />}</>}
     <MarketSquare t={t} hh={hh} mm={mm} jolt={jolt} carX={-30 + ((t - 19) * 2.2) % 60} />
     <PhoneBooth p={BOOTH_P} display={booth.display} card={booth.card} ring={booth.ring} t={t} receiverOff={booth.receiverOff} />
     {nodes}

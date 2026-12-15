@@ -34,8 +34,9 @@ function tex(key: string, w: number, h: number, draw: (c: CanvasRenderingContext
   }
   return t;
 }
-const lwBody = (lvl: number) => LEVELS[lvl];
-const lwHead = (lvl: number) => LEVELS[lvl] * HEAD_PPU / 512;
+const ARTLW = (getInputProps() as any).art ? 1.65 : 1;
+const lwBody = (lvl: number) => LEVELS[lvl] * ARTLW;
+const lwHead = (lvl: number) => LEVELS[lvl] * ARTLW * HEAD_PPU / 512;
 export const headTex = (k: CharacterKind, e: Expression, lvl = 8, v: FaceVariant = "base") =>
   tex(`h|${k}|${e}|${lvl}|${v}`, 512, 512, (c) => drawHead(c, k, e, lwHead(lvl), v));
 export const bodyTex = (k: CharacterKind, lvl = 8, withLegs = true) => tex(`b|${k}|${lvl}|${withLegs ? 1 : 0}`, 512, 768, (c) => drawBody(c, k, lwBody(lvl), withLegs));
@@ -69,10 +70,15 @@ function charMat(map: THREE.Texture) {
         float lo = dot(outgoingLight, vec3(.2126,.7152,.0722));
         float capL = min(la * 1.2, 0.52) + 0.015;
         if (lo > capL) outgoingLight *= capL / lo; }
-      ${ART_SHADE ? "outgoingLight *= 1.0 - 0.2 * (1.0 - smoothstep(0.05, 0.62, vMapUv.x));" : ""}
+      ${ART_SHADE ? `outgoingLight *= 1.0 - 0.28 * (1.0 - smoothstep(0.05, 0.62, vMapUv.x));
+      { // rim light: thin bright band just inside the ink line on the sun side (+x), ink itself stays black
+        float aN = texture2D(map, vMapUv + vec2(0.045, 0.015)).a;
+        float lT = dot(diffuseColor.rgb, vec3(.3,.59,.11));
+        float rimK = (1.0 - aN) * smoothstep(0.12, 0.28, lT);
+        outgoingLight = mix(outgoingLight, outgoingLight * 1.3 + vec3(0.11, 0.10, 0.07), rimK * 0.9); }` : ""}
       #include <opaque_fragment>`);
   };
-  m.customProgramCacheKey = () => (ART_SHADE ? "char-clamp-v3-shade" : "char-clamp-v3");
+  m.customProgramCacheKey = () => (ART_SHADE ? "char-clamp-v3-shade-rim" : "char-clamp-v3");
   return m;
 }
 

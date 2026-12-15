@@ -267,7 +267,7 @@ export const Pipeline: React.FC = () => {
     for (const mat of selfNormal) { mat.uniforms.uNormalPass.value = 0; mat.blending = mat.userData._blend; }
     // 3. outline + haze composite (alpha = linear depth)
     const ART = (getInputProps() as any).art; // "art" look (user refs 1+4): ink outline on the whole world + strong background blur
-    const O = ART ? { ...LOOK.outline, envPx: 3.4, envStrength: 1.0, envDepthK: 0.03, envNormalK: 0.22, farFade: 70 } : LOOK.outline, k = W / 1080;
+    const O = ART ? { ...LOOK.outline, charPx: 5.0, envPx: 4.6, envStrength: 1.0, envDepthK: 0.03, envNormalK: 0.22, farFade: 70 } : LOOK.outline, k = W / 1080;
     const u = P.outline.mat.uniforms; u.near.value = cam.near; u.far.value = cam.far;
     u.charR.value = Math.max(1, O.charPx * k / 2); u.charStr.value = O.charStrength; u.charDepthK.value = O.charDepthK;
     u.envR.value = Math.max(0.75, O.envPx * k); u.envStr.value = O.envStrength; u.envDepthK.value = O.envDepthK; u.envNormalK.value = O.envNormalK; u.farFade.value = O.farFade;

@@ -35,7 +35,7 @@ function partTex(key: string, box: PartBox, draw: (c: CanvasRenderingContext2D) 
   }
   return t;
 }
-const lwOf = (lvl: number) => LEVELS[lvl] / 512; // world units
+const lwOf = (lvl: number) => LEVELS[lvl] * ((getInputProps() as any).art ? 1.65 : 1) / 512; // world units
 
 let contactTex: THREE.CanvasTexture | null = null;
 function getContactTex() {
