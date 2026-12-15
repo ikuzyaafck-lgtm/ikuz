@@ -202,3 +202,5 @@ For every short, make 2 clickable vertical thumbnails (1080×1920): a hero frame
   (rolled-off highlights, teal-green blacks, tape softness, chroma bleed, grain). Not plain/bright like before.
 - Captions must never join the end of one sentence with the start of the next (Subtitles.tsx breaks at . ! ? … and pauses;
   vo.json display words keep the script's sentence punctuation).
+- DELIVERY BITRATE (Dec 15): grain makes files huge (90er teaser was 43 Mbit/s, 263 MB → stutter + audio drop on the
+  phone). Final mp4 must be ≤ ~14 Mbit/s: `-crf 20 -maxrate 14M -bufsize 28M -g 60 -movflags +faststart`. Check size before sending.

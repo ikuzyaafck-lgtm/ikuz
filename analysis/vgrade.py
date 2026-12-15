@@ -16,7 +16,7 @@ VIG = np.clip(1.15 - 0.75 * d ** 2, 0.25, 1)[..., None].astype(np.float32)
 SH = np.array([-0.03, 0.0, 0.06], np.float32); HI = np.array([0.06, 0.025, -0.04], np.float32)
 dec = subprocess.Popen(["ffmpeg", "-v", "error", "-i", src, "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], stdout=subprocess.PIPE)
 enc = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", fps, "-i", "-", "-i", src,
-                        "-map", "0:v", "-map", "1:a?", "-c:v", "libx264", "-crf", "15", "-preset", "medium", "-pix_fmt", "yuv420p", "-c:a", "copy", out], stdin=subprocess.PIPE)
+                        "-map", "0:v", "-map", "1:a?", "-c:v", "libx264", "-crf", "18", "-maxrate", "16M", "-bufsize", "32M", "-preset", "medium", "-pix_fmt", "yuv420p", "-c:a", "copy", out], stdin=subprocess.PIPE)
 n = 0
 while True:
     buf = dec.stdout.read(W * H * 3)
