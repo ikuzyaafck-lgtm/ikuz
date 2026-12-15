@@ -1,0 +1,11 @@
+{"topic": "jump", "lines": [
+ {"text": "Was wäre, wenn alle Menschen gleichzeitig springen?", "shot": "title", "set": "crowd", "transition": "cut"},
+ {"text": "Erst müssen alle an einen Ort.", "shot": "globe", "set": "space", "transition": "whip"},
+ {"text": "Alle acht Milliarden passen auf Mallorca – ziemlich eng.", "shot": "island", "transition": "cut"},
+ {"text": "Drei, zwei, eins – Sprung!", "shot": "jump", "set": "island", "transition": "cut"},
+ {"text": "Und die Erde bewegt sich… weniger als die Breite eines Atoms. Nichts passiert.", "shot": "atom", "set": "space", "transition": "whip"},
+ {"text": "Dabei haben Fans in einem Stadion in Seattle mal so gejubelt, dass Seismografen ein kleines Erdbeben gemessen haben.", "shot": "stadium", "transition": "cut"},
+ {"text": "Das echte Problem kommt danach: Acht Milliarden Menschen wollen nach Hause.", "shot": "island2", "set": "island", "transition": "whip"},
+ {"text": "Der Flughafen von Mallorca schafft nur rund dreißig Millionen Passagiere im Jahr.", "shot": "airport", "transition": "cut"},
+ {"text": "Dein Flug nach Hause? In ein paar hundert Jahren.", "shot": "finale", "set": "airport", "transition": "dissolve"}
+]}
