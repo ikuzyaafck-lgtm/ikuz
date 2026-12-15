@@ -1,3 +1,4 @@
+import { getInputProps } from "remotion";
 // CHARACTERS (3D) — owned by the "characters" agent.
 // A flat comic character standing in the 3D world: body / head / two arms are alpha-cut planes.
 // The whole group yaw-faces the camera (registered in `billboards`, oriented by the post pipeline
@@ -56,8 +57,10 @@ function getContactTex() {
   return contactTex;
 }
 
+/** ART look: soft shade on the side away from the sun (wide gradient, never a hard line across the face) */
+const ART_SHADE = !!(getInputProps() as any).art;
 function charMat(map: THREE.Texture) {
-  const m = new THREE.MeshStandardMaterial({ map, emissiveMap: map, emissive: new THREE.Color("#ffffff"), emissiveIntensity: 0.07,
+  const m = new THREE.MeshStandardMaterial({ map, emissiveMap: map, emissive: new THREE.Color("#ffffff"), emissiveIntensity: (getInputProps() as any).art ? 0.38 : 0.07,
     roughness: 1, metalness: 0, alphaTest: 0.5, side: THREE.DoubleSide });
   // hue-preserving clamp: lit colour may not exceed 1.2x its albedo luminance nor 0.52 absolute (stays under the 0.8 bloom threshold -> no white blow-out)
   m.onBeforeCompile = (sh) => {
@@ -66,9 +69,10 @@ function charMat(map: THREE.Texture) {
         float lo = dot(outgoingLight, vec3(.2126,.7152,.0722));
         float capL = min(la * 1.2, 0.52) + 0.015;
         if (lo > capL) outgoingLight *= capL / lo; }
+      ${ART_SHADE ? "outgoingLight *= 1.0 - 0.2 * (1.0 - smoothstep(0.05, 0.62, vMapUv.x));" : ""}
       #include <opaque_fragment>`);
   };
-  m.customProgramCacheKey = () => "char-clamp-v3";
+  m.customProgramCacheKey = () => (ART_SHADE ? "char-clamp-v3-shade" : "char-clamp-v3");
   return m;
 }
 

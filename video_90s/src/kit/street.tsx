@@ -24,6 +24,8 @@ import { GradientSky } from "../world/props";
 import { Crowd, CrowdPoint, CrowdAnim } from "../world/crowd";
 import { GeoBuilder, MAT, V3, board, cobbles, fitText, rng, roofTiles, shopSign, slabs } from "./build";
 import { KitModel } from "./assets";
+import { getInputProps } from "remotion";
+const ART = !!(getInputProps() as any).art;
 import { BanknotePile, MarketStall } from "./props_extra";
 
 export const HAZE = 0.3;
@@ -85,7 +87,12 @@ export function buildHouse(b: GeoBuilder, h: HouseSpec) {
   const roofM = roofTiles(h.roof ?? "#9a4a34");
   const frame = MAT.frame();
   const shut = h.shutters ? paint(h.shutters, { rough: 0.8 }) : undefined;
-  const fbox = { pot: wood("#6a4a30"), fl: paint(r() > 0.5 ? "#c86a7a" : "#b86aa0"), leaf: paint("#4f7a46") };
+  const FLC = ["#e0303a", "#f0c020", "#e85aa0", "#ff7a2a"];
+  const fbox = ART ? { pot: paint("#a8502e", { raw: true }), fl: paint(FLC[Math.floor(r() * 4)], { raw: true }), leaf: paint("#3f8a36", { raw: true }) }
+    : { pot: wood("#6a4a30"), fl: paint(r() > 0.5 ? "#c86a7a" : "#b86aa0"), leaf: paint("#4f7a46") };
+  const SHC = ["#2f6a4a", "#3a5a9a", "#9a3a2e", "#2e7a7a"];
+  const shutA = ART ? paint(h.shutters ? SHC[(h.seed ?? 1) % 4] : SHC[((h.seed ?? 1) + 1) % 4], { raw: true, rough: 0.7 }) : undefined;
+  const pFB = ART ? [0.95, 0.6, 0.4] : [0.7, 0, 0], pFBp = ART ? [0.85, 0.55, 0.3] : [0.4, 0, 0];
   const gable = h.gable ?? fw;
   const nWin = Math.max(2, Math.round((w - 1.2) / 3.1));
   const winW = 1.5, winH = 2.0;
@@ -132,14 +139,23 @@ export function buildHouse(b: GeoBuilder, h: HouseSpec) {
         b.box(timber, [x, wy - 0.1, z], [winW + 0.6, 0.2, 0.18]); // parapet rail
         // St. Andrew's cross under the window
         beam(b, timber, x - winW / 2, y0 + 0.3, x + winW / 2, wy - 0.2, z, 0.18); beam(b, timber, x - winW / 2, wy - 0.2, x + winW / 2, y0 + 0.3, z, 0.18);
-        window1(b, x, wy, zf, winW, winH, frame, undefined, k === 0 && r() < 0.7 ? fbox : undefined);
+        window1(b, x, wy, zf, winW, winH, frame, undefined, r() < (pFB[k] ?? 0) ? fbox : undefined);
       }
       // outer bays: foot braces ("Mann" figure)
       beam(b, timber, -w / 2 + 0.2, y0 + 0.3, xs[0] - winW / 2 - 0.3, y0 + FL - 0.3, z, 0.22);
       beam(b, timber, w / 2 - 0.2, y0 + 0.3, xs[nWin - 1] + winW / 2 + 0.3, y0 + FL - 0.3, z, 0.22);
     } else {
       for (const x of xs) {
-        window1(b, x, y0 + 0.9, zf, winW, winH, frame, shut, k === 0 && r() < 0.4 ? fbox : undefined);
+        const isBal = ART && k === 0 && nWin >= 3 && x === xs[Math.floor(nWin / 2)];
+        window1(b, x, y0 + 0.9, zf, winW, isBal ? winH + 0.5 : winH, frame, shutA ?? shut, !isBal && r() < (pFBp[k] ?? 0) ? fbox : undefined);
+        if (isBal) { // small balcony: slab, iron railing, flower pots
+          const rail = paint("#2a2a2e", { raw: true, metal: 0.4, rough: 0.6 });
+          b.box(MAT.sandstone(), [x, y0 + 0.4, 0.7], [winW + 1.6, 0.22, 1.4]);
+          b.box(rail, [x, y0 + 1.5, 1.36], [winW + 1.6, 0.08, 0.08]);
+          for (const sd of [-1, 1]) b.box(rail, [x + sd * (winW / 2 + 0.76), y0 + 1.5, 0.7], [0.08, 0.08, 1.4]);
+          for (let i = 0; i <= 10; i++) b.box(rail, [x - winW / 2 - 0.76 + i * (winW + 1.52) / 10, y0 + 1.0, 1.36], [0.05, 1.0, 0.05]);
+          for (const sd of [-1, 1]) { b.cyl(fbox.pot, [x + sd * 0.95, y0 + 0.75, 1.0], 0.26, 0.5, 0.2); b.geo(fbox.leaf, new THREE.IcosahedronGeometry(0.42, 1), [x + sd * 0.95, y0 + 1.2, 1.0]); for (let j = 0; j < 4; j++) b.geo(fbox.fl, new THREE.IcosahedronGeometry(0.13, 1), [x + sd * 0.95 + Math.cos(j * 1.7) * 0.3, y0 + 1.4 + (j % 2) * 0.1, 1.0 + Math.sin(j * 1.7) * 0.3]); }
+        }
         b.box(MAT.sandstone(), [x, y0 + 0.9 + winH + 0.2, 0.06], [winW + 0.5, 0.26, 0.14]); // lintel
       }
       if (k < h.floors - 1) b.box(MAT.sandstone(), [0, y0 + FL, 0.05], [w, 0.14, 0.12]);
@@ -211,7 +227,7 @@ function buildShop(b: GeoBuilder, kind: ShopKind, w: number, r: () => number) {
   b.geo(shopSign(SHOP_TEXT[kind], kind === "baeckerei" ? "#f0e2c0" : kind === "cafe" ? "#e8e0d0" : "#e4e4dc"), new THREE.BoxGeometry(Math.min(w - 2, 6.0), 1.05, 0.12), [kind === "baeckerei" ? gx : 0, 4.0, 0.22]);
   // awning (striped canvas, sloped)
   if (kind === "cafe" || kind === "blumen" || kind === "baeckerei") {
-    const aw = awningMat(kind === "baeckerei" ? "#5d7a5a" : kind === "cafe" ? "#7a5a6a" : "#5a6a8a");
+    const aw = awningMat(ART ? (kind === "baeckerei" ? "#2f8a4a" : kind === "cafe" ? "#c8282e" : "#2a5ab8") : kind === "baeckerei" ? "#5d7a5a" : kind === "cafe" ? "#7a5a6a" : "#5a6a8a");
     b.box(aw, [gx, 3.35, 0.95], [gw + 0.4, 0.08, 1.9], [0.32, 0, 0]);
     b.box(aw, [gx, 2.95, 1.85], [gw + 0.4, 0.38, 0.06]);
   }

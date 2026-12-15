@@ -303,7 +303,7 @@ export const Pipeline: React.FC = () => {
     // bloom (adds onto rtMix in place, half res)
     const NB = (getInputProps() as any).night; P.bloom.strength = NB ? 0.45 : LOOK.bloom.strength; P.bloom.radius = NB ? 0.35 : LOOK.bloom.radius; P.bloom.threshold = NB ? 0.9 : LOOK.bloom.threshold;
     P.bloom.render(gl, null as any, P.rtMix, 0, false);
-    const g = P.grade.mat.uniforms; const L = LOOK.grade;
+    const g = P.grade.mat.uniforms; const L = (getInputProps() as any).art && !NB ? { ...LOOK.grade, saturation: LOOK.grade.saturation * 1.3, contrast: LOOK.grade.contrast * 1.08 } : LOOK.grade;
     g.exposure.value = L.exposure; g.gamma.value = L.gamma; g.contrast.value = L.contrast; g.saturation.value = L.saturation; g.vignette.value = L.vignette; g.grain.value = L.grain; g.frame.value = f % 97; g.lift.value.set(...L.lift); g.gain.value.set(...L.gain); g.ca.value = L.ca;
     g.inkProtect.value = L.inkProtect; g.knee.value = L.rolloff.knee; g.white.value = L.rolloff.white;
     P.grade.run(gl, P.rtLDR);

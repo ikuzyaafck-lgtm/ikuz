@@ -28,6 +28,7 @@ import { CrowdPoint } from "../world/crowd";
 import { playB, poseB, rigPoint, wSit, wWind, wCarry, wSnap, wurstMouth } from "./clips_town";
 import { Merged, PhoneBooth, PhoneCord, Fountain, StreetClock, Kiosk, Litfass, SignPost, Car90, CAR_COLS, Billboard, Sprite,
   burstMat, noteMat, ringArcMat, lcdMat, cardMat, coinMat, receiverMat, headphoneMat, walkmanMat, BOOTH } from "./town_props";
+import { ArtClutter } from "./town_art";
 import { BusInterior, PassingTown, BusLights, BUS } from "./town_bus";
 
 export const HAZE: Record<string, number> = { town: 0.22, bus: 0.12 };
@@ -44,25 +45,31 @@ const B_WAIT: V3 = [1.75, 0, 3.3], B_SIT: V3 = [-0.4, 0.4, 2.8], B_NEAR: V3 = [2
 const B_BOOTH: V3 = [BOOTH_P[0] + 0.3, 0.14, BOOTH_P[2] + 0.05];
 const B_RIT: V3 = [1.0, 0, 3.4], W_RIT: V3 = [2.05, 0, 3.6];
 
-const BACK: HouseSpec[] = [
+const ART = !!(getInputProps() as any).art;
+const BACK_0: HouseSpec[] = [
   { w: 10, floors: 2, style: "plain", wall: "#d8968a", roof: "#9a4a34", shutters: "#4f6a5a", seed: 51 },
   { w: 11, floors: 2, style: "fachwerk", wall: "#efe4c8", timber: "#4e3428", roof: "#9a4a34", shop: "baeckerei", seed: 52 },
   { w: 12, floors: 3, style: "fachwerk", wall: "#ece2c8", timber: "#6a3428", roof: "#8a4030", seed: 53 },
   { w: 10, floors: 2, style: "plain", wall: "#8fb0cc", roof: "#4a4a58", gable: true, shop: "buecher", seed: 54 },
   { w: 10, floors: 3, style: "fachwerk", wall: "#e8d8b0", timber: "#7a3a2c", roof: "#a05a3a", seed: 55 },
 ];
-const LEFTH: HouseSpec[] = [
+// ART: juicier facade colours + a café with red awning in the back row
+const ARTWALL: Record<string, string> = { "#d8968a": "#f2907e", "#efe4c8": "#f8ecc8", "#ece2c8": "#f6e0a8", "#8fb0cc": "#7ab4e8", "#e8d8b0": "#f4c890", "#e8b878": "#f6b060", "#9cc490": "#8ed08a", "#ead8a8": "#f8dc8a", "#b4a0d0": "#b89ae8" };
+const artify = (l: HouseSpec[]) => ART ? l.map((h) => ({ ...h, wall: ARTWALL[h.wall ?? ""] ?? h.wall })) : l;
+const BACK = ART ? artify(BACK_0).map((h, i) => (i === 2 ? { ...h, shop: "cafe" as const } : h)) : BACK_0;
+const LEFTH_0: HouseSpec[] = [
   { w: 9, floors: 3, style: "fachwerk", wall: "#ece2c8", timber: "#4e3428", roof: "#8a4030", seed: 61 },
   { w: 10, floors: 2, style: "plain", wall: "#e8b878", roof: "#9a4a34", shutters: "#5a6a8a", shop: "metzgerei", seed: 62 },
   { w: 9.5, floors: 2, style: "fachwerk", wall: "#efe4c8", timber: "#4e3428", roof: "#a05a3a", seed: 63 },
   { w: 10, floors: 3, style: "plain", wall: "#9cc490", roof: "#7a4a3a", seed: 64 },
 ];
-const RIGHTH: HouseSpec[] = [
+const RIGHTH_0: HouseSpec[] = [
   { w: 10.5, floors: 2, style: "plain", wall: "#ead8a8", roof: "#9a4a34", shutters: "#7a5a4a", shop: "cafe", seed: 71 },
   { w: 9, floors: 3, style: "fachwerk", wall: "#e8d8b0", timber: "#7a3a2c", roof: "#9a4a34", seed: 72 },
   { w: 10, floors: 2, style: "fachwerk", wall: "#efe4c8", timber: "#4e3428", roof: "#a05a3a", shop: "blumen", seed: 73 },
   { w: 10, floors: 2, style: "plain", wall: "#b4a0d0", roof: "#9a4a34", shutters: "#4f6a5a", seed: 74 },
 ];
+const LEFTH = artify(LEFTH_0), RIGHTH = artify(RIGHTH_0);
 const rowX = (specs: HouseSpec[], x0: number) => { let x = x0; return specs.map((s) => { const c = x + s.w / 2; x += s.w; return c; }); };
 const BACK_X = rowX(BACK, -26.5), LEFT_Z = rowX(LEFTH, -18.5), RIGHT_Z = rowX(RIGHTH, -18.5);
 
@@ -106,6 +113,7 @@ export const MarketSquare: React.FC<{ t: number; hh: number; mm: number; jolt?: 
   {[[-13.5, -12.5], [13.5, -12.5], [-13.8, 9], [13.8, 9.5]].map(([x, z], i) => <KitModel key={i} name={i % 2 ? "kenney-nature/tree_oak" : "kenney-nature/tree_default"} p={[x, 0, z]} s={6.5} sat={1.2} tint="#f4f0d8" />)}
   <KitModel name="kenney-city-suburban/planter" p={[-4.6, 0, -6.5]} s={4.2} />
   <KitModel name="kenney-city-suburban/planter" p={[5.4, 0, -7.2]} s={4.2} />
+  {ART && <ArtClutter />}
   <Standers pts={STAND} t={t} />
   <Walkers list={WALK} t={t} />
 </group>;
@@ -315,8 +323,11 @@ const TownWorld: React.FC<{ t: number }> = ({ t }) => {
   const lightT: V3 = id === "booth" || id === "ring" ? [3, 0, 1] : [0.5, 0, 2];
   return <>
     {NIGHT ? <NightRig target={lightT} t={t} /> : <>
+    {ART ? <>
+    <hemisphereLight args={["#bcd0ff", "#7a6a58", 0.62]} />
+    <SunLight target={lightT} dir={[13, 11, 6]} size={30} intensity={3.6} /></> : <>
     <hemisphereLight args={["#e4e8f8", "#8a7860", 1.0]} />
-    <SunLight target={lightT} dir={[-9, 13, 11]} size={30} intensity={2.6} />
+    <SunLight target={lightT} dir={[-9, 13, 11]} size={30} intensity={2.6} /></>}
     <TownSky seed={4} /></>}
     <MarketSquare t={t} hh={hh} mm={mm} jolt={jolt} carX={-30 + ((t - 19) * 2.2) % 60} />
     <PhoneBooth p={BOOTH_P} display={booth.display} card={booth.card} ring={booth.ring} t={t} receiverOff={booth.receiverOff} />

@@ -191,6 +191,19 @@ const FRAG_RIM = `
 }
 `;
 
+/** ART look: cel shading — direct light quantised into flat bands (light / half / shadow) */
+const FRAG_TOON = `
+{
+  vec3 dcT = max(diffuseColor.rgb, vec3(0.03));
+  float lT = dot(reflectedLight.directDiffuse / dcT, vec3(0.299, 0.587, 0.114));
+  float st = 0.55;                      // band width in irradiance units
+  float x = lT / st, fx = floor(x), fr = x - fx;
+  float qT = (fx + smoothstep(0.42, 0.58, fr)) * st;
+  reflectedLight.directDiffuse *= qT / max(lT, 1e-4);
+  reflectedLight.directSpecular *= 0.35;
+}
+`;
+const TOON = !!(getInputProps() as any).art;
 function inject(m: THREE.MeshStandardMaterial, d: Required<Detail>, seed: number, texBump = 0) {
   const uC = { value: new THREE.Vector4(texBump, 0, 0, 0) };
   const uA = { value: new THREE.Vector4(d.detail, d.bump, d.scale, d.sheen) };
@@ -209,8 +222,9 @@ function inject(m: THREE.MeshStandardMaterial, d: Required<Detail>, seed: number
       .replace("#include <emissivemap_fragment>", "#include <emissivemap_fragment>\n");
     // rim needs the final normal → append right before lighting accumulation output
     sh.fragmentShader = sh.fragmentShader.replace("#include <lights_fragment_begin>", FRAG_RIM + "\n#include <lights_fragment_begin>");
+    if (TOON) sh.fragmentShader = sh.fragmentShader.replace("#include <lights_fragment_end>", "#include <lights_fragment_end>\n" + FRAG_TOON);
   };
-  m.customProgramCacheKey = () => "matPainted1";
+  m.customProgramCacheKey = () => (TOON ? "matPaintedToon" : "matPainted1");
   return m;
 }
 

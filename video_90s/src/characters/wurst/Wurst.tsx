@@ -1,3 +1,4 @@
+import { getInputProps } from "remotion";
 // WURST (3D rig) — owned by the wurst agent.
 // Wurst the dachshund as flat comic cut-out planes in the 3D world (same approach as Character.tsx,
 // patterns COPIED on purpose so this file does not depend on Character.tsx internals):
@@ -47,7 +48,7 @@ function getContactTex() {
   return contactTex;
 }
 function charMat() {
-  const m = new THREE.MeshStandardMaterial({ emissive: new THREE.Color("#ffffff"), emissiveIntensity: 0.07,
+  const m = new THREE.MeshStandardMaterial({ emissive: new THREE.Color("#ffffff"), emissiveIntensity: (getInputProps() as any).art ? 0.38 : 0.07,
     roughness: 1, metalness: 0, alphaTest: 0.5, side: THREE.DoubleSide });
   m.onBeforeCompile = (sh) => {
     sh.fragmentShader = sh.fragmentShader.replace("#include <opaque_fragment>", `
