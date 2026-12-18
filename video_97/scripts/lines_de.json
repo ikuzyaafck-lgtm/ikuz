@@ -1,8 +1,18 @@
 [
 [
+"hook",
+"chase",
+"[breathless] Früher hatten wir keine Handys. Und trotzdem haben wir uns immer gefunden. [whispers] … Wie eigentlich?"
+],
+[
 "intro",
 "room",
 "[whispers] Was wäre, wenn du heute Morgen aufwachst … [excited] und es ist neunzehnhundertsiebenundneunzig? [curious] Nicht im Traum. Wirklich. Alles, was du heute weißt, ist in deinem Kopf. Aber in deiner Hand … [confused] piept ein Pager."
+],
+[
+"felix",
+"room",
+"An der Wand hängt ein Foto: du und dein bester Kumpel Felix. [softly] Ohne ihn ging damals gar nichts."
 ],
 [
 "intro2",
@@ -13,6 +23,11 @@
 "alarm",
 "room",
 "[shouting] Der Wecker ist ein Radio! [sarcastic] Und der Moderator quatscht natürlich genau über den besten Teil vom Song. Du rufst: [excited] „Alexa, aus!“ … [sighs] Keine Alexa. Nur ein Knopf. Und den findest du nicht."
+],
+[
+"bath",
+"bath",
+"Ab ins Bad. Zähne putzen … und dein Daumen wischt übers Spiegelglas. [laughs] Neue Nachrichten? Nur Zahnpasta. Der Föhn ist so laut wie ein Staubsauger, und das Haargel hält härter als Beton."
 ],
 [
 "vcr",
@@ -28,6 +43,11 @@
 "phone",
 "hall",
 "Das Telefon hängt im Flur. Mit Kabel. Und die ganze Familie hört jedes Wort. Omas Nummer? Kennst du auswendig. Die von deinem besten Kumpel auch. Und die von der Pizzeria. [whispers] Heute kennst du nicht mal deine eigene."
+],
+[
+"oma",
+"hall",
+"Also rufst du Oma an. Wie wird heute das Wetter? Keine App. Oma sagt: „Mein Knie sagt Regen.“ [laughs] Und Omas Knie lag nie daneben."
 ],
 [
 "q1",
@@ -82,12 +102,12 @@
 [
 "booth",
 "town",
-"Du rufst deinen besten Kumpel Jens an. Er weiß bestimmt, wer geschrieben hat. Telefonzelle. Die Telefonkarte … [sighs] leer. Kleingeld? Die Münze rollt dir weg … [excited] Wurst bringt sie zurück."
+"Du rufst Felix an. Er weiß bestimmt, wer geschrieben hat. Telefonzelle. Die Telefonkarte … [sighs] leer. Kleingeld? Die Münze rollt dir weg … [excited] Wurst bringt sie zurück."
 ],
 [
 "mum",
 "town",
-"Es klingelt. „Hallo?“ … [nervous] Das ist nicht Jens. Das ist seine Mutter. Einen Freund anrufen hieß: erst mal höflich mit den Eltern reden. „Jens ist schon weg.“ Weg. Bis zum Abend war ein Mensch einfach … verschwunden. [softly] Und keiner hat sich Sorgen gemacht."
+"Es klingelt. „Hallo?“ … [nervous] Das ist nicht Felix. Das ist seine Mutter. Einen Freund anrufen hieß: erst mal höflich mit den Eltern reden. „Felix ist schon weg.“ Weg. Bis zum Abend war ein Mensch einfach … verschwunden. [softly] Und keiner hat sich Sorgen gemacht."
 ],
 [
 "map",
@@ -120,6 +140,16 @@
 "[curious] Welches Lied hast du damals aus dem Radio aufgenommen? Schreib's in die Kommentare. Mal sehen, wer das beste Mixtape hatte!"
 ],
 [
+"cdshop",
+"cdshop",
+"Im Plattenladen: der Discman. Du drückst auf Play … und machst einen Schritt. [shouting] Sprung! Die CD hüpft bei jedem Schritt. Also läufst du auf Zehenspitzen durch die Stadt. Wurst auch."
+],
+[
+"imbiss",
+"imbiss",
+"Hunger? Ab zur Pommesbude. Pommes rot-weiß, eine Cola, und vom Taschengeld bleibt sogar noch was übrig. Du suchst den QR-Code zum Bezahlen … [laughs] Der Mann hinter der Theke schaut dich an, als wärst du vom Mond."
+],
+[
 "video",
 "video",
 "Die Videothek. Hier hat der Samstagabend angefangen. Eine Suchleiste? Gibt's nicht. Du läufst Regal für Regal. Regel Nummer eins: zurückspulen, sonst kostet's extra. Regel Nummer zwei: Gib die Kassette nicht dem Hund."
@@ -140,6 +170,11 @@
 "Dann bringst du den Film in die Drogerie. Und wartest. [shouting] Eine Woche! Und erst dann erfährst du: Auf der Hälfte der Fotos … [sighs] ist dein Daumen."
 ],
 [
+"schoolyard",
+"schoolyard",
+"Auf dem Schulhof: ein Game Boy. Alle stehen drumherum und schauen zu. Zwei Kinder hängen am Link-Kabel … [sighs] und dann sind die Batterien leer. Wurst hat sich im Kabel verheddert. Wie immer."
+],
+[
 "pc",
 "study",
 "Bei Papa im Arbeitszimmer steht ein Computer. [excited] Jetzt wird gezockt! Du drückst den Knopf … und wartest. Und wartest. Das Hochfahren dauert gefühlt Minuten. Wurst schläft ein."
@@ -152,12 +187,17 @@
 [
 "fountain",
 "square",
-"Siebzehn Uhr. Der Brunnen. Niemand. [whispers] Fünf Minuten. Zehn. Und dann klingelt die Telefonzelle neben dir. [excited] Es ist Jens: „Wo bist du?! Ich steh am Brunnen … am Bahnhof!“"
+"Siebzehn Uhr. Der Brunnen. Niemand. [whispers] Fünf Minuten. Zehn. Und dann klingelt die Telefonzelle neben dir. [excited] Es ist Felix: „Wo bist du?! Ich steh am Brunnen … am Bahnhof!“"
 ],
 [
 "run",
 "station",
 "Zwei Brunnen in der Stadt. Null Möglichkeiten, das rauszufinden. Standort teilen? [laughs] Nee. Also rennst du mit Wurst quer durch die Stadt. Und weißt du was? Es hat sogar Spaß gemacht."
+],
+[
+"station",
+"station",
+"Am Bahnhof steht Felix und winkt. [laughs] Er wartet seit einer halben Stunde. Und er ist nicht mal sauer. [softly] Damals hat man einfach gewartet."
 ],
 [
 "evening",
