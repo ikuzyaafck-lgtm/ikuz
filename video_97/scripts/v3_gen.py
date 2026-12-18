@@ -6,6 +6,8 @@ VOICE = "aTTiK3YzK3dXETpuDE2h"
 for i, (lid, _set, t) in enumerate(json.load(open(lines))):
     if only and lid not in only: continue
     fn = f"{out}/{i:02d}_{lid}_t{k}.mp3"
+    import glob as _g
+    if _g.glob(f"{out}/*_{lid}_t{k}.mp3"): continue
     if os.path.exists(fn): continue
     body = json.dumps({"text": t, "model_id": "eleven_v3", "language_code": "de", "voice_settings": {"stability": 0.0, "similarity_boost": 0.8, "speed": float(os.environ.get("SPEED", 1.15))}}).encode()
     req = urllib.request.Request(f"https://api.elevenlabs.io/v1/text-to-speech/{VOICE}?output_format=mp3_44100_128", data=body,

@@ -1,0 +1,8 @@
+# 1997 long — STATUS
+Stage: 21.5 s intro test sent for approval (ep97/out/Bruno97_Test_Intro.mp4, not in git).
+- Code: ep97/locs.ts (eveningroad, room97 wide layers), ep97/e97.ts (paint), ep97/test.tsx (comp T97), ep97/render97.cjs, ep97/stills.cjs
+- Audio: ep97/audio/mix_test.py (VO hook_t1 @0, intro_t1 @8.0; music97 night+nostalgia; SFX). Mix -13.4 LUFS, TP -2.0.
+- Render: CHROME=<headless shell> node ep97/render97.cjs ep97/test.tsx T97 ep97/out/T97_video.mp4
+- VO v2 (11 lines, v3, speed 1.1) all generated + whisper-checked. Watch: cdshop "Zehenspitzen" heard as "zehn Spitzen", booth "rollt dir/ihr weg".
+Next: wait for user OK → full 10–11 min (re-layout VO with sentence pauses, ~24 locations, Felix photo + finale, chunked render).
+Long ends with ritual C (Wurst/„Sie sagt…“). Shorts CTA cycle next letter: see ../STATUS.md.

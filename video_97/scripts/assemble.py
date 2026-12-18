@@ -36,7 +36,7 @@ FORCE = dict(x.split(":") for x in os.environ.get("FORCE", "").split(",") if x)
 picked = []
 for i, (lid, st, txt) in enumerate(L):
     target = [norm(w) for w in plain(txt).split() if norm(w)]; cands = []
-    for f in sorted(glob.glob(f"vo/{i:02d}_{lid}_t*.mp3")):
+    for f in sorted(glob.glob(f"vo/*_{lid}_t*.mp3")):
         k = int(re.search(r"_t(\d+)\.mp3", f).group(1))
         if lid in FORCE and k != int(FORCE[lid]): continue
         y = tighten(load(f, SR)); ws = tr(rs16(y))
