@@ -13,7 +13,7 @@ const B=()=>({s:T.s('walkman'),eine:w('walkman','Eine'),sass:w('walkman','saßt'
  sk:T.s('skip'),vor:w('skip','Vorspulen'),rat:w('skip','raten'),bat:w('skip','Batterien'),lei:w('skip','leiert'),band:w('skip','Band'),haengt:w('skip','hängt'),blei:w('skip','Bleistift'),kennst:w('skip','kennst'),ske:T.e('skip'),
  wi:T.s('window'),was:w('window','Was'),das:w('window','Das'),hand:w('window','Hand'),leer:w('window','leer'),wie:T.e('window'),q:T.s('q2'),qe:T.e('q2')})
 // seated passengers (legs hidden by the bench front)
-function passengers(c,t){[[420,0],[980,4],[2050,3],[2350,5]].forEach(([x,i])=>{shadow(c,x,1240,90);extra(c,x,1238,540,t*.3,i)});benchFront(c)}
+function passengers(c,t){[[420,0],[980,4],[2050,3],[2350,1]].forEach(([x,i])=>{shadow(c,x,1240,90);extra(c,x,1238,540,t*.3,i)});benchFront(c)}
 // radio flashback (dreamy frame): finger over REC, moderator talks over the song
 function radio(c,t,b,z=1,zx=0,zy=0){
  c.fillStyle='#2a1a3a';c.fillRect(0,0,1920,1080)
@@ -76,15 +76,16 @@ function pocketIns(c,t,b){
  c.save();c.lineJoin='round';const g=c.createLinearGradient(0,0,0,1080);g.addColorStop(0,'#ffd84a');g.addColorStop(1,'#f0b820');c.fillStyle=g;c.fillRect(260,-20,1400,1120)
  c.lineWidth=12;c.strokeStyle=INK;c.strokeRect(260,-20,1400,1120)
  c.fillStyle=SLEEVE;c.fillRect(260,-20,1400,170);c.strokeRect(260,-20,1400,170)
- // pocket opening
- c.beginPath();c.moveTo(700,260);c.quadraticCurveTo(960,420,1220,260);c.lineWidth=12;c.stroke()
+ // pocket: stitched patch + dark opening
+ c.setLineDash([24,18]);c.lineWidth=6;c.strokeStyle='#a07010';c.strokeRect(620,240,680,700);c.setLineDash([]);c.strokeStyle=INK
+ c.beginPath();c.ellipse(960,300,270,46,0,0,2*PI);c.fillStyle='#4a3410';c.fill();c.lineWidth=12;c.stroke()
  const into=smooth((t-b.hand)/.5),out=smooth((t-b.leer+.35)/.35)
  if(out>0){// lining pulled out: white, empty
   c.beginPath();c.moveTo(780,300);c.quadraticCurveTo(960,300+260*out,1140,300);c.closePath();c.fillStyle='#fffaf0';c.fill();c.stroke()
   for(let k=0;k<5;k++){const a=k*1.3+t,r=60+(t-b.leer)*120;c.beginPath();c.arc(960+r*cos(a),420*out+80+r*.4*sin(a),12,0,2*PI);c.fillStyle='rgba(200,190,170,.7)';c.fill()}}
  // hand going in (clipped below the pocket line) then out
  const hy=mix(-80,330,into)-out*420
- c.save();c.beginPath();c.rect(0,-50,1920,330+hy*.0+(out>0?2000:0));c.clip()
+ c.save();c.beginPath();c.rect(0,-50,1920,350+(out>0?2000:0));c.clip()
  arm(c,1180,-300,980,hy,190);palm(c,960,hy+40,130,.2);c.restore()
  c.restore()
 }
@@ -93,7 +94,7 @@ export function draw(c,t,S){
  const b=B(),W=1920,H=1080
  const SH=[[S.t0,'bus97',1.1,1.14,1250,1350,880,3],[b.s+.6,'bus97',1.9,2.0,1480,1460,950,9],[b.eine,'walk'],[b.sass,'radio'],[w('walkman','Lied'),'radio2'],[b.mod,'radio3'],
   [b.sk,'bus97',1.55,1.65,1350,1420,920,6],[b.vor,'ff'],[b.bat,'wob'],[b.band,'stuck'],[b.blei,'pencil'],[b.kennst,'bus97',1.9,2.0,1430,1450,950,9],
-  [b.wi,'bus97',1.3,1.4,1500,1650,900,5],[b.was,'pov'],[b.das,'bus97',1.9,2.05,1700,1690,950,9],[b.hand,'pocket'],[b.wie+.4,'bus97',1.1,1.14,1300,1250,880,3]] as any
+  [b.wi,'bus97',1.3,1.4,1500,1650,900,5],[b.was,'pov'],[b.das,'bus97',1.9,2.05,1700,1690,950,9],[b.hand,'pocket'],[b.wie+.4,'bus97',1.1,1.28,1300,1420,880,3]] as any
  const P=pick(t,SH,S.t1),s=P.s,k=s[1]
  if(k==='walk')walkIns(c,t,b,t>b.rat?'play':'play')
  else if(k==='radio')radio(c,t,b,mix(1,1.08,P.e))
@@ -121,13 +122,15 @@ export function draw(c,t,S){
    if(t>=b.wi){x=1580;pose='idle';face='smile';flip=false}
    if(t>=b.das){pose='point';face='grin'}
    if(t>=b.wie){pose='shrug';face='annoyed'}
-   if(t>=b.q){pose='idle';face='curious'}
+   if(t>=b.q){pose='point';face='smile'}
+   // Wurst trots in, then hops onto the bench between the passengers (behind Bruno → drawn first once up)
+   const hop=smooth((t-arrive+.2)/.35),wx=t<arrive-.2?x-260:mix(x-260,1170,hop),wy=mix(1366,1126,hop)-90*sin(PI*clamp((t-arrive+.2)/.35)),wpose=t<arrive-.2?'walk':'idle'
+   const W_=()=>{if(hop<1)shadow(c,wx,1366,100);else shadow(c,wx,1128,80);wurst(c,wx,wy,180,t,{pose:wpose,face:t>b.wi&&t<b.das?'sleepy':t>b.wie&&t<b.q?'sulky':'happy'})}
+   if(hop>=.5)W_()
    shadow(c,x,1360,150);bruno(c,x,1360,h,t,{pose,face,flip})
    const hp=handPt(x,1360,h,flip)
-   if(pose==='point'&&t<b.wi){if(t>=b.kennst)pencilCas(c,hp[0]+10,hp[1]-6,1.3,t);else walkman(c,hp[0]+8,hp[1]-4,1.2,-.1)}
-   // Wurst trots in, then hops onto the bench between the passengers
-   const hop=smooth((t-arrive+.2)/.35),wx=t<arrive-.2?x-260:mix(x-260,1250,hop),wy=mix(1366,1126,hop)-90*sin(PI*clamp((t-arrive+.2)/.35)),wpose=t<arrive-.2?'walk':'idle'
-   if(hop<1)shadow(c,wx,1366,100);wurst(c,wx,wy,180,t,{pose:wpose,face:t>b.wi&&t<b.das?'sleepy':t>b.wie?'sulky':'happy'})
+   if(pose==='point'&&(t<b.wi||t>=b.q)){if(t>=b.kennst&&t<b.wi)pencilCas(c,hp[0]+10,hp[1]-6,1.3,t);else walkman(c,hp[0]+8,hp[1]-4,1.2,-.1)}
+   if(hop<.5)W_()
   })
   v.front()
   // warm sun shafts in the calm window moment

@@ -130,7 +130,7 @@ function boothBruno(c,t){
  const face=t<T.w(mu,'Hallo')?'smile':t<T.w(mu,'Mutter')?'surprised':t<T.w(mu,'Einen')?'worried':pol?'smile':t<weg+.6?'neutral':t<T.w(mu,'Bis')?'shocked':t<T.w(mu,'Sorgen')?'stunned':'think'
  shadow(c,bx,FY,150);c.save();if(pol){c.translate(bx,FY);c.rotate(.04*sin(t*5));c.translate(-bx,-FY)}bruno(c,bx,FY,L,t,{pose:'wave',face});c.restore()
  const [hx,hy]=handW(bx,FY,L);c.save();c.translate(hx+28,hy+40);c.rotate(.12);rr(c,-20,-80,40,160,'#2e3038',7,18);c.restore()
- c.save();c.lineWidth=6;c.strokeStyle=INK;c.beginPath();c.moveTo(hx,hy+100);c.quadraticCurveTo(hx-60,hy+220,PB97.x0+270,PB97.top+400);c.stroke();c.restore()
+ c.save();c.lineWidth=6;c.strokeStyle=INK;c.beginPath();c.moveTo(hx+34,hy+120);c.quadraticCurveTo(hx+70,hy+330,PB97.x0+350,PB97.top+430);c.stroke();c.restore()
  if(t>T.s(mu)-.1&&t<T.s(mu)+.9)burst(c,bx+260,FY-640,.36,'TUUT…',t-T.s(mu)+.1)
  boothFront(c,0)
 }

@@ -125,5 +125,5 @@ def make(kind, seed=0, wuff_path=None):
 GAIN = {'whoosh': .12, 'pop': .14, 'boing': .16, 'bark': .42, 'ring_phone': .16, 'ring_bell': .12, 'alarm': .1, 'beep': .08, 'pager': .08,
         'click': .12, 'button': .16, 'tv_click': .12, 'tape_click': .14, 'cash': .14, 'coin': .12, 'paper': .14, 'rustle': .12, 'water': .1,
         'splash': .16, 'hairdryer': .1, 'thud': .3, 'crash': .22, 'static': .08, 'modem': .09, 'tape_wind': .1, 'tape_warble': .1, 'camera': .16,
-        'shutter': .16, 'step': .08, 'crowd': .06, 'kids': .06, 'bus': .14, 'engine': .12, 'brakes': .07, 'door': .16, 'slurp': .1, 'chew': .1,
+        'shutter': .16, 'step': .05, 'crowd': .06, 'kids': .06, 'bus': .14, 'engine': .12, 'brakes': .07, 'door': .16, 'slurp': .1, 'chew': .1,
         'sparkle': .07, 'radio': .08, 'fizz': .08, 'printer': .09, 'ball': .2, 'whistle': .06, 'bike_bell': .08, 'train': .12}

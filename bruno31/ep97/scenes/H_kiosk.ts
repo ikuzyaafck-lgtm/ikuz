@@ -62,7 +62,7 @@ export function draw(c,t,S){
   ;[['Kaugummi',1310,960],['Brausepulver',1850,960],['Sticker',1665,960]].forEach(([w,x,y]:any)=>{const a=T.w(k,w);if(t>a&&t<a+1.2){const s=smooth((t-a)/.2)*(1-smooth((t-a-.9)/.3));c.save();c.globalAlpha=s;star(c,x,y-90,26+6*sin(t*12),'#fff6a0');c.restore()}})
   // kiosk man inside the window (clipped above the ledge)
   const mx=1640,lean=t>T.w(k,'Typ')&&t<T.w(k,'Umsonst')+.5?18*sin(clamp((t-T.w(k,'Typ'))/.4)*PI/2):0
-  c.save();c.beginPath();c.rect(KW97.x,KW97.y,KW97.w,KW97.ledge-KW97.y-20);c.clip();c.translate(mx,1240);c.rotate(-lean*.004+.01*sin(t*2));extra(c,0,0,560,t,5);c.restore()
+  c.save();c.beginPath();c.rect(KW97.x,KW97.y,KW97.w,KW97.ledge-KW97.y-20);c.clip();c.translate(mx,1240);c.rotate(-lean*.004+.01*sin(t*2));extra(c,0,0,560,t,1);c.restore()
   // --- Bruno + Wurst
   let bx=1000,bpose='idle',bface='smile',wx=450,wpose='idle',wface='happy',wf=false,wy=0
   const tr=T.w(k,'Leckerli'),cat=tr+.75
@@ -77,7 +77,7 @@ export function draw(c,t,S){
   if(t>cat&&t<cat+1)burst(c,wx+200,FY-360,.38,'HAPP!',t-cat)
   // card at the counter / egg pointing
   if(t>T.s(py)&&t<T.w(py,'Piept')+.8){const [hx,hy]=handP(bx,FY,L);card(c,hx+30,hy-8,1,-.1)}
-  if(t>T.w(py,'Piept')&&t<T.w(py,'Piept')+1.2)burst(c,1420,820,.42,'…',t-T.w(py,'Piept'))
+  if(t>T.w(py,'Piept')&&t<T.w(py,'Piept')+1.2)burst(c,1270,700,.4,'…',t-T.w(py,'Piept'))
  })
  v.front()
  kw(c,t,T.w(k,'Umsonst'),T.we(k,'Umsonst')+.9,'UMSONST',960,160,140)

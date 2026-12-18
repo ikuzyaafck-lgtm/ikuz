@@ -31,7 +31,7 @@ function timetable(c,t,b){
 const floor2=(x)=>Math.floor(x)
 export function draw(c,t,S){
  const b=B(),W=1920,H=1080
- const SH=[[S.t0,'busstop97',1.0,1.06,1560,1500,925,3],[b.wo,'ins'],[b.ke,'busstop97',1.65,1.75,1860,1880,1050,9],
+ const SH=[[S.t0,'busstop97',1.0,1.06,1560,1500,925,3],[b.wo,'ins'],[b.ke,'busstop97',1.65,1.75,1860,1880,1110,9],
   [b.er,'busstop97',1.12,1.2,1500,1440,925,4],[b.ge-.35,'busstop97',1.0,1.04,1650,1500,925,3]] as any
  const P=pick(t,SH,S.t1),s=P.s
  if(s[1]==='ins'){timetable(c,t,b);return}
@@ -40,7 +40,7 @@ export function draw(c,t,S){
   const bx=busX(t,b);if(bx<5000)bus(c,bx,1265,1.25,-1,t)
   stop(c)
   // Bruno: walks in from the right, reads the timetable (facing left), turns + runs a few steps after the bus
-  const h=620,arrive=b.s-.2
+  const h=620,arrive=max(S.t0+1.8,b.s+.6)
   let x=mix(2720,1880,smooth((t-S.t0)/max(.5,arrive-S.t0))),pose='walk',face='curious'
   if(t>=arrive){pose='idle';face='think'}
   if(t>=b.ke&&t<b.er){pose='shrug';face='worried'}

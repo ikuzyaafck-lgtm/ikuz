@@ -27,7 +27,8 @@ function coins(c,t,b){
  thumb(c,560,620,.9,1.5)
 }
 function moon(c,x,y,age){if(age<0)return;const s=min(1,age/.15)*(1+.15*Math.exp(-age*6)*sin(age*25))
- c.save();c.translate(x,y);c.scale(s,s);c.beginPath();c.arc(0,0,70,0,2*PI);c.arc(30,-20,60,0,2*PI,true);c.fillStyle='#fff2a0';c.fill('evenodd');c.lineWidth=7;c.strokeStyle=INK;c.stroke()
+ c.save();c.translate(x,y);c.scale(s,s);c.save();c.beginPath();c.rect(-200,-200,400,400);c.arc(34,-22,58,0,2*PI);c.clip('evenodd');c.beginPath();c.arc(0,0,70,0,2*PI);c.fillStyle='#fff2a0';c.fill();c.lineWidth=7;c.strokeStyle=INK;c.stroke();c.restore()
+ c.save();c.beginPath();c.arc(0,0,70,0,2*PI);c.clip();c.beginPath();c.arc(34,-22,58,0,2*PI);c.lineWidth=7;c.strokeStyle=INK;c.stroke();c.restore()
  for(let k=0;k<3;k++){const a=k*2.1+age*2;c.beginPath();c.arc(110*cos(a),90*sin(a),8,0,2*PI);c.fillStyle='#fff';c.fill();c.stroke()}c.restore()}
 export function draw(c,t,S){
  const b=B(),W=1920,H=1080
@@ -48,8 +49,8 @@ export function draw(c,t,S){
    if(t>=b.mann){pose='idle';face='surprised';flip=false}
    if(t>=b.mond){face='worried'}
    shadow(c,x,1385,150);bruno(c,x,1385,h,t,{pose,face,flip,tilt})
-   const wx=t<arrive?x-240:x-280,sniff=t<b.ab+1.5
-   shadow(c,wx,1390,100);wurst(c,wx,1390,180,t,{pose:t<arrive?'walk':'idle',face:sniff?'listening':t>b.pom?'happy':'neutral'})
+   const wx=t<arrive?x-240:mix(x-240,430,smooth((t-arrive)/1.1)),sniff=t<b.ab+1.5
+   shadow(c,wx,1390,100);wurst(c,wx,1390,180,t,{flip:t>=arrive&&t<arrive+1.1,pose:t<arrive+1.1?'walk':'idle',face:sniff?'listening':t>b.pom?'happy':'neutral'})
   })
   v.front()
   if(s[1]==='imbiss97'&&t>=b.mann)moon(c,W*.66,H*.2,t-b.mond)

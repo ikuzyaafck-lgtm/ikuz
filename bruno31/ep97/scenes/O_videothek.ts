@@ -15,9 +15,9 @@ function times(S){
   ex:w('video','extra'),r2:w('video','Regel',2),hu:w('video','Hund'),b0:T.s('bandsalat'),bs:w('bandsalat','Bandsalat'),bu:w('bandsalat','Und',1),bl:w('bandsalat','Bleistift'),we:T.e('bandsalat'),t1:S.t1}
 }
 // shot list: [start, name, Z0, Z1, fx0, fx1, fy, blur]
-function shots(k){return [[k.t0,'wide',1.1,1.16,1150,1250,1010,3],[k.su-.1,'bar',1.85,1.95,1000,1010,1000,8],[k.la-.1,'walk',1.4,1.45,0,0,1000,6],
- [k.r1-.1,'counter',1.55,1.65,1830,1870,985,8],[k.r2-.1,'dog',2.1,2.25,1230,1260,1250,10],[k.b0-.1,'pull',1.25,1.32,1200,1260,1110,5],
- [k.bs-.15,'mess',1.6,1.72,1230,1250,1160,8],[k.bu-.1,'pencil'],[k.t1+1,'end']] as any}
+function shots(k){return [[k.t0,'wide',1.1,1.16,1150,1250,975,3],[k.su-.1,'bar',1.85,1.95,1000,1010,1000,8],[k.la-.1,'walk',1.4,1.45,0,0,1000,6],
+ [k.r1-.1,'counter',1.55,1.65,1830,1870,985,8],[k.r2-.1,'dog',2.1,2.25,1230,1260,1230,10],[k.b0-.1,'pull',1.25,1.32,1200,1260,1060,5],
+ [k.bs-.15,'mess',1.6,1.72,1230,1250,1140,8],[k.bu-.1,'pencil'],[k.t1+1,'end']] as any}
 // tape strand: brown ribbon through points
 function ribbon(c,pts,w=9){if(pts.length<2)return;c.save();c.lineJoin='round';c.lineCap='round';c.beginPath();c.moveTo(pts[0][0],pts[0][1]);for(let i=1;i<pts.length;i++)c.lineTo(pts[i][0],pts[i][1])
  c.lineWidth=w+5;c.strokeStyle=INK;c.stroke();c.lineWidth=w;c.strokeStyle='#6b3a1e';c.stroke();c.lineWidth=2;c.strokeStyle='#b07a4a';c.stroke();c.restore()}
@@ -91,7 +91,6 @@ export function draw(c,t,S){
   const s='Film suchen…',n=min(s.length,Math.floor((t-a)*16));P.txt(s.slice(0,n),-40,0,46,'#8a8a96',0,'600 ');if(t>k.gi){P.line('#e5484d',18,-330,-50,330,50);P.line('#e5484d',18,-330,50,330,-50)}c.restore()}
  if(name==='counter'){kw(c,t,k.zu,k.r2-.2,'ZURÜCKSPULEN!',960,110,110,'#ffe14d');kw(c,t,k.ex,k.r2-.2,'+1 DM',1560,720,110)}
  if(name==='mess')burst(c,1480,230,.95,'BANDSALAT!',t-k.bs)
- const fi=clamp((t-k.t0)/.35);if(fi<1){c.fillStyle='rgba(0,0,0,'+(1-fi)+')';c.fillRect(0,0,W,H)}
  c.restore()
 }
 export const sfx=():any[]=>{

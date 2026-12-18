@@ -15,12 +15,12 @@ function beats(S){
  const a=T.s('evening'),ke=E('keiner'),ha=E('Handy'),re=E('Regel'),la=E('Laternen'),an=E('angehen'),ma=E('Mama'),ru=E('ruft'),ga=E('ganze'),ab=E('Abendessen')
  const mi=T.s('miss'),q=T.s('q3'),qe=T.e('q3'),r=T.s('ritual'),abo=T.w('ritual','Abonnieren'),hu=T.w('ritual','Hundeserie')
  return {t0:S.t0,t1:S.t1,a,ke,ha,re,la,an,ma,ru,ga,ab,mi,q,qe,r,abo,hu,
-  SH:[[S.t0,'yard97',1.0,1.06,1300,1420,880,880,3],[ke-.2,'yard97',1.7,1.75,1180,1320,1080,1070,7],[re-.2,'yard97',1.25,1.35,1500,1520,840,760,4],
-   [an+.35,'yard97',1.0,1.0,1250,1200,880,880,3],[ma-.2,'yard97',1.9,2.0,520,520,690,680,7],[ga-.2,'yard97',1.05,1.1,1000,1060,800,810,3],
+  SH:[[S.t0,'yard97',1.0,1.06,1300,1420,930,930,3],[ke-.2,'yard97',1.7,1.75,1180,1320,1080,1070,7],[re-.2,'yard97',1.25,1.35,1500,1520,840,760,4],
+   [an+.35,'yard97',1.0,1.0,1250,1200,880,880,3],[ma-.2,'yard97',1.9,2.0,520,520,690,680,7],[ga-.2,'yard97',1.1,1.12,940,940,780,770,3],
    [mi-.3,'yard97',1.6,1.9,1880,1890,1060,1040,6],[q-.2,'yard97',1.3,1.4,1850,1850,960,950,4],[r-1.6,'yard97',2.0,2.15,1790,1800,1050,1040,6]]}}
 const lampOn=(t,B,i)=>t>B.la+.15+i*.35
-const KIDS=[[800,1],[1020,2],[1240,3],[1440,5]]
-function kidX(t,B,i){const [x0]=KIDS[i],run=t-B.an-.35;return x0+70*sin(t*1.3+i*2)-(run>0?run*(900+i*80):0)}
+const KIDS=[[780,1],[1020,2],[1260,3],[1500,4]]
+function kidX(t,B,i){const [x0]=KIDS[i],run=t-B.an-.35;return x0+40*sin(t*1.3+i*2)-(run>0?run*(900+i*80):0)}
 function lamps(c,t,B){for(let i=0;i<LAMPS.length;i++){const x=LAMPS[i],on=lampOn(t,B,i),f=on?smooth((t-B.la-.15-i*.35)/.12):0
  c.save();c.lineWidth=5;c.strokeStyle='#211424';c.beginPath();c.ellipse(x,YLAMP+12,32,20,0,0,7);c.fillStyle=on?'#fff3b0':'#8a8476';c.fill();c.stroke();c.restore()
  if(f>0){c.save();c.globalAlpha=f;const g=c.createRadialGradient(x,YLAMP+20,0,x,YLAMP+20,300);g.addColorStop(0,'#ffe9a0cc');g.addColorStop(1,'#ffd27a00');c.fillStyle=g;c.fillRect(x-300,YLAMP-280,600,600)
@@ -31,7 +31,7 @@ function ball(c,t,B){if(t>B.an+.35)return;const P=.85,k=floor(t/P),u=(t/P)%1,i0=
  c.save();c.translate(x,y);c.rotate(t*9);c.lineWidth=5;c.strokeStyle='#211424';c.beginPath();c.arc(0,0,24,0,7);c.fillStyle='#fff';c.fill();c.stroke()
  c.fillStyle='#211424';for(let j=0;j<5;j++){c.beginPath();c.arc(14*cos(j*1.26),14*sin(j*1.26),5,0,7);c.fill()}c.restore()}
 function wall(c){c.save();c.lineJoin='round';c.lineWidth=7;c.strokeStyle='#211424'
- c.beginPath();c.rect(1300,WALL+18,1260,BY+40-WALL);c.fillStyle='#b8705a';c.fill();c.stroke()
+ c.beginPath();c.rect(1300,WALL+18,1260,BY-WALL);c.fillStyle='#b8705a';c.fill();c.stroke()
  for(let r=0;r<3;r++)for(let k=0;k<13;k++){c.beginPath();c.rect(1300+((k+(r%2)*.5)*95)%1235,WALL+28+r*44,95,44);c.lineWidth=3;c.strokeStyle='#7a3f3a88';c.stroke()}
  c.beginPath();c.roundRect(1280,WALL,1300,30,8);c.fillStyle='#d9a088';c.fill();c.lineWidth=7;c.strokeStyle='#211424';c.stroke();c.restore()}
 function sitting(c,t,face,pose='idle',listen=0,flip=false){   // Bruno sits on the low wall: body clipped at the ledge, wall drawn over
@@ -51,15 +51,15 @@ function yard(c,t,B){
  if(t>B.ma-.3&&t<B.mi){const u=smooth((t-B.ma+.3)/.4);c.save();c.beginPath();c.rect(80,0,480,762);c.clip();extra(c,mix(375,330,u),760+(1-u)*60,420,t,0);c.restore()}
  c.save();c.lineWidth=7;c.strokeStyle='#211424';c.beginPath();c.rect(100,640,440,24);c.fillStyle='#c47a5a';c.fill();c.stroke();for(let k=0;k<12;k++){c.beginPath();c.moveTo(118+k*37,664);c.lineTo(118+k*37,760);c.lineWidth=5;c.stroke()}c.restore()
  // neighbours look out of their windows when the whole yard hears it
- if(t>B.ga&&t<B.mi)for(const [wx,wy,i,d] of [[80,390,4,0],[300,390,3,.25]] as any){const u=smooth((t-B.ga-d)/.35);c.save();c.beginPath();c.rect(wx,wy,150,170);c.clip();extra(c,wx+75,wy+400+(1-u)*260,430,t,i);c.restore()}
+ if(t>B.ga&&t<B.mi)for(const [wx,wy,i,d] of [[80,390,4,0]] as any){const u=smooth((t-B.ga-d)/.35);c.save();c.beginPath();c.rect(wx,wy,150,170);c.clip();extra(c,wx+75,wy+400+(1-u)*260,430,t,i);c.restore()}
  // Bruno + Wurst: walk in at the start, then sit on the low wall
  const sat=t>B.ke-.2
- if(!sat){const u=smooth((t-B.t0)/2.2),x=mix(2750,BX,u);wall(c);shadow(c,x-330,BY+40,90);wurst(c,x-330,BY+40,WH,t,{pose:u<.98?'walk':'idle',face:'happy',flip:true});shadow(c,x,BY+40,150);bruno(c,x,BY+40,BH,t,{pose:u<.98?'walk':'idle',face:'smile',flip:true});return}
+ if(!sat){const u=smooth((t-B.t0)/2.2),x=mix(2750,BX,u);wall(c);shadow(c,x-330,BY,90);wurst(c,x-330,BY,WH,t,{pose:u<.98?'walk':'idle',face:'happy',flip:true});shadow(c,x,BY,150);bruno(c,x,BY,BH,t,{pose:u<.98?'walk':'idle',face:'smile',flip:true});return}
  const rit=t>B.r-1.35, bark=t>B.r-1.3&&t<B.r-.55
  const face=t<B.ma?'smile':t<B.mi?(t>B.ab?'grin':'surprised'):t<B.q?'smile':t<B.r-1.3?'curious':t<B.abo?'curious':t<B.hu?'surprised':'laugh'
  sitting(c,t,face,rit&&t<B.hu?'listen':'idle',rit?.55*smooth((t-B.r+1.3)/.4):0,rit)
  wall(c)
- const press=t>B.abo+.3&&t<B.abo+.8, wflip=t>B.abo+.1&&t<B.hu+.6
+ const press=t>B.abo+.3&&t<B.abo+.8, wflip=(t>B.abo+.1&&t<B.hu+.6)||(t>B.ma-.2&&t<B.mi)
  wurst(c,WX-(press?40:0),WALL+6,WH,t,{pose:bark?'bark':'idle',face:bark?'bark':t<B.mi?'happy':t<B.r-1.35?'sleepy':press?'proud':'happy',flip:wflip,tilt:press?-.25:0})
  button(c,t,B)
  if(bark)burst(c,WX-150,WALL-300,.34,'WUFF!',t-B.r+1.3)
@@ -73,8 +73,8 @@ export function draw(c,t,S){
  v.front()
  grade(c,1,.3)
  kw(c,t,B.ha,B.ha+1.6,'0 HANDYS',960,250,150,'#fff')
- if(t>B.ru&&t<B.ga-.1)wburst(c,1350,300,.55,'ABENDESSEN!',t-B.ru)
- if(t>B.ab&&t<B.mi-.2)wburst(c,1100,260,.55,'FISCHSTÄBCHEN!',t-B.ab,2.1)
+ if(t>B.ru&&t<B.ga-.1)wburst(c,1350,300,.8,'ABENDESSEN!',t-B.ru)
+ if(t>B.ab&&t<B.mi-.35)wburst(c,1250,230,.7,'FISCHSTÄBCHEN!',t-B.ab,2.1)
  qcard(c,t,B.q,B.qe+2.2,'Was würdest du aus den','Neunzigern zurückholen?')
  const f=smooth((t-(B.t1-1.6))/1.5);if(f>0){c.fillStyle='rgba(0,0,0,'+f+')';c.fillRect(0,0,1920,1080)}
 }

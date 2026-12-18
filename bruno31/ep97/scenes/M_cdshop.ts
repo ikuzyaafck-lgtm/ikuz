@@ -34,7 +34,7 @@ function discIns(c,t,b){
 }
 export function draw(c,t,S){
  const b=B(),W=1920,H=1080,f=floor(t*30+.01)
- const SH=[[S.t0,'cdshop97',1.1,1.14,1500,1350,900,3],[b.disc-.1,'cdshop97',1.95,2.05,1080,1100,1000,9],[b.dr,'disc'],[b.schritt-.15,'cdshop97',1.3,1.36,1200,1260,950,5],
+ const SH=[[S.t0,'cdshop97',1.1,1.14,1500,1350,900,3],[b.disc-.1,'cdshop97',1.95,2.05,1080,1100,1000,9],[b.dr,'disc'],[b.schritt-.15,'cdshop97',1.3,1.36,1200,1260,1000,5],
   [b.die,'cdshop97',1.1,1.14,1450,1650,900,3],[b.also,'busstop97',1.05,1.08,950,1250,925,3],[b.wurst-.1,'busstop97',2.0,2.1,-230,-230,1205,9]] as any
  const P=pick(t,SH,S.t1),s=P.s
  if(s[1]==='disc'){discIns(c,t,b);return}
@@ -49,8 +49,8 @@ export function draw(c,t,S){
    if(t>=b.die){const d=t-b.die;flip=false;pose='walk';x=1130+170*d;face='worried'}
    shadow(c,x,1390,150);bruno(c,x,1390,h,tt,{pose,face,flip})
    const hp=handPt(x,1390,h,flip);if(pose==='point')discman(c,hp[0],hp[1],1,t,0);else discman(c,x+(flip?-1:1)*h*.05,1390-h*.36,.9,t,0)
-   const wx=t<b.die?(t<arrive?x+260:1320):x-260
-   shadow(c,wx,1396,100);wurst(c,wx,1396,180,t,{pose:t<arrive||t>=b.die?'walk':'idle',face:t>b.sprung&&t<b.die?'surprised':'happy',flip:t<b.schritt})
+   const wx=t<b.die?(t<arrive?x+260:mix(x+260,1720,smooth((t-arrive)/.9))):x-260
+   shadow(c,wx,1396,100);wurst(c,wx,1396,180,t,{pose:t<arrive+.9||t>=b.die?'walk':'idle',face:t>b.sprung&&t<b.die?'surprised':'happy',flip:t<arrive||(t>arrive+.9&&t<b.die)})
    if(t>=b.die){const ph=(t*8/PI)%1;gl=max(0,1-ph/.25)*.7}
   })
   v.front()
@@ -60,7 +60,7 @@ export function draw(c,t,S){
   if(t>b.die&&t<b.also){const k=floor((t-b.die)*8/PI);if(k%2===0)burst(c,W*(.25+.04*(k%3)),H*.25,.5,'HÜPF!',((t-b.die)*8/PI-k)*PI/8)}
  }else{
   // street: tiptoe = very slow steps + tiny bob; Wurst copies him
-  const z=t-b.also,x=600+95*z,wx=x-430
+  const z=t-b.also,x=1000+95*z,wx=x-430
   const wv=s[4]<0?wx:0
   const v=cam(c,s,P.e,wv,0)
   v.mid(()=>{

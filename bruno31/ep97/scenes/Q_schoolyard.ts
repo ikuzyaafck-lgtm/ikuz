@@ -14,8 +14,8 @@ function times(S){const w=(x,n=1)=>T.w('schoolyard',x,n)
 // optional line 'kette' (Telefonkette); all far in the future when missing
 function kt(){if(!T.has('kette'))return {k0:1e9,hz:1e9,tk:1e9,ru:1e9,ru2:1e9,na:1e9,ha:1e9,le:1e9,ke:1e9};const w=(x,n=1)=>T.w('kette',x,n)
  return {k0:T.s('kette'),hz:w('hitzefrei'),tk:w('Telefonkette'),ru:w('rufst'),ru2:w('ruft'),na:w('Nächsten'),ha:w('halbe'),le:w('Letzte'),ke:T.e('kette')}}
-function shots(k){return [[k.t0,'wide',1.0,1.08,1150,1280,1000,3],[k.gb-.1,'hand'],[k.al-.1,'crowd',1.45,1.55,1350,1380,1060,6],[k.zw-.1,'link',1.6,1.7,1300,1300,1080,7],
- [k.ba-.1,'dark'],[k.wu-.1,'tangle',1.55,1.7,1330,1310,1130,7],...(k.k0<1e8?[[k.k0-.1,'heat',1.15,1.25,1250,1300,1000,4],[k.tk-.1,'chain'],[k.ha-.1,'city'],[k.le-.1,'last']]:[]),[k.t1+1,'end']] as any}
+function shots(k){return [[k.t0,'wide',1.1,1.16,1150,1280,975,3],[k.gb-.1,'hand'],[k.al-.1,'crowd',1.45,1.55,1350,1380,1060,6],[k.zw-.1,'link',1.6,1.7,1300,1300,1080,7],
+ [k.ba-.1,'dark'],[k.wu-.1,'tangle',1.55,1.7,1400,1420,1130,7],...(k.k0<1e8?[[k.k0-.1,'heat',1.15,1.25,1250,1300,1000,4],[k.tk-.1,'chain'],[k.ha-.1,'city'],[k.le-.1,'last']]:[]),[k.t1+1,'end']] as any}
 function ribbon(c,pts,w=9,col='#8a8a96'){if(pts.length<2)return;c.save();c.lineJoin='round';c.lineCap='round';c.beginPath();c.moveTo(pts[0][0],pts[0][1]);for(let i=1;i<pts.length;i++)c.lineTo(pts[i][0],pts[i][1])
  c.lineWidth=w+6;c.strokeStyle=INK;c.stroke();c.lineWidth=w;c.strokeStyle=col;c.stroke();c.restore()}
 const sag=(x0,y0,x1,y1,d,n=24)=>{const p=[];for(let i=0;i<=n;i++){const a=i/n;p.push([mix(x0,x1,a),mix(y0,y1,a)+d*sin(a*PI)])}return p}
@@ -51,17 +51,17 @@ function panel(c,t,x,y,w,h,who,col,lit,ring,clue=false){const P=pen(c);c.save();
  c.restore();c.save();c.lineWidth=10;c.strokeStyle=INK;c.strokeRect(x,y,w,h);c.restore()}
 const PC=['#9fdcff','#ffd0e4','#c8f5c0','#ffe9a0','#e0d0ff','#ffd8b0']
 function chain(c,t,k,a){c.fillStyle='#fffaf0';c.fillRect(0,0,W,H)
- const on=[k.ru-.2,k.ru2,k.na,k.na+.7],who=['b',1,3,5]
+ const on=[k.ru-.2,k.ru2,k.na,k.na+.7],who=['b',1,3,2]
  for(let i=0;i<4;i++){const ap=smooth((t-a-i*.12)/.3);if(ap<=0)continue;const x=30+i*472,y=90+(1-ap)*900
   panel(c,t,x,y,440,880,who[i],PC[i],t>on[i]+.25,t>on[i]-.4&&t<on[i]+.25)
   if(i<3&&t>on[i+1]-.4){const u=clamp((t-on[i+1]+.4)/.3);c.save();c.strokeStyle='#e5484d';c.lineWidth=14;c.beginPath();c.moveTo(x+410,y+300);c.lineTo(x+410+u*90,y+300);c.stroke();c.restore()}}}
 function city(c,t,k,a){c.fillStyle='#fffaf0';c.fillRect(0,0,W,H);const z=smooth((t-a)/.6)
  for(let i=0;i<15;i++){const cx=i%5,cy=floor(i/5),last=i===14,ap=smooth((t-a-.05*i)/.25);if(ap<=0)continue
   const w=360,h=330,x=30+cx*376,y=20+cy*350
-  panel(c,t,x,y+(1-ap)*60,w,h,i===0?'b':[1,3,4,5,0,2][i%6],PC[i%6],!last,false)}}
-function lastKid(c,t,k,a){const P=pen(c),z=1+.05*smooth((t-a)/2);c.save();c.translate(W/2,H/2);c.scale(z,z);c.translate(-W/2,-H/2)
+  panel(c,t,x,y+(1-ap)*60,w,h,i===0?'b':[1,3,4,0,2][i%5],PC[i%6],!last,false)}}
+function lastKid(c,t,k,a){const P=pen(c);c.fillStyle='#fffaf0';c.fillRect(0,0,W,H),z=1+.05*smooth((t-a)/2);c.save();c.translate(W/2,H/2);c.scale(z,z);c.translate(-W/2,-H/2)
  panel(c,t,180,40,1560,1000,4,'#ffd8b0',false,false,true);c.restore()   // awake, but the phone is unplugged
- burst(c,W*.78,H*.25,.5,'???',t-k.le-.3)}
+ burst(c,W*.74,H*.28,.85,'???',t-k.le-.3)}
 export function draw(c,t,S){
  const k=times(S),SH=shots(k)
  let j=SH.findIndex(s=>s[0]>t)-1;if(j<0)j=0;if(j>SH.length-2)j=SH.length-2
@@ -77,30 +77,29 @@ export function draw(c,t,S){
   v.mid(()=>{const P=pen(c)
    if(name==='wide'){
     // kids: one runs across the back, two chat at the right, ball bounces
-    const rx=((t-k.t0)*420)%3200-300;shadow(c,rx,1330,90);extra(c,rx,1330,KH*.95,t*1.6,5)
+    const rx=((t-k.t0)*420)%3200-300;shadow(c,rx,1330,90);extra(c,rx,1330,KH*.95,t*1.6,2)
     shadow(c,1900,1400,100);extra(c,1900,1400,KH,t,3);shadow(c,2120,1410,100);extra(c,2120,1410,KH,t+1,4)
     const bh=Math.abs(sin((t-k.t0)*4))*160;P.o(1640,1380-bh,34,34,'#e5484d',5);shadow(c,1640,1420,40)
-    const wu=clamp((t-k.t0)/max(.8,k.s+1-k.t0)),x=mix(250,980,smooth(wu)),wk=wu<1
+    const wu=clamp((t-k.t0)/max(.8,k.s+1-k.t0)),x=mix(120,980,smooth(wu)),wk=wu<1
     shadow(c,x-270,1455,100);wurst(c,x-270,1455,180,t,{pose:wk?'walk':'idle',face:'happy'});shadow(c,x,1450,150);bruno(c,x,1450,620,t,{pose:wk?'walk':'idle',face:wk?'smile':'curious'})}
-   if(name==='crowd'){const X=[1120,1270,1440,1590];[1,3,4,5].forEach((ix,i)=>{shadow(c,X[i],1430-(i%2)*30,90);extra(c,X[i],1430-(i%2)*30,KH,t*.3+i,ix)})
+   if(name==='crowd'){const X=[1120,1270,1440,1590];[1,3,4,2].forEach((ix,i)=>{shadow(c,X[i],1430-(i%2)*30,90);extra(c,X[i],1430-(i%2)*30,KH,t*.3+i,ix)})
     mini(c,1270,1400,true)
     const peek=smooth((t-a)/.6);shadow(c,1800,1450,150);bruno(c,1800,1450,620,t,{face:'curious',tilt:-.12*peek});shadow(c,850,1458,100);wurst(c,850,1458,180,t,{face:'listening',flip:false})}
    if(name==='link'){const xa=1030,xb=1570;shadow(c,xa,1420,90);extra(c,xa,1420,KH,t*.3,1);shadow(c,xb,1420,90);extra(c,xb,1420,KH,t*.3+2,4)
     mini(c,xa,1420,true);mini(c,xb,1420,true);ribbon(c,sag(xa+30,1420-KH*.3+60,xb-30,1420-KH*.3+60,170+10*sin(t*2)),8)
     shadow(c,1300,1460,100);wurst(c,1300,1460,180,t,{face:'listening'})}
-   if(name==='heat'){const P=pen(c);P.glow(1300,500,900,'#fff2a066');[1,3,4,5].forEach((ix,i)=>{const x=900+i*230+(i>1?260:0),jy=Math.abs(sin(t*7+i))*(t>k.hz?40:0);shadow(c,x,1430,90);extra(c,x,1430-jy,KH,t*.3+i,ix)})
+   if(name==='heat'){const P=pen(c);P.glow(1300,500,900,'#fff2a066');[1,3,4,2].forEach((ix,i)=>{const x=900+i*230+(i>1?260:0),jy=Math.abs(sin(t*7+i))*(t>k.hz?40:0);shadow(c,x,1430,90);extra(c,x,1430-jy,KH,t*.3+i,ix)})
     shadow(c,1300,1450,150);bruno(c,1300,1450,620,t,{pose:t>k.hz?'wave':'idle',face:t>k.hz?'grin':'think'});shadow(c,1020,1458,100);wurst(c,1020,1458,180,t,{face:'happy'})}
    if(name==='tangle'){const xa=1030,xb=1570;shadow(c,xa,1420,90);extra(c,xa,1420,KH,t*.3,1);shadow(c,xb,1420,90);extra(c,xb,1420,KH,t*.3+2,4);mini(c,xa,1420,false);mini(c,xb,1420,false)
     const wx=1300,wy=1460;shadow(c,wx,wy,100);wurst(c,wx,wy,180,t,{face:t>k.wi?'sulky':'dizzy',tilt:.08*sin(t*5)})
     ribbon(c,[[xa+30,1340],[1150,1420],[wx-150,wy-60]],8)
     for(let i=0;i<5;i++){const cx=wx-120+i*60,pts=[];for(let q=0;q<=20;q++){const g=q/20*2*PI;pts.push([cx+40*cos(g+i),wy-70+75*sin(g)+8*cos(g*2+i)])}ribbon(c,pts,7)}
     ribbon(c,[[wx+150,wy-60],[1450,1420],[xb-30,1340]],8)
-    shadow(c,1830,1450,150);bruno(c,1830,1450,620,t,{pose:t>k.wi?'shrug':'idle',face:t>k.wi?'smug':'surprised'})}
+    shadow(c,1890,1450,150);bruno(c,1890,1450,620,t,{pose:t>k.wi?'shrug':'idle',face:t>k.wi?'smug':'surprised'})}
   })
   v.front()
   if(name==='heat')kw(c,t,k.hz,k.tk-.1,'HITZEFREI?',W/2,150,130,'#ffe14d')
  }
- const fi=clamp((t-k.t0)/.35);if(fi<1){c.fillStyle='rgba(0,0,0,'+(1-fi)+')';c.fillRect(0,0,W,H)}
  c.restore()
 }
 export const sfx=():any[]=>{

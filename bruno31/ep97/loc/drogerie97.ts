@@ -39,6 +39,6 @@ registerLoc('drogerie97',(c,j,P)=>{
   for(let i=0;i<5;i++){o(110+i*120,980,52,40,BOT[i],5)}
  }
  if(j===2){
-  for(const x of [-70,LW-110]){r(x,1100,180,500,'#e0508a',7,14);for(let i=0;i<3;i++)o(x+90,1120+i*40,70,18,BOT[i+2],5)}
+  for(const x of [-70,LW+40]){r(x,1100,180,500,'#e0508a',7,14);for(let i=0;i<3;i++)o(x+90,1120+i*40,70,18,BOT[i+2],5)}
  }
 })

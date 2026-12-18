@@ -58,7 +58,7 @@ function shots(S){return [
  [T.w(dg,'Im')-.1,'living97',1.25,1.34,1350,1420,1020,1010,4],
  [T.w(dg,'Hund')-.25,'living97',2.7,2.85,1782,1782,925,920,12],
  [T.w(dg,'Wurst')-.2,'living97',2.2,2.35,1520,1560,1250,1245,9],
- [T.s(tg)-.1,'living97',1.55,1.65,980,1030,1080,1070,6],
+ [T.w(tg,'Kein')-.25,'living97',1.55,1.65,980,1030,1080,1070,6],
  [T.w(tg,'blätterst')-.2,'mag'],
  [T.w(tg,'Und',2)-.1,'living97',2.05,2.5,960,960,1050,1040,9],
  [T.w(tg,'Außer')-.1,'living97',1.4,1.5,1050,1100,1060,1050,5],
@@ -148,20 +148,19 @@ export function draw(c,t,S){
   const wh=185;let wx=bx+300,wf=false,wpose='idle',wface='happy',cap=0
   if(t<T.s(tt)){const u=clamp((t-S.t0-.4)/(T.s(tt)-.2-S.t0));wx=mix(180,1050,smooth(u));wpose=u<1?'walk':'idle'}
   else if(t<T.s(dg)){wx=700;wface=t>crack&&t<crack+1?'scared':'neutral';wpose=t>crack&&t<crack+.7?'bark':'idle'}
-  else if(t<T.s(tg)){wx=1420;wface=t<wurstB?'listening':t<capT?'sly':'proud';cap=smooth((t-capT)/.25)
-   if(t>capT+.9){const u=t-capT-.9;wx=1420-140*sin(u*1.6);wf=cos(u*1.6)>0;wpose='walk';wface='proud'}}
+  else if(t<T.w(tg,'Kein')-.25){wx=1420;wface=t<wurstB?'listening':t<capT?'sly':'proud';cap=smooth((t-capT)/.25)
+   if(t>capT+.9){const u=t-capT-.9;wx=1470-90*sin(u*1.6);wf=cos(u*1.6)>0;wpose='walk';wface='proud'}}
   else if(t<T.s(pg)){wx=300;cap=1;wface=t<T.w(tg,'weg')?'neutral':t<T.w(tg,'Außer')?'scared':'happy';wpose=t>T.w(tg,'Video')&&t<T.w(tg,'Video')+.7?'bark':'idle'}
   else{wx=bx-320;cap=1;const ant=T.w(pg,'Antworten');wface=t<T.w(pg,'piept')?'neutral':t<ant?'surprised':t<T.w(pg,'Nein')?'listening':'sulky';wf=false
    if(t>T.w(pg,'Also')+.9){wx=bx-300;wpose='walk'}}
   shadow(c,wx,FY,110);wurst(c,wx,FY,wh,t,{pose:wpose,face:wface,flip:wf});pcap(c,wx,FY,wh,wf,cap)
   shadow(c,bx,FY,170);bruno(c,bx,FY,L,t,{pose:bpose,face:bface,flip:bf})
   // props in Bruno's hand
-    if(t>T.s(tg)&&t<T.w(tg,'Außer')){const [hx,hy]=handP(bx,FY,L);magProp(c,hx+20,hy-20,1.1)}
+    if(t>T.w(tg,'Kein')-.25&&t<T.w(tg,'Außer')){const [hx,hy]=handP(bx,FY,L);magProp(c,hx+20,hy-20,1.1)}
   if(t>T.w(tg,'Außer')&&t<T.s(pg)){const [hx,hy]=handW(bx,FY,L);vhs(c,hx+10,hy-40,.9,-.2+.05*sin(t*5))}
   if(t>T.w(pg,'Brunnen')&&t>T.w(pg,'Mund')-.2&&t<T.w(pg,'Nein')){const [hx,hy]=handW(bx,FY,L);pagerSmall(c,hx-30,hy+20,1.1,false,t)}
   // bursts
-  if(t>crack&&t<crack+1.2)burst(c,TV97.x+TV97.w/2,TV97.y-90,.5,'KNISTER!',t-crack)
-  if(t>T.w(pg,'piept')-.1&&t<T.w(pg,'piept')+1)burst(c,860,1020,.45,'PIEP!',t-T.w(pg,'piept')+.1)
+  if(t>T.w(pg,'piept')-.1&&t<T.w(pg,'piept')+1)burst(c,700,960,.4,'PIEP!',t-T.w(pg,'piept')+.1)
   if(t>capT&&t<capT+.9)burst(c,wx+180,FY-330,.38,'TADA!',t-capT)
   if(t>T.w(tg,'Video')&&t<T.w(tg,'Video')+.9)burst(c,wx+150,FY-300,.36,'WUFF!',t-T.w(tg,'Video'))
  })
@@ -172,13 +171,14 @@ export function draw(c,t,S){
   c.beginPath();c.ellipse(100,110,150,120,-.5,0,2*PI);c.fillStyle='#f4d0ae';c.fill();c.stroke()
   c.beginPath();c.roundRect(-170,30,200,56,28);c.fill();c.stroke();c.restore()}
  if(tvMode===2&&kind==='living97'&&row[2]>2.5)noise(c,floor(t*30),.12)
+ if(t>crack&&t<crack+1.2)burst(c,1500,230,.55,'KNISTER!',t-crack)
  kw(c,t,T.w(tt,'hundert'),T.we(tt,'hundert')+.8,'SEITE 100',960,960,130)
  kw(c,t,T.w(dg,'Millionen'),T.we(dg,'Millionen')+.8,'MILLIONEN',960,170,140)
  kw(c,t,capT,T.we(dg,'Polizeihund')+.9,'POLIZEIHUND',960,160,130,'#9fdcff')
  const weg=T.w(tg,'weg');dark(c,.6*smooth((t-weg+.2)/.4)*(1-smooth((t-T.w(tg,'Außer')+.2)/.3)))
  kw(c,t,T.w(tg,'immer'),T.we(tg,'immer')+.9,'FÜR IMMER',960,170,150)
  kw(c,t,T.w(pg,'fünf'),T.e(pg)+.9,'17 UHR · BRUNNEN',960,160,110)
- if(T.has(bg))cta(c,t,T.s(bg),TW(bg,'Kommentare',.8),T.e(bg)+.4,'comment',1480,250,.8)
+ if(T.has(bg))cta(c,t,T.s(bg),TW(bg,'Kommentare',.8),T.e(bg)+.4,'comment',560,250,.8)
 }
 function line2(c,a,b,x,y){c.save();c.lineWidth=5;c.strokeStyle='#c9b9a0';c.beginPath();c.moveTo(a,b);c.lineTo(x,y);c.stroke();c.restore()}
 export const sfx=():any[]=>{

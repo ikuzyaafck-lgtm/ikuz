@@ -8,7 +8,7 @@ export function boothFront(c,open=0){
  const dx=open*300
  c.fillStyle='#bfe6ff33';c.fillRect(x0+30+dx,top+90,x1-x0-60,floor-top-140)
  c.fillStyle='#ffcf2f';for(const r of [[x0+dx,top+70,30,floor-top-70],[x1-30+dx,top+70,30,floor-top-70],[x0+dx,floor-60,x1-x0,60],[x0+dx,top+520,x1-x0,22]]){c.beginPath();c.rect(r[0],r[1],r[2],r[3]);c.fill();c.stroke()}
- c.globalAlpha=.5;c.strokeStyle='#ffffff';c.lineWidth=10;c.beginPath();c.moveTo(x1-110+dx,top+140);c.lineTo(x1-60+dx,top+240);c.stroke();c.restore()}
+ c.restore()}
 registerLoc('street97',(c,j,P)=>{
  const {r,o,p,line,glow,txt,grad,rnd}=P
  if(j===0){

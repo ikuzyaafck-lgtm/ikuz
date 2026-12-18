@@ -16,7 +16,7 @@ function beats(S){
  return {t0:S.t0,a,zw,nu,so,nee,re,un,sp,e,b,wi,ha,ni,da,
   SH:[[S.t0,'fountain97',1.35,1.45,1880,1760,1010,1000,4],[zw-.15,'fountain97',.98,1.04,1500,1420,880,880,3],[so-.15,'fountain97',1.75,1.85,1600,1640,990,980,7],
    [re-.1,'runstreet97',1.0,1.0,950,1650,880,880,3],[un-.15,'runstreet97',1.75,1.75,0,0,1080,1080,8],[e+.1,'runstreet97',1.15,1.15,1150,1600,920,920,4],
-   [b-.1,'station97',1.0,1.06,1250,1320,880,880,3],[ha-.5,'station97',2.4,2.5,2080,2080,600,590,8],[ni-.2,'station97',1.6,1.7,1330,1310,1070,1060,6],[da-.2,'station97',1.45,1.05,1300,1300,1030,900,5]]}}
+   [b-.1,'station97',1.0,1.06,1250,1320,880,880,3],[ha-.5,'station97',2.4,2.5,2080,2080,600,590,8],[ni-.2,'station97',1.6,1.7,1340,1330,1070,1060,6],[da-.2,'station97',1.45,1.05,1300,1300,1030,900,5]]}}
 // pin ("Standort teilen?"): pops up over Bruno, bursts on "Nee"
 function pin(c,x,y,t,B){const a=t-B.so;if(a<0||t>B.nee+.5)return;const s=smooth(a/.25)*(t>B.nee?1+2*(t-B.nee):1)
  if(t>B.nee){burst(c,x+40,y-60,.42,'PLOPP!',t-B.nee);return}
@@ -56,8 +56,8 @@ function station(c,t,B,s,u){
  const v=cam(c,s,u)
  v.mid(()=>{
   hands(c,2080,560,100,30-28*(1-clamp((t-B.b)/1.0)))   // clock settles on 17:30
-  const fx=1580, arrive=smooth((t-B.b+.1)/1.6), bx=mix(300,1040,arrive), moving=arrive<.99
-  const hop=t>B.ni?Math.abs(sin((t-B.ni)*5.5))*90:0, wx=t>B.ni?1300:bx+250
+  const fx=1630, arrive=smooth((t-B.b+.1)/1.6), bx=mix(300,1040,arrive), moving=arrive<.99
+  const hop=t>B.ni?Math.abs(sin((t-B.ni)*5.5))*90:0, wx=t>B.ni?1290:bx+240
   shadow(c,fx,BY,140);felix(c,fx,BY,615,t,t<B.wi?'idle':t<B.wi+1.2?'talk':t<B.ni?'smile':t<B.ni+1.4?'talk':'smile')
   shadow(c,bx,BY,150);bruno(c,bx,BY,BH,t,{pose:moving?'run':t>B.wi&&t<B.wi+1.4?'wave':t>B.ni+1.6&&t<B.da?'shrug':'idle',face:moving?'laugh':t<B.ha?'grin':t<B.ni?'worried':t<B.da?'laugh':'smile'})
   shadow(c,wx,BY+8,90-hop*.4);wurst(c,wx,BY+8-hop,WH,t,{pose:moving?'run':hop>10?'run':'idle',face:hop>10?'happy':'proud'})

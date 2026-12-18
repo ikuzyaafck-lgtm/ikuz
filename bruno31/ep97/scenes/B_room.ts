@@ -92,7 +92,7 @@ export function draw(c,t,S){
    shadow(c,440,1330,150);bruno(c,440,1330,640,t,{pose,face,flip:true})
   }
  })
- if(sh.Z<1.4)v.front()
+ if(sh.Z<1.4&&t<A)v.front()
  // ---- on-screen words
  kw(c,t,w('felix','Felix'),we('felix','Felix')+1.2,'FELIX',960,975,130)
  kw(c,t,w('intro2','Ein'),w('intro2','Kein')-.05,'1 TAG',520,620,140)

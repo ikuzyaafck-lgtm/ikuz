@@ -22,7 +22,7 @@ const bx=(t,B)=>t<B.kl+.6?mix(1080,1780,smooth((t-B.a+1.9)/2.3)):mix(1780,1975,s
 function water(c,t){for(let i=0;i<14;i++){const s=i%2?1:-1,u=(t*.9+i*.137)%1,px=1300+s*(150+140*u),py=840+120*u*u*2.6-60*u;c.fillStyle='#e8fbff';c.beginPath();c.arc(px,py,7,0,7);c.fill()}}
 function booth(c,t,B,lifted){   // ringing hood + receiver on its hook (when not lifted)
  const ring=t>B.kl&&t<B.fx-.4&&(t-B.kl)%1<.75
- if(ring){c.save();c.strokeStyle='#211424';c.lineWidth=7;for(const k of [0,1]){c.beginPath();c.arc(BX,960,180+k*40,-.6,.6);c.stroke();c.beginPath();c.arc(BX,960,180+k*40,PI-.6,PI+.6);c.stroke()}c.restore()}
+ if(ring){c.save();c.strokeStyle='#211424';c.lineWidth=7;for(const k of [0,1]){c.beginPath();c.arc(BX,960,180+k*40,-.6,.6);c.stroke();}c.restore()}
  if(!lifted)handset(c,BX-78+(ring?4*sin(t*80):0),985,.62,0,'#3a3d48')
 }
 function fountainScene(c,t,B){
