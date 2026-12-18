@@ -13,3 +13,11 @@ Long ends with ritual C (Wurst/„Sie sagt…“). Shorts CTA cycle next letter:
 - Architecture: kit.ts (camera/props/kw/qcard/grade/registerLoc+pen), T.ts + timeline.json (global times from layout), segments.json + scenes/<ID>_<name>.ts, full.tsx (Long97 + Seg<ID> comps). Brief: BRIEF_SCENES.md.
 - 5 builder agents launched: B–F home, G–J town morning, K–N bus/shops, O–R afternoon, S–V finale. A = e97 intro.
 - Pending: user decision on 4 optional extra lines (telefonbuch, tvabend, kette, drucker) for 10+ min; then music, SFX synth, kw review, SRT, chunked render, thumbs, texts.
+
+## 2026-12-18 12:30 — FULL VIDEO DONE (sent for review)
+- out/Bruno_1997_Final.mp4 (CRF16, 459 MB — too big for chat upload >400 MB, kept on disk), out/Bruno_1997_Light.mp4 (CRF19, 300 MB, sent), 610.2 s, 1920×1080, 30 fps, -13.0 LUFS, TP -1.6.
+- out/Bruno_1997.srt (272 cues), out/Bruno_1997_Texte.md, out/thumbs/Thumb1-3.jpg (sent separately).
+- Pipeline: video_97/scripts/assemble.py (SCENE=2.6, FORCE=bait_like:1) → timeline97.py → ep97/full.tsx (render: bash out/render_all.sh, 6 chunks) → audio/sfxdump.ts (esbuild) → audio/mix97.py → ffmpeg mux.
+- Fixed: 'stunned' face (blue forehead lines) replaced by 'shocked' everywhere; extra index 5 (Felix look-alike) banned.
+- ⚑ VO whisper flags (probably mishearing, not re-recorded): booth "dir", modem "heult", miss "dir", cdshop "Zehenspitzen", teuro.
+- Next: user feedback → fixes per segment (render only the affected chunk). Shorts CTA cycle unchanged (long video uses ritual C).
