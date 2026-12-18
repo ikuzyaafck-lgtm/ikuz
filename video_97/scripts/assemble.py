@@ -14,8 +14,10 @@ m = WhisperModel("small", compute_type="int8")
 def tr(a16):
     segs, _ = m.transcribe(a16, language="de", word_timestamps=True)
     return [(w.word.strip(), w.start, w.end, w.probability) for s in segs for w in s.words]
-MAXGAP, KEEP, THR = float(os.environ.get("MAXGAP", 0.3)), float(os.environ.get("KEEP", 0.22)), float(os.environ.get("THR", 48))
+THR = float(os.environ.get("THR", 48))
+SENT_MIN, SENT_MAX, INNER = 0.35, 0.6, 0.12   # pauses only between sentences; inside a sentence max 0.12 s
 def tighten(x):
+    ws = tr(rs16(x)); ends = [(e, w) for w, s0, e, p in ws]
     hop = int(0.01 * SR); n = len(x) // hop
     db = 20 * np.log10(np.array([np.sqrt((x[i*hop:(i+1)*hop] ** 2).mean()) + 1e-9 for i in range(n)])); sil = db < db.max() - THR
     segs = []; i = 0
@@ -23,15 +25,26 @@ def tighten(x):
         if sil[i]:
             j = i
             while j < n and sil[j]: j += 1
-            if (j - i) * 0.01 > MAXGAP and i > 0 and j < n: segs.append((i * 0.01, j * 0.01))
+            if (j - i) * 0.01 > 0.12 and i > 0 and j < n: segs.append((i * 0.01, j * 0.01))
             i = j
         else: i += 1
     nz = np.where(~sil)[0]; t0 = max(0, nz[0] * 0.01 - 0.03); t1 = min(len(x) / SR, (nz[-1] + 1) * 0.01 + 0.1)
-    pieces, cuts, t = [], [], t0
+    pieces, t = [], t0
     for a, b in segs:
-        a2, b2 = a + KEEP / 2, b - KEEP / 2; pieces.append(x[int(t*SR):int(a2*SR)]); cuts.append((a2, b2)); t = b2
+        prev = [w for e, w in ends if e <= a + 0.25]
+        sent = bool(prev) and re.search(r"[.!?…:]$", prev[-1]) is not None
+        keep = min(max(b - a, SENT_MIN), SENT_MAX) if sent else min(b - a, INNER)
+        if keep >= b - a: continue
+        a2, b2 = a + keep / 2, b - keep / 2; pieces.append(x[int(t*SR):int(a2*SR)]); t = b2
     pieces.append(x[int(t*SR):int(t1*SR)])
     return np.concatenate(pieces)
+import pickle
+CF = "vo/.cache_assemble.pkl"; CACHE = pickle.load(open(CF, "rb")) if os.path.exists(CF) else {}
+def cached(f):
+    key = (f, os.path.getmtime(f), THR, SENT_MIN, SENT_MAX, INNER)
+    if key not in CACHE:
+        y = tighten(load(f, SR)); CACHE[key] = (y, tr(rs16(y)))
+    return CACHE[key]
 FORCE = dict(x.split(":") for x in os.environ.get("FORCE", "").split(",") if x)
 picked = []
 for i, (lid, st, txt) in enumerate(L):
@@ -39,16 +52,18 @@ for i, (lid, st, txt) in enumerate(L):
     for f in sorted(glob.glob(f"vo/*_{lid}_t*.mp3")):
         k = int(re.search(r"_t(\d+)\.mp3", f).group(1))
         if lid in FORCE and k != int(FORCE[lid]): continue
-        y = tighten(load(f, SR)); ws = tr(rs16(y))
+        y, ws = cached(f)
         got = [norm(w) for w, *_ in ws if norm(w)]
         sc = difflib.SequenceMatcher(None, target, got).ratio(); minp = min([p for w, *_, p in ws if norm(w)] or [0])
         cands.append(dict(k=k, sc=sc, minp=minp, y=y, ws=ws, dur=len(y) / SR))
     top = max(c["sc"] for c in cands); ok = [c for c in cands if c["sc"] >= top - 0.02]
     clear = [c for c in ok if c["minp"] >= 0.5] or sorted(ok, key=lambda c: -c["minp"])[:1]
     picked.append(min(clear, key=lambda c: (-c["sc"], c["dur"])))
-G, SCENE, QP = 0.3, 0.55, 2.2
-t = 2.0; starts, ends, out = [], [], []; WORDS = []
+pickle.dump(CACHE, open(CF, "wb"))
+G, SCENE, QP = 0.5, float(os.environ.get("SCENE", 2.6)), 2.2
+t = 0.0; starts, ends, out = [], [], []; WORDS = []
 for i, ((lid, st, txt), c) in enumerate(zip(L, picked)):
+    if lid == "intro": t = max(t, 8.0)     # hook over the chase, flash + black, wake-up
     if lid == "ritual": t += 1.3            # Wurst "Wuff!" + Bruno leans in before "Sie sagt"
     starts.append(round(t, 3)); out.append((t, c["y"]))
     disp = plain(txt).split(); dn = [norm(w) for w in disp]; wn = [norm(w) for w, *_ in c["ws"]]

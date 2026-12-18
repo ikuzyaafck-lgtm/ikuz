@@ -1,0 +1,193 @@
+[
+ {
+  "id": "A",
+  "name": "intro",
+  "lines": [
+   "hook",
+   "intro"
+  ],
+  "owner": "me"
+ },
+ {
+  "id": "B",
+  "name": "room",
+  "lines": [
+   "felix",
+   "intro2",
+   "alarm"
+  ],
+  "owner": 1
+ },
+ {
+  "id": "C",
+  "name": "bath",
+  "lines": [
+   "bath"
+  ],
+  "owner": 1
+ },
+ {
+  "id": "D",
+  "name": "hallvcr",
+  "lines": [
+   "vcr"
+  ],
+  "owner": 1
+ },
+ {
+  "id": "E",
+  "name": "kitchen",
+  "lines": [
+   "note"
+  ],
+  "owner": 1
+ },
+ {
+  "id": "F",
+  "name": "hallphone",
+  "lines": [
+   "phone",
+   "oma",
+   "q1"
+  ],
+  "owner": 1
+ },
+ {
+  "id": "G",
+  "name": "living",
+  "lines": [
+   "teletext",
+   "dogshow",
+   "tvguide",
+   "pager"
+  ],
+  "owner": 2
+ },
+ {
+  "id": "H",
+  "name": "kiosk",
+  "lines": [
+   "kiosk",
+   "tamagotchi",
+   "pay"
+  ],
+  "owner": 2
+ },
+ {
+  "id": "I",
+  "name": "bakery",
+  "lines": [
+   "bakery",
+   "teuro"
+  ],
+  "owner": 2
+ },
+ {
+  "id": "J",
+  "name": "street",
+  "lines": [
+   "booth",
+   "mum",
+   "map"
+  ],
+  "owner": 2
+ },
+ {
+  "id": "K",
+  "name": "busstop",
+  "lines": [
+   "busstop"
+  ],
+  "owner": 3
+ },
+ {
+  "id": "L",
+  "name": "bus",
+  "lines": [
+   "walkman",
+   "skip",
+   "window",
+   "q2"
+  ],
+  "owner": 3
+ },
+ {
+  "id": "M",
+  "name": "cdshop",
+  "lines": [
+   "cdshop"
+  ],
+  "owner": 3
+ },
+ {
+  "id": "N",
+  "name": "imbiss",
+  "lines": [
+   "imbiss"
+  ],
+  "owner": 3
+ },
+ {
+  "id": "O",
+  "name": "videothek",
+  "lines": [
+   "video",
+   "bandsalat"
+  ],
+  "owner": 4
+ },
+ {
+  "id": "P",
+  "name": "drogerie",
+  "lines": [
+   "photo",
+   "thumb"
+  ],
+  "owner": 4
+ },
+ {
+  "id": "Q",
+  "name": "schoolyard",
+  "lines": [
+   "schoolyard"
+  ],
+  "owner": 4
+ },
+ {
+  "id": "R",
+  "name": "study",
+  "lines": [
+   "pc",
+   "modem"
+  ],
+  "owner": 4
+ },
+ {
+  "id": "S",
+  "name": "fountain",
+  "lines": [
+   "fountain"
+  ],
+  "owner": 5
+ },
+ {
+  "id": "U",
+  "name": "station",
+  "lines": [
+   "run",
+   "station"
+  ],
+  "owner": 5
+ },
+ {
+  "id": "V",
+  "name": "yard",
+  "lines": [
+   "evening",
+   "miss",
+   "q3",
+   "ritual"
+  ],
+  "owner": 5
+ }
+]
