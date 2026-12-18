@@ -1,0 +1,1070 @@
+[
+  {
+    "word": "Was",
+    "start": 0.04,
+    "end": 0.44,
+    "group": 1
+  },
+  {
+    "word": "wäre,",
+    "start": 0.44,
+    "end": 0.76,
+    "group": 1
+  },
+  {
+    "word": "wenn",
+    "start": 0.76,
+    "end": 0.93,
+    "group": 2
+  },
+  {
+    "word": "jedes",
+    "start": 0.93,
+    "end": 1.36,
+    "group": 2
+  },
+  {
+    "word": "Mal,",
+    "start": 1.36,
+    "end": 1.57,
+    "group": 2
+  },
+  {
+    "word": "wenn",
+    "start": 1.57,
+    "end": 1.72,
+    "group": 3
+  },
+  {
+    "word": "du",
+    "start": 1.72,
+    "end": 1.87,
+    "group": 3
+  },
+  {
+    "word": "lügst,",
+    "start": 1.87,
+    "end": 2.26,
+    "group": 3
+  },
+  {
+    "word": "über",
+    "start": 2.26,
+    "end": 2.45,
+    "group": 4
+  },
+  {
+    "word": "deinem",
+    "start": 2.45,
+    "end": 2.73,
+    "group": 4
+  },
+  {
+    "word": "Kopf",
+    "start": 2.73,
+    "end": 3.04,
+    "group": 4
+  },
+  {
+    "word": "ein",
+    "start": 3.04,
+    "end": 3.18,
+    "group": 5
+  },
+  {
+    "word": "rotes",
+    "start": 3.18,
+    "end": 3.52,
+    "group": 5
+  },
+  {
+    "word": "Schild",
+    "start": 3.52,
+    "end": 3.96,
+    "group": 5
+  },
+  {
+    "word": "aufleuchtet?",
+    "start": 3.96,
+    "end": 4.69,
+    "group": 6
+  },
+  {
+    "word": "Morgens",
+    "start": 5.5,
+    "end": 5.94,
+    "group": 7
+  },
+  {
+    "word": "ruft",
+    "start": 5.94,
+    "end": 6.15,
+    "group": 7
+  },
+  {
+    "word": "dich",
+    "start": 6.15,
+    "end": 6.31,
+    "group": 8
+  },
+  {
+    "word": "dein",
+    "start": 6.31,
+    "end": 6.54,
+    "group": 8
+  },
+  {
+    "word": "bester",
+    "start": 6.54,
+    "end": 6.92,
+    "group": 9
+  },
+  {
+    "word": "Kumpel",
+    "start": 6.92,
+    "end": 7.18,
+    "group": 9
+  },
+  {
+    "word": "Felix",
+    "start": 7.18,
+    "end": 7.64,
+    "group": 10
+  },
+  {
+    "word": "an.",
+    "start": 7.64,
+    "end": 7.89,
+    "group": 10
+  },
+  {
+    "word": "Seit",
+    "start": 8.31,
+    "end": 8.49,
+    "group": 11
+  },
+  {
+    "word": "zwanzig",
+    "start": 8.49,
+    "end": 8.94,
+    "group": 11
+  },
+  {
+    "word": "Minuten",
+    "start": 8.94,
+    "end": 9.39,
+    "group": 12
+  },
+  {
+    "word": "wartet",
+    "start": 9.39,
+    "end": 9.67,
+    "group": 13
+  },
+  {
+    "word": "er",
+    "start": 9.67,
+    "end": 9.75,
+    "group": 13
+  },
+  {
+    "word": "auf",
+    "start": 9.75,
+    "end": 9.99,
+    "group": 14
+  },
+  {
+    "word": "dich.",
+    "start": 9.99,
+    "end": 10.3,
+    "group": 14
+  },
+  {
+    "word": "Du",
+    "start": 10.66,
+    "end": 10.89,
+    "group": 15
+  },
+  {
+    "word": "sagst,",
+    "start": 10.89,
+    "end": 11.26,
+    "group": 15
+  },
+  {
+    "word": "du",
+    "start": 11.26,
+    "end": 11.38,
+    "group": 16
+  },
+  {
+    "word": "bist",
+    "start": 11.38,
+    "end": 11.53,
+    "group": 16
+  },
+  {
+    "word": "gleich",
+    "start": 11.53,
+    "end": 11.78,
+    "group": 17
+  },
+  {
+    "word": "da.",
+    "start": 11.78,
+    "end": 12.03,
+    "group": 17
+  },
+  {
+    "word": "Dabei",
+    "start": 12.39,
+    "end": 12.76,
+    "group": 18
+  },
+  {
+    "word": "liegst",
+    "start": 12.76,
+    "end": 13.0,
+    "group": 18
+  },
+  {
+    "word": "du",
+    "start": 13.0,
+    "end": 13.12,
+    "group": 18
+  },
+  {
+    "word": "noch",
+    "start": 13.12,
+    "end": 13.39,
+    "group": 19
+  },
+  {
+    "word": "im",
+    "start": 13.39,
+    "end": 13.55,
+    "group": 19
+  },
+  {
+    "word": "Bett.",
+    "start": 13.55,
+    "end": 13.69,
+    "group": 19
+  },
+  {
+    "word": "Ab",
+    "start": 13.99,
+    "end": 14.14,
+    "group": 20
+  },
+  {
+    "word": "jetzt",
+    "start": 14.14,
+    "end": 14.59,
+    "group": 20
+  },
+  {
+    "word": "nur",
+    "start": 14.59,
+    "end": 14.84,
+    "group": 21
+  },
+  {
+    "word": "noch",
+    "start": 14.84,
+    "end": 15.18,
+    "group": 21
+  },
+  {
+    "word": "die",
+    "start": 15.18,
+    "end": 15.37,
+    "group": 22
+  },
+  {
+    "word": "Wahrheit!",
+    "start": 15.37,
+    "end": 15.84,
+    "group": 22
+  },
+  {
+    "word": "Du",
+    "start": 16.24,
+    "end": 16.4,
+    "group": 23
+  },
+  {
+    "word": "öffnest",
+    "start": 16.4,
+    "end": 16.75,
+    "group": 23
+  },
+  {
+    "word": "eine",
+    "start": 16.75,
+    "end": 16.93,
+    "group": 24
+  },
+  {
+    "word": "App",
+    "start": 16.93,
+    "end": 17.12,
+    "group": 24
+  },
+  {
+    "word": "und",
+    "start": 17.12,
+    "end": 17.29,
+    "group": 25
+  },
+  {
+    "word": "bestätigst,",
+    "start": 17.29,
+    "end": 17.96,
+    "group": 25
+  },
+  {
+    "word": "dass",
+    "start": 17.96,
+    "end": 18.11,
+    "group": 26
+  },
+  {
+    "word": "du",
+    "start": 18.11,
+    "end": 18.24,
+    "group": 26
+  },
+  {
+    "word": "die",
+    "start": 18.24,
+    "end": 18.39,
+    "group": 26
+  },
+  {
+    "word": "AGB",
+    "start": 18.39,
+    "end": 19.1,
+    "group": 27
+  },
+  {
+    "word": "gelesen",
+    "start": 19.1,
+    "end": 19.58,
+    "group": 28
+  },
+  {
+    "word": "hast.",
+    "start": 19.58,
+    "end": 19.81,
+    "group": 28
+  },
+  {
+    "word": "Vier",
+    "start": 20.07,
+    "end": 20.31,
+    "group": 29
+  },
+  {
+    "word": "Sekunden",
+    "start": 20.31,
+    "end": 20.92,
+    "group": 29
+  },
+  {
+    "word": "durchgehalten.",
+    "start": 20.92,
+    "end": 21.66,
+    "group": 30
+  },
+  {
+    "word": "Beim",
+    "start": 22.08,
+    "end": 22.26,
+    "group": 31
+  },
+  {
+    "word": "Bäcker",
+    "start": 22.26,
+    "end": 22.56,
+    "group": 31
+  },
+  {
+    "word": "kaufst",
+    "start": 22.56,
+    "end": 22.82,
+    "group": 32
+  },
+  {
+    "word": "du",
+    "start": 22.82,
+    "end": 22.98,
+    "group": 32
+  },
+  {
+    "word": "zwei",
+    "start": 22.98,
+    "end": 23.39,
+    "group": 33
+  },
+  {
+    "word": "Donuts",
+    "start": 23.39,
+    "end": 23.8,
+    "group": 33
+  },
+  {
+    "word": "und",
+    "start": 23.8,
+    "end": 23.98,
+    "group": 34
+  },
+  {
+    "word": "behauptest,",
+    "start": 23.98,
+    "end": 24.66,
+    "group": 34
+  },
+  {
+    "word": "der",
+    "start": 24.66,
+    "end": 24.81,
+    "group": 35
+  },
+  {
+    "word": "zweite",
+    "start": 24.81,
+    "end": 25.18,
+    "group": 35
+  },
+  {
+    "word": "sei",
+    "start": 25.18,
+    "end": 25.39,
+    "group": 36
+  },
+  {
+    "word": "für",
+    "start": 25.39,
+    "end": 25.55,
+    "group": 36
+  },
+  {
+    "word": "einen",
+    "start": 25.55,
+    "end": 25.74,
+    "group": 37
+  },
+  {
+    "word": "Freund.",
+    "start": 25.74,
+    "end": 26.2,
+    "group": 37
+  },
+  {
+    "word": "Aber",
+    "start": 26.54,
+    "end": 26.79,
+    "group": 38
+  },
+  {
+    "word": "Moment",
+    "start": 26.79,
+    "end": 27.3,
+    "group": 38
+  },
+  {
+    "word": "mal!",
+    "start": 27.3,
+    "end": 27.59,
+    "group": 38
+  },
+  {
+    "word": "Die",
+    "start": 27.93,
+    "end": 28.09,
+    "group": 39
+  },
+  {
+    "word": "nette",
+    "start": 28.09,
+    "end": 28.38,
+    "group": 39
+  },
+  {
+    "word": "Oma",
+    "start": 28.38,
+    "end": 28.59,
+    "group": 39
+  },
+  {
+    "word": "hat",
+    "start": 28.59,
+    "end": 28.74,
+    "group": 40
+  },
+  {
+    "word": "heute",
+    "start": 28.74,
+    "end": 29.0,
+    "group": 40
+  },
+  {
+    "word": "schon",
+    "start": 29.0,
+    "end": 29.16,
+    "group": 40
+  },
+  {
+    "word": "fünfzehnmal",
+    "start": 29.16,
+    "end": 29.82,
+    "group": 41
+  },
+  {
+    "word": "gelogen!",
+    "start": 29.82,
+    "end": 30.45,
+    "group": 42
+  },
+  {
+    "word": "Sind",
+    "start": 30.79,
+    "end": 30.99,
+    "group": 43
+  },
+  {
+    "word": "die",
+    "start": 30.99,
+    "end": 31.12,
+    "group": 43
+  },
+  {
+    "word": "Brötchen",
+    "start": 31.12,
+    "end": 31.52,
+    "group": 44
+  },
+  {
+    "word": "von",
+    "start": 31.52,
+    "end": 31.72,
+    "group": 45
+  },
+  {
+    "word": "heute?",
+    "start": 31.72,
+    "end": 32.03,
+    "group": 45
+  },
+  {
+    "word": "Natürlich,",
+    "start": 32.42,
+    "end": 32.99,
+    "group": 46
+  },
+  {
+    "word": "mein",
+    "start": 32.99,
+    "end": 33.18,
+    "group": 47
+  },
+  {
+    "word": "Schatz!",
+    "start": 33.18,
+    "end": 33.58,
+    "group": 47
+  },
+  {
+    "word": "Sechzehn.",
+    "start": 34.0,
+    "end": 34.62,
+    "group": 48
+  },
+  {
+    "word": "Mittags",
+    "start": 35.03,
+    "end": 35.56,
+    "group": 49
+  },
+  {
+    "word": "leuchtet",
+    "start": 35.56,
+    "end": 35.85,
+    "group": 50
+  },
+  {
+    "word": "die",
+    "start": 35.85,
+    "end": 36.04,
+    "group": 50
+  },
+  {
+    "word": "ganze",
+    "start": 36.04,
+    "end": 36.39,
+    "group": 51
+  },
+  {
+    "word": "Stadt",
+    "start": 36.39,
+    "end": 36.74,
+    "group": 51
+  },
+  {
+    "word": "rot.",
+    "start": 36.74,
+    "end": 37.11,
+    "group": 52
+  },
+  {
+    "word": "Hä?",
+    "start": 37.39,
+    "end": 38.05,
+    "group": 53
+  },
+  {
+    "word": "Wieso",
+    "start": 38.05,
+    "end": 38.34,
+    "group": 54
+  },
+  {
+    "word": "hast",
+    "start": 38.34,
+    "end": 38.48,
+    "group": 54
+  },
+  {
+    "word": "du",
+    "start": 38.48,
+    "end": 38.61,
+    "group": 54
+  },
+  {
+    "word": "schon",
+    "start": 38.61,
+    "end": 38.77,
+    "group": 55
+  },
+  {
+    "word": "fünf?!",
+    "start": 38.77,
+    "end": 39.33,
+    "group": 55
+  },
+  {
+    "word": "Und",
+    "start": 39.69,
+    "end": 39.8,
+    "group": 56
+  },
+  {
+    "word": "über",
+    "start": 39.8,
+    "end": 40.04,
+    "group": 56
+  },
+  {
+    "word": "dem",
+    "start": 40.04,
+    "end": 40.18,
+    "group": 56
+  },
+  {
+    "word": "Bundestag…",
+    "start": 40.18,
+    "end": 40.8,
+    "group": 57
+  },
+  {
+    "word": "Ach,",
+    "start": 41.54,
+    "end": 42.0,
+    "group": 58
+  },
+  {
+    "word": "lassen",
+    "start": 42.0,
+    "end": 42.31,
+    "group": 59
+  },
+  {
+    "word": "wir",
+    "start": 42.31,
+    "end": 42.42,
+    "group": 59
+  },
+  {
+    "word": "das.",
+    "start": 42.42,
+    "end": 42.69,
+    "group": 59
+  },
+  {
+    "word": "Acht?!",
+    "start": 43.01,
+    "end": 43.72,
+    "group": 60
+  },
+  {
+    "word": "Wo",
+    "start": 43.72,
+    "end": 43.84,
+    "group": 61
+  },
+  {
+    "word": "kommen",
+    "start": 43.84,
+    "end": 44.12,
+    "group": 61
+  },
+  {
+    "word": "denn",
+    "start": 44.12,
+    "end": 44.24,
+    "group": 61
+  },
+  {
+    "word": "die",
+    "start": 44.24,
+    "end": 44.39,
+    "group": 62
+  },
+  {
+    "word": "anderen",
+    "start": 44.39,
+    "end": 44.77,
+    "group": 62
+  },
+  {
+    "word": "drei",
+    "start": 44.77,
+    "end": 45.01,
+    "group": 63
+  },
+  {
+    "word": "her?!",
+    "start": 45.01,
+    "end": 45.32,
+    "group": 63
+  },
+  {
+    "word": "Abends",
+    "start": 45.77,
+    "end": 46.13,
+    "group": 64
+  },
+  {
+    "word": "versprichst",
+    "start": 46.13,
+    "end": 46.56,
+    "group": 65
+  },
+  {
+    "word": "du",
+    "start": 46.56,
+    "end": 46.72,
+    "group": 65
+  },
+  {
+    "word": "Wurst,",
+    "start": 46.72,
+    "end": 47.18,
+    "group": 66
+  },
+  {
+    "word": "dass",
+    "start": 47.18,
+    "end": 47.37,
+    "group": 67
+  },
+  {
+    "word": "ihr",
+    "start": 47.37,
+    "end": 47.48,
+    "group": 67
+  },
+  {
+    "word": "nur",
+    "start": 47.48,
+    "end": 47.8,
+    "group": 67
+  },
+  {
+    "word": "spazieren",
+    "start": 47.8,
+    "end": 48.48,
+    "group": 68
+  },
+  {
+    "word": "geht.",
+    "start": 48.48,
+    "end": 48.74,
+    "group": 68
+  },
+  {
+    "word": "Dabei",
+    "start": 49.0,
+    "end": 49.24,
+    "group": 69
+  },
+  {
+    "word": "wartet",
+    "start": 49.24,
+    "end": 49.62,
+    "group": 69
+  },
+  {
+    "word": "um",
+    "start": 49.62,
+    "end": 49.74,
+    "group": 70
+  },
+  {
+    "word": "die",
+    "start": 49.74,
+    "end": 49.93,
+    "group": 70
+  },
+  {
+    "word": "Ecke",
+    "start": 49.93,
+    "end": 50.23,
+    "group": 70
+  },
+  {
+    "word": "schon",
+    "start": 50.23,
+    "end": 50.45,
+    "group": 71
+  },
+  {
+    "word": "der",
+    "start": 50.45,
+    "end": 50.58,
+    "group": 71
+  },
+  {
+    "word": "Tierarzt.",
+    "start": 50.58,
+    "end": 51.1,
+    "group": 72
+  },
+  {
+    "word": "Die",
+    "start": 51.4,
+    "end": 51.51,
+    "group": 73
+  },
+  {
+    "word": "Spritze",
+    "start": 51.51,
+    "end": 51.96,
+    "group": 73
+  },
+  {
+    "word": "tut",
+    "start": 51.96,
+    "end": 52.17,
+    "group": 73
+  },
+  {
+    "word": "überhaupt",
+    "start": 52.17,
+    "end": 52.53,
+    "group": 74
+  },
+  {
+    "word": "nicht",
+    "start": 52.53,
+    "end": 52.76,
+    "group": 75
+  },
+  {
+    "word": "weh.",
+    "start": 52.76,
+    "end": 53.04,
+    "group": 75
+  },
+  {
+    "word": "Schon",
+    "start": 53.35,
+    "end": 53.68,
+    "group": 76
+  },
+  {
+    "word": "wieder",
+    "start": 53.68,
+    "end": 54.0,
+    "group": 76
+  },
+  {
+    "word": "gelogen.",
+    "start": 54.0,
+    "end": 54.63,
+    "group": 77
+  },
+  {
+    "word": "Aber",
+    "start": 54.94,
+    "end": 55.17,
+    "group": 78
+  },
+  {
+    "word": "Moment",
+    "start": 55.17,
+    "end": 55.62,
+    "group": 78
+  },
+  {
+    "word": "mal…",
+    "start": 55.62,
+    "end": 55.9,
+    "group": 78
+  },
+  {
+    "word": "Über",
+    "start": 56.21,
+    "end": 56.53,
+    "group": 79
+  },
+  {
+    "word": "Wursts",
+    "start": 56.53,
+    "end": 56.97,
+    "group": 79
+  },
+  {
+    "word": "Kopf",
+    "start": 56.97,
+    "end": 57.27,
+    "group": 80
+  },
+  {
+    "word": "steht",
+    "start": 57.27,
+    "end": 57.44,
+    "group": 80
+  },
+  {
+    "word": "eine",
+    "start": 57.44,
+    "end": 57.76,
+    "group": 81
+  },
+  {
+    "word": "Eins.",
+    "start": 57.76,
+    "end": 58.22,
+    "group": 81
+  },
+  {
+    "word": "Wie",
+    "start": 58.39,
+    "end": 58.54,
+    "group": 82
+  },
+  {
+    "word": "zum",
+    "start": 58.54,
+    "end": 58.72,
+    "group": 82
+  },
+  {
+    "word": "Teufel",
+    "start": 58.72,
+    "end": 59.42,
+    "group": 82
+  },
+  {
+    "word": "hat",
+    "start": 59.42,
+    "end": 59.53,
+    "group": 83
+  },
+  {
+    "word": "sie",
+    "start": 59.53,
+    "end": 59.68,
+    "group": 83
+  },
+  {
+    "word": "gelogen?!",
+    "start": 59.68,
+    "end": 60.43,
+    "group": 84
+  },
+  {
+    "word": "Die",
+    "start": 60.43,
+    "end": 60.54,
+    "group": 85
+  },
+  {
+    "word": "kann",
+    "start": 60.54,
+    "end": 60.72,
+    "group": 85
+  },
+  {
+    "word": "doch",
+    "start": 60.72,
+    "end": 60.88,
+    "group": 85
+  },
+  {
+    "word": "gar",
+    "start": 60.88,
+    "end": 61.04,
+    "group": 86
+  },
+  {
+    "word": "nicht",
+    "start": 61.04,
+    "end": 61.32,
+    "group": 86
+  },
+  {
+    "word": "sprechen!",
+    "start": 61.32,
+    "end": 61.77,
+    "group": 87
+  },
+  {
+    "word": "Sie",
+    "start": 61.99,
+    "end": 62.15,
+    "group": 88
+  },
+  {
+    "word": "sagt,",
+    "start": 62.15,
+    "end": 62.47,
+    "group": 88
+  },
+  {
+    "word": "du",
+    "start": 62.47,
+    "end": 62.57,
+    "group": 89
+  },
+  {
+    "word": "hast",
+    "start": 62.57,
+    "end": 62.77,
+    "group": 89
+  },
+  {
+    "word": "schon",
+    "start": 62.77,
+    "end": 63.01,
+    "group": 89
+  },
+  {
+    "word": "abonniert!",
+    "start": 63.01,
+    "end": 63.51,
+    "group": 90
+  }
+]

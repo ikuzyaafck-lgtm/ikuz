@@ -1,0 +1,6 @@
+# STATUS — Bruno 3.1 (Claude, long videos)
+- 2026-12-18: unpacked Bruno_31_Lite, `node verify.cjs` OK (17 core files), `npm ci`, `node render.cjs` → Short.mp4 (1080×1920) + Long.mp4 (1920×1080), 4 s, 30 fps, muted.
+  Compared with refs/video/Bruno_Short_Test.mp4 + Bruno_Wide_Test.mp4 at 0.5/2.0/3.5 s: same characters, colours, outlines, framing (diff only from the refs' downscale/compression). No fixes needed.
+- WAITING: user approval of the two tests. Do NOT start a full episode before approval.
+- Next CTA letter for Shorts: unknown (ask / read from ChatGPT's STATUS).
+- Pending project: long video "1997" (old engine, /home/user/project/video_97) — to be rebuilt on Bruno 3.1 after approval.

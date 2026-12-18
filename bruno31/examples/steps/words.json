@@ -1,0 +1,1310 @@
+[
+  {
+    "word": "Was",
+    "start": 0.05,
+    "end": 0.41,
+    "group": 1
+  },
+  {
+    "word": "wäre,",
+    "start": 0.41,
+    "end": 0.78,
+    "group": 1
+  },
+  {
+    "word": "wenn",
+    "start": 0.78,
+    "end": 0.96,
+    "group": 2
+  },
+  {
+    "word": "du",
+    "start": 0.96,
+    "end": 1.07,
+    "group": 2
+  },
+  {
+    "word": "für",
+    "start": 1.07,
+    "end": 1.29,
+    "group": 2
+  },
+  {
+    "word": "jeden",
+    "start": 1.29,
+    "end": 1.56,
+    "group": 3
+  },
+  {
+    "word": "Schritt",
+    "start": 1.56,
+    "end": 2.08,
+    "group": 3
+  },
+  {
+    "word": "einen",
+    "start": 2.08,
+    "end": 2.33,
+    "group": 4
+  },
+  {
+    "word": "Euro",
+    "start": 2.33,
+    "end": 2.72,
+    "group": 4
+  },
+  {
+    "word": "bekommen",
+    "start": 2.72,
+    "end": 3.14,
+    "group": 5
+  },
+  {
+    "word": "würdest?",
+    "start": 3.14,
+    "end": 3.55,
+    "group": 6
+  },
+  {
+    "word": "Du",
+    "start": 3.82,
+    "end": 3.9,
+    "group": 7
+  },
+  {
+    "word": "gehst",
+    "start": 3.9,
+    "end": 4.12,
+    "group": 7
+  },
+  {
+    "word": "aufs",
+    "start": 4.12,
+    "end": 4.3,
+    "group": 8
+  },
+  {
+    "word": "Klo.",
+    "start": 4.3,
+    "end": 4.6,
+    "group": 8
+  },
+  {
+    "word": "Acht",
+    "start": 4.89,
+    "end": 5.13,
+    "group": 9
+  },
+  {
+    "word": "Euro.",
+    "start": 5.13,
+    "end": 5.47,
+    "group": 9
+  },
+  {
+    "word": "Du",
+    "start": 5.81,
+    "end": 5.93,
+    "group": 10
+  },
+  {
+    "word": "gehst",
+    "start": 5.93,
+    "end": 6.17,
+    "group": 10
+  },
+  {
+    "word": "zurück.",
+    "start": 6.17,
+    "end": 6.54,
+    "group": 10
+  },
+  {
+    "word": "Noch",
+    "start": 6.77,
+    "end": 7.08,
+    "group": 11
+  },
+  {
+    "word": "mal",
+    "start": 7.08,
+    "end": 7.35,
+    "group": 11
+  },
+  {
+    "word": "acht.",
+    "start": 7.35,
+    "end": 7.66,
+    "group": 11
+  },
+  {
+    "word": "Zum",
+    "start": 7.93,
+    "end": 8.19,
+    "group": 12
+  },
+  {
+    "word": "ersten",
+    "start": 8.19,
+    "end": 8.56,
+    "group": 12
+  },
+  {
+    "word": "Mal",
+    "start": 8.56,
+    "end": 8.74,
+    "group": 12
+  },
+  {
+    "word": "lohnt",
+    "start": 8.74,
+    "end": 9.02,
+    "group": 13
+  },
+  {
+    "word": "es",
+    "start": 9.02,
+    "end": 9.18,
+    "group": 13
+  },
+  {
+    "word": "sich,",
+    "start": 9.18,
+    "end": 9.45,
+    "group": 13
+  },
+  {
+    "word": "etwas",
+    "start": 9.45,
+    "end": 9.66,
+    "group": 14
+  },
+  {
+    "word": "zu",
+    "start": 9.66,
+    "end": 9.85,
+    "group": 14
+  },
+  {
+    "word": "vergessen.",
+    "start": 9.85,
+    "end": 10.47,
+    "group": 15
+  },
+  {
+    "word": "Eine",
+    "start": 10.85,
+    "end": 11.03,
+    "group": 16
+  },
+  {
+    "word": "Stunde",
+    "start": 11.03,
+    "end": 11.37,
+    "group": 16
+  },
+  {
+    "word": "später",
+    "start": 11.37,
+    "end": 11.75,
+    "group": 17
+  },
+  {
+    "word": "rufst",
+    "start": 11.75,
+    "end": 11.96,
+    "group": 18
+  },
+  {
+    "word": "du",
+    "start": 11.96,
+    "end": 12.08,
+    "group": 18
+  },
+  {
+    "word": "deinen",
+    "start": 12.08,
+    "end": 12.38,
+    "group": 18
+  },
+  {
+    "word": "Chef",
+    "start": 12.38,
+    "end": 12.57,
+    "group": 19
+  },
+  {
+    "word": "an,",
+    "start": 12.57,
+    "end": 12.76,
+    "group": 19
+  },
+  {
+    "word": "um",
+    "start": 12.76,
+    "end": 12.9,
+    "group": 20
+  },
+  {
+    "word": "zu",
+    "start": 12.9,
+    "end": 13.04,
+    "group": 20
+  },
+  {
+    "word": "kündigen.",
+    "start": 13.04,
+    "end": 13.7,
+    "group": 20
+  },
+  {
+    "word": "Aber",
+    "start": 14.04,
+    "end": 14.3,
+    "group": 21
+  },
+  {
+    "word": "bevor",
+    "start": 14.3,
+    "end": 14.55,
+    "group": 21
+  },
+  {
+    "word": "du",
+    "start": 14.55,
+    "end": 14.7,
+    "group": 21
+  },
+  {
+    "word": "überhaupt",
+    "start": 14.7,
+    "end": 15.15,
+    "group": 22
+  },
+  {
+    "word": "etwas",
+    "start": 15.15,
+    "end": 15.39,
+    "group": 23
+  },
+  {
+    "word": "sagen",
+    "start": 15.39,
+    "end": 15.84,
+    "group": 23
+  },
+  {
+    "word": "kannst,",
+    "start": 15.84,
+    "end": 16.46,
+    "group": 24
+  },
+  {
+    "word": "siehst",
+    "start": 16.46,
+    "end": 16.69,
+    "group": 25
+  },
+  {
+    "word": "du",
+    "start": 16.69,
+    "end": 16.78,
+    "group": 25
+  },
+  {
+    "word": "ihn",
+    "start": 16.78,
+    "end": 16.89,
+    "group": 25
+  },
+  {
+    "word": "schon",
+    "start": 16.89,
+    "end": 17.12,
+    "group": 26
+  },
+  {
+    "word": "auf",
+    "start": 17.12,
+    "end": 17.23,
+    "group": 26
+  },
+  {
+    "word": "der",
+    "start": 17.23,
+    "end": 17.32,
+    "group": 26
+  },
+  {
+    "word": "Autobahn",
+    "start": 17.32,
+    "end": 17.76,
+    "group": 27
+  },
+  {
+    "word": "joggen.",
+    "start": 17.76,
+    "end": 18.3,
+    "group": 28
+  },
+  {
+    "word": "Dein",
+    "start": 18.78,
+    "end": 18.95,
+    "group": 29
+  },
+  {
+    "word": "bester",
+    "start": 18.95,
+    "end": 19.27,
+    "group": 29
+  },
+  {
+    "word": "Kumpel",
+    "start": 19.27,
+    "end": 19.65,
+    "group": 30
+  },
+  {
+    "word": "Felix",
+    "start": 19.65,
+    "end": 20.02,
+    "group": 30
+  },
+  {
+    "word": "hat",
+    "start": 20.02,
+    "end": 20.15,
+    "group": 31
+  },
+  {
+    "word": "inzwischen",
+    "start": 20.15,
+    "end": 20.6,
+    "group": 31
+  },
+  {
+    "word": "einen",
+    "start": 20.6,
+    "end": 20.78,
+    "group": 32
+  },
+  {
+    "word": "Weg",
+    "start": 20.78,
+    "end": 20.98,
+    "group": 32
+  },
+  {
+    "word": "gefunden,",
+    "start": 20.98,
+    "end": 21.46,
+    "group": 33
+  },
+  {
+    "word": "Geld",
+    "start": 21.46,
+    "end": 21.65,
+    "group": 34
+  },
+  {
+    "word": "zu",
+    "start": 21.65,
+    "end": 21.8,
+    "group": 34
+  },
+  {
+    "word": "verdienen,",
+    "start": 21.8,
+    "end": 22.61,
+    "group": 35
+  },
+  {
+    "word": "ohne",
+    "start": 22.61,
+    "end": 22.92,
+    "group": 36
+  },
+  {
+    "word": "das",
+    "start": 22.92,
+    "end": 23.07,
+    "group": 36
+  },
+  {
+    "word": "Haus",
+    "start": 23.07,
+    "end": 23.27,
+    "group": 36
+  },
+  {
+    "word": "zu",
+    "start": 23.27,
+    "end": 23.4,
+    "group": 37
+  },
+  {
+    "word": "verlassen.",
+    "start": 23.4,
+    "end": 23.92,
+    "group": 37
+  },
+  {
+    "word": "Nach",
+    "start": 24.37,
+    "end": 24.53,
+    "group": 38
+  },
+  {
+    "word": "vierzig",
+    "start": 24.53,
+    "end": 24.84,
+    "group": 38
+  },
+  {
+    "word": "Minuten",
+    "start": 24.84,
+    "end": 25.21,
+    "group": 39
+  },
+  {
+    "word": "auf",
+    "start": 25.21,
+    "end": 25.37,
+    "group": 39
+  },
+  {
+    "word": "der",
+    "start": 25.37,
+    "end": 25.53,
+    "group": 39
+  },
+  {
+    "word": "Waschmaschine",
+    "start": 25.53,
+    "end": 26.33,
+    "group": 40
+  },
+  {
+    "word": "hat",
+    "start": 26.33,
+    "end": 26.45,
+    "group": 41
+  },
+  {
+    "word": "er",
+    "start": 26.45,
+    "end": 26.55,
+    "group": 41
+  },
+  {
+    "word": "genau",
+    "start": 26.55,
+    "end": 26.98,
+    "group": 41
+  },
+  {
+    "word": "null",
+    "start": 26.98,
+    "end": 27.5,
+    "group": 42
+  },
+  {
+    "word": "Euro",
+    "start": 27.5,
+    "end": 27.74,
+    "group": 42
+  },
+  {
+    "word": "verdient.",
+    "start": 27.74,
+    "end": 28.33,
+    "group": 43
+  },
+  {
+    "word": "Und",
+    "start": 28.72,
+    "end": 28.93,
+    "group": 44
+  },
+  {
+    "word": "die",
+    "start": 28.93,
+    "end": 29.07,
+    "group": 44
+  },
+  {
+    "word": "Waschmaschine",
+    "start": 29.07,
+    "end": 29.72,
+    "group": 45
+  },
+  {
+    "word": "ist",
+    "start": 29.72,
+    "end": 29.88,
+    "group": 46
+  },
+  {
+    "word": "kaputt.",
+    "start": 29.88,
+    "end": 30.35,
+    "group": 46
+  },
+  {
+    "word": "Mittags",
+    "start": 30.79,
+    "end": 31.18,
+    "group": 47
+  },
+  {
+    "word": "ist",
+    "start": 31.18,
+    "end": 31.36,
+    "group": 47
+  },
+  {
+    "word": "ganz",
+    "start": 31.36,
+    "end": 31.74,
+    "group": 48
+  },
+  {
+    "word": "Deutschland",
+    "start": 31.74,
+    "end": 32.27,
+    "group": 48
+  },
+  {
+    "word": "auf",
+    "start": 32.27,
+    "end": 32.47,
+    "group": 49
+  },
+  {
+    "word": "den",
+    "start": 32.47,
+    "end": 32.67,
+    "group": 49
+  },
+  {
+    "word": "Beinen.",
+    "start": 32.67,
+    "end": 32.97,
+    "group": 49
+  },
+  {
+    "word": "Die",
+    "start": 33.26,
+    "end": 33.4,
+    "group": 50
+  },
+  {
+    "word": "Autobahnen",
+    "start": 33.4,
+    "end": 34.04,
+    "group": 50
+  },
+  {
+    "word": "sind",
+    "start": 34.04,
+    "end": 34.2,
+    "group": 51
+  },
+  {
+    "word": "autofrei.",
+    "start": 34.2,
+    "end": 34.85,
+    "group": 51
+  },
+  {
+    "word": "Die",
+    "start": 35.08,
+    "end": 35.25,
+    "group": 52
+  },
+  {
+    "word": "Fitnessstudios",
+    "start": 35.25,
+    "end": 35.97,
+    "group": 53
+  },
+  {
+    "word": "sind",
+    "start": 35.97,
+    "end": 36.2,
+    "group": 54
+  },
+  {
+    "word": "überfüllt.",
+    "start": 36.2,
+    "end": 36.94,
+    "group": 54
+  },
+  {
+    "word": "Und",
+    "start": 37.18,
+    "end": 37.29,
+    "group": 55
+  },
+  {
+    "word": "die",
+    "start": 37.29,
+    "end": 37.39,
+    "group": 55
+  },
+  {
+    "word": "Deutsche",
+    "start": 37.39,
+    "end": 37.72,
+    "group": 56
+  },
+  {
+    "word": "Bahn",
+    "start": 37.72,
+    "end": 38.01,
+    "group": 56
+  },
+  {
+    "word": "bringt",
+    "start": 38.01,
+    "end": 38.2,
+    "group": 57
+  },
+  {
+    "word": "zum",
+    "start": 38.2,
+    "end": 38.42,
+    "group": 57
+  },
+  {
+    "word": "ersten",
+    "start": 38.42,
+    "end": 38.81,
+    "group": 58
+  },
+  {
+    "word": "Mal",
+    "start": 38.81,
+    "end": 39.05,
+    "group": 58
+  },
+  {
+    "word": "niemanden",
+    "start": 39.05,
+    "end": 39.55,
+    "group": 59
+  },
+  {
+    "word": "zu",
+    "start": 39.55,
+    "end": 39.7,
+    "group": 60
+  },
+  {
+    "word": "spät",
+    "start": 39.7,
+    "end": 39.96,
+    "group": 60
+  },
+  {
+    "word": "zur",
+    "start": 39.96,
+    "end": 40.12,
+    "group": 61
+  },
+  {
+    "word": "Arbeit.",
+    "start": 40.12,
+    "end": 40.72,
+    "group": 61
+  },
+  {
+    "word": "Weil",
+    "start": 41.12,
+    "end": 41.3,
+    "group": 62
+  },
+  {
+    "word": "niemand",
+    "start": 41.3,
+    "end": 41.73,
+    "group": 62
+  },
+  {
+    "word": "mehr",
+    "start": 41.73,
+    "end": 42.07,
+    "group": 63
+  },
+  {
+    "word": "mitfährt.",
+    "start": 42.07,
+    "end": 42.51,
+    "group": 63
+  },
+  {
+    "word": "Abends",
+    "start": 42.94,
+    "end": 43.26,
+    "group": 64
+  },
+  {
+    "word": "hast",
+    "start": 43.26,
+    "end": 43.51,
+    "group": 64
+  },
+  {
+    "word": "du",
+    "start": 43.51,
+    "end": 43.7,
+    "group": 64
+  },
+  {
+    "word": "zwanzigtausend",
+    "start": 43.7,
+    "end": 44.56,
+    "group": 65
+  },
+  {
+    "word": "Euro",
+    "start": 44.56,
+    "end": 44.82,
+    "group": 66
+  },
+  {
+    "word": "verdient.",
+    "start": 44.82,
+    "end": 45.42,
+    "group": 66
+  },
+  {
+    "word": "Deine",
+    "start": 45.73,
+    "end": 46.05,
+    "group": 67
+  },
+  {
+    "word": "Füße",
+    "start": 46.05,
+    "end": 46.37,
+    "group": 67
+  },
+  {
+    "word": "bringen",
+    "start": 46.37,
+    "end": 46.69,
+    "group": 68
+  },
+  {
+    "word": "dich",
+    "start": 46.69,
+    "end": 46.88,
+    "group": 68
+  },
+  {
+    "word": "um,",
+    "start": 46.88,
+    "end": 47.32,
+    "group": 68
+  },
+  {
+    "word": "aber",
+    "start": 47.32,
+    "end": 47.82,
+    "group": 69
+  },
+  {
+    "word": "du",
+    "start": 47.82,
+    "end": 47.94,
+    "group": 69
+  },
+  {
+    "word": "bist",
+    "start": 47.94,
+    "end": 48.16,
+    "group": 69
+  },
+  {
+    "word": "reich.",
+    "start": 48.16,
+    "end": 48.57,
+    "group": 70
+  },
+  {
+    "word": "Denkst",
+    "start": 48.94,
+    "end": 49.29,
+    "group": 71
+  },
+  {
+    "word": "du",
+    "start": 49.29,
+    "end": 49.41,
+    "group": 71
+  },
+  {
+    "word": "zumindest.",
+    "start": 49.41,
+    "end": 49.9,
+    "group": 72
+  },
+  {
+    "word": "Achtzigtausend",
+    "start": 50.2,
+    "end": 51.24,
+    "group": 73
+  },
+  {
+    "word": "Euro?!",
+    "start": 51.24,
+    "end": 51.78,
+    "group": 74
+  },
+  {
+    "word": "Du",
+    "start": 52.22,
+    "end": 52.33,
+    "group": 75
+  },
+  {
+    "word": "hast",
+    "start": 52.33,
+    "end": 52.59,
+    "group": 75
+  },
+  {
+    "word": "zwei",
+    "start": 52.59,
+    "end": 52.99,
+    "group": 75
+  },
+  {
+    "word": "Kleinigkeiten",
+    "start": 52.99,
+    "end": 53.64,
+    "group": 76
+  },
+  {
+    "word": "vergessen.",
+    "start": 53.64,
+    "end": 54.16,
+    "group": 77
+  },
+  {
+    "word": "Wurst",
+    "start": 54.56,
+    "end": 54.87,
+    "group": 78
+  },
+  {
+    "word": "hat",
+    "start": 54.87,
+    "end": 55.09,
+    "group": 78
+  },
+  {
+    "word": "vier",
+    "start": 55.09,
+    "end": 55.42,
+    "group": 79
+  },
+  {
+    "word": "Pfoten.",
+    "start": 55.42,
+    "end": 55.91,
+    "group": 79
+  },
+  {
+    "word": "Und",
+    "start": 56.23,
+    "end": 56.33,
+    "group": 80
+  },
+  {
+    "word": "während",
+    "start": 56.33,
+    "end": 56.6,
+    "group": 80
+  },
+  {
+    "word": "du",
+    "start": 56.6,
+    "end": 56.74,
+    "group": 80
+  },
+  {
+    "word": "Pause",
+    "start": 56.74,
+    "end": 57.04,
+    "group": 81
+  },
+  {
+    "word": "gemacht",
+    "start": 57.04,
+    "end": 57.38,
+    "group": 82
+  },
+  {
+    "word": "hast,",
+    "start": 57.38,
+    "end": 57.8,
+    "group": 82
+  },
+  {
+    "word": "hat",
+    "start": 57.8,
+    "end": 57.93,
+    "group": 83
+  },
+  {
+    "word": "sie",
+    "start": 57.93,
+    "end": 58.08,
+    "group": 83
+  },
+  {
+    "word": "Tauben",
+    "start": 58.08,
+    "end": 58.48,
+    "group": 84
+  },
+  {
+    "word": "gejagt.",
+    "start": 58.48,
+    "end": 58.91,
+    "group": 84
+  },
+  {
+    "word": "Und",
+    "start": 59.26,
+    "end": 59.37,
+    "group": 85
+  },
+  {
+    "word": "weißt",
+    "start": 59.37,
+    "end": 59.64,
+    "group": 85
+  },
+  {
+    "word": "du,",
+    "start": 59.64,
+    "end": 59.7,
+    "group": 85
+  },
+  {
+    "word": "was",
+    "start": 59.7,
+    "end": 59.94,
+    "group": 86
+  },
+  {
+    "word": "sie",
+    "start": 59.94,
+    "end": 60.08,
+    "group": 86
+  },
+  {
+    "word": "sich",
+    "start": 60.08,
+    "end": 60.25,
+    "group": 86
+  },
+  {
+    "word": "davon",
+    "start": 60.25,
+    "end": 60.59,
+    "group": 87
+  },
+  {
+    "word": "gekauft",
+    "start": 60.59,
+    "end": 60.98,
+    "group": 88
+  },
+  {
+    "word": "hat?",
+    "start": 60.98,
+    "end": 61.15,
+    "group": 88
+  },
+  {
+    "word": "Eine",
+    "start": 61.47,
+    "end": 61.78,
+    "group": 89
+  },
+  {
+    "word": "eigene",
+    "start": 61.78,
+    "end": 62.26,
+    "group": 89
+  },
+  {
+    "word": "Metzgerei!",
+    "start": 62.26,
+    "end": 63.01,
+    "group": 90
+  },
+  {
+    "word": "Aber",
+    "start": 63.33,
+    "end": 63.54,
+    "group": 91
+  },
+  {
+    "word": "jetzt",
+    "start": 63.54,
+    "end": 63.76,
+    "group": 91
+  },
+  {
+    "word": "mal",
+    "start": 63.76,
+    "end": 63.91,
+    "group": 91
+  },
+  {
+    "word": "ehrlich!",
+    "start": 63.91,
+    "end": 64.37,
+    "group": 92
+  },
+  {
+    "word": "Wie",
+    "start": 64.63,
+    "end": 64.74,
+    "group": 93
+  },
+  {
+    "word": "viele",
+    "start": 64.74,
+    "end": 65.02,
+    "group": 93
+  },
+  {
+    "word": "Schritte",
+    "start": 65.02,
+    "end": 65.44,
+    "group": 94
+  },
+  {
+    "word": "bist",
+    "start": 65.44,
+    "end": 65.61,
+    "group": 95
+  },
+  {
+    "word": "du",
+    "start": 65.61,
+    "end": 65.84,
+    "group": 95
+  },
+  {
+    "word": "heute",
+    "start": 65.84,
+    "end": 66.1,
+    "group": 95
+  },
+  {
+    "word": "gegangen?",
+    "start": 66.1,
+    "end": 66.47,
+    "group": 96
+  },
+  {
+    "word": "Schau",
+    "start": 66.85,
+    "end": 67.21,
+    "group": 97
+  },
+  {
+    "word": "auf",
+    "start": 67.21,
+    "end": 67.32,
+    "group": 97
+  },
+  {
+    "word": "dein",
+    "start": 67.32,
+    "end": 67.49,
+    "group": 97
+  },
+  {
+    "word": "Handy",
+    "start": 67.49,
+    "end": 67.77,
+    "group": 98
+  },
+  {
+    "word": "und",
+    "start": 67.77,
+    "end": 67.87,
+    "group": 99
+  },
+  {
+    "word": "schreib",
+    "start": 67.87,
+    "end": 68.18,
+    "group": 99
+  },
+  {
+    "word": "in",
+    "start": 68.18,
+    "end": 68.32,
+    "group": 100
+  },
+  {
+    "word": "die",
+    "start": 68.32,
+    "end": 68.42,
+    "group": 100
+  },
+  {
+    "word": "Kommentare,",
+    "start": 68.42,
+    "end": 69.11,
+    "group": 101
+  },
+  {
+    "word": "wie",
+    "start": 69.11,
+    "end": 69.36,
+    "group": 102
+  },
+  {
+    "word": "viel",
+    "start": 69.36,
+    "end": 69.51,
+    "group": 102
+  },
+  {
+    "word": "du",
+    "start": 69.51,
+    "end": 69.64,
+    "group": 102
+  },
+  {
+    "word": "verdient",
+    "start": 69.64,
+    "end": 70.09,
+    "group": 103
+  },
+  {
+    "word": "hättest",
+    "start": 70.09,
+    "end": 70.63,
+    "group": 103
+  },
+  {
+    "word": "und",
+    "start": 70.63,
+    "end": 70.82,
+    "group": 104
+  },
+  {
+    "word": "was",
+    "start": 70.82,
+    "end": 71.06,
+    "group": 104
+  },
+  {
+    "word": "du",
+    "start": 71.06,
+    "end": 71.19,
+    "group": 104
+  },
+  {
+    "word": "dir",
+    "start": 71.19,
+    "end": 71.31,
+    "group": 105
+  },
+  {
+    "word": "davon",
+    "start": 71.31,
+    "end": 71.61,
+    "group": 105
+  },
+  {
+    "word": "kaufen",
+    "start": 71.61,
+    "end": 71.91,
+    "group": 106
+  },
+  {
+    "word": "würdest!",
+    "start": 71.91,
+    "end": 72.39,
+    "group": 106
+  },
+  {
+    "word": "Sie",
+    "start": 73.35,
+    "end": 73.47,
+    "group": 107
+  },
+  {
+    "word": "sagt,",
+    "start": 73.47,
+    "end": 73.96,
+    "group": 107
+  },
+  {
+    "word": "abonnieren",
+    "start": 73.96,
+    "end": 74.46,
+    "group": 108
+  },
+  {
+    "word": "ist",
+    "start": 74.46,
+    "end": 74.62,
+    "group": 109
+  },
+  {
+    "word": "kostenlos.",
+    "start": 74.62,
+    "end": 75.45,
+    "group": 109
+  },
+  {
+    "word": "Dafür",
+    "start": 75.64,
+    "end": 75.9,
+    "group": 110
+  },
+  {
+    "word": "musst",
+    "start": 75.9,
+    "end": 76.08,
+    "group": 110
+  },
+  {
+    "word": "du",
+    "start": 76.08,
+    "end": 76.2,
+    "group": 110
+  },
+  {
+    "word": "nicht",
+    "start": 76.2,
+    "end": 76.4,
+    "group": 111
+  },
+  {
+    "word": "mal",
+    "start": 76.4,
+    "end": 76.57,
+    "group": 111
+  },
+  {
+    "word": "aufstehen!",
+    "start": 76.57,
+    "end": 77.1,
+    "group": 112
+  }
+]
