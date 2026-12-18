@@ -77,7 +77,19 @@ function pager(c,t){
  c.restore()
  if(beep&&t<21)burst(c,W*.8,H*.18,.6,'PIEP!',t-19.85)
 }
-export function paint(c,t,wide){
+// evening grade variants (0 = approved test look); applied over the evening scene only
+export function grade(c,g,k=1,W=1920,H=1080){
+ if(!g)return
+ const op=(mode,fill,a)=>{c.save();c.globalCompositeOperation=mode;c.globalAlpha=a*k;c.fillStyle=fill;c.fillRect(0,0,W,H);c.restore()}
+ const lin=(stops)=>{const L=c.createLinearGradient(0,0,0,H);stops.forEach(([o,col])=>L.addColorStop(o,col));return L}
+ const vig=(a,col='#1a0c22')=>{const R=c.createRadialGradient(W*.5,H*.55,H*.35,W*.5,H*.55,H*1.05);R.addColorStop(0,col+'00');R.addColorStop(1,col);op('multiply',R,a)}
+ if(g===1){op('multiply',lin([[0,'#8e7aa6'],[.55,'#d9c3c6'],[1,'#b9a2b0']]),.55);vig(.55)}                       // Dämmerung: a touch darker, soft violet
+ if(g===2){op('multiply',lin([[0,'#6f7fb8'],[1,'#a4abd0']]),.5);op('screen',lin([[0,'#00000000'],[.55,'#ff9a4a30'],[1,'#00000000']]),.6);vig(.6,'#0c1030')} // Blaue Stunde
+ if(g===3){op('overlay','#5a6f86',.35);op('multiply',lin([[0,'#3b3a5a'],[.4,'#ffffff'],[1,'#5a4a5c']]),.45);op('soft-light','#ff8a3a',.25);vig(.5)} // Kino-Kontrast
+ if(g===4){op('saturation','#7a7a7a',.28);op('multiply',lin([[0,'#5d6474'],[.5,'#c8c6c4'],[1,'#9c968e']]),.5);vig(.5,'#141418')}    // Vor dem Gewitter
+ if(g===5){op('multiply',lin([[0,'#b0603e'],[.5,'#e8a070'],[1,'#a07060']]),.45);op('soft-light','#ffb060',.3);vig(.65,'#2a0c08')} // Spätes Gold
+}
+export function paint(c,t,wide,gr=0){
  const W=1920,H=1080,f=floor(t*30+.01)
  c.save();c.fillStyle='#000';c.fillRect(0,0,W,H)
  let j=SH.findIndex(s=>s[0]>t)-1;if(j<0)j=SH.length-2
@@ -85,6 +97,7 @@ export function paint(c,t,wide){
  if(kind==='eveningroad'){
   const shake=(t<6.1)?3*sin(t*41):0
   const v=view(c,kind,mix(Z0,Z1,e),700+t*125+mix(fx0,fx1,e)+shake,fy+shake*.6,bl)
+  grade(c,gr,.85)   // background takes the grade, characters only the light pass below
   v.mid(()=>{
    // cars: far lane (→) and near lane (←)
    car(c,((t*900)%3600)-400,1185,.62,'#3a7bd5',1); car(c,((t*1100+1700)%3600)-400,1185,.62,'#ffcf3f',1)
@@ -97,6 +110,7 @@ export function paint(c,t,wide){
   v.front()
   // evening warmth + vignette
   const g=c.createRadialGradient(W*.5,H*.45,300,W*.5,H*.5,1100);g.addColorStop(0,'#ff9a5a00');g.addColorStop(1,'#2a103a88');c.fillStyle=g;c.fillRect(0,0,W,H)
+  grade(c,gr,.3)
   const fl=clamp((t-5.85)/.25);if(fl>0){c.fillStyle='rgba(255,255,255,'+fl+')';c.fillRect(0,0,W,H)}
  }
  if(kind==='pager')pager(c,t)
