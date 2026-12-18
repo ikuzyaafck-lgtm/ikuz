@@ -75,6 +75,11 @@
   "Und dann piept der Pager: [whispers] „Brunnen. Siebzehn Uhr.“ Kein Name. Antworten? Du hältst ihn an den Mund … Sprachnachricht? [sighs] Nein. Also gut. Um fünf am Brunnen."
  ],
  [
+  "bait_guess",
+  "living",
+  "[curious] Was glaubst du: Wer hat dir geschrieben? Tipp es in die Kommentare."
+ ],
+ [
   "kiosk",
   "kiosk",
   "Erster Halt: das Büdchen an der Ecke. Kaugummi, Brausepulver, Sticker fürs Album. Und ein Typ, der jeden im Viertel kennt. Und jeden Hund. Wurst kriegt ein Leckerli. Umsonst. [softly] Das war damals ganz normal."
@@ -100,6 +105,11 @@
   "Und in fünf Jahren kommt der Euro … und ganz Deutschland sagt nur noch ein Wort: [sarcastic] „Teuro.“"
  ],
  [
+  "bait_like",
+  "bakery",
+  "[softly] Wenn du dich noch an die Mark erinnerst: Daumen hoch. Wurst gibt Pfote."
+ ],
+ [
   "booth",
   "town",
   "Du rufst Felix an. Er weiß bestimmt, wer geschrieben hat. Telefonzelle. Die Telefonkarte … [sighs] leer. Kleingeld? Die Münze rollt dir weg … [excited] Wurst bringt sie zurück."
@@ -113,6 +123,11 @@
   "map",
   "town",
   "[curious] Wo ist eigentlich der Brunnen? Navi gibt's nicht. Also: der Stadtplan. Riesig. Du versuchst, mit zwei Fingern reinzuzoomen … [laughs] Papier zoomt nicht. Und wieder zusammenfalten? Hat noch nie jemand geschafft."
+ ],
+ [
+  "bait_map",
+  "town",
+  "[curious] Hast du jemals einen Stadtplan richtig zusammengefaltet? Dann beweis es in den Kommentaren."
  ],
  [
   "busstop",
@@ -170,9 +185,19 @@
   "Dann bringst du den Film in die Drogerie. Und wartest. [shouting] Eine Woche! Und erst dann erfährst du: Auf der Hälfte der Fotos … [sighs] ist dein Daumen."
  ],
  [
+  "bait_share",
+  "photo",
+  "Kennst du jemanden, der auch immer den Daumen auf dem Foto hatte? Schick ihm dieses Video."
+ ],
+ [
   "schoolyard",
   "schoolyard",
   "Auf dem Schulhof: ein Game Boy. Alle stehen drumherum und schauen zu. Zwei Kinder hängen am Link-Kabel … [sighs] und dann sind die Batterien leer. Wurst hat sich im Kabel verheddert. Wie immer."
+ ],
+ [
+  "kette",
+  "schoolyard",
+  "Und wenn morgen hitzefrei ist? Dann läuft die Telefonkette: Du rufst einen an, der ruft den Nächsten an … und am Ende weiß es die halbe Stadt. [laughs] Nur der Letzte nicht."
  ],
  [
   "pc",
@@ -183,6 +208,11 @@
   "modem",
   "study",
   "Dann singt das Modem sein Lied. Wurst heult mit. Eine Seite lädt eine Ewigkeit, Zeile für Zeile. Jede Minute kostet Geld. Und solange du online bist, ist das Telefon besetzt. Mama nimmt den Hörer ab … [sighs] und das Internet ist vorbei."
+ ],
+ [
+  "bait_abo",
+  "study",
+  "Gleich wird es spannend. [curious] Wenn du solche Zeitreisen magst: abonnier den Kanal, damit du nichts verpasst."
  ],
  [
   "fountain",

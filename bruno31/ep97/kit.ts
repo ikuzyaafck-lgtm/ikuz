@@ -98,3 +98,26 @@ export function qcard(c,t,t0,t1,l1,l2,tag='FRAGE'){
  c.translate(960,y);c.rotate(-.015);c.lineWidth=10;c.strokeStyle='#211424';c.beginPath();c.roundRect(-760,-230,1520,460,40);c.fillStyle='#fffaf0';c.fill();c.stroke()
  c.beginPath();c.roundRect(-760,-300,360,100,26);c.fillStyle='#FF6B62';c.fill();c.stroke();text(c,tag,-580,-250,58,'#fff',10,'#211424',340)
  text(c,l1,0,-60,84,'#211424',0,'#211424',1440);text(c,l2,0,70,84,'#211424',0,'#211424',1440);c.restore()}
+// cta: channel-interaction badge for the short "bait" lines (one look for the whole video).
+// type: 'abo' (red ABONNIEREN button + bell), 'like' (thumb up), 'comment' (speech bubble), 'share' (arrow).
+// Pops in at t0, gets PRESSED at tp (squash + sparkle + colour flip, add sfx 'button'+'sparkle' at tp), leaves at t1.
+// Place it in empty space (top-right/left area), never over a face; let Bruno point at it or Wurst press it (paw/nose) at tp.
+export function cta(c,t,t0,tp,t1,type,x=1500,y=260,s=1){
+ if(t<t0||t>t1)return
+ const a=smooth((t-t0)/.2)*(1-smooth((t-t1+.3)/.3)), pr=t>=tp, k=pr?1-.18*Math.exp(-(t-tp)*10)*Math.abs(sin((t-tp)*22)):1
+ const pop=.6+.4*smooth((t-t0)/.22)+.08*Math.exp(-(t-t0)*7)*sin((t-t0)*28)
+ c.save();c.globalAlpha=a;c.translate(x,y);c.scale(s*pop*k,s*pop/k);c.lineJoin='round';c.lineWidth=9;c.strokeStyle='#211424'
+ const lab={abo:pr?'ABONNIERT ✓':'ABONNIEREN',like:'DAUMEN HOCH',comment:'KOMMENTAR',share:'TEILEN'}[type]
+ const col={abo:pr?'#8a8a96':'#e5302a',like:pr?'#2f8cff':'#ffffff',comment:'#ffffff',share:'#ffffff'}[type]
+ c.beginPath();c.roundRect(-330,-80,660,160,80);c.fillStyle=col;c.fill();c.stroke()
+ const ic=type==='abo'?(pr?'🔔':'▶'):type==='like'?'👍':type==='comment'?'💬':'↗'
+ c.beginPath();c.arc(-235,0,58,0,2*PI);c.fillStyle=type==='abo'?'#fff':'#ffe14d';c.fill();c.stroke()
+ c.font='900 64px Montserrat, sans-serif';c.textAlign='center';c.textBaseline='middle';c.fillStyle='#211424'
+ if(type==='abo'&&!pr){c.beginPath();c.moveTo(-252,-30);c.lineTo(-252,30);c.lineTo(-205,0);c.closePath();c.fillStyle='#e5302a';c.fill()}
+ else if(type==='like'){c.save();c.translate(-235,4);c.fillStyle=pr?'#2f8cff':'#211424';c.beginPath();c.roundRect(-30,-8,16,40,4);c.fill();c.beginPath();c.moveTo(-10,-8);c.lineTo(4,-38);c.quadraticCurveTo(18,-40,16,-22);c.lineTo(12,-8);c.lineTo(30,-8);c.quadraticCurveTo(36,0,32,8);c.lineTo(26,32);c.lineTo(-10,32);c.closePath();c.fill();c.restore()}
+ else if(type==='comment'){c.save();c.translate(-235,0);c.beginPath();c.roundRect(-34,-26,68,44,12);c.moveTo(-14,18);c.lineTo(-22,34);c.lineTo(2,18);c.fillStyle='#211424';c.fill();c.restore()}
+ else if(type==='share'){c.save();c.translate(-235,0);c.lineWidth=10;c.beginPath();c.moveTo(-24,24);c.quadraticCurveTo(-20,-14,20,-14);c.stroke();c.beginPath();c.moveTo(8,-32);c.lineTo(30,-14);c.lineTo(8,4);c.stroke();c.restore()}
+ else if(type==='abo'&&pr){c.save();c.translate(-235,0);c.fillStyle='#ffcf3f';c.beginPath();c.moveTo(-26,16);c.quadraticCurveTo(-24,-30,0,-30);c.quadraticCurveTo(24,-30,26,16);c.closePath();c.fill();c.stroke();c.beginPath();c.arc(0,24,8,0,2*PI);c.fill();c.restore()}
+ c.fillStyle=type==='abo'?'#fff':'#211424';c.font='900 '+(lab.length>10?54:60)+'px Montserrat, sans-serif';c.fillText(lab,50,4,450)
+ if(pr&&t-tp<.6){const u=(t-tp)/.6;c.globalAlpha=a*(1-u);c.strokeStyle='#ffe14d';c.lineWidth=10;for(let i=0;i<8;i++){const an=i/8*2*PI;c.beginPath();c.moveTo(cos(an)*(360+u*80),sin(an)*(110+u*60));c.lineTo(cos(an)*(400+u*120),sin(an)*(140+u*80));c.stroke()}}
+ c.restore()}
