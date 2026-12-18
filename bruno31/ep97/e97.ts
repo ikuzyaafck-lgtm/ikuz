@@ -66,7 +66,7 @@ export function paint(c,t,wide,gr=1){   // grade 1 "Dämmerung" chosen by the us
    const h=560, ang=mix(-PI/2+.06,-.05,up)
    c.save();c.beginPath();c.rect(-200,0,LW,1062);c.clip()
    c.translate(860,1000);c.rotate(ang);
-   const pose=t<8?'idle':t<9.2?'panic':t<11.3?'idle':t<12.4?'panic':t<13.7?'shrug':t<15.8?'point':'idle', face=t<7.4?'smile':t<8?'stunned':t<9.2?'panic':t<11.3?'curious':t<13.7?'shocked':t<15.8?'surprised':'think'
+   const pose=t<8?'idle':t<9.2?'panic':t<11.3?'idle':t<12.4?'panic':t<13.7?'shrug':t<15.8?'point':'idle', face=t<7.4?'smile':t<8?'shocked':t<9.2?'panic':t<11.3?'curious':t<13.7?'shocked':t<15.8?'surprised':'think'
    bruno(c,0,.3*h,h,t,{pose,face,flip:(t>9.4&&t<10.3)})
    c.restore()
    blanket(c,mix(900,830,up),1340,mix(935,960,up))

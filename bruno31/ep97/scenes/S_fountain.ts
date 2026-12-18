@@ -60,7 +60,7 @@ function split(c,t,B){
  c.save();c.beginPath();c.rect(0,0,mid,1080);c.clip();c.translate(-(1920-mid)/2,0)
  const v=cam(c,[0,'fountain97',1.9,2.0,2000,2005,1020,1010,6],smooth((t-B.fx)/4))
  v.mid(()=>{const x=1975;water(c,t);booth(c,t,B,true);shadow(c,x,BY,150)
-  bruno(c,x,BY,BH,t,{pose:'idle',face:shock?(t>B.bh+.7?'stunned':'shocked'):'surprised'})
+  bruno(c,x,BY,BH,t,{pose:'idle',face:shock?(t>B.bh+.7?'shocked':'shocked'):'surprised'})
   const ex=x+.19*BH,ey=BY-.74*BH;cord(c,BX-60,1010,ex+10,ey+90);handset(c,ex,ey,.62,.08,'#3a3d48')})
  v.front();c.restore()
  // right: Felix at the station fountain with the other phone

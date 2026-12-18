@@ -72,7 +72,7 @@ export function draw(c,t,S){
   const [bx,bm]=walk(t,S.t0,T.s('bath')-.3,700,BX)
   const brushing=t>z0&&t<w('bath','Daumen')-.1, dry=t>fo&&t<hg-.2, combing=t>hg&&t<be+1.6
   const pose=bm?'walk':brushing||combing?'wave':dry?'point':'idle'
-  const face=bm?'smile':brushing?'smug':dry?(t>st?'shocked':'neutral'):combing?(t<be?'proud':t<be+.7?'ouch':'stunned'):t>T.s('bath')?'curious':'smile'
+  const face=bm?'smile':brushing?'smug':dry?(t>st?'shocked':'neutral'):combing?(t<be?'proud':t<be+.7?'ouch':'shocked'):t>T.s('bath')?'curious':'smile'
   shadow(c,bx,FY,150);bruno(c,bx,FY,640,t,{pose,face})
   if(brushing)brush(c,t,bx+165,FY-490)
   if(dry)dryer(c,t,bx+215,FY-375,true)

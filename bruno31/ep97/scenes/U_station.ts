@@ -47,7 +47,7 @@ function square(c,t,B,s,u){
   shadow(c,1520,BY+8,90);wurst(c,1520,BY+8,WH,t,{pose:'idle',face:t>B.nee?'happy':'listening'})
   shadow(c,x,BY,150)
   const pose=t<B.t0+1.0?'idle':t<B.t0+1.8?'walk':t>B.nu&&t<B.so?'shrug':'idle'
-  bruno(c,x,BY,BH,t,{pose,face:t<B.zw?'stunned':t<B.so?'think':t<B.nee?'curious':'laugh',flip:t>B.t0+1.0&&t<B.t0+1.8})
+  bruno(c,x,BY,BH,t,{pose,face:t<B.zw?'shocked':t<B.so?'think':t<B.nee?'curious':'laugh',flip:t>B.t0+1.0&&t<B.t0+1.8})
   if(!hung){cord(c,2150-60,1010,x+.19*BH+10,BY-.74*BH+90);handset(c,x+.19*BH,BY-.74*BH,.62,.08,'#3a3d48')}
   pin(c,x+200,BY-BH+60,t,B)})
  v.front()

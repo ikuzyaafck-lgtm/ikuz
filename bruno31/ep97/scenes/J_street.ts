@@ -127,7 +127,7 @@ export function draw(c,t,S){
 function boothBruno(c,t){
  const FY=PB97.floor-10,L=600,bx=1760
  const pol=t>T.w(mu,'Einen')&&t<T.w(mu,'Felix',2),weg=T.w(mu,'weg')
- const face=t<T.w(mu,'Hallo')?'smile':t<T.w(mu,'Mutter')?'surprised':t<T.w(mu,'Einen')?'worried':pol?'smile':t<weg+.6?'neutral':t<T.w(mu,'Bis')?'shocked':t<T.w(mu,'Sorgen')?'stunned':'think'
+ const face=t<T.w(mu,'Hallo')?'smile':t<T.w(mu,'Mutter')?'surprised':t<T.w(mu,'Einen')?'worried':pol?'smile':t<weg+.6?'neutral':t<T.w(mu,'Bis')?'shocked':t<T.w(mu,'Sorgen')?'shocked':'think'
  shadow(c,bx,FY,150);c.save();if(pol){c.translate(bx,FY);c.rotate(.04*sin(t*5));c.translate(-bx,-FY)}bruno(c,bx,FY,L,t,{pose:'wave',face});c.restore()
  const [hx,hy]=handW(bx,FY,L);c.save();c.translate(hx+28,hy+40);c.rotate(.12);rr(c,-20,-80,40,160,'#2e3038',7,18);c.restore()
  c.save();c.lineWidth=6;c.strokeStyle=INK;c.beginPath();c.moveTo(hx+34,hy+120);c.quadraticCurveTo(hx+70,hy+330,PB97.x0+350,PB97.top+430);c.stroke();c.restore()

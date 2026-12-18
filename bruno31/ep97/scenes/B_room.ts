@@ -70,7 +70,7 @@ export function draw(c,t,S){
    const [bx,bm]=walk(t,S.t0+.1,T.s('felix')-.2,2300,1700)
    const turn=t>w('intro2','Wer')
    const face=t<T.s('felix')?'curious':t<w('felix','Ohne')?'smile':t<w('felix','Ohne')+.6?'proud':!turn?'smile':
-    t<festh?'talk':t<festh+.8?'shocked':t<w('intro2','Kein')?'worried':t<w('intro2','Navi')?'shocked':t<w('intro2','WhatsApp')?'stunned':t<w('intro2','Nur')?'panic':'laugh'
+    t<festh?'talk':t<festh+.8?'shocked':t<w('intro2','Kein')?'worried':t<w('intro2','Navi')?'shocked':t<w('intro2','WhatsApp')?'shocked':t<w('intro2','Nur')?'panic':'laugh'
     const pose=bm?'walk':t>festh&&t<festh+.8?'panic':t>w('intro2','WhatsApp')&&t<w('intro2','Nur')?'shrug':'idle'
    const u=clamp((t-jump)/.6), wx0=walk(t,S.t0+.4,T.s('felix'),2700,2350)
    let wx=u>0?mix(2350,1160,u):wx0[0], wy=u>0?mix(1340,976,u)-330*sin(PI*u):1340
@@ -88,7 +88,7 @@ export function draw(c,t,S){
    shadow(c,1060,990,80);wurst(c,1060,990,185,t,{pose:t<A+1.3?'bark':'idle',face:wf,flip:true})
    if(t>A+.3&&t<A+1.3)burst(c,960,760,.28,'WUFF!',t-A-.3)
    const pose=slap?((t*6)%1<.5?'point':'wave'):t>w('alarm','Alexa')&&t<w('alarm','Keine')?'point':t<A+1.6?'panic':t>off?'shrug':'idle'
-   const face=t<w('alarm','Moderator')?'shocked':t<w('alarm','Alexa')?'annoyed':t<w('alarm','Keine')?'talk':t<kn?'stunned':slap?'panic':t<off+.6?'surprised':'smug'
+   const face=t<w('alarm','Moderator')?'shocked':t<w('alarm','Alexa')?'annoyed':t<w('alarm','Keine')?'talk':t<kn?'shocked':slap?'panic':t<off+.6?'surprised':'smug'
    shadow(c,440,1330,150);bruno(c,440,1330,640,t,{pose,face,flip:true})
   }
  })

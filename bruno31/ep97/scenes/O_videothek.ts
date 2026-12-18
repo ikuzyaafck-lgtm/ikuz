@@ -82,7 +82,7 @@ export function draw(c,t,S){
    shadow(c,760,1450,150);bruno(c,760,1450,620,t,{pose:'panic',face:'shocked'})
   }
   if(name==='mess'){mess(c,1330,1440,1,t);shadow(c,1330,1450,100);wurst(c,1300,1452,180,t,{face:'dizzy'});mess(c,1330,1470,.45,t+1)
-   shadow(c,820,1450,150);bruno(c,820,1450,620,t,{pose:'panic',face:t<k.bs+1.4?'shocked':'stunned'})}
+   shadow(c,820,1450,150);bruno(c,820,1450,620,t,{pose:'panic',face:t<k.bs+1.4?'shocked':'shocked'})}
  })
  v.front()
  // overlays (screen space)

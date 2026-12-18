@@ -69,7 +69,7 @@ export function draw(c,t,S){
   if(t<T.s(k)){const u=clamp((t-S.t0)/(T.s(k)-.3-S.t0));bx=mix(250,1000,smooth(u));wx=bx-550;bpose=wpose=u<1?'walk':'idle';bface='curious'}
   else if(t<T.s(tm)){bface=t<T.w(k,'Typ')?'curious':t<tr?'smile':'laugh';wface=t<tr?'happy':t<cat?'surprised':'proud';if(t>tr+.35&&t<cat+.2){wy=-120*sin(clamp((t-tr-.35)/.6)*PI)};wpose=t>cat&&t<cat+.6?'bark':'idle'}
   else if(t<T.s(py)){const ch=T.w(tm,'ChatGPT'),c2=T.w(tm,'ChatGPT',2);bface=t<T.w(tm,'Was')?'curious':t<ch?'think':t<c2?'shocked':t<T.w(tm,'Tamagotchi')?'surprised':'laugh';bpose=t<T.w(tm,'Was')?'point':t<c2&&t>ch?'panic':'idle';wface=t<c2?'listening':'happy'}
-  else{const pz=T.w(py,'Piept'),kf=T.w(py,'Kopf'),eu=T.w(py,'Euro');bpose=t<pz+.8?'point':t<kf?'idle':t<eu?'idle':'shrug';bface=t<T.w(py,'Karte')?'smile':t<pz?'smug':t<pz+1?'stunned':t<kf?'neutral':t<T.w(py,'Fast')?'think':t<eu?'dizzy':'grin';wface=t>pz&&t<pz+1?'surprised':'neutral'}
+  else{const pz=T.w(py,'Piept'),kf=T.w(py,'Kopf'),eu=T.w(py,'Euro');bpose=t<pz+.8?'point':t<kf?'idle':t<eu?'idle':'shrug';bface=t<T.w(py,'Karte')?'smile':t<pz?'smug':t<pz+1?'shocked':t<kf?'neutral':t<T.w(py,'Fast')?'think':t<eu?'dizzy':'grin';wface=t>pz&&t<pz+1?'surprised':'neutral'}
   shadow(c,wx,FY,110);wurst(c,wx,FY+wy,wh,t,{pose:wpose,face:wface,flip:wf})
   shadow(c,bx,FY,170);bruno(c,bx,FY,L,t,{pose:bpose,face:bface})
   // treat flies from the ledge into Wurst's mouth

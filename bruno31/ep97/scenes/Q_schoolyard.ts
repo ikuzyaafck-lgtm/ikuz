@@ -42,7 +42,7 @@ function panel(c,t,x,y,w,h,who,col,lit,ring,clue=false){const P=pen(c);c.save();
  for(let i=0;i<6;i++)P.o(x+w*(.15+.17*i),y+h*.12+(i%2)*h*.08,w*.03,w*.03,'#ffffff55',0);c.fillStyle='#8a5a32';c.fillRect(x,y+h*.82,w,h*.18)
  const hh=h*.78,cx=x+w*.42,fy=y+h*.97;shadow(c,cx,fy,hh*.25)
  if(who==='b')bruno(c,cx,fy,hh,t,{face:lit?'talk':'neutral'});else extra(c,cx,fy,hh*.9,t*.2,who)
- const tx=x+w*.86,ty=y+h*.72;P.r(tx-w*.1,ty,w*.2,h*.06,'#e5484d',5,10)
+ const tx=x+w*.86,ty=y+h*.72;P.r(tx-w*.13,ty+h*.04,w*.26,h*.03,'#9b5a2e',4,4);P.r(tx-w*.1,ty+h*.07,w*.025,h*.2,'#7a3f22',3);P.r(tx+w*.075,ty+h*.07,w*.025,h*.2,'#7a3f22',3);P.r(tx-w*.1,ty,w*.2,h*.06,'#e5484d',5,10)
  const hx=who==='b'?cx+hh*.2:cx+hh*.17,hy=who==='b'?fy-hh*.8:fy-hh*.78
  if(clue){P.r(tx-w*.12,ty-h*.03,w*.24,h*.04,'#e5484d',5,10);P.line(INK,4,tx+w*.1,ty+h*.03,tx+w*.14,y+h*.9,tx+w*.02,y+h*.92);P.r(tx-w*.01,y+h*.905,w*.04,h*.03,'#5f6370',3,2)}
  else if(lit){c.save();c.strokeStyle=INK;c.lineWidth=4;c.beginPath();for(let i=0;i<=24;i++){const a=i/24;c.lineTo(mix(tx,hx,a)+6*sin(a*36),mix(ty,hy+20,a)+h*.1*sin(a*PI))}c.stroke();c.restore();c.save();c.translate(hx,hy);c.rotate(-1.2);P.r(-w*.13,-h*.025,w*.26,h*.05,'#e5484d',5,12);c.restore()}
@@ -59,7 +59,7 @@ function city(c,t,k,a){c.fillStyle='#fffaf0';c.fillRect(0,0,W,H);const z=smooth(
  for(let i=0;i<15;i++){const cx=i%5,cy=floor(i/5),last=i===14,ap=smooth((t-a-.05*i)/.25);if(ap<=0)continue
   const w=360,h=330,x=30+cx*376,y=20+cy*350
   panel(c,t,x,y+(1-ap)*60,w,h,i===0?'b':[1,3,4,0,2][i%5],PC[i%6],!last,false)}}
-function lastKid(c,t,k,a){const P=pen(c);c.fillStyle='#fffaf0';c.fillRect(0,0,W,H),z=1+.05*smooth((t-a)/2);c.save();c.translate(W/2,H/2);c.scale(z,z);c.translate(-W/2,-H/2)
+function lastKid(c,t,k,a){const P=pen(c),z=1+.05*smooth((t-a)/2);c.fillStyle='#fffaf0';c.fillRect(0,0,W,H);c.save();c.translate(W/2,H/2);c.scale(z,z);c.translate(-W/2,-H/2)
  panel(c,t,180,40,1560,1000,4,'#ffd8b0',false,false,true);c.restore()   // awake, but the phone is unplugged
  burst(c,W*.74,H*.28,.85,'???',t-k.le-.3)}
 export function draw(c,t,S){

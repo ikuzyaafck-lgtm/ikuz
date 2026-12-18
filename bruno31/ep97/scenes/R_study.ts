@@ -76,7 +76,7 @@ export function draw(c,t,S){
    if(name==='cost'){shadow(c,1270,1450,150);bruno(c,1270,1450,620,t,{face:t>k.be?'worried':'surprised'});const P=pen(c)
     if(t>k.be){const s=sin(t*30)>0;P.o(2300,900,30,30,s?'#ffcf3f':'#8a6a2a',4)}}
    if(name==='abo'){const pt=t>k.ap-.1;shadow(c,1270,1450,150);bruno(c,1270,1450,620,t,{pose:pt?'point':'idle',face:pt?'grin':'smile'});shadow(c,1000,1458,100);wurst(c,1000,1458,180,t,{pose:pt&&t<k.ap+.8?'bark':'idle',face:pt&&t<k.ap+.8?'bark':'happy'})}
-   if(name==='drop'){shadow(c,1270,1450,150);bruno(c,1270,1450,620,t,{pose:t>k.vo?'shrug':'idle',face:t>k.vo?'annoyed':'stunned'});shadow(c,1000,1458,100);wurst(c,1000,1458,180,t,{face:'surprised'})}
+   if(name==='drop'){shadow(c,1270,1450,150);bruno(c,1270,1450,620,t,{pose:t>k.vo?'shrug':'idle',face:t>k.vo?'annoyed':'shocked'});shadow(c,1000,1458,100);wurst(c,1000,1458,180,t,{face:'surprised'})}
   })
   v.front()
   if(name==='boot'){wallClock(c,t,k);kw(c,t,k.wa1,k.ws-.2,'…',1150,130,170)}

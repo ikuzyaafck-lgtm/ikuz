@@ -73,7 +73,7 @@ function cloud(c,t,x,y,a){
  c.restore()}
 export function draw(c,t,S){
  const R=rows(S),sh:any=shot(t,R,S.t1),w=T.w,we=T.we
- const face=t<T.s('phone')?'neutral':t<w('phone','Familie')?'curious':t<w('phone','Omas')?'worried':t<w('phone','Heute')?'proud':t<T.e('phone')+.3?'stunned':
+ const face=t<T.s('phone')?'neutral':t<w('phone','Familie')?'curious':t<w('phone','Omas')?'worried':t<w('phone','Heute')?'proud':t<T.e('phone')+.3?'shocked':
   t<T.s('oma')?'think':t<w('oma','Knie')?'talk':t<T.s('q1')?'laugh':((t*.5)%1<.5?'neutral':'think')
  if(sh.kind==='split'){
   c.save();c.beginPath();c.rect(0,0,958,1080);c.clip();hallScene(c,t,{...S},face,{Z:1.45,fx:1700,fy:1060,bl:6,W:960,H:1080});c.restore()
