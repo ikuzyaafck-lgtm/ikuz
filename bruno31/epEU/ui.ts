@@ -43,7 +43,7 @@ export function phoneInsert(c,t,bg,dark,fn,glow=''){
  fn(c,960,520+8*sin(t*2),420,-.06+.01*sin(t*1.3))
  oval(760,760,75,128,.5)}
 // HUD timer pill (top right): text like 'NOCH 00:07' — red under 10 s
-export function hud(c,label,red=false,x=1600,y=150){c.save();c.translate(x,y);c.rotate(-.02);c.lineWidth=10;c.strokeStyle=INK;c.beginPath();c.roundRect(-240,-70,480,140,30);c.fillStyle=red?'#ff3b4a':'#1747d8';c.fill();c.stroke()
+export function hud(c,label,red=false,x=1600,y=150){const G:any=globalThis;c.save();if(G.__SHORT){x=G.__CX;y=95}c.translate(x,y);if(G.__SHORT)c.scale(.8,.8);c.rotate(-.02);c.lineWidth=10;c.strokeStyle=INK;c.beginPath();c.roundRect(-240,-70,480,140,30);c.fillStyle=red?'#ff3b4a':'#1747d8';c.fill();c.stroke()
  text(c,label,0,6,66,'#fff',10,'#130f1b',440);c.restore()}
 // black title card (e.g. '3 TAGE VORHER'), fades in/out
 export function card(c,t,t0,t1,s){if(t<t0||t>t1)return;const a=smooth((t-t0)/.25)*(1-smooth((t-t1+.3)/.3));c.save();c.globalAlpha=a;c.fillStyle='#000';c.fillRect(0,0,1920,1080);text(c,s,960,540,120,'#fff',0,'#000',1600);c.restore()}

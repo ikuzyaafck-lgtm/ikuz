@@ -1,7 +1,9 @@
 // «1 € pro Sekunde» — kit on top of ep97/kit: time-of-day looks (Tag → Abend → Nacht) and light passes.
 // Characters: only core/actors + core/friends. Locations: ./loc/*.ts (registerLoc, 2600×1500 layers).
 export * from '../ep97/kit'
-import {LW,LH,K,P,layer,grade,smooth,clamp,mix} from '../ep97/kit'
+import {LW,LH,K,P,layer,grade,smooth,clamp,mix,kw as kw0} from '../ep97/kit'
+// Short mode (epEU/short): big long-video keywords are off (they would be cut by the 9:16 crop); the Short draws its own.
+export function kw(c,t,t0,t1,s,x=960,y=300,n=150,col='#fff'){if((globalThis as any).__SHORT)return;kw0(c,t,t0,t1,s,x,y,n,col)}
 // camera with access to the far layer transform too (lit windows live on layer 0)
 export function view2(c,kind,Z,fx,fy,blur=0,W=1920,H=1080){
  const tr=(j)=>{const s=0.96*Z*K[j],px=LW/2+(fx-LW/2)*P[j],py=LH*.62+(fy-LH*.62)*P[j];return [W/2-px*s,H/2-py*s,s]}

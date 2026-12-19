@@ -42,3 +42,8 @@
 - Bruno_1Euro_Light.mp4 sent (254 MB, 515.6 s, 1080p30, mix −11.7 LUFS). Final (CRF16, 379 MB) on disk.
 - Texte.md + SRT sent. finish.sh fixed (absolute concat paths).
 - Next: user feedback on video → Short for this episode.
+
+## 20:50 UTC — Short delivered
+- epEU/short: lines.json (11 lines, Ben v3 SPEED 1.1), asm.py → vo.wav/vo.json (48.4 s), short.tsx (EDL of long scenes re-painted 9:16,
+  own keywords + core subtitle karaoke, CTA freeze), mixS.py (−11.7 LUFS), Short_1Euro.mp4 (49.3 s, 27 MB) sent + Short_Texte.md + SRT.
+- Short mode flags: globalThis.__SHORT/__CX (epEU/kit.ts kw off, ui.ts hud follows crop).
