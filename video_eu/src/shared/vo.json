@@ -1,0 +1,5705 @@
+{
+"source": "Ben eleven_v3, best take per line, tightened, sequential",
+"words": [
+{
+"w": "Viertausendneunhundertsiebenundneunzig.",
+"s": 0.02,
+"e": 0.25,
+"line": "hook"
+},
+{
+"w": "Achtundneunzig.",
+"s": 0.27,
+"e": 0.5,
+"line": "hook"
+},
+{
+"w": "Neunundneunzig.",
+"s": 0.52,
+"e": 0.75,
+"line": "hook"
+},
+{
+"w": "Abgelehnt.",
+"s": 5.06,
+"e": 5.8,
+"line": "hook"
+},
+{
+"w": "Du",
+"s": 9.88,
+"e": 10.02,
+"line": "wake"
+},
+{
+"w": "wachst",
+"s": 10.02,
+"e": 10.34,
+"line": "wake"
+},
+{
+"w": "auf.",
+"s": 10.34,
+"e": 10.52,
+"line": "wake"
+},
+{
+"w": "Dein",
+"s": 11.1,
+"e": 11.4,
+"line": "wake"
+},
+{
+"w": "Handy",
+"s": 11.4,
+"e": 11.56,
+"line": "wake"
+},
+{
+"w": "vibriert.",
+"s": 11.56,
+"e": 12.1,
+"line": "wake"
+},
+{
+"w": "Eine",
+"s": 12.38,
+"e": 12.62,
+"line": "wake"
+},
+{
+"w": "Nachricht.",
+"s": 12.62,
+"e": 13.14,
+"line": "wake"
+},
+{
+"w": "Unbekannte",
+"s": 13.82,
+"e": 14.4,
+"line": "wake"
+},
+{
+"w": "Nummer.",
+"s": 14.4,
+"e": 14.58,
+"line": "wake"
+},
+{
+"w": "„Ab",
+"s": 15.2,
+"e": 15.36,
+"line": "msg1"
+},
+{
+"w": "jetzt",
+"s": 15.36,
+"e": 15.56,
+"line": "msg1"
+},
+{
+"w": "bekommst",
+"s": 15.56,
+"e": 16.02,
+"line": "msg1"
+},
+{
+"w": "du",
+"s": 16.02,
+"e": 16.1,
+"line": "msg1"
+},
+{
+"w": "jede",
+"s": 16.1,
+"e": 16.36,
+"line": "msg1"
+},
+{
+"w": "Sekunde",
+"s": 16.36,
+"e": 16.94,
+"line": "msg1"
+},
+{
+"w": "einen",
+"s": 16.94,
+"e": 17.16,
+"line": "msg1"
+},
+{
+"w": "Euro.",
+"s": 17.16,
+"e": 17.54,
+"line": "msg1"
+},
+{
+"w": "Viel",
+"s": 17.96,
+"e": 18.12,
+"line": "msg1"
+},
+{
+"w": "Spaß.“",
+"s": 18.12,
+"e": 18.32,
+"line": "msg1"
+},
+{
+"w": "Du",
+"s": 19.27,
+"e": 19.47,
+"line": "app"
+},
+{
+"w": "öffnest",
+"s": 19.47,
+"e": 19.79,
+"line": "app"
+},
+{
+"w": "deine",
+"s": 19.79,
+"e": 19.93,
+"line": "app"
+},
+{
+"w": "Bank-App.",
+"s": 19.95,
+"e": 20.18,
+"line": "app"
+},
+{
+"w": "Siebenundvierzig",
+"s": 20.2,
+"e": 20.43,
+"line": "app"
+},
+{
+"w": "Euro.",
+"s": 21.21,
+"e": 21.63,
+"line": "app"
+},
+{
+"w": "Achtundvierzig.",
+"s": 21.65,
+"e": 21.88,
+"line": "app"
+},
+{
+"w": "Neunundvierzig.",
+"s": 21.9,
+"e": 22.13,
+"line": "app"
+},
+{
+"w": "Das",
+"s": 24.03,
+"e": 24.19,
+"line": "app"
+},
+{
+"w": "Geld",
+"s": 24.19,
+"e": 24.41,
+"line": "app"
+},
+{
+"w": "wächst.",
+"s": 24.41,
+"e": 24.81,
+"line": "app"
+},
+{
+"w": "Live.",
+"s": 25.09,
+"e": 25.35,
+"line": "app"
+},
+{
+"w": "Dann",
+"s": 26.22,
+"e": 26.46,
+"line": "rules"
+},
+{
+"w": "kommt",
+"s": 26.46,
+"e": 26.74,
+"line": "rules"
+},
+{
+"w": "die",
+"s": 26.74,
+"e": 26.88,
+"line": "rules"
+},
+{
+"w": "zweite",
+"s": 26.88,
+"e": 27.08,
+"line": "rules"
+},
+{
+"w": "Nachricht.",
+"s": 27.08,
+"e": 27.68,
+"line": "rules"
+},
+{
+"w": "„Regel",
+"s": 28.58,
+"e": 28.72,
+"line": "rules"
+},
+{
+"w": "eins:",
+"s": 28.74,
+"e": 28.97,
+"line": "rules"
+},
+{
+"w": "Jeder",
+"s": 29.6,
+"e": 29.92,
+"line": "rules"
+},
+{
+"w": "Kauf",
+"s": 29.92,
+"e": 30.34,
+"line": "rules"
+},
+{
+"w": "setzt",
+"s": 30.34,
+"e": 30.76,
+"line": "rules"
+},
+{
+"w": "dein",
+"s": 30.78,
+"e": 31.01,
+"line": "rules"
+},
+{
+"w": "Konto",
+"s": 30.98,
+"e": 31.32,
+"line": "rules"
+},
+{
+"w": "auf",
+"s": 31.32,
+"e": 31.52,
+"line": "rules"
+},
+{
+"w": "null.",
+"s": 31.52,
+"e": 31.9,
+"line": "rules"
+},
+{
+"w": "Regel",
+"s": 32.4,
+"e": 32.7,
+"line": "rules"
+},
+{
+"w": "zwei:",
+"s": 32.72,
+"e": 32.95,
+"line": "rules"
+},
+{
+"w": "Wenn",
+"s": 33.82,
+"e": 33.96,
+"line": "rules"
+},
+{
+"w": "du",
+"s": 33.96,
+"e": 34.08,
+"line": "rules"
+},
+{
+"w": "fünftausend",
+"s": 34.1,
+"e": 34.33,
+"line": "rules"
+},
+{
+"w": "Sekunden",
+"s": 34.5,
+"e": 35.2,
+"line": "rules"
+},
+{
+"w": "lang",
+"s": 35.2,
+"e": 35.36,
+"line": "rules"
+},
+{
+"w": "nichts",
+"s": 35.36,
+"e": 35.66,
+"line": "rules"
+},
+{
+"w": "kaufst",
+"s": 35.66,
+"e": 36.3,
+"line": "rules"
+},
+{
+"w": "passiert",
+"s": 36.66,
+"e": 37.1,
+"line": "rules"
+},
+{
+"w": "etwas.“",
+"s": 37.1,
+"e": 37.46,
+"line": "rules"
+},
+{
+"w": "Fünftausend",
+"s": 38.25,
+"e": 38.48,
+"line": "calc"
+},
+{
+"w": "Sekunden.",
+"s": 38.95,
+"e": 39.61,
+"line": "calc"
+},
+{
+"w": "Das",
+"s": 40.07,
+"e": 40.17,
+"line": "calc"
+},
+{
+"w": "sind",
+"s": 40.17,
+"e": 40.39,
+"line": "calc"
+},
+{
+"w": "eine",
+"s": 40.39,
+"e": 40.75,
+"line": "calc"
+},
+{
+"w": "Stunde,",
+"s": 40.75,
+"e": 41.07,
+"line": "calc"
+},
+{
+"w": "dreiundzwanzig",
+"s": 41.09,
+"e": 41.32,
+"line": "calc"
+},
+{
+"w": "Minuten",
+"s": 41.93,
+"e": 42.31,
+"line": "calc"
+},
+{
+"w": "und",
+"s": 42.31,
+"e": 42.73,
+"line": "calc"
+},
+{
+"w": "zwanzig",
+"s": 42.75,
+"e": 42.98,
+"line": "calc"
+},
+{
+"w": "Sekunden.",
+"s": 43.29,
+"e": 43.91,
+"line": "calc"
+},
+{
+"w": "Und",
+"s": 44.43,
+"e": 44.61,
+"line": "calc"
+},
+{
+"w": "was",
+"s": 44.61,
+"e": 44.75,
+"line": "calc"
+},
+{
+"w": "dann",
+"s": 44.75,
+"e": 44.95,
+"line": "calc"
+},
+{
+"w": "passiert,",
+"s": 44.95,
+"e": 45.41,
+"line": "calc"
+},
+{
+"w": "schreibt",
+"s": 45.73,
+"e": 45.97,
+"line": "calc"
+},
+{
+"w": "dir",
+"s": 45.99,
+"e": 46.22,
+"line": "calc"
+},
+{
+"w": "niemand.",
+"s": 46.09,
+"e": 46.31,
+"line": "calc"
+},
+{
+"w": "Okay.",
+"s": 49.23,
+"e": 49.53,
+"line": "kitchen"
+},
+{
+"w": "Erst",
+"s": 49.93,
+"e": 50.13,
+"line": "kitchen"
+},
+{
+"w": "mal",
+"s": 50.13,
+"e": 50.33,
+"line": "kitchen"
+},
+{
+"w": "Frühstück.",
+"s": 50.33,
+"e": 50.85,
+"line": "kitchen"
+},
+{
+"w": "Du",
+"s": 51.51,
+"e": 51.75,
+"line": "kitchen"
+},
+{
+"w": "sitzt",
+"s": 51.75,
+"e": 51.91,
+"line": "kitchen"
+},
+{
+"w": "in",
+"s": 51.91,
+"e": 52.11,
+"line": "kitchen"
+},
+{
+"w": "der",
+"s": 52.11,
+"e": 52.21,
+"line": "kitchen"
+},
+{
+"w": "Küche",
+"s": 52.21,
+"e": 52.53,
+"line": "kitchen"
+},
+{
+"w": "und",
+"s": 52.53,
+"e": 52.67,
+"line": "kitchen"
+},
+{
+"w": "starrst",
+"s": 52.69,
+"e": 52.92,
+"line": "kitchen"
+},
+{
+"w": "aufs",
+"s": 53.09,
+"e": 53.29,
+"line": "kitchen"
+},
+{
+"w": "Handy.",
+"s": 53.29,
+"e": 53.51,
+"line": "kitchen"
+},
+{
+"w": "Dreihundert",
+"s": 53.53,
+"e": 53.76,
+"line": "kitchen"
+},
+{
+"w": "Euro.",
+"s": 54.71,
+"e": 55.23,
+"line": "kitchen"
+},
+{
+"w": "Vierhundert.",
+"s": 55.25,
+"e": 55.48,
+"line": "kitchen"
+},
+{
+"w": "Wurst",
+"s": 55.5,
+"e": 55.73,
+"line": "kitchen"
+},
+{
+"w": "starrt",
+"s": 55.75,
+"e": 55.98,
+"line": "kitchen"
+},
+{
+"w": "auch.",
+"s": 58.13,
+"e": 58.45,
+"line": "kitchen"
+},
+{
+"w": "Sie",
+"s": 59.09,
+"e": 59.37,
+"line": "kitchen"
+},
+{
+"w": "versteht",
+"s": 59.37,
+"e": 59.75,
+"line": "kitchen"
+},
+{
+"w": "nur",
+"s": 59.75,
+"e": 59.91,
+"line": "kitchen"
+},
+{
+"w": "nicht,",
+"s": 59.91,
+"e": 60.13,
+"line": "kitchen"
+},
+{
+"w": "warum",
+"s": 60.29,
+"e": 60.43,
+"line": "kitchen"
+},
+{
+"w": "du",
+"s": 60.43,
+"e": 60.61,
+"line": "kitchen"
+},
+{
+"w": "seit",
+"s": 60.61,
+"e": 60.75,
+"line": "kitchen"
+},
+{
+"w": "zwanzig",
+"s": 60.77,
+"e": 61.0,
+"line": "kitchen"
+},
+{
+"w": "Minuten",
+"s": 61.15,
+"e": 61.57,
+"line": "kitchen"
+},
+{
+"w": "nicht",
+"s": 61.57,
+"e": 61.83,
+"line": "kitchen"
+},
+{
+"w": "blinzelst.",
+"s": 61.83,
+"e": 62.43,
+"line": "kitchen"
+},
+{
+"w": "Du",
+"s": 65.14,
+"e": 65.34,
+"line": "cafe"
+},
+{
+"w": "holst",
+"s": 65.34,
+"e": 65.62,
+"line": "cafe"
+},
+{
+"w": "dir",
+"s": 65.62,
+"e": 65.7,
+"line": "cafe"
+},
+{
+"w": "einen",
+"s": 65.7,
+"e": 65.92,
+"line": "cafe"
+},
+{
+"w": "Kaffee.",
+"s": 65.92,
+"e": 66.38,
+"line": "cafe"
+},
+{
+"w": "Zwei",
+"s": 66.4,
+"e": 66.63,
+"line": "cafe"
+},
+{
+"w": "Euro",
+"s": 67.5,
+"e": 67.58,
+"line": "cafe"
+},
+{
+"w": "achtzig.",
+"s": 67.6,
+"e": 67.83,
+"line": "cafe"
+},
+{
+"w": "Du",
+"s": 68.18,
+"e": 68.44,
+"line": "cafe"
+},
+{
+"w": "zahlst",
+"s": 68.44,
+"e": 68.78,
+"line": "cafe"
+},
+{
+"w": "mit",
+"s": 68.78,
+"e": 68.88,
+"line": "cafe"
+},
+{
+"w": "dem",
+"s": 68.88,
+"e": 69.02,
+"line": "cafe"
+},
+{
+"w": "Handy.",
+"s": 69.02,
+"e": 69.26,
+"line": "cafe"
+},
+{
+"w": "Piep.",
+"s": 69.28,
+"e": 69.51,
+"line": "cafe"
+},
+{
+"w": "Und",
+"s": 70.24,
+"e": 70.32,
+"line": "cafe"
+},
+{
+"w": "dein",
+"s": 70.32,
+"e": 70.46,
+"line": "cafe"
+},
+{
+"w": "Konto?",
+"s": 70.46,
+"e": 70.86,
+"line": "cafe"
+},
+{
+"w": "Null.",
+"s": 71.16,
+"e": 71.48,
+"line": "cafe"
+},
+{
+"w": "Neunhundertvierzig",
+"s": 71.5,
+"e": 71.73,
+"line": "cafe"
+},
+{
+"w": "Euro,",
+"s": 73.06,
+"e": 73.58,
+"line": "cafe"
+},
+{
+"w": "weg.",
+"s": 73.94,
+"e": 74.12,
+"line": "cafe"
+},
+{
+"w": "Für",
+"s": 74.12,
+"e": 74.56,
+"line": "cafe"
+},
+{
+"w": "einen",
+"s": 74.56,
+"e": 74.86,
+"line": "cafe"
+},
+{
+"w": "Kaffee.",
+"s": 74.86,
+"e": 75.4,
+"line": "cafe"
+},
+{
+"w": "Erste",
+"s": 76.1,
+"e": 76.38,
+"line": "lesson"
+},
+{
+"w": "Lektion:",
+"s": 76.38,
+"e": 76.92,
+"line": "lesson"
+},
+{
+"w": "Wer",
+"s": 77.54,
+"e": 77.62,
+"line": "lesson"
+},
+{
+"w": "klein",
+"s": 77.6,
+"e": 77.9,
+"line": "lesson"
+},
+{
+"w": "kauft,",
+"s": 77.9,
+"e": 78.3,
+"line": "lesson"
+},
+{
+"w": "verliert",
+"s": 78.6,
+"e": 78.94,
+"line": "lesson"
+},
+{
+"w": "groß.",
+"s": 78.94,
+"e": 79.22,
+"line": "lesson"
+},
+{
+"w": "Also",
+"s": 80.04,
+"e": 80.32,
+"line": "lesson"
+},
+{
+"w": "wartest",
+"s": 80.32,
+"e": 80.84,
+"line": "lesson"
+},
+{
+"w": "du.",
+"s": 80.84,
+"e": 81.04,
+"line": "lesson"
+},
+{
+"w": "Bis",
+"s": 81.68,
+"e": 81.82,
+"line": "lesson"
+},
+{
+"w": "kurz",
+"s": 81.82,
+"e": 82.12,
+"line": "lesson"
+},
+{
+"w": "vor",
+"s": 82.12,
+"e": 82.36,
+"line": "lesson"
+},
+{
+"w": "fünftausend.",
+"s": 82.38,
+"e": 82.61,
+"line": "lesson"
+},
+{
+"w": "Und",
+"s": 83.78,
+"e": 83.92,
+"line": "lesson"
+},
+{
+"w": "dann",
+"s": 83.92,
+"e": 84.16,
+"line": "lesson"
+},
+{
+"w": "kaufst",
+"s": 84.16,
+"e": 84.8,
+"line": "lesson"
+},
+{
+"w": "du",
+"s": 84.8,
+"e": 84.88,
+"line": "lesson"
+},
+{
+"w": "etwas",
+"s": 84.88,
+"e": 85.04,
+"line": "lesson"
+},
+{
+"w": "Richtiges.",
+"s": 85.04,
+"e": 85.72,
+"line": "lesson"
+},
+{
+"w": "Was",
+"s": 86.43,
+"e": 86.63,
+"line": "q1"
+},
+{
+"w": "würdest",
+"s": 86.63,
+"e": 86.95,
+"line": "q1"
+},
+{
+"w": "du",
+"s": 86.95,
+"e": 87.07,
+"line": "q1"
+},
+{
+"w": "dir",
+"s": 87.07,
+"e": 87.17,
+"line": "q1"
+},
+{
+"w": "für",
+"s": 87.17,
+"e": 87.37,
+"line": "q1"
+},
+{
+"w": "fünftausend",
+"s": 87.39,
+"e": 87.62,
+"line": "q1"
+},
+{
+"w": "Euro",
+"s": 87.87,
+"e": 88.21,
+"line": "q1"
+},
+{
+"w": "kaufen?",
+"s": 88.21,
+"e": 88.49,
+"line": "q1"
+},
+{
+"w": "Vormittag.",
+"s": 93.73,
+"e": 94.35,
+"line": "bus"
+},
+{
+"w": "Du",
+"s": 94.91,
+"e": 95.13,
+"line": "bus"
+},
+{
+"w": "fährst",
+"s": 95.13,
+"e": 95.47,
+"line": "bus"
+},
+{
+"w": "Bus.",
+"s": 95.47,
+"e": 95.65,
+"line": "bus"
+},
+{
+"w": "Viertausend",
+"s": 95.67,
+"e": 95.9,
+"line": "bus"
+},
+{
+"w": "Euro",
+"s": 97.01,
+"e": 97.27,
+"line": "bus"
+},
+{
+"w": "auf",
+"s": 97.27,
+"e": 97.49,
+"line": "bus"
+},
+{
+"w": "dem",
+"s": 97.49,
+"e": 97.61,
+"line": "bus"
+},
+{
+"w": "Konto,",
+"s": 97.61,
+"e": 97.97,
+"line": "bus"
+},
+{
+"w": "Zeit",
+"s": 98.37,
+"e": 98.57,
+"line": "bus"
+},
+{
+"w": "genug.",
+"s": 98.57,
+"e": 98.87,
+"line": "bus"
+},
+{
+"w": "Die",
+"s": 99.63,
+"e": 99.83,
+"line": "bus"
+},
+{
+"w": "Heizung",
+"s": 99.83,
+"e": 100.15,
+"line": "bus"
+},
+{
+"w": "ist",
+"s": 100.15,
+"e": 100.27,
+"line": "bus"
+},
+{
+"w": "warm,",
+"s": 100.27,
+"e": 100.57,
+"line": "bus"
+},
+{
+"w": "der",
+"s": 100.99,
+"e": 101.07,
+"line": "bus"
+},
+{
+"w": "Bus",
+"s": 101.07,
+"e": 101.27,
+"line": "bus"
+},
+{
+"w": "schaukelt",
+"s": 101.27,
+"e": 101.83,
+"line": "bus"
+},
+{
+"w": "und",
+"s": 101.83,
+"e": 102.23,
+"line": "bus"
+},
+{
+"w": "du",
+"s": 102.23,
+"e": 102.41,
+"line": "bus"
+},
+{
+"w": "schläfst",
+"s": 102.41,
+"e": 102.85,
+"line": "bus"
+},
+{
+"w": "ein.",
+"s": 102.85,
+"e": 103.05,
+"line": "bus"
+},
+{
+"w": "Du",
+"s": 103.69,
+"e": 103.81,
+"line": "buswake"
+},
+{
+"w": "schreckst",
+"s": 103.81,
+"e": 104.15,
+"line": "buswake"
+},
+{
+"w": "hoch.",
+"s": 104.15,
+"e": 104.35,
+"line": "buswake"
+},
+{
+"w": "Blick",
+"s": 104.69,
+"e": 104.85,
+"line": "buswake"
+},
+{
+"w": "aufs",
+"s": 104.85,
+"e": 105.07,
+"line": "buswake"
+},
+{
+"w": "Handy:",
+"s": 105.07,
+"e": 105.27,
+"line": "buswake"
+},
+{
+"w": "dreitausendfünfhundert.",
+"s": 105.29,
+"e": 105.52,
+"line": "buswake"
+},
+{
+"w": "Puh.",
+"s": 107.25,
+"e": 107.55,
+"line": "buswake"
+},
+{
+"w": "Noch",
+"s": 108.07,
+"e": 108.29,
+"line": "buswake"
+},
+{
+"w": "fast",
+"s": 108.29,
+"e": 108.53,
+"line": "buswake"
+},
+{
+"w": "eine",
+"s": 108.53,
+"e": 108.75,
+"line": "buswake"
+},
+{
+"w": "halbe",
+"s": 108.75,
+"e": 109.03,
+"line": "buswake"
+},
+{
+"w": "Stunde.",
+"s": 109.03,
+"e": 109.27,
+"line": "buswake"
+},
+{
+"w": "Moment.",
+"s": 110.01,
+"e": 110.25,
+"line": "frozen"
+},
+{
+"w": "Die",
+"s": 110.89,
+"e": 111.03,
+"line": "frozen"
+},
+{
+"w": "Zahl",
+"s": 111.03,
+"e": 111.23,
+"line": "frozen"
+},
+{
+"w": "bewegt",
+"s": 111.23,
+"e": 111.61,
+"line": "frozen"
+},
+{
+"w": "sich",
+"s": 111.61,
+"e": 111.73,
+"line": "frozen"
+},
+{
+"w": "nicht.",
+"s": 111.73,
+"e": 111.95,
+"line": "frozen"
+},
+{
+"w": "Das",
+"s": 112.35,
+"e": 112.47,
+"line": "frozen"
+},
+{
+"w": "Handy",
+"s": 112.47,
+"e": 112.71,
+"line": "frozen"
+},
+{
+"w": "hängt.",
+"s": 112.71,
+"e": 113.15,
+"line": "frozen"
+},
+{
+"w": "Du",
+"s": 113.75,
+"e": 113.93,
+"line": "frozen"
+},
+{
+"w": "startest",
+"s": 113.93,
+"e": 114.29,
+"line": "frozen"
+},
+{
+"w": "es",
+"s": 114.29,
+"e": 114.41,
+"line": "frozen"
+},
+{
+"w": "neu",
+"s": 114.41,
+"e": 114.65,
+"line": "frozen"
+},
+{
+"w": "Viertausendsiebenhundert.",
+"s": 114.67,
+"e": 114.9,
+"line": "frozen"
+},
+{
+"w": "Noch",
+"s": 116.55,
+"e": 116.71,
+"line": "frozen"
+},
+{
+"w": "fünf",
+"s": 116.71,
+"e": 116.99,
+"line": "frozen"
+},
+{
+"w": "Minuten!",
+"s": 116.99,
+"e": 117.35,
+"line": "frozen"
+},
+{
+"w": "Du",
+"s": 120.33,
+"e": 120.45,
+"line": "kiosk"
+},
+{
+"w": "springst",
+"s": 120.45,
+"e": 120.79,
+"line": "kiosk"
+},
+{
+"w": "aus",
+"s": 120.79,
+"e": 120.89,
+"line": "kiosk"
+},
+{
+"w": "dem",
+"s": 120.89,
+"e": 121.03,
+"line": "kiosk"
+},
+{
+"w": "Bus,",
+"s": 121.03,
+"e": 121.25,
+"line": "kiosk"
+},
+{
+"w": "rennst",
+"s": 121.47,
+"e": 121.71,
+"line": "kiosk"
+},
+{
+"w": "zum",
+"s": 121.71,
+"e": 121.87,
+"line": "kiosk"
+},
+{
+"w": "nächsten",
+"s": 121.87,
+"e": 122.15,
+"line": "kiosk"
+},
+{
+"w": "Kiosk",
+"s": 122.15,
+"e": 122.79,
+"line": "kiosk"
+},
+{
+"w": "und",
+"s": 122.79,
+"e": 122.89,
+"line": "kiosk"
+},
+{
+"w": "kaufst",
+"s": 122.89,
+"e": 123.21,
+"line": "kiosk"
+},
+{
+"w": "das",
+"s": 123.21,
+"e": 123.31,
+"line": "kiosk"
+},
+{
+"w": "Erste,",
+"s": 123.31,
+"e": 123.63,
+"line": "kiosk"
+},
+{
+"w": "was",
+"s": 123.73,
+"e": 123.85,
+"line": "kiosk"
+},
+{
+"w": "du",
+"s": 123.85,
+"e": 124.01,
+"line": "kiosk"
+},
+{
+"w": "siehst.",
+"s": 124.01,
+"e": 124.41,
+"line": "kiosk"
+},
+{
+"w": "Hundefutter.",
+"s": 125.05,
+"e": 125.57,
+"line": "kiosk"
+},
+{
+"w": "Drei",
+"s": 125.59,
+"e": 125.82,
+"line": "kiosk"
+},
+{
+"w": "Euro",
+"s": 126.97,
+"e": 127.05,
+"line": "kiosk"
+},
+{
+"w": "neunzig.",
+"s": 126.99,
+"e": 127.22,
+"line": "kiosk"
+},
+{
+"w": "Viertausendsiebenhundert",
+"s": 127.92,
+"e": 128.15,
+"line": "regret"
+},
+{
+"w": "Euro",
+"s": 129.24,
+"e": 129.68,
+"line": "regret"
+},
+{
+"w": "für",
+"s": 129.68,
+"e": 129.94,
+"line": "regret"
+},
+{
+"w": "eine",
+"s": 129.94,
+"e": 130.08,
+"line": "regret"
+},
+{
+"w": "Dose",
+"s": 130.08,
+"e": 130.44,
+"line": "regret"
+},
+{
+"w": "Hundefutter.",
+"s": 130.44,
+"e": 131.06,
+"line": "regret"
+},
+{
+"w": "Wurst",
+"s": 131.64,
+"e": 132.22,
+"line": "regret"
+},
+{
+"w": "findet",
+"s": 132.22,
+"e": 132.46,
+"line": "regret"
+},
+{
+"w": "das",
+"s": 132.46,
+"e": 132.66,
+"line": "regret"
+},
+{
+"w": "übrigens",
+"s": 132.66,
+"e": 132.98,
+"line": "regret"
+},
+{
+"w": "großartig.",
+"s": 132.98,
+"e": 133.84,
+"line": "regret"
+},
+{
+"w": "Du",
+"s": 134.3,
+"e": 134.58,
+"line": "regret"
+},
+{
+"w": "nicht.",
+"s": 134.58,
+"e": 134.86,
+"line": "regret"
+},
+{
+"w": "Du",
+"s": 135.54,
+"e": 135.72,
+"line": "regret"
+},
+{
+"w": "hättest",
+"s": 135.72,
+"e": 135.98,
+"line": "regret"
+},
+{
+"w": "einen",
+"s": 135.98,
+"e": 136.14,
+"line": "regret"
+},
+{
+"w": "Fernseher",
+"s": 136.14,
+"e": 136.72,
+"line": "regret"
+},
+{
+"w": "haben",
+"s": 136.72,
+"e": 136.92,
+"line": "regret"
+},
+{
+"w": "können.",
+"s": 136.92,
+"e": 137.18,
+"line": "regret"
+},
+{
+"w": "Am",
+"s": 140.1,
+"e": 140.28,
+"line": "afternoon"
+},
+{
+"w": "Nachmittag",
+"s": 140.28,
+"e": 140.8,
+"line": "afternoon"
+},
+{
+"w": "machst",
+"s": 140.8,
+"e": 140.94,
+"line": "afternoon"
+},
+{
+"w": "du",
+"s": 140.94,
+"e": 141.1,
+"line": "afternoon"
+},
+{
+"w": "es",
+"s": 141.1,
+"e": 141.2,
+"line": "afternoon"
+},
+{
+"w": "besser.",
+"s": 141.2,
+"e": 141.44,
+"line": "afternoon"
+},
+{
+"w": "Du",
+"s": 141.98,
+"e": 142.08,
+"line": "afternoon"
+},
+{
+"w": "wartest",
+"s": 142.08,
+"e": 142.44,
+"line": "afternoon"
+},
+{
+"w": "bis",
+"s": 142.44,
+"e": 142.56,
+"line": "afternoon"
+},
+{
+"w": "viertausendachthundert.",
+"s": 142.58,
+"e": 142.81,
+"line": "afternoon"
+},
+{
+"w": "Und",
+"s": 143.42,
+"e": 144.2,
+"line": "afternoon"
+},
+{
+"w": "kaufst",
+"s": 144.2,
+"e": 144.58,
+"line": "afternoon"
+},
+{
+"w": "einen",
+"s": 144.6,
+"e": 144.83,
+"line": "afternoon"
+},
+{
+"w": "E-Scooter.",
+"s": 144.85,
+"e": 145.08,
+"line": "afternoon"
+},
+{
+"w": "Na",
+"s": 145.56,
+"e": 145.72,
+"line": "afternoon"
+},
+{
+"w": "also.",
+"s": 145.72,
+"e": 146.02,
+"line": "afternoon"
+},
+{
+"w": "Wenn",
+"s": 146.7,
+"e": 146.82,
+"line": "bait_like"
+},
+{
+"w": "du",
+"s": 146.82,
+"e": 146.96,
+"line": "bait_like"
+},
+{
+"w": "jetzt",
+"s": 146.96,
+"e": 147.16,
+"line": "bait_like"
+},
+{
+"w": "schon",
+"s": 147.16,
+"e": 147.36,
+"line": "bait_like"
+},
+{
+"w": "schwitzt:",
+"s": 147.36,
+"e": 147.8,
+"line": "bait_like"
+},
+{
+"w": "Lass",
+"s": 148.08,
+"e": 148.2,
+"line": "bait_like"
+},
+{
+"w": "ein",
+"s": 148.2,
+"e": 148.38,
+"line": "bait_like"
+},
+{
+"w": "Like",
+"s": 148.38,
+"e": 148.58,
+"line": "bait_like"
+},
+{
+"w": "da.",
+"s": 148.58,
+"e": 148.78,
+"line": "bait_like"
+},
+{
+"w": "Dann",
+"s": 151.58,
+"e": 151.8,
+"line": "night1"
+},
+{
+"w": "kommt",
+"s": 151.8,
+"e": 152.02,
+"line": "night1"
+},
+{
+"w": "die",
+"s": 152.02,
+"e": 152.16,
+"line": "night1"
+},
+{
+"w": "Nacht.",
+"s": 152.16,
+"e": 152.4,
+"line": "night1"
+},
+{
+"w": "Und",
+"s": 152.88,
+"e": 152.96,
+"line": "night1"
+},
+{
+"w": "du",
+"s": 152.96,
+"e": 153.06,
+"line": "night1"
+},
+{
+"w": "merkst:",
+"s": 153.06,
+"e": 153.54,
+"line": "night1"
+},
+{
+"w": "Fünftausend",
+"s": 153.56,
+"e": 153.79,
+"line": "night1"
+},
+{
+"w": "Sekunden",
+"s": 154.32,
+"e": 154.92,
+"line": "night1"
+},
+{
+"w": "sind",
+"s": 154.92,
+"e": 155.04,
+"line": "night1"
+},
+{
+"w": "weniger",
+"s": 155.04,
+"e": 155.44,
+"line": "night1"
+},
+{
+"w": "als",
+"s": 155.44,
+"e": 155.7,
+"line": "night1"
+},
+{
+"w": "ein",
+"s": 155.7,
+"e": 155.84,
+"line": "night1"
+},
+{
+"w": "halber",
+"s": 155.84,
+"e": 156.22,
+"line": "night1"
+},
+{
+"w": "Schlaf.",
+"s": 156.22,
+"e": 156.6,
+"line": "night1"
+},
+{
+"w": "Wecker",
+"s": 157.18,
+"e": 157.7,
+"line": "night1"
+},
+{
+"w": "auf",
+"s": 157.7,
+"e": 157.9,
+"line": "night1"
+},
+{
+"w": "eine",
+"s": 157.9,
+"e": 158.16,
+"line": "night1"
+},
+{
+"w": "Stunde",
+"s": 158.16,
+"e": 158.46,
+"line": "night1"
+},
+{
+"w": "und",
+"s": 158.46,
+"e": 158.72,
+"line": "night1"
+},
+{
+"w": "zwanzig",
+"s": 158.74,
+"e": 158.97,
+"line": "night1"
+},
+{
+"w": "Minuten.",
+"s": 159.08,
+"e": 159.42,
+"line": "night1"
+},
+{
+"w": "Zwei",
+"s": 160.25,
+"e": 160.48,
+"line": "alarms"
+},
+{
+"w": "Uhr.",
+"s": 160.43,
+"e": 160.73,
+"line": "alarms"
+},
+{
+"w": "Wecker.",
+"s": 161.03,
+"e": 161.43,
+"line": "alarms"
+},
+{
+"w": "Du",
+"s": 161.83,
+"e": 162.21,
+"line": "alarms"
+},
+{
+"w": "bestellst",
+"s": 162.21,
+"e": 162.65,
+"line": "alarms"
+},
+{
+"w": "ein",
+"s": 162.65,
+"e": 162.75,
+"line": "alarms"
+},
+{
+"w": "Kopfkissen.",
+"s": 162.75,
+"e": 163.31,
+"line": "alarms"
+},
+{
+"w": "Drei",
+"s": 163.33,
+"e": 163.56,
+"line": "alarms"
+},
+{
+"w": "Uhr",
+"s": 164.21,
+"e": 164.35,
+"line": "alarms"
+},
+{
+"w": "zwanzig.",
+"s": 164.37,
+"e": 164.6,
+"line": "alarms"
+},
+{
+"w": "Wecker.",
+"s": 165.37,
+"e": 165.71,
+"line": "alarms"
+},
+{
+"w": "Ein",
+"s": 166.27,
+"e": 166.57,
+"line": "alarms"
+},
+{
+"w": "Mixer.",
+"s": 166.57,
+"e": 167.01,
+"line": "alarms"
+},
+{
+"w": "Vier",
+"s": 167.03,
+"e": 167.26,
+"line": "alarms"
+},
+{
+"w": "Uhr",
+"s": 167.87,
+"e": 168.05,
+"line": "alarms"
+},
+{
+"w": "vierzig.",
+"s": 168.07,
+"e": 168.3,
+"line": "alarms"
+},
+{
+"w": "Wecker.",
+"s": 169.05,
+"e": 169.43,
+"line": "alarms"
+},
+{
+"w": "Du",
+"s": 170.03,
+"e": 170.19,
+"line": "alarms"
+},
+{
+"w": "weißt",
+"s": 170.19,
+"e": 170.45,
+"line": "alarms"
+},
+{
+"w": "nicht",
+"s": 170.45,
+"e": 170.59,
+"line": "alarms"
+},
+{
+"w": "mal",
+"s": 170.59,
+"e": 170.77,
+"line": "alarms"
+},
+{
+"w": "mehr,",
+"s": 170.77,
+"e": 170.93,
+"line": "alarms"
+},
+{
+"w": "was",
+"s": 170.99,
+"e": 171.13,
+"line": "alarms"
+},
+{
+"w": "du",
+"s": 171.13,
+"e": 171.31,
+"line": "alarms"
+},
+{
+"w": "kaufst.",
+"s": 171.31,
+"e": 171.73,
+"line": "alarms"
+},
+{
+"w": "Und",
+"s": 172.32,
+"e": 172.52,
+"line": "q2"
+},
+{
+"w": "jedes",
+"s": 172.52,
+"e": 172.76,
+"line": "q2"
+},
+{
+"w": "Mal,",
+"s": 172.76,
+"e": 173.1,
+"line": "q2"
+},
+{
+"w": "wenn",
+"s": 173.2,
+"e": 173.28,
+"line": "q2"
+},
+{
+"w": "du",
+"s": 173.28,
+"e": 173.4,
+"line": "q2"
+},
+{
+"w": "die",
+"s": 173.4,
+"e": 173.52,
+"line": "q2"
+},
+{
+"w": "Augen",
+"s": 173.52,
+"e": 173.72,
+"line": "q2"
+},
+{
+"w": "zumachst,",
+"s": 173.72,
+"e": 174.5,
+"line": "q2"
+},
+{
+"w": "nur",
+"s": 174.64,
+"e": 174.74,
+"line": "q2"
+},
+{
+"w": "eine",
+"s": 174.74,
+"e": 175.0,
+"line": "q2"
+},
+{
+"w": "Frage:",
+"s": 175.0,
+"e": 175.32,
+"line": "q2"
+},
+{
+"w": "Was",
+"s": 175.8,
+"e": 175.98,
+"line": "q2"
+},
+{
+"w": "passiert",
+"s": 175.98,
+"e": 176.42,
+"line": "q2"
+},
+{
+"w": "bei",
+"s": 176.42,
+"e": 176.7,
+"line": "q2"
+},
+{
+"w": "fünftausend?",
+"s": 176.72,
+"e": 176.95,
+"line": "q2"
+},
+{
+"w": "Um",
+"s": 182.42,
+"e": 182.54,
+"line": "courier"
+},
+{
+"w": "halb",
+"s": 182.54,
+"e": 182.82,
+"line": "courier"
+},
+{
+"w": "acht",
+"s": 182.82,
+"e": 182.98,
+"line": "courier"
+},
+{
+"w": "klingelt",
+"s": 182.98,
+"e": 183.44,
+"line": "courier"
+},
+{
+"w": "es.",
+"s": 183.44,
+"e": 183.62,
+"line": "courier"
+},
+{
+"w": "Der",
+"s": 183.62,
+"e": 184.02,
+"line": "courier"
+},
+{
+"w": "Kurier.",
+"s": 184.02,
+"e": 184.46,
+"line": "courier"
+},
+{
+"w": "Mit",
+"s": 184.46,
+"e": 184.8,
+"line": "courier"
+},
+{
+"w": "einem",
+"s": 184.8,
+"e": 185.0,
+"line": "courier"
+},
+{
+"w": "Kissen,",
+"s": 185.0,
+"e": 185.42,
+"line": "courier"
+},
+{
+"w": "einem",
+"s": 185.68,
+"e": 185.8,
+"line": "courier"
+},
+{
+"w": "Mixer",
+"s": 185.8,
+"e": 186.38,
+"line": "courier"
+},
+{
+"w": "und",
+"s": 186.38,
+"e": 187.02,
+"line": "courier"
+},
+{
+"w": "einem",
+"s": 187.02,
+"e": 187.38,
+"line": "courier"
+},
+{
+"w": "Schlauchboot.",
+"s": 187.38,
+"e": 188.14,
+"line": "courier"
+},
+{
+"w": "Keine",
+"s": 188.44,
+"e": 189.0,
+"line": "courier"
+},
+{
+"w": "Ahnung,",
+"s": 189.0,
+"e": 189.28,
+"line": "courier"
+},
+{
+"w": "warum.",
+"s": 189.28,
+"e": 189.5,
+"line": "courier"
+},
+{
+"w": "Tag",
+"s": 192.3,
+"e": 192.52,
+"line": "day2"
+},
+{
+"w": "zwei.",
+"s": 192.52,
+"e": 193.04,
+"line": "day2"
+},
+{
+"w": "Diesmal",
+"s": 193.7,
+"e": 194.22,
+"line": "day2"
+},
+{
+"w": "hast",
+"s": 194.22,
+"e": 194.42,
+"line": "day2"
+},
+{
+"w": "du",
+"s": 194.42,
+"e": 194.54,
+"line": "day2"
+},
+{
+"w": "einen",
+"s": 194.54,
+"e": 194.68,
+"line": "day2"
+},
+{
+"w": "Plan.",
+"s": 194.68,
+"e": 195.0,
+"line": "day2"
+},
+{
+"w": "Kein",
+"s": 195.56,
+"e": 195.9,
+"line": "day2"
+},
+{
+"w": "Hundefutter",
+"s": 195.9,
+"e": 196.38,
+"line": "day2"
+},
+{
+"w": "mehr.",
+"s": 196.38,
+"e": 196.62,
+"line": "day2"
+},
+{
+"w": "Du",
+"s": 197.32,
+"e": 197.48,
+"line": "day2"
+},
+{
+"w": "wartest",
+"s": 197.48,
+"e": 197.86,
+"line": "day2"
+},
+{
+"w": "bis",
+"s": 197.86,
+"e": 198.04,
+"line": "day2"
+},
+{
+"w": "viertausendfünfhundert",
+"s": 198.06,
+"e": 198.29,
+"line": "day2"
+},
+{
+"w": "und",
+"s": 199.22,
+"e": 199.72,
+"line": "day2"
+},
+{
+"w": "kaufst",
+"s": 199.72,
+"e": 200.22,
+"line": "day2"
+},
+{
+"w": "endlich",
+"s": 200.22,
+"e": 200.56,
+"line": "day2"
+},
+{
+"w": "den",
+"s": 200.56,
+"e": 200.8,
+"line": "day2"
+},
+{
+"w": "Fernseher.",
+"s": 200.8,
+"e": 201.38,
+"line": "day2"
+},
+{
+"w": "Du",
+"s": 201.98,
+"e": 202.2,
+"line": "day2"
+},
+{
+"w": "steigst",
+"s": 202.2,
+"e": 202.56,
+"line": "day2"
+},
+{
+"w": "in",
+"s": 202.56,
+"e": 202.66,
+"line": "day2"
+},
+{
+"w": "den",
+"s": 202.66,
+"e": 202.76,
+"line": "day2"
+},
+{
+"w": "Zug",
+"s": 202.76,
+"e": 203.04,
+"line": "day2"
+},
+{
+"w": "in",
+"s": 203.04,
+"e": 203.24,
+"line": "day2"
+},
+{
+"w": "die",
+"s": 203.24,
+"e": 203.32,
+"line": "day2"
+},
+{
+"w": "Stadt.",
+"s": 203.32,
+"e": 203.58,
+"line": "day2"
+},
+{
+"w": "Fünfzehn",
+"s": 203.6,
+"e": 203.83,
+"line": "day2"
+},
+{
+"w": "Minuten",
+"s": 204.48,
+"e": 204.86,
+"line": "day2"
+},
+{
+"w": "Fahrt.",
+"s": 204.86,
+"e": 205.64,
+"line": "day2"
+},
+{
+"w": "Genug",
+"s": 205.66,
+"e": 205.89,
+"line": "day2"
+},
+{
+"w": "Zeit.",
+"s": 205.91,
+"e": 206.14,
+"line": "day2"
+},
+{
+"w": "Dann",
+"s": 209.09,
+"e": 209.29,
+"line": "delay"
+},
+{
+"w": "die",
+"s": 209.29,
+"e": 209.51,
+"line": "delay"
+},
+{
+"w": "Durchsage:",
+"s": 209.51,
+"e": 210.03,
+"line": "delay"
+},
+{
+"w": "„Sehr",
+"s": 210.69,
+"e": 210.99,
+"line": "delay"
+},
+{
+"w": "geehrte",
+"s": 210.99,
+"e": 211.31,
+"line": "delay"
+},
+{
+"w": "Fahrgäste,",
+"s": 211.31,
+"e": 211.87,
+"line": "delay"
+},
+{
+"w": "unsere",
+"s": 212.31,
+"e": 212.47,
+"line": "delay"
+},
+{
+"w": "Weiterfahrt",
+"s": 212.47,
+"e": 213.15,
+"line": "delay"
+},
+{
+"w": "verzögert",
+"s": 213.15,
+"e": 213.61,
+"line": "delay"
+},
+{
+"w": "sich",
+"s": 213.61,
+"e": 213.75,
+"line": "delay"
+},
+{
+"w": "um",
+"s": 213.75,
+"e": 213.91,
+"line": "delay"
+},
+{
+"w": "wenige",
+"s": 213.91,
+"e": 214.31,
+"line": "delay"
+},
+{
+"w": "Minuten.“",
+"s": 214.31,
+"e": 214.61,
+"line": "delay"
+},
+{
+"w": "Noch",
+"s": 215.42,
+"e": 215.58,
+"line": "delay2"
+},
+{
+"w": "zwölf",
+"s": 215.58,
+"e": 216.02,
+"line": "delay2"
+},
+{
+"w": "Minuten.",
+"s": 216.02,
+"e": 216.36,
+"line": "delay2"
+},
+{
+"w": "„Die",
+"s": 217.28,
+"e": 217.38,
+"line": "delay2"
+},
+{
+"w": "Verzögerung",
+"s": 217.38,
+"e": 218.02,
+"line": "delay2"
+},
+{
+"w": "beträgt",
+"s": 218.02,
+"e": 218.42,
+"line": "delay2"
+},
+{
+"w": "jetzt",
+"s": 218.42,
+"e": 218.58,
+"line": "delay2"
+},
+{
+"w": "weitere",
+"s": 218.58,
+"e": 219.02,
+"line": "delay2"
+},
+{
+"w": "zehn",
+"s": 219.02,
+"e": 219.38,
+"line": "delay2"
+},
+{
+"w": "Minuten.“",
+"s": 219.38,
+"e": 219.86,
+"line": "delay2"
+},
+{
+"w": "Noch",
+"s": 220.66,
+"e": 220.86,
+"line": "delay2"
+},
+{
+"w": "sieben.",
+"s": 220.86,
+"e": 221.28,
+"line": "delay2"
+},
+{
+"w": "Aussteigen",
+"s": 222.0,
+"e": 222.6,
+"line": "delay2"
+},
+{
+"w": "geht",
+"s": 222.6,
+"e": 222.78,
+"line": "delay2"
+},
+{
+"w": "nicht.",
+"s": 222.78,
+"e": 223.04,
+"line": "delay2"
+},
+{
+"w": "Online",
+"s": 223.46,
+"e": 223.74,
+"line": "delay2"
+},
+{
+"w": "kaufen",
+"s": 223.74,
+"e": 224.02,
+"line": "delay2"
+},
+{
+"w": "auch",
+"s": 224.02,
+"e": 224.32,
+"line": "delay2"
+},
+{
+"w": "nicht.",
+"s": 224.32,
+"e": 224.52,
+"line": "delay2"
+},
+{
+"w": "Kein",
+"s": 224.9,
+"e": 225.12,
+"line": "delay2"
+},
+{
+"w": "Netz.",
+"s": 225.12,
+"e": 225.3,
+"line": "delay2"
+},
+{
+"w": "Du",
+"s": 226.0,
+"e": 226.18,
+"line": "delay2"
+},
+{
+"w": "sitzt",
+"s": 226.18,
+"e": 226.32,
+"line": "delay2"
+},
+{
+"w": "da",
+"s": 226.32,
+"e": 226.64,
+"line": "delay2"
+},
+{
+"w": "und",
+"s": 226.64,
+"e": 226.98,
+"line": "delay2"
+},
+{
+"w": "zählst",
+"s": 226.98,
+"e": 227.32,
+"line": "delay2"
+},
+{
+"w": "mit.",
+"s": 227.32,
+"e": 227.46,
+"line": "delay2"
+},
+{
+"w": "Der",
+"s": 230.25,
+"e": 230.37,
+"line": "arrive"
+},
+{
+"w": "Zug",
+"s": 230.37,
+"e": 230.59,
+"line": "arrive"
+},
+{
+"w": "hält.",
+"s": 230.59,
+"e": 230.87,
+"line": "arrive"
+},
+{
+"w": "Noch",
+"s": 231.25,
+"e": 231.43,
+"line": "arrive"
+},
+{
+"w": "drei",
+"s": 231.43,
+"e": 231.71,
+"line": "arrive"
+},
+{
+"w": "Minuten.",
+"s": 231.71,
+"e": 232.05,
+"line": "arrive"
+},
+{
+"w": "Die",
+"s": 232.97,
+"e": 233.05,
+"line": "arrive"
+},
+{
+"w": "Türen",
+"s": 233.05,
+"e": 233.41,
+"line": "arrive"
+},
+{
+"w": "gehen",
+"s": 233.41,
+"e": 233.57,
+"line": "arrive"
+},
+{
+"w": "auf,",
+"s": 233.57,
+"e": 233.91,
+"line": "arrive"
+},
+{
+"w": "und",
+"s": 233.91,
+"e": 234.37,
+"line": "arrive"
+},
+{
+"w": "du",
+"s": 234.37,
+"e": 234.59,
+"line": "arrive"
+},
+{
+"w": "rennst.",
+"s": 234.59,
+"e": 235.13,
+"line": "arrive"
+},
+{
+"w": "Am",
+"s": 235.65,
+"e": 235.85,
+"line": "arrive"
+},
+{
+"w": "Bäcker",
+"s": 235.85,
+"e": 236.15,
+"line": "arrive"
+},
+{
+"w": "vorbei.",
+"s": 236.15,
+"e": 236.47,
+"line": "arrive"
+},
+{
+"w": "Am",
+"s": 236.89,
+"e": 236.99,
+"line": "arrive"
+},
+{
+"w": "Kiosk",
+"s": 236.99,
+"e": 237.41,
+"line": "arrive"
+},
+{
+"w": "vorbei.",
+"s": 237.41,
+"e": 237.77,
+"line": "arrive"
+},
+{
+"w": "Nicht",
+"s": 238.13,
+"e": 238.25,
+"line": "arrive"
+},
+{
+"w": "schon",
+"s": 238.25,
+"e": 238.47,
+"line": "arrive"
+},
+{
+"w": "wieder",
+"s": 238.47,
+"e": 238.79,
+"line": "arrive"
+},
+{
+"w": "Hundefutter.",
+"s": 238.79,
+"e": 239.49,
+"line": "arrive"
+},
+{
+"w": "Elektromarkt.",
+"s": 242.34,
+"e": 243.38,
+"line": "store"
+},
+{
+"w": "Du",
+"s": 243.52,
+"e": 243.96,
+"line": "store"
+},
+{
+"w": "zeigst",
+"s": 243.96,
+"e": 244.3,
+"line": "store"
+},
+{
+"w": "auf",
+"s": 244.3,
+"e": 244.38,
+"line": "store"
+},
+{
+"w": "den",
+"s": 244.38,
+"e": 244.5,
+"line": "store"
+},
+{
+"w": "größten",
+"s": 244.5,
+"e": 244.92,
+"line": "store"
+},
+{
+"w": "Fernseher",
+"s": 244.92,
+"e": 245.46,
+"line": "store"
+},
+{
+"w": "und",
+"s": 245.46,
+"e": 245.56,
+"line": "store"
+},
+{
+"w": "rennst",
+"s": 245.56,
+"e": 245.92,
+"line": "store"
+},
+{
+"w": "zur",
+"s": 245.92,
+"e": 246.06,
+"line": "store"
+},
+{
+"w": "Kasse.",
+"s": 246.06,
+"e": 246.36,
+"line": "store"
+},
+{
+"w": "Die",
+"s": 246.97,
+"e": 247.15,
+"line": "till"
+},
+{
+"w": "Kassiererin",
+"s": 247.15,
+"e": 247.71,
+"line": "till"
+},
+{
+"w": "scannt.",
+"s": 247.73,
+"e": 247.96,
+"line": "till"
+},
+{
+"w": "Ganz",
+"s": 248.17,
+"e": 248.75,
+"line": "till"
+},
+{
+"w": "langsam.",
+"s": 248.75,
+"e": 249.93,
+"line": "till"
+},
+{
+"w": "Zehn",
+"s": 250.75,
+"e": 251.13,
+"line": "till"
+},
+{
+"w": "Sekunden.",
+"s": 251.13,
+"e": 252.13,
+"line": "till"
+},
+{
+"w": "„Möchten",
+"s": 252.31,
+"e": 252.65,
+"line": "till"
+},
+{
+"w": "Sie",
+"s": 252.65,
+"e": 252.79,
+"line": "till"
+},
+{
+"w": "eine",
+"s": 252.79,
+"e": 252.93,
+"line": "till"
+},
+{
+"w": "Tüte?“",
+"s": 252.93,
+"e": 253.31,
+"line": "till"
+},
+{
+"w": "Sieben.",
+"s": 254.15,
+"e": 254.59,
+"line": "till"
+},
+{
+"w": "Fünf.",
+"s": 255.19,
+"e": 255.45,
+"line": "till"
+},
+{
+"w": "„Bitte",
+"s": 256.15,
+"e": 256.35,
+"line": "till"
+},
+{
+"w": "bezahlen.“",
+"s": 256.35,
+"e": 256.91,
+"line": "till"
+},
+{
+"w": "Vier.",
+"s": 257.63,
+"e": 258.11,
+"line": "till"
+},
+{
+"w": "Drei.",
+"s": 258.77,
+"e": 259.13,
+"line": "till"
+},
+{
+"w": "Zwei",
+"s": 260.07,
+"e": 260.37,
+"line": "till"
+},
+{
+"w": "Piep.",
+"s": 263.29,
+"e": 263.63,
+"line": "paid"
+},
+{
+"w": "Null.",
+"s": 263.97,
+"e": 264.19,
+"line": "paid"
+},
+{
+"w": "Gekauft.",
+"s": 264.61,
+"e": 264.99,
+"line": "paid"
+},
+{
+"w": "Du",
+"s": 265.69,
+"e": 265.87,
+"line": "paid"
+},
+{
+"w": "stehst",
+"s": 265.87,
+"e": 266.15,
+"line": "paid"
+},
+{
+"w": "draußen,",
+"s": 266.15,
+"e": 266.49,
+"line": "paid"
+},
+{
+"w": "mit",
+"s": 266.93,
+"e": 267.01,
+"line": "paid"
+},
+{
+"w": "einem",
+"s": 267.01,
+"e": 267.17,
+"line": "paid"
+},
+{
+"w": "Fernseher",
+"s": 267.17,
+"e": 267.71,
+"line": "paid"
+},
+{
+"w": "für",
+"s": 267.71,
+"e": 267.85,
+"line": "paid"
+},
+{
+"w": "viertausendneunhundert",
+"s": 267.87,
+"e": 268.1,
+"line": "paid"
+},
+{
+"w": "Euro,",
+"s": 268.85,
+"e": 269.29,
+"line": "paid"
+},
+{
+"w": "und",
+"s": 269.29,
+"e": 269.89,
+"line": "paid"
+},
+{
+"w": "zitterst",
+"s": 269.89,
+"e": 270.35,
+"line": "paid"
+},
+{
+"w": "immer",
+"s": 270.35,
+"e": 270.55,
+"line": "paid"
+},
+{
+"w": "noch.",
+"s": 270.55,
+"e": 270.81,
+"line": "paid"
+},
+{
+"w": "Genau",
+"s": 271.48,
+"e": 271.78,
+"line": "felix"
+},
+{
+"w": "da",
+"s": 271.78,
+"e": 272.04,
+"line": "felix"
+},
+{
+"w": "kommt",
+"s": 272.04,
+"e": 272.28,
+"line": "felix"
+},
+{
+"w": "dein",
+"s": 272.28,
+"e": 272.42,
+"line": "felix"
+},
+{
+"w": "bester",
+"s": 272.42,
+"e": 272.82,
+"line": "felix"
+},
+{
+"w": "Kumpel",
+"s": 272.82,
+"e": 273.16,
+"line": "felix"
+},
+{
+"w": "Felix.",
+"s": 273.16,
+"e": 273.5,
+"line": "felix"
+},
+{
+"w": "„Krass!",
+"s": 274.18,
+"e": 274.74,
+"line": "felix"
+},
+{
+"w": "Den",
+"s": 275.14,
+"e": 275.22,
+"line": "felix"
+},
+{
+"w": "wollte",
+"s": 275.24,
+"e": 275.47,
+"line": "felix"
+},
+{
+"w": "ich",
+"s": 275.4,
+"e": 275.56,
+"line": "felix"
+},
+{
+"w": "auch!",
+"s": 275.56,
+"e": 275.84,
+"line": "felix"
+},
+{
+"w": "Woher",
+"s": 276.48,
+"e": 276.76,
+"line": "felix"
+},
+{
+"w": "hast",
+"s": 276.76,
+"e": 276.88,
+"line": "felix"
+},
+{
+"w": "du",
+"s": 276.88,
+"e": 276.98,
+"line": "felix"
+},
+{
+"w": "das",
+"s": 276.98,
+"e": 277.12,
+"line": "felix"
+},
+{
+"w": "Geld?“",
+"s": 277.12,
+"e": 277.36,
+"line": "felix"
+},
+{
+"w": "Du",
+"s": 278.16,
+"e": 278.32,
+"line": "felix"
+},
+{
+"w": "überlegst.",
+"s": 278.32,
+"e": 278.96,
+"line": "felix"
+},
+{
+"w": "Lange.",
+"s": 279.66,
+"e": 280.0,
+"line": "felix"
+},
+{
+"w": "Und",
+"s": 280.7,
+"e": 280.9,
+"line": "felix"
+},
+{
+"w": "dann",
+"s": 280.9,
+"e": 281.08,
+"line": "felix"
+},
+{
+"w": "erzählst",
+"s": 281.08,
+"e": 281.72,
+"line": "felix"
+},
+{
+"w": "du",
+"s": 281.72,
+"e": 281.84,
+"line": "felix"
+},
+{
+"w": "ihm",
+"s": 281.84,
+"e": 281.94,
+"line": "felix"
+},
+{
+"w": "alles.",
+"s": 281.94,
+"e": 282.2,
+"line": "felix"
+},
+{
+"w": "Felix",
+"s": 283.05,
+"e": 283.33,
+"line": "felix2"
+},
+{
+"w": "nickt.",
+"s": 283.33,
+"e": 284.31,
+"line": "felix2"
+},
+{
+"w": "„Also",
+"s": 284.39,
+"e": 284.75,
+"line": "felix2"
+},
+{
+"w": "du",
+"s": 284.75,
+"e": 285.47,
+"line": "felix2"
+},
+{
+"w": "kriegst",
+"s": 285.47,
+"e": 285.87,
+"line": "felix2"
+},
+{
+"w": "Geld",
+"s": 285.87,
+"e": 286.11,
+"line": "felix2"
+},
+{
+"w": "fürs",
+"s": 286.11,
+"e": 286.41,
+"line": "felix2"
+},
+{
+"w": "Atmen?“",
+"s": 286.41,
+"e": 286.99,
+"line": "felix2"
+},
+{
+"w": "„Für",
+"s": 286.99,
+"e": 287.43,
+"line": "felix2"
+},
+{
+"w": "Sekunden,",
+"s": 287.43,
+"e": 287.91,
+"line": "felix2"
+},
+{
+"w": "Felix.“",
+"s": 288.03,
+"e": 288.29,
+"line": "felix2"
+},
+{
+"w": "„Ich",
+"s": 289.07,
+"e": 289.21,
+"line": "felix2"
+},
+{
+"w": "atme",
+"s": 289.21,
+"e": 289.55,
+"line": "felix2"
+},
+{
+"w": "auch",
+"s": 289.55,
+"e": 289.73,
+"line": "felix2"
+},
+{
+"w": "Sekunden.“",
+"s": 289.73,
+"e": 290.23,
+"line": "felix2"
+},
+{
+"w": "Kurz",
+"s": 290.85,
+"e": 291.09,
+"line": "bait_abo"
+},
+{
+"w": "dazwischen:",
+"s": 291.09,
+"e": 291.61,
+"line": "bait_abo"
+},
+{
+"w": "Wenn",
+"s": 292.05,
+"e": 292.15,
+"line": "bait_abo"
+},
+{
+"w": "du",
+"s": 292.15,
+"e": 292.25,
+"line": "bait_abo"
+},
+{
+"w": "wissen",
+"s": 292.25,
+"e": 292.43,
+"line": "bait_abo"
+},
+{
+"w": "willst,",
+"s": 292.43,
+"e": 292.73,
+"line": "bait_abo"
+},
+{
+"w": "wie",
+"s": 292.79,
+"e": 292.87,
+"line": "bait_abo"
+},
+{
+"w": "das",
+"s": 292.87,
+"e": 293.01,
+"line": "bait_abo"
+},
+{
+"w": "ausgeht,",
+"s": 293.01,
+"e": 293.57,
+"line": "bait_abo"
+},
+{
+"w": "abonnier",
+"s": 293.75,
+"e": 294.09,
+"line": "bait_abo"
+},
+{
+"w": "den",
+"s": 294.09,
+"e": 294.21,
+"line": "bait_abo"
+},
+{
+"w": "Kanal.",
+"s": 294.21,
+"e": 294.61,
+"line": "bait_abo"
+},
+{
+"w": "Denn",
+"s": 294.97,
+"e": 295.05,
+"line": "bait_abo"
+},
+{
+"w": "gleich",
+"s": 295.05,
+"e": 295.39,
+"line": "bait_abo"
+},
+{
+"w": "wird",
+"s": 295.39,
+"e": 295.93,
+"line": "bait_abo"
+},
+{
+"w": "es",
+"s": 295.93,
+"e": 296.09,
+"line": "bait_abo"
+},
+{
+"w": "ernst.",
+"s": 296.09,
+"e": 296.35,
+"line": "bait_abo"
+},
+{
+"w": "Ihr",
+"s": 299.2,
+"e": 299.34,
+"line": "plan"
+},
+{
+"w": "macht",
+"s": 299.34,
+"e": 299.54,
+"line": "plan"
+},
+{
+"w": "einen",
+"s": 299.54,
+"e": 299.76,
+"line": "plan"
+},
+{
+"w": "Plan.",
+"s": 299.76,
+"e": 300.1,
+"line": "plan"
+},
+{
+"w": "Schichten.",
+"s": 300.88,
+"e": 301.4,
+"line": "plan"
+},
+{
+"w": "Einer",
+"s": 302.06,
+"e": 302.28,
+"line": "plan"
+},
+{
+"w": "schläft,",
+"s": 302.28,
+"e": 302.72,
+"line": "plan"
+},
+{
+"w": "der",
+"s": 303.06,
+"e": 303.14,
+"line": "plan"
+},
+{
+"w": "andere",
+"s": 303.1,
+"e": 303.36,
+"line": "plan"
+},
+{
+"w": "wacht",
+"s": 303.36,
+"e": 303.74,
+"line": "plan"
+},
+{
+"w": "mit",
+"s": 303.74,
+"e": 304.04,
+"line": "plan"
+},
+{
+"w": "deinem",
+"s": 304.04,
+"e": 304.32,
+"line": "plan"
+},
+{
+"w": "Handy.",
+"s": 304.32,
+"e": 304.62,
+"line": "plan"
+},
+{
+"w": "Und",
+"s": 305.22,
+"e": 305.44,
+"line": "plan"
+},
+{
+"w": "bei",
+"s": 305.44,
+"e": 305.58,
+"line": "plan"
+},
+{
+"w": "viertausend",
+"s": 305.6,
+"e": 305.83,
+"line": "plan"
+},
+{
+"w": "geht",
+"s": 306.22,
+"e": 306.48,
+"line": "plan"
+},
+{
+"w": "einer",
+"s": 306.48,
+"e": 306.74,
+"line": "plan"
+},
+{
+"w": "zur",
+"s": 306.74,
+"e": 306.9,
+"line": "plan"
+},
+{
+"w": "Tankstelle",
+"s": 306.9,
+"e": 307.48,
+"line": "plan"
+},
+{
+"w": "und",
+"s": 307.48,
+"e": 307.72,
+"line": "plan"
+},
+{
+"w": "kauft",
+"s": 307.72,
+"e": 308.08,
+"line": "plan"
+},
+{
+"w": "irgendwas.",
+"s": 308.08,
+"e": 308.42,
+"line": "plan"
+},
+{
+"w": "Felix",
+"s": 309.14,
+"e": 309.48,
+"line": "rich"
+},
+{
+"w": "rechnet:",
+"s": 309.48,
+"e": 309.9,
+"line": "rich"
+},
+{
+"w": "einen",
+"s": 310.56,
+"e": 310.86,
+"line": "rich"
+},
+{
+"w": "Euro",
+"s": 310.86,
+"e": 311.16,
+"line": "rich"
+},
+{
+"w": "pro",
+"s": 311.16,
+"e": 311.38,
+"line": "rich"
+},
+{
+"w": "Sekunde,",
+"s": 311.38,
+"e": 311.92,
+"line": "rich"
+},
+{
+"w": "das",
+"s": 312.22,
+"e": 312.3,
+"line": "rich"
+},
+{
+"w": "sind",
+"s": 312.3,
+"e": 312.48,
+"line": "rich"
+},
+{
+"w": "über",
+"s": 312.48,
+"e": 312.78,
+"line": "rich"
+},
+{
+"w": "sechsundachtzigtausend",
+"s": 312.8,
+"e": 313.03,
+"line": "rich"
+},
+{
+"w": "Euro",
+"s": 314.06,
+"e": 314.36,
+"line": "rich"
+},
+{
+"w": "am",
+"s": 314.36,
+"e": 314.54,
+"line": "rich"
+},
+{
+"w": "Tag.",
+"s": 314.54,
+"e": 314.88,
+"line": "rich"
+},
+{
+"w": "Über",
+"s": 315.56,
+"e": 315.86,
+"line": "rich"
+},
+{
+"w": "einunddreißig",
+"s": 315.88,
+"e": 316.11,
+"line": "rich"
+},
+{
+"w": "Millionen",
+"s": 316.72,
+"e": 317.14,
+"line": "rich"
+},
+{
+"w": "im",
+"s": 317.14,
+"e": 317.56,
+"line": "rich"
+},
+{
+"w": "Jahr.",
+"s": 317.56,
+"e": 317.82,
+"line": "rich"
+},
+{
+"w": "„Wir",
+"s": 318.52,
+"e": 318.64,
+"line": "rich"
+},
+{
+"w": "sind",
+"s": 318.64,
+"e": 318.82,
+"line": "rich"
+},
+{
+"w": "Millionäre!",
+"s": 318.82,
+"e": 319.48,
+"line": "rich"
+},
+{
+"w": "Was",
+"s": 319.98,
+"e": 320.1,
+"line": "rich"
+},
+{
+"w": "soll",
+"s": 320.1,
+"e": 320.26,
+"line": "rich"
+},
+{
+"w": "da",
+"s": 320.26,
+"e": 320.38,
+"line": "rich"
+},
+{
+"w": "schiefgehen?“",
+"s": 320.38,
+"e": 320.86,
+"line": "rich"
+},
+{
+"w": "„Nichts“,",
+"s": 321.7,
+"e": 322.28,
+"line": "rich"
+},
+{
+"w": "sagst",
+"s": 322.28,
+"e": 322.56,
+"line": "rich"
+},
+{
+"w": "du.",
+"s": 322.56,
+"e": 322.72,
+"line": "rich"
+},
+{
+"w": "Wurst",
+"s": 323.44,
+"e": 323.9,
+"line": "rich"
+},
+{
+"w": "ist",
+"s": 323.9,
+"e": 324.06,
+"line": "rich"
+},
+{
+"w": "sich",
+"s": 324.06,
+"e": 324.26,
+"line": "rich"
+},
+{
+"w": "da",
+"s": 324.26,
+"e": 324.38,
+"line": "rich"
+},
+{
+"w": "nicht",
+"s": 324.38,
+"e": 324.52,
+"line": "rich"
+},
+{
+"w": "so",
+"s": 324.52,
+"e": 324.7,
+"line": "rich"
+},
+{
+"w": "sicher.",
+"s": 324.7,
+"e": 324.94,
+"line": "rich"
+},
+{
+"w": "Nacht",
+"s": 328.56,
+"e": 328.79,
+"line": "night2"
+},
+{
+"w": "zwei.",
+"s": 328.74,
+"e": 329.16,
+"line": "night2"
+},
+{
+"w": "Felix",
+"s": 329.86,
+"e": 330.22,
+"line": "night2"
+},
+{
+"w": "sitzt",
+"s": 330.22,
+"e": 330.46,
+"line": "night2"
+},
+{
+"w": "im",
+"s": 330.46,
+"e": 330.66,
+"line": "night2"
+},
+{
+"w": "Dunkeln,",
+"s": 330.66,
+"e": 331.06,
+"line": "night2"
+},
+{
+"w": "das",
+"s": 331.5,
+"e": 331.58,
+"line": "night2"
+},
+{
+"w": "Handy",
+"s": 331.58,
+"e": 331.8,
+"line": "night2"
+},
+{
+"w": "leuchtet",
+"s": 331.8,
+"e": 332.26,
+"line": "night2"
+},
+{
+"w": "ihm",
+"s": 332.26,
+"e": 332.4,
+"line": "night2"
+},
+{
+"w": "ins",
+"s": 332.4,
+"e": 332.54,
+"line": "night2"
+},
+{
+"w": "Gesicht.",
+"s": 332.54,
+"e": 332.84,
+"line": "night2"
+},
+{
+"w": "Du",
+"s": 333.52,
+"e": 333.68,
+"line": "night2"
+},
+{
+"w": "schläfst.",
+"s": 333.7,
+"e": 333.93,
+"line": "night2"
+},
+{
+"w": "Felix",
+"s": 335.2,
+"e": 335.8,
+"line": "night2"
+},
+{
+"w": "geht",
+"s": 335.8,
+"e": 336.02,
+"line": "night2"
+},
+{
+"w": "zur",
+"s": 336.02,
+"e": 336.18,
+"line": "night2"
+},
+{
+"w": "Tankstelle,",
+"s": 336.18,
+"e": 336.7,
+"line": "night2"
+},
+{
+"w": "kauft",
+"s": 337.0,
+"e": 337.16,
+"line": "night2"
+},
+{
+"w": "einen",
+"s": 337.16,
+"e": 337.34,
+"line": "night2"
+},
+{
+"w": "Kaugummi,",
+"s": 337.34,
+"e": 337.94,
+"line": "night2"
+},
+{
+"w": "kommt",
+"s": 338.2,
+"e": 338.28,
+"line": "night2"
+},
+{
+"w": "zurück.",
+"s": 338.2,
+"e": 338.54,
+"line": "night2"
+},
+{
+"w": "Wechsel.",
+"s": 339.3,
+"e": 339.6,
+"line": "night2"
+},
+{
+"w": "Jetzt",
+"s": 340.0,
+"e": 340.16,
+"line": "night2"
+},
+{
+"w": "schläft",
+"s": 340.16,
+"e": 340.48,
+"line": "night2"
+},
+{
+"w": "Felix,",
+"s": 340.48,
+"e": 340.88,
+"line": "night2"
+},
+{
+"w": "und",
+"s": 340.88,
+"e": 341.24,
+"line": "night2"
+},
+{
+"w": "du",
+"s": 341.24,
+"e": 341.46,
+"line": "night2"
+},
+{
+"w": "sitzt",
+"s": 341.46,
+"e": 341.66,
+"line": "night2"
+},
+{
+"w": "im",
+"s": 341.66,
+"e": 341.88,
+"line": "night2"
+},
+{
+"w": "blauen",
+"s": 341.88,
+"e": 342.16,
+"line": "night2"
+},
+{
+"w": "Licht.",
+"s": 342.16,
+"e": 342.42,
+"line": "night2"
+},
+{
+"w": "Es",
+"s": 343.14,
+"e": 343.28,
+"line": "night2"
+},
+{
+"w": "funktioniert.",
+"s": 343.28,
+"e": 343.58,
+"line": "night2"
+},
+{
+"w": "Der",
+"s": 346.56,
+"e": 346.72,
+"line": "day3"
+},
+{
+"w": "dritte",
+"s": 346.72,
+"e": 347.04,
+"line": "day3"
+},
+{
+"w": "Tag",
+"s": 347.04,
+"e": 347.34,
+"line": "day3"
+},
+{
+"w": "läuft",
+"s": 347.34,
+"e": 347.6,
+"line": "day3"
+},
+{
+"w": "wie",
+"s": 347.6,
+"e": 347.84,
+"line": "day3"
+},
+{
+"w": "ein",
+"s": 347.84,
+"e": 348.04,
+"line": "day3"
+},
+{
+"w": "Uhrwerk.",
+"s": 348.04,
+"e": 348.52,
+"line": "day3"
+},
+{
+"w": "Kaufen.",
+"s": 349.08,
+"e": 349.62,
+"line": "day3"
+},
+{
+"w": "Warten.",
+"s": 349.94,
+"e": 350.34,
+"line": "day3"
+},
+{
+"w": "Kaufen.",
+"s": 350.9,
+"e": 351.18,
+"line": "day3"
+},
+{
+"w": "Eine",
+"s": 351.98,
+"e": 352.22,
+"line": "day3"
+},
+{
+"w": "Konsole,",
+"s": 352.22,
+"e": 352.72,
+"line": "day3"
+},
+{
+"w": "zwei",
+"s": 353.04,
+"e": 353.28,
+"line": "day3"
+},
+{
+"w": "Fahrräder,",
+"s": 353.28,
+"e": 353.96,
+"line": "day3"
+},
+{
+"w": "ein",
+"s": 354.24,
+"e": 354.4,
+"line": "day3"
+},
+{
+"w": "Massagesessel.",
+"s": 354.42,
+"e": 354.65,
+"line": "day3"
+},
+{
+"w": "Und",
+"s": 355.2,
+"e": 355.7,
+"line": "day3"
+},
+{
+"w": "kein",
+"s": 355.7,
+"e": 356.02,
+"line": "day3"
+},
+{
+"w": "Platz",
+"s": 356.02,
+"e": 356.36,
+"line": "day3"
+},
+{
+"w": "mehr",
+"s": 356.36,
+"e": 356.56,
+"line": "day3"
+},
+{
+"w": "in",
+"s": 356.56,
+"e": 356.68,
+"line": "day3"
+},
+{
+"w": "der",
+"s": 356.68,
+"e": 356.78,
+"line": "day3"
+},
+{
+"w": "Wohnung.",
+"s": 356.78,
+"e": 357.04,
+"line": "day3"
+},
+{
+"w": "Nacht",
+"s": 359.8,
+"e": 360.06,
+"line": "night3"
+},
+{
+"w": "drei.",
+"s": 360.06,
+"e": 360.52,
+"line": "night3"
+},
+{
+"w": "Drei",
+"s": 360.84,
+"e": 361.22,
+"line": "night3"
+},
+{
+"w": "Uhr",
+"s": 361.22,
+"e": 361.4,
+"line": "night3"
+},
+{
+"w": "morgens.",
+"s": 361.4,
+"e": 361.92,
+"line": "night3"
+},
+{
+"w": "Felix",
+"s": 362.12,
+"e": 362.48,
+"line": "night3"
+},
+{
+"w": "hat",
+"s": 362.48,
+"e": 362.7,
+"line": "night3"
+},
+{
+"w": "Schicht.",
+"s": 362.7,
+"e": 363.02,
+"line": "night3"
+},
+{
+"w": "Viertausendzweihundert.",
+"s": 363.04,
+"e": 363.27,
+"line": "night3"
+},
+{
+"w": "Er",
+"s": 365.3,
+"e": 365.44,
+"line": "night3"
+},
+{
+"w": "hält",
+"s": 365.44,
+"e": 365.58,
+"line": "night3"
+},
+{
+"w": "das",
+"s": 365.58,
+"e": 365.72,
+"line": "night3"
+},
+{
+"w": "Handy",
+"s": 365.72,
+"e": 365.96,
+"line": "night3"
+},
+{
+"w": "ans",
+"s": 365.96,
+"e": 366.16,
+"line": "night3"
+},
+{
+"w": "Terminal",
+"s": 366.16,
+"e": 366.7,
+"line": "night3"
+},
+{
+"w": "„Abgelehnt.“",
+"s": 367.02,
+"e": 367.62,
+"line": "night3"
+},
+{
+"w": "Nochmal.",
+"s": 367.88,
+"e": 368.24,
+"line": "night3"
+},
+{
+"w": "„Abgelehnt.“",
+"s": 368.5,
+"e": 369.02,
+"line": "night3"
+},
+{
+"w": "Felix",
+"s": 371.86,
+"e": 372.16,
+"line": "wakeup"
+},
+{
+"w": "rennt",
+"s": 372.16,
+"e": 372.44,
+"line": "wakeup"
+},
+{
+"w": "zurück",
+"s": 372.44,
+"e": 372.64,
+"line": "wakeup"
+},
+{
+"w": "und",
+"s": 372.64,
+"e": 372.84,
+"line": "wakeup"
+},
+{
+"w": "rüttelt",
+"s": 372.84,
+"e": 373.16,
+"line": "wakeup"
+},
+{
+"w": "dich",
+"s": 373.16,
+"e": 373.28,
+"line": "wakeup"
+},
+{
+"w": "wach.",
+"s": 373.28,
+"e": 373.56,
+"line": "wakeup"
+},
+{
+"w": "Du",
+"s": 374.12,
+"e": 374.2,
+"line": "wakeup"
+},
+{
+"w": "verstehst",
+"s": 374.2,
+"e": 374.62,
+"line": "wakeup"
+},
+{
+"w": "gar",
+"s": 374.62,
+"e": 374.82,
+"line": "wakeup"
+},
+{
+"w": "nichts.",
+"s": 374.82,
+"e": 375.08,
+"line": "wakeup"
+},
+{
+"w": "Dann",
+"s": 375.88,
+"e": 376.04,
+"line": "wakeup"
+},
+{
+"w": "liest",
+"s": 376.04,
+"e": 376.32,
+"line": "wakeup"
+},
+{
+"w": "du",
+"s": 376.32,
+"e": 376.42,
+"line": "wakeup"
+},
+{
+"w": "die",
+"s": 376.42,
+"e": 376.52,
+"line": "wakeup"
+},
+{
+"w": "Nachricht",
+"s": 376.52,
+"e": 376.88,
+"line": "wakeup"
+},
+{
+"w": "deiner",
+"s": 376.88,
+"e": 377.14,
+"line": "wakeup"
+},
+{
+"w": "Bank:",
+"s": 377.14,
+"e": 377.4,
+"line": "wakeup"
+},
+{
+"w": "„Ihr",
+"s": 378.18,
+"e": 378.34,
+"line": "wakeup"
+},
+{
+"w": "Konto",
+"s": 378.34,
+"e": 378.7,
+"line": "wakeup"
+},
+{
+"w": "wurde",
+"s": 378.7,
+"e": 379.1,
+"line": "wakeup"
+},
+{
+"w": "vorläufig",
+"s": 379.1,
+"e": 379.82,
+"line": "wakeup"
+},
+{
+"w": "gesperrt.",
+"s": 379.82,
+"e": 380.36,
+"line": "wakeup"
+},
+{
+"w": "Verdacht",
+"s": 380.68,
+"e": 381.02,
+"line": "wakeup"
+},
+{
+"w": "auf",
+"s": 381.02,
+"e": 381.18,
+"line": "wakeup"
+},
+{
+"w": "Geldwäsche.“",
+"s": 381.18,
+"e": 381.74,
+"line": "wakeup"
+},
+{
+"w": "Und",
+"s": 382.42,
+"e": 382.5,
+"line": "wakeup"
+},
+{
+"w": "plötzlich",
+"s": 382.5,
+"e": 382.92,
+"line": "wakeup"
+},
+{
+"w": "bist",
+"s": 382.92,
+"e": 383.38,
+"line": "wakeup"
+},
+{
+"w": "du",
+"s": 383.38,
+"e": 383.58,
+"line": "wakeup"
+},
+{
+"w": "hellwach.",
+"s": 383.6,
+"e": 383.83,
+"line": "wakeup"
+},
+{
+"w": "Ihr",
+"s": 384.63,
+"e": 384.87,
+"line": "hotline"
+},
+{
+"w": "ruft",
+"s": 384.87,
+"e": 385.09,
+"line": "hotline"
+},
+{
+"w": "die",
+"s": 385.09,
+"e": 385.17,
+"line": "hotline"
+},
+{
+"w": "Hotline",
+"s": 385.17,
+"e": 385.51,
+"line": "hotline"
+},
+{
+"w": "an.",
+"s": 385.51,
+"e": 385.73,
+"line": "hotline"
+},
+{
+"w": "„Ich",
+"s": 386.47,
+"e": 386.55,
+"line": "hotline"
+},
+{
+"w": "bekomme",
+"s": 386.53,
+"e": 386.87,
+"line": "hotline"
+},
+{
+"w": "jede",
+"s": 386.87,
+"e": 387.09,
+"line": "hotline"
+},
+{
+"w": "Sekunde",
+"s": 387.09,
+"e": 387.61,
+"line": "hotline"
+},
+{
+"w": "einen",
+"s": 387.61,
+"e": 387.83,
+"line": "hotline"
+},
+{
+"w": "Euro.“",
+"s": 387.83,
+"e": 388.23,
+"line": "hotline"
+},
+{
+"w": "Stille.",
+"s": 389.03,
+"e": 389.37,
+"line": "hotline"
+},
+{
+"w": "„Von",
+"s": 390.15,
+"e": 390.37,
+"line": "hotline"
+},
+{
+"w": "wem?“",
+"s": 390.37,
+"e": 390.77,
+"line": "hotline"
+},
+{
+"w": "„Weiß",
+"s": 391.35,
+"e": 391.73,
+"line": "hotline"
+},
+{
+"w": "ich",
+"s": 391.73,
+"e": 391.85,
+"line": "hotline"
+},
+{
+"w": "nicht.“",
+"s": 391.85,
+"e": 392.05,
+"line": "hotline"
+},
+{
+"w": "Sie",
+"s": 392.71,
+"e": 392.91,
+"line": "hotline"
+},
+{
+"w": "glaubt",
+"s": 392.91,
+"e": 393.19,
+"line": "hotline"
+},
+{
+"w": "dir",
+"s": 393.19,
+"e": 393.27,
+"line": "hotline"
+},
+{
+"w": "kein",
+"s": 393.23,
+"e": 393.39,
+"line": "hotline"
+},
+{
+"w": "Wort.",
+"s": 393.39,
+"e": 393.61,
+"line": "hotline"
+},
+{
+"w": "Also",
+"s": 394.43,
+"e": 394.71,
+"line": "prove"
+},
+{
+"w": "schickst",
+"s": 394.71,
+"e": 395.09,
+"line": "prove"
+},
+{
+"w": "du",
+"s": 395.09,
+"e": 395.17,
+"line": "prove"
+},
+{
+"w": "Screenshots.",
+"s": 395.15,
+"e": 395.69,
+"line": "prove"
+},
+{
+"w": "Zehn",
+"s": 395.71,
+"e": 395.94,
+"line": "prove"
+},
+{
+"w": "Sekunden",
+"s": 396.57,
+"e": 397.25,
+"line": "prove"
+},
+{
+"w": "später:",
+"s": 397.25,
+"e": 397.33,
+"line": "prove"
+},
+{
+"w": "zehn",
+"s": 397.27,
+"e": 397.5,
+"line": "prove"
+},
+{
+"w": "Euro",
+"s": 397.89,
+"e": 398.19,
+"line": "prove"
+},
+{
+"w": "mehr.",
+"s": 398.19,
+"e": 398.49,
+"line": "prove"
+},
+{
+"w": "Sie",
+"s": 399.05,
+"e": 399.19,
+"line": "prove"
+},
+{
+"w": "sieht",
+"s": 399.19,
+"e": 399.37,
+"line": "prove"
+},
+{
+"w": "es",
+"s": 399.37,
+"e": 399.51,
+"line": "prove"
+},
+{
+"w": "live.",
+"s": 399.51,
+"e": 399.77,
+"line": "prove"
+},
+{
+"w": "Lange",
+"s": 400.53,
+"e": 400.83,
+"line": "prove"
+},
+{
+"w": "Pause.",
+"s": 400.83,
+"e": 401.13,
+"line": "prove"
+},
+{
+"w": "„Ihr",
+"s": 401.97,
+"e": 402.15,
+"line": "prove"
+},
+{
+"w": "Konto",
+"s": 402.15,
+"e": 402.43,
+"line": "prove"
+},
+{
+"w": "ist",
+"s": 402.43,
+"e": 402.59,
+"line": "prove"
+},
+{
+"w": "wieder",
+"s": 402.59,
+"e": 402.75,
+"line": "prove"
+},
+{
+"w": "frei.“",
+"s": 402.75,
+"e": 403.03,
+"line": "prove"
+},
+{
+"w": "Viertausendfünfhundert.",
+"s": 403.93,
+"e": 404.16,
+"line": "relief"
+},
+{
+"w": "Noch",
+"s": 406.05,
+"e": 406.33,
+"line": "relief"
+},
+{
+"w": "acht",
+"s": 406.33,
+"e": 406.65,
+"line": "relief"
+},
+{
+"w": "Minuten.",
+"s": 406.65,
+"e": 407.03,
+"line": "relief"
+},
+{
+"w": "Puh.",
+"s": 407.81,
+"e": 408.15,
+"line": "relief"
+},
+{
+"w": "Felix",
+"s": 408.83,
+"e": 409.27,
+"line": "relief"
+},
+{
+"w": "ist",
+"s": 409.27,
+"e": 409.53,
+"line": "relief"
+},
+{
+"w": "fertig.",
+"s": 409.53,
+"e": 409.87,
+"line": "relief"
+},
+{
+"w": "„Ich",
+"s": 410.69,
+"e": 410.83,
+"line": "relief"
+},
+{
+"w": "geh",
+"s": 410.83,
+"e": 410.97,
+"line": "relief"
+},
+{
+"w": "schlafen.",
+"s": 410.97,
+"e": 411.43,
+"line": "relief"
+},
+{
+"w": "Du",
+"s": 411.79,
+"e": 411.89,
+"line": "relief"
+},
+{
+"w": "machst",
+"s": 411.89,
+"e": 412.11,
+"line": "relief"
+},
+{
+"w": "das.“",
+"s": 412.11,
+"e": 412.41,
+"line": "relief"
+},
+{
+"w": "Schlafen",
+"s": 413.05,
+"e": 413.55,
+"line": "relief"
+},
+{
+"w": "kannst",
+"s": 413.55,
+"e": 413.79,
+"line": "relief"
+},
+{
+"w": "du",
+"s": 413.79,
+"e": 413.97,
+"line": "relief"
+},
+{
+"w": "nach",
+"s": 413.97,
+"e": 414.09,
+"line": "relief"
+},
+{
+"w": "so",
+"s": 414.09,
+"e": 414.29,
+"line": "relief"
+},
+{
+"w": "einer",
+"s": 414.29,
+"e": 414.51,
+"line": "relief"
+},
+{
+"w": "Nacht",
+"s": 414.51,
+"e": 414.77,
+"line": "relief"
+},
+{
+"w": "sowieso",
+"s": 414.77,
+"e": 415.23,
+"line": "relief"
+},
+{
+"w": "nicht.",
+"s": 415.23,
+"e": 415.39,
+"line": "relief"
+},
+{
+"w": "Du",
+"s": 418.14,
+"e": 418.28,
+"line": "wurst"
+},
+{
+"w": "ziehst",
+"s": 418.28,
+"e": 418.56,
+"line": "wurst"
+},
+{
+"w": "die",
+"s": 418.56,
+"e": 418.72,
+"line": "wurst"
+},
+{
+"w": "Jacke",
+"s": 418.72,
+"e": 418.94,
+"line": "wurst"
+},
+{
+"w": "an.",
+"s": 418.94,
+"e": 419.12,
+"line": "wurst"
+},
+{
+"w": "Und",
+"s": 419.12,
+"e": 419.52,
+"line": "wurst"
+},
+{
+"w": "da",
+"s": 419.52,
+"e": 419.78,
+"line": "wurst"
+},
+{
+"w": "sitzt",
+"s": 419.78,
+"e": 420.32,
+"line": "wurst"
+},
+{
+"w": "Wurst.",
+"s": 420.32,
+"e": 420.86,
+"line": "wurst"
+},
+{
+"w": "Drei",
+"s": 420.88,
+"e": 421.11,
+"line": "wurst"
+},
+{
+"w": "Tage",
+"s": 421.13,
+"e": 421.36,
+"line": "wurst"
+},
+{
+"w": "lang",
+"s": 421.38,
+"e": 421.61,
+"line": "wurst"
+},
+{
+"w": "habt",
+"s": 422.36,
+"e": 422.5,
+"line": "wurst"
+},
+{
+"w": "ihr",
+"s": 422.5,
+"e": 422.64,
+"line": "wurst"
+},
+{
+"w": "gekauft:",
+"s": 422.64,
+"e": 423.08,
+"line": "wurst"
+},
+{
+"w": "Fernseher,",
+"s": 423.5,
+"e": 424.14,
+"line": "wurst"
+},
+{
+"w": "Konsole,",
+"s": 424.26,
+"e": 424.72,
+"line": "wurst"
+},
+{
+"w": "Massagesessel.",
+"s": 425.06,
+"e": 425.8,
+"line": "wurst"
+},
+{
+"w": "Und",
+"s": 425.8,
+"e": 426.36,
+"line": "wurst"
+},
+{
+"w": "für",
+"s": 426.36,
+"e": 426.54,
+"line": "wurst"
+},
+{
+"w": "sie?",
+"s": 426.54,
+"e": 426.72,
+"line": "wurst"
+},
+{
+"w": "Eine",
+"s": 426.72,
+"e": 427.36,
+"line": "wurst"
+},
+{
+"w": "Dose",
+"s": 427.36,
+"e": 427.78,
+"line": "wurst"
+},
+{
+"w": "Hundefutter.",
+"s": 427.78,
+"e": 428.36,
+"line": "wurst"
+},
+{
+"w": "Wurst",
+"s": 429.04,
+"e": 429.58,
+"line": "grab"
+},
+{
+"w": "springt.",
+"s": 429.6,
+"e": 429.83,
+"line": "grab"
+},
+{
+"w": "Schnappt",
+"s": 429.85,
+"e": 430.08,
+"line": "grab"
+},
+{
+"w": "sich",
+"s": 430.88,
+"e": 430.98,
+"line": "grab"
+},
+{
+"w": "das",
+"s": 430.98,
+"e": 431.14,
+"line": "grab"
+},
+{
+"w": "Handy.",
+"s": 431.14,
+"e": 431.46,
+"line": "grab"
+},
+{
+"w": "Und",
+"s": 431.46,
+"e": 431.92,
+"line": "grab"
+},
+{
+"w": "rennt.",
+"s": 431.92,
+"e": 432.42,
+"line": "grab"
+},
+{
+"w": "Eine",
+"s": 435.75,
+"e": 435.98,
+"line": "chase"
+},
+{
+"w": "Sekunde",
+"s": 435.97,
+"e": 436.47,
+"line": "chase"
+},
+{
+"w": "stehst",
+"s": 436.47,
+"e": 436.79,
+"line": "chase"
+},
+{
+"w": "du",
+"s": 436.79,
+"e": 436.89,
+"line": "chase"
+},
+{
+"w": "nur",
+"s": 436.89,
+"e": 437.05,
+"line": "chase"
+},
+{
+"w": "da.",
+"s": 437.05,
+"e": 437.25,
+"line": "chase"
+},
+{
+"w": "Dann",
+"s": 437.55,
+"e": 437.73,
+"line": "chase"
+},
+{
+"w": "rennst",
+"s": 437.73,
+"e": 438.07,
+"line": "chase"
+},
+{
+"w": "du",
+"s": 438.07,
+"e": 438.17,
+"line": "chase"
+},
+{
+"w": "hinterher.",
+"s": 438.17,
+"e": 438.61,
+"line": "chase"
+},
+{
+"w": "Die",
+"s": 439.01,
+"e": 439.09,
+"line": "chase"
+},
+{
+"w": "Treppe",
+"s": 439.09,
+"e": 439.43,
+"line": "chase"
+},
+{
+"w": "runter,",
+"s": 439.43,
+"e": 439.63,
+"line": "chase"
+},
+{
+"w": "über",
+"s": 439.63,
+"e": 439.91,
+"line": "chase"
+},
+{
+"w": "den",
+"s": 439.91,
+"e": 440.07,
+"line": "chase"
+},
+{
+"w": "Bolzplatz.",
+"s": 440.07,
+"e": 440.63,
+"line": "chase"
+},
+{
+"w": "Das",
+"s": 441.05,
+"e": 441.15,
+"line": "chase"
+},
+{
+"w": "Ganze",
+"s": 441.15,
+"e": 441.39,
+"line": "chase"
+},
+{
+"w": "wird",
+"s": 441.39,
+"e": 441.71,
+"line": "chase"
+},
+{
+"w": "unschön.",
+"s": 441.71,
+"e": 442.63,
+"line": "chase"
+},
+{
+"w": "Du",
+"s": 445.9,
+"e": 446.06,
+"line": "gotit"
+},
+{
+"w": "hast",
+"s": 446.06,
+"e": 446.2,
+"line": "gotit"
+},
+{
+"w": "das",
+"s": 446.2,
+"e": 446.32,
+"line": "gotit"
+},
+{
+"w": "Handy.",
+"s": 446.32,
+"e": 446.52,
+"line": "gotit"
+},
+{
+"w": "Puh.",
+"s": 446.92,
+"e": 447.22,
+"line": "gotit"
+},
+{
+"w": "Viertausendneunhundertsechzig.",
+"s": 447.24,
+"e": 447.47,
+"line": "gotit"
+},
+{
+"w": "Noch",
+"s": 450.14,
+"e": 450.28,
+"line": "gotit"
+},
+{
+"w": "vierzig",
+"s": 450.3,
+"e": 450.53,
+"line": "gotit"
+},
+{
+"w": "Sekunden.",
+"s": 450.58,
+"e": 451.16,
+"line": "gotit"
+},
+{
+"w": "Die",
+"s": 454.32,
+"e": 454.48,
+"line": "station"
+},
+{
+"w": "Tankstelle.",
+"s": 454.48,
+"e": 455.06,
+"line": "station"
+},
+{
+"w": "Du",
+"s": 455.72,
+"e": 455.92,
+"line": "station"
+},
+{
+"w": "stürzt",
+"s": 455.92,
+"e": 456.26,
+"line": "station"
+},
+{
+"w": "rein.",
+"s": 456.26,
+"e": 456.5,
+"line": "station"
+},
+{
+"w": "Und",
+"s": 457.32,
+"e": 457.4,
+"line": "station"
+},
+{
+"w": "niemand",
+"s": 457.4,
+"e": 457.68,
+"line": "station"
+},
+{
+"w": "ist",
+"s": 457.68,
+"e": 457.96,
+"line": "station"
+},
+{
+"w": "da.",
+"s": 457.96,
+"e": 458.18,
+"line": "station"
+},
+{
+"w": "Die",
+"s": 458.9,
+"e": 459.0,
+"line": "station"
+},
+{
+"w": "Verkäuferin",
+"s": 459.0,
+"e": 459.58,
+"line": "station"
+},
+{
+"w": "steht",
+"s": 459.58,
+"e": 459.74,
+"line": "station"
+},
+{
+"w": "draußen.",
+"s": 459.74,
+"e": 460.1,
+"line": "station"
+},
+{
+"w": "Rauchpause.",
+"s": 461.0,
+"e": 461.5,
+"line": "station"
+},
+{
+"w": "Fünf.",
+"s": 462.34,
+"e": 462.84,
+"line": "count"
+},
+{
+"w": "Vier.",
+"s": 462.98,
+"e": 463.5,
+"line": "count"
+},
+{
+"w": "Drei.",
+"s": 463.74,
+"e": 464.18,
+"line": "count"
+},
+{
+"w": "Zwei.",
+"s": 464.5,
+"e": 464.92,
+"line": "count"
+},
+{
+"w": "Eins.",
+"s": 465.34,
+"e": 465.54,
+"line": "count"
+},
+{
+"w": "Eine",
+"s": 470.4,
+"e": 470.68,
+"line": "after"
+},
+{
+"w": "neue",
+"s": 470.68,
+"e": 470.88,
+"line": "after"
+},
+{
+"w": "Nachricht.",
+"s": 470.88,
+"e": 471.46,
+"line": "after"
+},
+{
+"w": "Nur",
+"s": 472.22,
+"e": 472.38,
+"line": "after"
+},
+{
+"w": "ein",
+"s": 472.38,
+"e": 472.7,
+"line": "after"
+},
+{
+"w": "Wort:",
+"s": 472.7,
+"e": 473.04,
+"line": "after"
+},
+{
+"w": "„Nein.“",
+"s": 473.88,
+"e": 474.16,
+"line": "after"
+},
+{
+"w": "Dann",
+"s": 474.9,
+"e": 475.2,
+"line": "after"
+},
+{
+"w": "aktualisiert",
+"s": 475.2,
+"e": 475.92,
+"line": "after"
+},
+{
+"w": "sich",
+"s": 475.92,
+"e": 476.1,
+"line": "after"
+},
+{
+"w": "die",
+"s": 476.1,
+"e": 476.26,
+"line": "after"
+},
+{
+"w": "App.",
+"s": 476.26,
+"e": 476.44,
+"line": "after"
+},
+{
+"w": "Und",
+"s": 476.44,
+"e": 477.08,
+"line": "after"
+},
+{
+"w": "die",
+"s": 477.08,
+"e": 477.22,
+"line": "after"
+},
+{
+"w": "Zahl",
+"s": 477.22,
+"e": 477.4,
+"line": "after"
+},
+{
+"w": "läuft",
+"s": 477.4,
+"e": 477.7,
+"line": "after"
+},
+{
+"w": "wieder.",
+"s": 477.7,
+"e": 477.98,
+"line": "after"
+},
+{
+"w": "Nur",
+"s": 478.54,
+"e": 478.82,
+"line": "after"
+},
+{
+"w": "in",
+"s": 478.82,
+"e": 479.44,
+"line": "after"
+},
+{
+"w": "die",
+"s": 479.44,
+"e": 479.54,
+"line": "after"
+},
+{
+"w": "andere",
+"s": 479.54,
+"e": 479.84,
+"line": "after"
+},
+{
+"w": "Richtung.",
+"s": 479.84,
+"e": 480.22,
+"line": "after"
+},
+{
+"w": "Die",
+"s": 481.49,
+"e": 481.63,
+"line": "cashier"
+},
+{
+"w": "Kassiererin",
+"s": 481.63,
+"e": 482.25,
+"line": "cashier"
+},
+{
+"w": "kommt",
+"s": 482.25,
+"e": 482.43,
+"line": "cashier"
+},
+{
+"w": "rein.",
+"s": 482.43,
+"e": 482.71,
+"line": "cashier"
+},
+{
+"w": "„Na,",
+"s": 483.39,
+"e": 483.69,
+"line": "cashier"
+},
+{
+"w": "mein",
+"s": 483.69,
+"e": 483.81,
+"line": "cashier"
+},
+{
+"w": "Lieber,",
+"s": 483.81,
+"e": 484.35,
+"line": "cashier"
+},
+{
+"w": "was",
+"s": 484.47,
+"e": 484.57,
+"line": "cashier"
+},
+{
+"w": "darf’s",
+"s": 484.59,
+"e": 484.82,
+"line": "cashier"
+},
+{
+"w": "sein?“",
+"s": 484.73,
+"e": 485.07,
+"line": "cashier"
+},
+{
+"w": "„Nichts",
+"s": 485.85,
+"e": 486.29,
+"line": "cashier"
+},
+{
+"w": "mehr.“",
+"s": 486.29,
+"e": 486.41,
+"line": "cashier"
+},
+{
+"w": "Du",
+"s": 490.21,
+"e": 490.33,
+"line": "felixend"
+},
+{
+"w": "gehst",
+"s": 490.33,
+"e": 490.57,
+"line": "felixend"
+},
+{
+"w": "zu",
+"s": 490.57,
+"e": 490.69,
+"line": "felixend"
+},
+{
+"w": "Felix.",
+"s": 490.69,
+"e": 490.99,
+"line": "felixend"
+},
+{
+"w": "Minus",
+"s": 491.85,
+"e": 492.25,
+"line": "felixend"
+},
+{
+"w": "zweihundert",
+"s": 492.27,
+"e": 492.5,
+"line": "felixend"
+},
+{
+"w": "Euro.",
+"s": 492.73,
+"e": 493.17,
+"line": "felixend"
+},
+{
+"w": "Minus",
+"s": 493.77,
+"e": 494.25,
+"line": "felixend"
+},
+{
+"w": "zweihunderteins.",
+"s": 494.27,
+"e": 494.5,
+"line": "felixend"
+},
+{
+"w": "Ihr",
+"s": 495.77,
+"e": 495.95,
+"line": "felixend"
+},
+{
+"w": "starrt",
+"s": 495.97,
+"e": 496.2,
+"line": "felixend"
+},
+{
+"w": "beide",
+"s": 496.13,
+"e": 496.47,
+"line": "felixend"
+},
+{
+"w": "aufs",
+"s": 496.47,
+"e": 496.71,
+"line": "felixend"
+},
+{
+"w": "Handy.",
+"s": 496.71,
+"e": 496.89,
+"line": "felixend"
+},
+{
+"w": "Und",
+"s": 497.63,
+"e": 497.71,
+"line": "felixend"
+},
+{
+"w": "dann",
+"s": 497.71,
+"e": 497.87,
+"line": "felixend"
+},
+{
+"w": "kommt",
+"s": 497.87,
+"e": 498.13,
+"line": "felixend"
+},
+{
+"w": "die",
+"s": 498.13,
+"e": 498.27,
+"line": "felixend"
+},
+{
+"w": "letzte",
+"s": 498.27,
+"e": 498.47,
+"line": "felixend"
+},
+{
+"w": "Nachricht:",
+"s": 498.47,
+"e": 499.01,
+"line": "felixend"
+},
+{
+"w": "„Regel",
+"s": 499.73,
+"e": 499.99,
+"line": "felixend"
+},
+{
+"w": "drei:",
+"s": 500.01,
+"e": 500.24,
+"line": "felixend"
+},
+{
+"w": "Jetzt",
+"s": 500.97,
+"e": 501.15,
+"line": "felixend"
+},
+{
+"w": "zahlst",
+"s": 501.15,
+"e": 501.63,
+"line": "felixend"
+},
+{
+"w": "du",
+"s": 501.63,
+"e": 501.77,
+"line": "felixend"
+},
+{
+"w": "zurück.",
+"s": 501.77,
+"e": 502.21,
+"line": "felixend"
+},
+{
+"w": "Jede",
+"s": 502.93,
+"e": 503.25,
+"line": "felixend"
+},
+{
+"w": "Sekunde.“",
+"s": 503.25,
+"e": 503.69,
+"line": "felixend"
+},
+{
+"w": "Wie",
+"s": 504.48,
+"e": 504.6,
+"line": "outro"
+},
+{
+"w": "es",
+"s": 504.6,
+"e": 504.74,
+"line": "outro"
+},
+{
+"w": "weitergeht?",
+"s": 504.74,
+"e": 505.26,
+"line": "outro"
+},
+{
+"w": "Wenn",
+"s": 505.82,
+"e": 505.98,
+"line": "outro"
+},
+{
+"w": "du",
+"s": 505.98,
+"e": 506.08,
+"line": "outro"
+},
+{
+"w": "es",
+"s": 506.08,
+"e": 506.2,
+"line": "outro"
+},
+{
+"w": "wissen",
+"s": 506.2,
+"e": 506.38,
+"line": "outro"
+},
+{
+"w": "willst:",
+"s": 506.38,
+"e": 506.72,
+"line": "outro"
+},
+{
+"w": "Abonnier",
+"s": 507.06,
+"e": 507.48,
+"line": "outro"
+},
+{
+"w": "den",
+"s": 507.48,
+"e": 507.62,
+"line": "outro"
+},
+{
+"w": "Kanal",
+"s": 507.62,
+"e": 508.0,
+"line": "outro"
+},
+{
+"w": "und",
+"s": 508.0,
+"e": 508.2,
+"line": "outro"
+},
+{
+"w": "lass",
+"s": 508.2,
+"e": 508.4,
+"line": "outro"
+},
+{
+"w": "ein",
+"s": 508.4,
+"e": 508.6,
+"line": "outro"
+},
+{
+"w": "Like",
+"s": 508.6,
+"e": 508.82,
+"line": "outro"
+},
+{
+"w": "da.",
+"s": 508.82,
+"e": 509.06,
+"line": "outro"
+},
+{
+"w": "Vielleicht",
+"s": 509.8,
+"e": 510.22,
+"line": "outro"
+},
+{
+"w": "gibt",
+"s": 510.22,
+"e": 510.64,
+"line": "outro"
+},
+{
+"w": "es",
+"s": 510.64,
+"e": 510.82,
+"line": "outro"
+},
+{
+"w": "einen",
+"s": 510.82,
+"e": 511.02,
+"line": "outro"
+},
+{
+"w": "zweiten",
+"s": 511.02,
+"e": 511.3,
+"line": "outro"
+},
+{
+"w": "Teil.",
+"s": 511.3,
+"e": 511.68,
+"line": "outro"
+}
+]
+}
