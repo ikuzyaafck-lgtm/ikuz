@@ -33,3 +33,4 @@
 - Agent 4 segments O–V checked via contact sheet 258–515 s: OK.
 - Fix R_bank shot 1: cashier was cut at the right edge (zoom 1.3–1.38, cx 2330); NACHT 3 / 03:00 text moved to the top.
 - Render: chunks 1–2 running, then 3–5 queued (render_b.log / render_c.log). Then finish.sh → send Light only.
+- Thumbs v1 (Monopology style ref): epEU/thumbs.tsx → out/thumbs/Thumb1..3 (sent).
