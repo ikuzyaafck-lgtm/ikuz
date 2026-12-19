@@ -39,39 +39,44 @@ function bokeh(c,cols){c.save();c.globalCompositeOperation='lighter';let r=7;con
 function vign(c,a=.65){const g=c.createRadialGradient(960,560,450,960,560,1200);g.addColorStop(0,'#00000000');g.addColorStop(1,'rgba(8,4,16,'+a+')');c.fillStyle=g;c.fillRect(0,0,1920,1080)}
 function phoneMouth(c,x,y,s){c.save();c.translate(x,y);c.rotate(-.15);c.beginPath();c.roundRect(-40*s,-16*s,80*s,32*s,6*s);c.fillStyle='#14141c';c.fill();c.lineWidth=5*s;c.strokeStyle=INK;c.stroke();c.fillStyle='#2f7bff';c.fillRect(-32*s,-10*s,64*s,20*s);c.restore();light(c,x,y,110*s,'#2f7bff',.7)}
 
+// pencil/marker quote: colour fill + pencil hatching inside the letters + wobbly double ink outline
+function pencil(c,s,x,y,n,col,dark,rot=-.035,seed=3){let r=seed;const R=()=>{r=(r*16807)%2147483647;return r/2147483647-.5}
+ const o=document.createElement('canvas');o.width=1920;o.height=1080;const q=o.getContext('2d')!
+ const set=(k)=>{k.setTransform(1,0,0,1,0,0);k.translate(x,y);k.rotate(rot);k.transform(1,0,-.12,1,0,0);k.font='900 '+n+'px '+F;k.textAlign='left';k.textBaseline='alphabetic';k.lineJoin='round';k.lineCap='round'}
+ set(q);q.fillStyle=col;q.fillText(s,0,0)
+ q.setTransform(1,0,0,1,0,0);q.globalCompositeOperation='source-atop';q.strokeStyle=dark;q.globalAlpha=.2;q.lineWidth=2.5
+ for(let k=-1200;k<2200;k+=11){q.beginPath();q.moveTo(k,0);q.lineTo(k+700,1080);q.stroke()}
+ q.globalAlpha=.12;q.fillStyle='#ffffff';set(q);q.fillText(s,-n*.02,-n*.05);q.globalCompositeOperation='source-over'
+ c.save();set(c);c.fillStyle='#0b0710';c.lineWidth=n*.3;c.strokeStyle='#0b0710';c.strokeText(s,n*.06,n*.08);c.fillText(s,n*.06,n*.08);c.lineWidth=n*.22;c.strokeStyle='#ffffff';c.strokeText(s,0,0);c.restore()
+ c.save();set(c);c.lineWidth=n*.1;c.strokeStyle='#120c18';c.strokeText(s,0,0);c.restore()
+ c.drawImage(o,0,0)
+ c.save();set(c);c.lineWidth=3.2;c.strokeStyle='#120c18';for(let k=0;k<2;k++){c.save();c.translate(R()*7,R()*7);c.strokeText(s,0,0);c.restore()}c.restore()}
+function softBg(c,kind,Z,fx,fy,v,glows){view2(c,kind,Z,fx,fy,26);tod(c,v);for(const [x,y,r,col,a] of glows)light(c,x,y,r,col,a)}
 const DRAW=[
- (c)=>{ // 1: petrol station, 1 second left, nobody at the till
-  view2(c,'tankeEU',1.35,1900,900,10);tod(c,1.5);bokeh(c,['#ffd27a','#7fd8ff','#ff7ad0'])
-  light(c,1500,120,900,'#fff1c4',.45);light(c,1700,560,520,'#ffe9a8',.35);light(c,620,520,760,'#ffb860',.35)
+ (c)=>{ // 1: the premise as a paradox
+  softBg(c,'felixEU',1.2,1500,800,1.6,[[1350,520,1000,'#3a7bff',.55],[300,200,700,'#ffb04a',.25]])
+  bruno(c,640,1800,1650,.3,{pose:'phone',face:'worried'})
+  phoneUI(c,1260,620,270,.1,'4.998 €');light(c,1260,620,560,'#2f7bff',.5)
+  pencil(c,'ICH DARF NICHT',60,165,128,'#ffe14d','#b06a00')
+  pencil(c,'REICH WERDEN.',80,315,150,'#7dff5a','#1f7a12',-.035,9)
+  note(c,['BEI 5.000 €','PASSIERT WAS…'],1640,170,58,1410,470,.6,.06)
+  vign(c,.6)},
+ (c)=>{ // 2: one euro before the limit
+  softBg(c,'tankeEU',1.3,1900,900,1.5,[[1250,560,900,'#ff2a3a',.45],[1500,120,800,'#fff1c4',.3]])
   bruno(c,640,1780,1650,.3,{pose:'phone',face:'scared'})
-  sweat(c,860,300,1.3);sweat(c,380,360,1)
-  lines(c,620,420,430,520,7,'#fff',-2.6,-.55)
-  phoneUI(c,1250,610,250,.12,'4.999 €',0,'NOCH 00:01');light(c,1250,610,520,'#2f7bff',.45)
-  neon(c,'5.000 € LIMIT',1560,1000,64,'#ff3b4a',.03)
-  quote(c,'NOCH 1',70,175,170,'w');quote(c,'SEKUNDE.',90,340,180,'o')
-  note(c,['KEINER','AN DER KASSE'],1560,190,56,1660,600,-.6,.06)
-  vign(c,.5)},
- (c)=>{ // 2: Wurst runs off with the phone
-  view2(c,'hallEU',1.3,1250,900,12);tod(c,1.15);bokeh(c,['#ffcf7a','#ffa04a','#fff0b0'])
-  light(c,1350,160,900,'#ffcf7a',.5);light(c,560,560,700,'#ffb050',.35)
-  bruno(c,480,1850,1700,.4,{pose:'panic',face:'shocked'})
-  lines(c,560,300,420,520,6,'#fff',-2.5,-.7)
-  const wx=1380,wy=1050,wh=500;shadow(c,wx,wy,140);wurst(c,wx,wy,wh,.2,{pose:'run',face:'bark'});phoneMouth(c,wx+185*wh/190,wy-100*wh/190,2.2)
-  for(let k=0;k<3;k++){c.save();c.globalAlpha=.6-k*.15;c.lineWidth=10;c.lineCap='round';c.strokeStyle='#fff';c.beginPath();c.moveTo(wx-330-k*30,wy-200+k*70);c.lineTo(wx-520-k*60,wy-200+k*70);c.stroke();c.restore()}
-  neon(c,'4.993 €',1240,520,90,'#3dff6e',-.05)
-  quote(c,'SIE HAT',70,175,170,'w');quote(c,'MEIN GELD.',90,340,180,'o')
-  note(c,['MEIN','DACKEL'],1700,150,62,1700,560,-.4,-.06)
-  vign(c,.45)},
- (c)=>{ // 3: the counter went negative — Felix in shock
-  view2(c,'felixEU',1.25,1500,860,12);tod(c,1.7);bokeh(c,['#ff4f8a','#7f6bff','#ff2a4a'])
-  darkness(c,.35,[[1000,600,900,1]],'#14020a')
-  light(c,1150,560,1000,'#ff2a4a',.45)
-  felix(c,1550,1700,1350,.3,'shock')
-  bruno(c,640,1800,1650,.3,{pose:'phone',face:'shocked'})
-  lines(c,640,420,430,520,7,'#fff',-2.6,-.55)
-  phoneUI(c,1180,640,260,-.1,'−201 €',1);light(c,1180,640,600,'#ff1f3f',.5)
-  quote(c,'JETZT ZAHL',70,175,160,'w');quote(c,'ICH ZURÜCK.',90,335,170,'o')
-  note(c,['REGEL 3'],1640,170,66,1330,420,-.5,.05)
+  phoneUI(c,1250,610,270,.12,'4.999 €',0,'NOCH 00:01');light(c,1250,610,560,'#2f7bff',.45)
+  pencil(c,'STOPP!',70,180,180,'#ff4a5a','#7a0010')
+  pencil(c,'NUR NOCH 1 €.',90,345,160,'#ffe14d','#b06a00',-.035,9)
+  note(c,['BLOSS','NICHT 5.000!'],1640,170,62,1410,460,.6,.06)
+  vign(c,.6)},
+ (c)=>{ // 3: the rule — smug Bruno, Felix can't believe it
+  softBg(c,'felixEU',1.25,1500,860,1.1,[[1150,560,900,'#ffcf5a',.5],[1600,300,700,'#ff7ad0',.25]])
+  felix(c,1600,1700,1300,.3,'shock')
+  bruno(c,640,1800,1650,.3,{pose:'phone',face:'smug'})
+  phoneUI(c,1200,640,250,-.1,'+1 €');light(c,1200,640,520,'#2f7bff',.45)
+  pencil(c,'JEDE SEKUNDE',60,165,132,'#7dff5a','#1f7a12')
+  pencil(c,'1 € GESCHENKT.',80,315,142,'#ffe14d','#b06a00',-.035,9)
+  note(c,['ABER NIE','ÜBER 5.000!'],1660,170,60,1360,450,.6,.05)
   vign(c,.55)},
 ]
 const V=()=>{const f=useCurrentFrame(),r=useRef<HTMLCanvasElement>(null);useLayoutEffect(()=>{const c=r.current!.getContext('2d')!;c.fillStyle='#000';c.fillRect(0,0,1920,1080);DRAW[f](c)},[f]);return <canvas ref={r} width={1920} height={1080}/>}
