@@ -31,7 +31,7 @@ registerLoc('busEU',(c,j,P)=>{
  if(j===2){for(const x of [-40,LW+40])r(x-40,-20,80,1540,'#ff5a3a',8,12)}
 })
 // seat fronts (mid coords): cover passengers' legs
-export function seatFront(c){const {r}=pen(c);SEATS.forEach((x)=>{r(x-160,1095,320,60,'#1d3590',7,18);r(x-130,1150,26,100,'#5a6370',5);r(x+104,1150,26,100,'#5a6370',5)})}
+export function seatFront(c){const {r}=pen(c);SEATS.forEach((x)=>{r(x-150,1140,300,112,'#14286e',7,10);r(x-160,1095,320,60,'#1d3590',7,18);r(x-120,1236,240,14,'#5a6370',5)})}
 // passing city, screen space (draw BEFORE view2 so it shows through the windows). sp = speed scale
 export function outsideEU(c,t,sp=1,W=1920,H=1080){
  const {r,o,p,line,glow,grad}=pen(c)

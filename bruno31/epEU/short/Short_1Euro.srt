@@ -4,14 +4,14 @@ Noch drei Sekunden!
 
 2
 00:00:01,140 --> 00:00:02,280
-Sonst bist du erledigt!
+Sonst bist du erledigt.
 
 3
-00:00:02,620 --> 00:00:03,200
-Du wachst auf!
+00:00:02,640 --> 00:00:03,200
+Du wachst auf.
 
 4
-00:00:03,560 --> 00:00:04,900
+00:00:03,600 --> 00:00:04,900
 Jede Sekunde bekommst du einen
 
 5
@@ -19,7 +19,7 @@ Jede Sekunde bekommst du einen
 Euro.
 
 6
-00:00:05,640 --> 00:00:07,660
+00:00:05,660 --> 00:00:07,660
 Aber bei fünftausend passiert etwas.
 
 7
@@ -27,126 +27,134 @@ Aber bei fünftausend passiert etwas.
 Nur ein Kauf setzt dich
 
 8
-00:00:09,460 --> 00:00:09,840
+00:00:09,460 --> 00:00:09,860
 auf null.
 
 9
-00:00:10,120 --> 00:00:11,120
-Im Bus schläfst du ein.
+00:00:10,180 --> 00:00:11,940
+Im Bus dreitausendfünfhundert.
 
 10
-00:00:11,540 --> 00:00:12,920
-Das Handy hängt in echt
+00:00:12,320 --> 00:00:13,840
+Zeit genug du machst kurz
 
 11
-00:00:12,920 --> 00:00:14,780
-sind es schon viertausendsiebenhundert!
+00:00:13,840 --> 00:00:14,520
+die Augen zu.
 
 12
-00:00:15,120 --> 00:00:15,380
-Schnell!
+00:00:14,920 --> 00:00:16,080
+Aber das Handy hing!
 
 13
-00:00:15,760 --> 00:00:16,240
-Hundefutter.
+00:00:16,440 --> 00:00:18,540
+In echt viertausendsiebenhundert!
 
 14
-00:00:16,660 --> 00:00:18,400
-Nachts klingelt alle achtzig Minuten
+00:00:18,920 --> 00:00:19,340
+Raus!
 
 15
-00:00:18,400 --> 00:00:18,920
-der Wecker.
+00:00:19,660 --> 00:00:20,160
+Hundefutter!
 
 16
-00:00:19,340 --> 00:00:20,740
-Tag zwei der Zug hat
+00:00:20,460 --> 00:00:22,180
+Nachts klingelt alle achtzig Minuten
 
 17
-00:00:20,740 --> 00:00:21,320
-Verspätung.
+00:00:22,180 --> 00:00:22,740
+der Wecker.
 
 18
-00:00:21,640 --> 00:00:22,360
-Noch drei Minuten!
+00:00:23,140 --> 00:00:24,540
+Tag zwei der Zug hat
 
 19
-00:00:22,820 --> 00:00:24,240
-Du rennst und kaufst den
+00:00:24,540 --> 00:00:25,120
+Verspätung.
 
 20
-00:00:24,240 --> 00:00:25,320
-größten Fernseher.
+00:00:25,420 --> 00:00:26,160
+Noch drei Minuten!
 
 21
-00:00:25,640 --> 00:00:26,620
-In letzter Sekunde.
+00:00:26,160 --> 00:00:28,040
+Du rennst und kaufst den
 
 22
-00:00:26,620 --> 00:00:28,520
-Dein Kumpel Felix sieht alles.
+00:00:28,040 --> 00:00:29,380
+größten Fernseher.
 
 23
-00:00:28,840 --> 00:00:29,620
-Ihr macht einen Plan.
+00:00:29,540 --> 00:00:30,460
+In letzter Sekunde.
 
 24
-00:00:30,120 --> 00:00:30,480
-Schichten.
+00:00:30,760 --> 00:00:32,280
+Dein Kumpel Felix sieht alles.
 
 25
-00:00:30,780 --> 00:00:32,420
-Einer schläft, einer kauft.
+00:00:32,660 --> 00:00:33,400
+Ihr macht einen Plan.
 
 26
-00:00:32,800 --> 00:00:35,020
-Konsole, Fahrräder, Massagesessel.
+00:00:33,900 --> 00:00:34,260
+Schichten.
 
 27
-00:00:35,300 --> 00:00:37,040
-Nacht drei Konto gesperrt.
+00:00:34,580 --> 00:00:36,220
+Einer schläft, einer kauft.
 
 28
-00:00:37,440 --> 00:00:39,000
-Und dann klaut Wurst dein
+00:00:36,600 --> 00:00:38,800
+Konsole, Fahrräder, Massagesessel.
 
 29
-00:00:39,000 --> 00:00:39,380
-Handy!
+00:00:39,120 --> 00:00:40,840
+Nacht drei Konto gesperrt.
 
 30
-00:00:39,740 --> 00:00:40,220
-Tankstelle.
+00:00:41,180 --> 00:00:42,800
+Und dann klaut Wurst dein
 
 31
-00:00:40,700 --> 00:00:41,560
-Niemand an der Kasse.
+00:00:42,800 --> 00:00:43,180
+Handy!
 
 32
-00:00:42,020 --> 00:00:42,400
-Fünf.
+00:00:43,500 --> 00:00:44,020
+Tankstelle.
 
 33
-00:00:42,700 --> 00:00:43,140
-Vier.
+00:00:44,500 --> 00:00:45,340
+Niemand an der Kasse.
 
 34
-00:00:43,460 --> 00:00:43,820
-Drei.
+00:00:45,820 --> 00:00:46,180
+Fünf.
 
 35
-00:00:44,480 --> 00:00:45,080
-Schaffst du es?
+00:00:46,480 --> 00:00:46,920
+Vier.
 
 36
-00:00:45,440 --> 00:00:46,640
-Das ganze Video ist schon
+00:00:47,260 --> 00:00:47,600
+Drei.
 
 37
-00:00:46,640 --> 00:00:47,240
-auf dem Kanal.
+00:00:48,240 --> 00:00:48,900
+Schaffst du es?
 
 38
-00:00:47,600 --> 00:00:48,140
+00:00:49,240 --> 00:00:50,420
+Das ganze Video ist schon
+
+39
+00:00:50,420 --> 00:00:51,040
+auf dem Kanal.
+
+40
+00:00:51,400 --> 00:00:51,920
 Abonnier!
 

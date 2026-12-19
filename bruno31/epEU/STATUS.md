@@ -47,3 +47,4 @@
 - epEU/short: lines.json (11 lines, Ben v3 SPEED 1.1), asm.py → vo.wav/vo.json (48.4 s), short.tsx (EDL of long scenes re-painted 9:16,
   own keywords + core subtitle karaoke, CTA freeze), mixS.py (−11.7 LUFS), Short_1Euro.mp4 (49.3 s, 27 MB) sent + Short_Texte.md + SRT.
 - Short mode flags: globalThis.__SHORT/__CX (epEU/kit.ts kw off, ui.ts hud follows crop).
+- 21:15 Short v2 (user feedback): wide hook + shake/red pulse, music2.py comedy_tense building (−23 dB), bus line rewritten (3.500 → Handy hing → 4.700), seat fix in loc/busEU.ts (long needs re-render of bus part!), night2 sleep/flash/Felix/flash/Bruno, caption break at dashes. 53.1 s sent.
