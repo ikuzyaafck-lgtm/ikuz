@@ -107,9 +107,9 @@ export function draw(c,t,S){
  const st=[S.t0,N('Felix')-.25,N('Er')-.2,Wk('Felix')-.6,Wk('Dann')-.15,Wk('Und',2)-.1,T.s('hotline')-.25,Pr('Also')-.2,Pr('Zehn')+.1,Re('Viertausendfünfhundert')-.2,Re('Puh')-.2]
  const {i,u}=pick(t,st,S.t1),su=smooth(u)
  if(i===0){shopOut(c,t,mix(1.0,1.08,su),mix(1500,1650,su),960,(v)=>{const x=mix(500,1900,smooth(u*1.05));shadow(c,x,EFLOOR,100);felix(c,x,EFLOOR,H*.96,t,'run')})
-  kw(c,t,N('Nacht'),N('Felix')-.3,'NACHT 3',480,600,130);kw(c,t,N('Uhr')-.3,N('Felix')-.3,'03:00',480,760,110,'#ffcf3f')}
- if(i===1){shopIn(c,t,mix(1.45,1.55,su),mix(1800,1790,su),900,(v)=>{
-   const cx=2180;shadow(c,cx,TFLOOR,90);extra(c,cx,TFLOOR,600,t,3);counterOver(c);termScreen(c,'',t)
+  kw(c,t,N('Nacht'),N('Felix')-.3,'NACHT 3',960,170,130);kw(c,t,N('Uhr')-.3,N('Felix')-.3,'03:00',960,320,110,'#ffcf3f')}
+ if(i===1){shopIn(c,t,mix(1.3,1.38,su),mix(1870,1880,su),900,(v)=>{
+   const cx=2330;shadow(c,cx,TFLOOR,90);extra(c,cx,TFLOOR,600,t,3);counterOver(c);termScreen(c,'',t)
    const fx=mix(1380,1520,smooth(u*1.6));shadow(c,fx,FL,100);felix(c,fx,FL,H*.96,t,u<.6?'run':'idle');phoneProp(c,fx+128,FL-190,28,.1,'#2f7bff',.6);hand(c,fx+124,FL-170,18)})
   kw(c,t,N('Viertausendzweihundert'),N('Er')-.25,'4.200 €',960,170,130,'#ffcf3f')}
  if(i===2)terminal(c,t)

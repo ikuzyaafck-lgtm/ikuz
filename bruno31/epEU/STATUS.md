@@ -28,3 +28,8 @@
 2. Проверка: стиллы каждые ~3 с: SCALE=0.5 node ep97/stills.cjs epEU/full.tsx LongEU <dir> <frames>; без лиц за краем, без 'stunned', планы ≤8 с.
 3. Рендер: bash epEU/out/render_all.sh (6 кусков, пропускает готовые) → bash epEU/out/finish.sh (cues → mixEU −11.5 LUFS → Final + Light).
 4. Отправить ТОЛЬКО Bruno_1Euro_Light.mp4; затем тексты (название/описание/хештеги/закреп + RU), 3 превью, коммит.
+
+## 19:48 UTC — resume
+- Agent 4 segments O–V checked via contact sheet 258–515 s: OK.
+- Fix R_bank shot 1: cashier was cut at the right edge (zoom 1.3–1.38, cx 2330); NACHT 3 / 03:00 text moved to the top.
+- Render: chunks 1–2 running, then 3–5 queued (render_b.log / render_c.log). Then finish.sh → send Light only.
