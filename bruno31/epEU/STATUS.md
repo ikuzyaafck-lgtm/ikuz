@@ -36,3 +36,9 @@
 - Thumbs v1 (Monopology style ref): epEU/thumbs.tsx → out/thumbs/Thumb1..3 (sent).
 - Thumbs v2 (user: other colours, pencil look, fewer details, premise bait): Nicht reich werden / Stopp noch 1 € / Jede Sekunde 1 € (sent). v1 in out/thumbs/v1.
 - Thumbs v3: fat italic font from v1, gradient colours (gold/lime/red), no white outlines anywhere (sent). v2 in out/thumbs/v2.
+- Thumbs v4 APPROVED («мясо»): Thumb4 (sly) / Thumb5 (worried): ICH DARF NICHT REICH WERDEN + note ÜBER 5.000 € BIN ICH ERLEDIGT.
+
+## 20:20 UTC — DELIVERED
+- Bruno_1Euro_Light.mp4 sent (254 MB, 515.6 s, 1080p30, mix −11.7 LUFS). Final (CRF16, 379 MB) on disk.
+- Texte.md + SRT sent. finish.sh fixed (absolute concat paths).
+- Next: user feedback on video → Short for this episode.

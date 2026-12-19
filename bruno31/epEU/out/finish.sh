@@ -1,6 +1,6 @@
 # concat chunks + cues + mix + mux (final CRF16 / light CRF19 maxrate 7750k)
 set -e; cd /home/user/bruno31/epEU/out
-ls chunks/c*.mp4 | sort | sed 's/^/file /' > chunks/list.txt
+ls $PWD/chunks/c*.mp4 | sort | sed 's/^/file /' > chunks/list.txt
 ffmpeg -loglevel error -y -f concat -safe 0 -i chunks/list.txt -c copy LongEU_video.mp4
 /home/user/bruno31/epEU/audio/cues.sh
 python3 -I /home/user/bruno31/epEU/audio/mixEU.py Bruno_1Euro_mix.wav

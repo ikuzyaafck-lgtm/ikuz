@@ -87,5 +87,14 @@ const DRAW=[
   note(c,['ABER NIE','ÜBER 5.000!'],1660,170,60,1360,450,.6,.05)
   vign(c,.55)},
 ]
+// v4: thumb-3 scene + thumb-1 mystery text + note over the phone
+for(const face of ['sly','worried'])DRAW.push((c)=>{
+  softBg(c,'felixEU',1.25,1500,860,1.1,[[1150,560,900,'#ffcf5a',.5],[1600,300,700,'#ff7ad0',.25]])
+  felix(c,1600,1700,1300,.3,'shock')
+  bruno(c,640,1800,1650,.3,{pose:'phone',face})
+  phoneUI(c,1200,660,250,-.1,'4.997 €');light(c,1200,660,520,'#2f7bff',.45)
+  fat(c,'ICH DARF NICHT',60,170,130,'y');fat(c,'REICH WERDEN.',80,330,150,'g')
+  note(c,['ÜBER 5.000 €','BIN ICH ERLEDIGT!'],1560,170,54,1300,420,-.4,.05)
+  vign(c,.55)})
 const V=()=>{const f=useCurrentFrame(),r=useRef<HTMLCanvasElement>(null);useLayoutEffect(()=>{const c=r.current!.getContext('2d')!;c.fillStyle='#000';c.fillRect(0,0,1920,1080);DRAW[f](c)},[f]);return <canvas ref={r} width={1920} height={1080}/>}
-registerRoot(()=><Composition id="ThumbsEU" component={V} durationInFrames={3} fps={30} width={1920} height={1080}/>)
+registerRoot(()=><Composition id="ThumbsEU" component={V} durationInFrames={5} fps={30} width={1920} height={1080}/>)
