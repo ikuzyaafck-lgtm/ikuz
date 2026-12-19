@@ -38,8 +38,8 @@ export function sleeper(c,who,hx,hy,h,t,blanket='#5a6aa8',flip=false,breath=1){
  if(who==='bruno')bruno(c,0,.80*h,h,2.43+3.29*7,{face:'neutral'});else felix(c,0,.67*h,h,2.40+3.73*5,'idle')
  c.restore()
  // blanket from the chin to past the feet
- const d=flip?-1:1,x0=hx+d*.15*h,x1=hx+d*1.0*h,top=hy-.2*h*b,bot=hy+.2*h
- c.save();c.lineJoin='round';c.lineWidth=7;c.strokeStyle=INK;c.beginPath();c.moveTo(x0,bot);c.quadraticCurveTo(x0-d*.06*h,hy-.05*h,x0+d*.05*h,top+.02*h);c.quadraticCurveTo((x0+x1)/2,top-.06*h*b,x1,top+.05*h);c.quadraticCurveTo(x1+d*.06*h,hy,x1,bot);c.closePath()
+ const d=flip?-1:1,x0=hx+d*.15*h,x1=hx+d*1.0*h,top=hy-.13*h*b,bot=hy+.17*h
+ c.save();c.lineJoin='round';c.lineWidth=7;c.strokeStyle=INK;c.beginPath();c.moveTo(x0,bot);c.quadraticCurveTo(x0-d*.06*h,hy-.05*h,x0+d*.05*h,top+.02*h);c.quadraticCurveTo((x0+x1)/2,top-.02*h*b,x1,top+.06*h);c.quadraticCurveTo(x1+d*.05*h,hy,x1,bot);c.closePath()
  const g=c.createLinearGradient(0,top,0,bot);g.addColorStop(0,blanket);g.addColorStop(1,'#2a2f5a');c.fillStyle=g;c.fill();c.stroke()
  c.clip();c.globalAlpha=.35;for(let i=0;i<8;i++){c.beginPath();c.arc(x0+d*(.1+i*.11)*h,hy-.02*h+(i%2)*.06*h,.025*h,0,2*PI);c.fillStyle='#ffffff';c.fill()}c.restore()}
 export function zzz(c,t,x,y,s=1,a=1){c.save();c.globalAlpha=a;for(let i=0;i<3;i++){const u=((t*.5+i/3)%1);c.save();c.globalAlpha=a*(1-u)*smooth(u*4);text(c,'Z',x+u*80*s+i*10,y-u*160*s,(34+i*12)*s,'#cfe0ff',6*s,'#130f1b');c.restore()}c.restore()}

@@ -13,7 +13,7 @@ registerLoc('cafeEU',(c,j,P)=>{
   r(CAFEWIN.x,CAFEWIN.y,CAFEWIN.w,CAFEWIN.h,grad(0,250,0,990,'#7cc6f2','#d6f0ff'),5)
   for(let k=0;k<3;k++){const x=CAFEWIN.x+30+k*215,h=330+(k*77)%140;r(x,990-h-120,190,h,['#f6d7b0','#e8c4d8','#cfe6c0'][k],5);for(let a=0;a<2;a++)for(let b=0;b<2;b++)r(x+30+a*80,990-h-90+b*110,50,70,'#6fa0d0',4,3)}
   r(CAFEWIN.x,870,CAFEWIN.w,120,'#a8a0a8',0);line('#3a4a44',10,CAFEWIN.x+CAFEWIN.w/2,CAFEWIN.y,CAFEWIN.x+CAFEWIN.w/2,CAFEWIN.y+CAFEWIN.h)
-  p('#ffffff40',0,170,280,300,280,180,600,120,600);txt('KAFFEE · TO GO',430,330,46,'#ffffff','#2c5a48')
+  p('#ffffff40',0,170,280,300,280,180,600,120,600);txt('KAFFEE · TO GO',430,430,46,'#ffffff','#2c5a48')
   // glass door
   r(840,360,250,680,'#3a4a44',8,8);r(862,382,206,620,grad(0,380,0,1000,'#9fd8f6','#e2f6ff'),5);r(1040,640,16,120,'#c9a24a',4,6)
   // chalk menu board

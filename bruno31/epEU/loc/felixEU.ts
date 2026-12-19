@@ -2,7 +2,7 @@
 // window with evening sky (right), desk with two monitors. Gaming chair is drawn by the scene (so a sitter can be occluded).
 import {registerLoc,LW,LH} from '../kit'
 // light sources: BOARD (layer 0, whiteboard writing area), FWIN (layer 0 window glass), LED (layer 0 strip y), MONS (layer 1 screens [x,y,w,h])
-export const BOARD={x:300,y:300,w:820,h:520},FWIN={x:2010,y:250,w:420,h:440},LEDY=128,MONS=[[1985,800,230,140],[2245,800,230,140]],FFLOOR=1440
+export const BOARD={x:300,y:340,w:820,h:520},FWIN={x:2010,y:250,w:420,h:440},LEDY=128,MONS=[[1985,800,230,140],[2245,800,230,140]],FFLOOR=1440
 registerLoc('felixEU',(c,j,P)=>{
  const {r,o,p,line,glow,txt,grad}=P
  if(j===0){

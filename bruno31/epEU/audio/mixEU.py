@@ -65,5 +65,6 @@ for t, kk, gg, p in cues:
     n = cnt.get(kk, 0); cnt[kk] = n + 1; key = (kk, n % 4)
     if key not in cache: cache[key] = FX.make(kk, n % 4, '/home/user/bruno31/Wurst_Wuff.wav')
     put(cache[key], t, FX.GAIN.get(kk, .1) * min(float(gg), 1.2) * .55, float(max(-1, min(1, p))))
-subprocess.run(['ffmpeg', '-y', '-v', 'error', '-f', 'f32le', '-ar', str(SR), '-ac', '2', '-i', '-', '-af', 'loudnorm=I=-13:TP=-2:LRA=11', '-ar', str(SR), sys.argv[1]], input=(out * .5).astype(np.float32).tobytes(), check=True)
+subprocess.run(['ffmpeg', '-y', '-v', 'error', '-f', 'f32le', '-ar', str(SR), '-ac', '2', '-i', '-', '-af', 'loudnorm=I=-11.5:TP=-1.0:LRA=11', '-ar', str(SR), sys.argv[1]], input=(out * .5).astype(np.float32).tobytes(), check=True)
+# master: 1.5 dB louder than 1997 (−13 → −11.5 LUFS, ≈ +20 %), voice/music/sfx raised equally
 print('mixed', sys.argv[1], len(cues), 'cues', round(END, 1), 's; last word ends', round(last, 2), '→ music silent from', round(last + 3.0, 2))

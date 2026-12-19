@@ -25,7 +25,7 @@ export function phoneShell(c,x,y,w,rot,fn){const h=w*2.05;c.save();c.translate(x
 export function handPhone(c,x,y,w,rot,fn,sx=260,sy=1300){
  const a=Math.atan2(y+w*.7-sy,x-w*.2-sx),L=Math.hypot(x-w*.2-sx,y+w*.7-sy);c.save();c.translate(sx,sy);c.rotate(a);c.beginPath();c.roundRect(-40,-110,L-40,220,30);c.fillStyle=SLEEVE;c.fill();c.lineWidth=12;c.strokeStyle=INK;c.stroke();c.restore()
  const ov=(px,py,A,B,r)=>{c.beginPath();c.ellipse(px,py,A,B,r,0,2*PI);c.fillStyle=SKIN;c.fill();c.lineWidth=12;c.strokeStyle=INK;c.stroke()}
- ov(x-w*.05,y+w*.75,w*.42,w*.34,-.4);fn(c,x,y,w,rot);ov(x-w*.5,y+w*.5,w*.17,w*.3,.5)}
+ ov(x-w*.05,y+w*.75,w*.42,w*.34,-.4);fn(c,x,y,w,rot);ov(x-w*.5,y+w*.85,w*.17,w*.3,.5)}
 // thought bubble (screen space): centre x,y, size w×h, tail towards (tx,ty), a = alpha, fn draws content at (0,0)
 export function bubble(c,x,y,w,h,tx,ty,a,fn){if(a<=0)return;c.save();c.globalAlpha=a;c.lineWidth=8;c.strokeStyle=INK;c.fillStyle='#fffaf0'
  for(let k=0;k<3;k++){const u=(k+1)/4,r=14+k*9;c.beginPath();c.arc(mix(tx,x,u*.8),mix(ty,y+h*.35,u*.8),r,0,2*PI);c.fill();c.stroke()}
@@ -53,7 +53,7 @@ export function draw(c,t,S){
  const b=B(),sh=pick(t,shots(b,S),S.t1),{n,u,e}=sh,H=660
  const cupX=t<b.kaffee-.2?0:mix(1880,1560,smooth((t-b.kaffee+.2)/.5))
  if(n==='wide'||n==='order'||n==='shock'){
-  const v=n==='wide'?view2(c,'cafeEU',mix(1.0,1.08,e),mix(1250,1350,e),1000):n==='order'?view2(c,'cafeEU',mix(1.5,1.62,e),mix(1380,1420,e),1010):view2(c,'cafeEU',mix(2.0,2.25,e),mix(1240,1300,e),930)
+  const v=n==='wide'?view2(c,'cafeEU',mix(1.0,1.08,e),mix(1250,1350,e),940):n==='order'?view2(c,'cafeEU',mix(1.5,1.62,e),mix(1380,1420,e),1010):view2(c,'cafeEU',mix(2.0,2.25,e),mix(1240,1300,e),930)
   lookBg(c,L)
   const wk=n==='wide'&&t<S.t0+1.9,bx=n==='wide'?mix(760,1160,smooth((t-S.t0)/1.9)):1160
   v.mid(()=>{bar(c,t,cupX)
@@ -84,15 +84,15 @@ export function draw(c,t,S){
   if(z&&t<b.nul+.25){c.save();c.globalAlpha=(b.nul+.25-t)*2;c.fillStyle='#ff2040';c.fillRect(0,0,1920,1080);c.restore()}
   kw(c,t,b.neun,b.weg+1.0,'−940 €',1500,260,170,'#ff3b4a')}
  if(n==='lesson'||n==='wait'||n==='dream'||n==='q1'){
-  const v=n==='lesson'?view2(c,'cafeEU',mix(1.35,1.45,e),mix(820,880,e),1010):n==='wait'?view2(c,'cafeEU',mix(1.85,2.0,e),mix(880,900,e),930):n==='dream'?view2(c,'cafeEU',mix(1.6,1.5,e),mix(1000,980,e),880):view2(c,'cafeEU',mix(1.05,1.12,e),mix(1100,1150,e),1000)
+  const v=n==='lesson'?view2(c,'cafeEU',mix(1.3,1.4,e),mix(820,880,e),900):n==='wait'?view2(c,'cafeEU',mix(1.85,2.0,e),mix(880,900,e),930):n==='dream'?view2(c,'cafeEU',mix(1.6,1.5,e),mix(1000,980,e),880):view2(c,'cafeEU',mix(1.05,1.12,e),mix(1100,1150,e),1000)
   lookBg(c,L)
   const out=n==='q1'&&t>b.qe+1.9,bx=out?mix(860,700,smooth((t-b.qe-1.9)/1.2)):860
   v.mid(()=>{bar(c,t,0);cup(c,560,1060,.75,t,n!=='q1'||t<b.qe)
-   shadow(c,1080,FLOOR,60);wurst(c,1080,FLOOR,190,t,{pose:'idle',face:n==='q1'?'sleepy':'neutral',flip:true})
+   if(n==='q1'){shadow(c,1080,FLOOR,60);wurst(c,1080,FLOOR,190,t,{pose:'idle',face:'sleepy',flip:true})}
    const face=n==='lesson'?(t>b.klein?'think':'curious'):n==='wait'?(t>b.fuenf?'curious':'think'):n==='dream'?(t>b.richt?'sly':'think'):'think'
    shadow(c,bx,FLOOR,110);bruno(c,bx,FLOOR,H,t,{pose:out?'walk':(n==='wait'?'phone':'idle'),face,flip:out})})
   v.front();lookChars(c,L)
-  if(n==='lesson'){kw(c,t,b.klein,b.also-.15,'KLEIN KAUFEN',1380,200,120,'#fff');kw(c,t,b.verl,b.also-.15,'= GROSS VERLIEREN',1380,340,110,'#ff3b4a')}
+  if(n==='lesson'){kw(c,t,b.klein,b.also-.15,'KLEIN KAUFEN',960,110,100,'#fff');kw(c,t,b.verl,b.also-.15,'= GROSS VERLIEREN',960,225,100,'#ff3b4a')}
   if(n==='wait')kw(c,t,b.fuenf,b.kaufst-.5,'4.999 €',1450,260,170,'#ffe14d')
   if(n==='dream'){const [hx,hy]=scr(v,860+60,FLOOR-H*.98),a=smooth((t-b.kaufst)/.25)
    bubble(c,1350,330,560,360,hx+60,hy-20,a,()=>{if(t>b.richt-.05)tvIcon(c,0,0,1.25*(.8+.2*smooth((t-b.richt)/.2)));else text(c,'?',0,0,180,'#211424',0)})

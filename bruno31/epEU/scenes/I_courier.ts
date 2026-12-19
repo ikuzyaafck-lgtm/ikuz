@@ -29,30 +29,30 @@ function openDoor(c,u){if(u<=0)return;const {x,y,w,h}=DOOR;c.save();c.lineWidth=
  c.beginPath();c.arc(x+w*.75,y+180,26,0,2*PI);c.fillStyle='#ffe3a0';c.fill()
  const lw=w*(1-.78*smooth(u));c.beginPath();c.moveTo(x,y);c.lineTo(x+lw,y+30*smooth(u));c.lineTo(x+lw,y+h-30*smooth(u));c.lineTo(x,y+h);c.closePath();c.fillStyle='#2f5d9a';c.fill();c.stroke()
  c.strokeRect(x,y,w,h);c.restore()}
-function stack(c,x,y,n){for(let i=0;i<n;i++)cbox(c,x+((i*37)%30)-15,y-i*95,170-i*15,95,null,['#d8a868','#e8c070','#c89858'][i%3])}
+function stack(c,x,y,n){for(let i=0;i<n;i++)cbox(c,x+((i*37)%30)-15,y-i*58,170-i*15,58,null,['#d8a868','#e8c070','#c89858'][i%3])}
 export function draw(c,t,S){
  const L='overcast',tk=T.w('courier','klingelt'),tKu=T.w('courier','Kurier'),tKi=T.w('courier','Kissen'),tMi=T.w('courier','Mixer'),tB=T.w('courier','Schlauchboot'),tA=T.w('courier','Keine')
  const c1=tKu-.05,c2=tB-.25,H=660
  const doorU=clamp((t-(tKu-.5))/.5),bx=1600
  if(t<c1){ // S1 wide: courier comes up the stairs, rings, door opens
-  const u=(t-S.t0)/(c1-S.t0),v=view2(c,'stairsEU',mix(1.0,1.1,smooth(u)),mix(1150,1300,smooth(u)),1010)
+  const u=(t-S.t0)/(c1-S.t0),v=view2(c,'stairsEU',mix(1.0,1.1,smooth(u)),mix(1150,1300,smooth(u)),940)
   lookBg(c,L);v.far(()=>openDoor(c,doorU))
   const cx=mix(-150,1120,smooth((t-S.t0)/(tk-.3-S.t0))),walking=t<tk-.3
-  v.mid(()=>{shadow(c,cx,FLOOR,90);extra(c,cx,FLOOR,620,walking?t:1,1);stack(c,cx+90,FLOOR-230,3)
+  v.mid(()=>{shadow(c,cx,FLOOR,90);extra(c,cx,FLOOR,620,walking?t:1,1);stack(c,cx+70,FLOOR-140,3)
    if(doorU>0){shadow(c,bx,FLOOR-10,100);bruno(c,bx,FLOOR-10,H,t,{pose:'idle',face:'curious',flip:true})}})
   v.front();lookChars(c,L)
-  if(t>tk){v.far(()=>light(c,BELL[0],BELL[1]+20,120,'#ffe07a',.8*(1-smooth((t-tk)/1.2))));const [x0,y0,s]=v.tr(0);burst(c,x0+(BELL[0]+40)*s,y0+(BELL[1]-320)*s,.5,'RIIING!',t-tk)}
+  if(t>tk){v.far(()=>light(c,BELL[0],BELL[1]+20,120,'#ffe07a',.8*(1-smooth((t-tk)/1.2))));const [x0,y0,s]=v.tr(0);burst(c,x0+(BELL[0]-200)*s,y0+(BELL[1]-120)*s,.45,'RIIING!',t-tk)}
   kw(c,t,T.w('courier','halb')-.1,c1,'7:30',420,230,150)
  }else if(t<c2){ // S2 medium: pillow, blender, pile grows at Bruno's feet
-  const u=(t-c1)/(c2-c1),v=view2(c,'stairsEU',mix(1.5,1.62,smooth(u)),mix(1440,1480,smooth(u)),1060)
+  const u=(t-c1)/(c2-c1),v=view2(c,'stairsEU',mix(1.5,1.62,smooth(u)),mix(1440,1480,smooth(u)),1000)
   lookBg(c,L);v.far(()=>openDoor(c,1))
   const drop=(t0,x,fn)=>{if(t<t0-.35)return;const a=smooth((t-t0+.35)/.35);fn(c,mix(1200,x,a),FLOOR-20-(1-a)*300+(-140*sin(a*PI)))}
-  v.mid(()=>{shadow(c,1120,FLOOR,90);extra(c,1120,FLOOR,620,1,1);stack(c,1210,FLOOR-230,t<tKi-.35?3:t<tMi-.35?2:1)
+  v.mid(()=>{shadow(c,1120,FLOOR,90);extra(c,1120,FLOOR,620,1,1);stack(c,1190,FLOOR-140,t<tKi-.35?3:t<tMi-.35?2:1)
    shadow(c,bx,FLOOR-10,100);bruno(c,bx,FLOOR-10,H,t,{pose:'idle',face:t<tKi?'curious':'surprised',flip:true})
    drop(tMi,1420,(c,x,y)=>blender(c,x,y));drop(tKi,1400,(c,x,y)=>pillow(c,x,y))})
   v.front();lookChars(c,L)
  }else{ // S3 wide: the boat box slides in, Wurst barks, Bruno shrugs
-  const u=(t-c2)/(S.t1-c2),v=view2(c,'stairsEU',mix(1.02,1.14,smooth(u)),mix(1150,1100,smooth(u)),1020)
+  const u=(t-c2)/(S.t1-c2),v=view2(c,'stairsEU',mix(1.02,1.14,smooth(u)),mix(1150,1100,smooth(u)),960)
   const sh=t>tB+.35&&t<tB+.6?10*sin(t*80):0;c.save();c.translate(0,sh)
   lookBg(c,L);v.far(()=>openDoor(c,1))
   const bxx=mix(-500,780,smooth((t-c2)/.6)),wx=mix(bx-60,1330,smooth((t-tB-.5)/.5)),barking=t>tB+1
@@ -63,7 +63,7 @@ export function draw(c,t,S){
    if(t>tB+.5){shadow(c,wx,FLOOR,60);wurst(c,wx,FLOOR,190,t,{pose:barking?'bark':'run',face:barking?'bark':'surprised',flip:true})}})
   v.front();lookChars(c,L)
   const [x1,y1,s1]=v.tr(1)
-  for(const k of [0,1])if(t>tB+1+k*.7)burst(c,x1+(1330-260)*s1,y1+(FLOOR-330)*s1-k*20,.4,'WUFF!',t-tB-1-k*.7)
+  for(const k of [0,1])if(t>tB+1+k*.7)burst(c,x1+(1330-260)*s1,y1+(FLOOR-440)*s1-k*20,.4,'WUFF!',t-tB-1-k*.7)
   c.restore()}
  const sc=[c1,c2].map(x=>t-x).filter(x=>x>=0&&x<.12);if(sc.length){c.save();c.globalAlpha=(.12-sc[0])/.12*.4;c.fillStyle='#fff';c.fillRect(0,0,1920,1080);c.restore()}}
 export const sfx=():any[]=>{const tk=T.w('courier','klingelt'),tKu=T.w('courier','Kurier'),tB=T.w('courier','Schlauchboot'),s0=T.s('courier')-2.2,o:any[]=[]
