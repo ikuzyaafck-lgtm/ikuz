@@ -32,3 +32,15 @@ export function darkness(c,a,holes,col='#04061a',W=1920,H=1080){
  x.globalCompositeOperation='destination-out'
  for(const [hx,hy,r,s] of holes){const g=x.createRadialGradient(hx,hy,0,hx,hy,r);g.addColorStop(0,'rgba(0,0,0,'+s+')');g.addColorStop(.45,'rgba(0,0,0,'+s*.6+')');g.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=g;x.fillRect(hx-r,hy-r,2*r,2*r)}
  c.drawImage(dk,0,0)}
+
+// day looks (subtle variants of the bright ART day; 0 = as in the test)
+export function dayLook(c,n,k=1,W=1920,H=1080){
+ if(!n||k<=0)return
+ const op=(mode,fill,a)=>{c.save();c.globalCompositeOperation=mode;c.globalAlpha=a*k;c.fillStyle=fill;c.fillRect(0,0,W,H);c.restore()}
+ const lin=(stops,x1=0,y1=H)=>{const L=c.createLinearGradient(0,0,x1,y1);stops.forEach(([o,col])=>L.addColorStop(o,col));return L}
+ const vig=(a,col)=>{const R=c.createRadialGradient(W*.5,H*.55,H*.4,W*.5,H*.55,H*1.1);R.addColorStop(0,col+'00');R.addColorStop(1,col);op('multiply',R,a)}
+ if(n===1){op('soft-light',lin([[0,'#ffd08a'],[1,'#ff9a5a']],W,H*.3),.45);op('multiply',lin([[0,'#fff3e0'],[1,'#f0d6c0']]),.35);vig(.35,'#5a3020')}   // Morgensonne
+ if(n===2){op('multiply',lin([[0,'#cfe0f0'],[1,'#e8eef2']]),.35);op('saturation','#808080',.12);op('soft-light','#9ab8d8',.3);vig(.3,'#203040')}      // Frischer Vormittag
+ if(n===3){op('soft-light',lin([[0,'#ffe8a0'],[.5,'#ffffff'],[1,'#ffd0b0']],W,0),.4);op('multiply','#fff0dc',.3);vig(.4,'#402818')}                 // Goldener Nachmittag
+ if(n===4){op('saturation','#808080',.2);op('multiply',lin([[0,'#d8dce6'],[1,'#c8c6cc']]),.4);op('soft-light','#ffe6c8',.25);vig(.4,'#202030')}     // Bewölkt, weich
+}
