@@ -1,0 +1,34 @@
+// «1 € pro Sekunde» — kit on top of ep97/kit: time-of-day looks (Tag → Abend → Nacht) and light passes.
+// Characters: only core/actors + core/friends. Locations: ./loc/*.ts (registerLoc, 2600×1500 layers).
+export * from '../ep97/kit'
+import {LW,LH,K,P,layer,grade,smooth,clamp,mix} from '../ep97/kit'
+// camera with access to the far layer transform too (lit windows live on layer 0)
+export function view2(c,kind,Z,fx,fy,blur=0,W=1920,H=1080){
+ const tr=(j)=>{const s=0.96*Z*K[j],px=LW/2+(fx-LW/2)*P[j],py=LH*.62+(fy-LH*.62)*P[j];return [W/2-px*s,H/2-py*s,s]}
+ const at=(j,fn)=>{const [x,y,s]=tr(j);c.save();c.translate(x,y);c.scale(s,s);fn();c.restore()}
+ const bg=()=>{at(0,()=>c.drawImage(layer(kind,0,blur),0,0));at(1,()=>c.drawImage(layer(kind,1,Math.max(0,blur-3)),0,0))}
+ bg()
+ return {far:(fn)=>at(0,fn),mid:(fn)=>at(1,fn),front:()=>at(2,()=>c.drawImage(layer(kind,2,blur+8),0,0)),bg,tr}}
+// time of day: v = 0 Tag (approved bright ART look), 1 Abend (grade 1 Dämmerung), 2 Nacht (deep blue, lamps carry the light)
+export function tod(c,v,k=1,W=1920,H=1080){
+ if(v<=0||k<=0)return
+ const ev=clamp(v),nt=clamp(v-1)
+ grade(c,1,ev*(1-.35*nt)*k,W,H)
+ if(nt>0){c.save();c.globalCompositeOperation='multiply';c.globalAlpha=nt*k
+  const L=c.createLinearGradient(0,0,0,H);L.addColorStop(0,'#1b2350');L.addColorStop(.6,'#3a4378');L.addColorStop(1,'#2a2c55');c.fillStyle=L;c.fillRect(0,0,W,H)
+  const R=c.createRadialGradient(W*.5,H*.55,H*.3,W*.5,H*.55,H*1.0);R.addColorStop(0,'#ffffff');R.addColorStop(1,'#4a4a70');c.fillStyle=R;c.fillRect(0,0,W,H);c.restore()}}
+// additive light blob (use inside a layer transform or in screen space)
+export function light(c,x,y,r,col,a=1){if(a<=0)return;c.save();c.globalCompositeOperation='lighter';c.globalAlpha=a
+ const g=c.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,col);g.addColorStop(.35,col.slice(0,7)+'55');g.addColorStop(1,col.slice(0,7)+'00');c.fillStyle=g;c.fillRect(x-r,y-r,2*r,2*r);c.restore()}
+// lamp cone (street lamp light falling on the pavement)
+export function cone(c,x,y0,y1,w,col,a){if(a<=0)return;c.save();c.globalCompositeOperation='lighter';c.globalAlpha=a
+ const g=c.createLinearGradient(0,y0,0,y1);g.addColorStop(0,col+'aa');g.addColorStop(1,col+'00');c.fillStyle=g;c.beginPath();c.moveTo(x-30,y0);c.lineTo(x+30,y0);c.lineTo(x+w,y1);c.lineTo(x-w,y1);c.closePath();c.fill()
+ c.globalAlpha=a*.8;c.beginPath();c.ellipse(x,y1-10,w*.9,60,0,0,2*Math.PI);const e=c.createRadialGradient(x,y1-10,0,x,y1-10,w);e.addColorStop(0,col+'66');e.addColorStop(1,col+'00');c.fillStyle=e;c.fill();c.restore()}
+// darkness with holes: whole frame goes to night-black except radial light holes [[x,y,r,strength],...] (screen coords)
+let dk=null
+export function darkness(c,a,holes,col='#04061a',W=1920,H=1080){
+ if(!dk){dk=document.createElement('canvas');dk.width=W;dk.height=H}
+ const x=dk.getContext('2d');x.globalCompositeOperation='source-over';x.clearRect(0,0,W,H);x.fillStyle=col;x.globalAlpha=a;x.fillRect(0,0,W,H);x.globalAlpha=1
+ x.globalCompositeOperation='destination-out'
+ for(const [hx,hy,r,s] of holes){const g=x.createRadialGradient(hx,hy,0,hx,hy,r);g.addColorStop(0,'rgba(0,0,0,'+s+')');g.addColorStop(.45,'rgba(0,0,0,'+s*.6+')');g.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=g;x.fillRect(hx-r,hy-r,2*r,2*r)}
+ c.drawImage(dk,0,0)}
