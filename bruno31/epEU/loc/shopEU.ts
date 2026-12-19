@@ -1,5 +1,7 @@
 // shopEU — electronics shop inside at night: TV wall, bright ceiling panels, dark night windows left, checkout right.
 import {registerLoc,LW,LH} from '../kit'
+// SHOPWIN = window glass (layer 0): at night darken it with a dark-blue rect + lamp dots (see tpaint S3)
+export const SHOPWIN={x:62,y:282,w:516,h:716}
 export const COUNTER={x:1700,top:1130},TERM={x:1800,y:1090}
 registerLoc('shopEU',(c,j,P)=>{
  const {r,o,p,line,glow,txt,grad}=P
@@ -7,9 +9,9 @@ registerLoc('shopEU',(c,j,P)=>{
   r(-20,-20,LW+40,LH+40,grad(0,0,0,LH,'#eef2f6','#d8dee6'),0)
   r(-20,-20,LW+40,190,'#f8fafc',5);for(let k=0;k<6;k++){r(120+k*430,60,300,50,'#ffffff',4,6);glow(270+k*430,110,260,'#ffffffaa')}
   // night windows (left) — outside dark blue with lamp dots
-  r(40,260,560,760,'#4a5568',8,6);r(62,282,516,716,grad(0,282,0,998,'#0e1638','#1d2b5c','#2a3768'),5)
-  for(let k=0;k<3;k++){o(140+k*170,520+k*40,10,10,'#ffe7a0',0);glow(140+k*170,520+k*40,70,'#ffd88a88')}
-  r(62,860,516,140,'#171b33',0);line('#4a5568',10,320,282,320,998);line('#4a5568',10,62,640,578,640)
+  r(40,260,560,760,'#4a5568',8,6);r(62,282,516,716,grad(0,282,0,998,'#5fb6f0','#cfeeff'),5)
+  for(let k=0;k<3;k++)r(90+k*170,600-k*60,140,400+k*60,['#f2c9a0','#cfd8f0','#e8b8c8'][k],4)
+  r(62,860,516,140,'#8a8f9a',0);line('#4a5568',10,320,282,320,998);line('#4a5568',10,62,640,578,640)
   // TV wall
   const sc=['#3a7bff','#ff6a3d','#4fd17a','#c45bff','#ffcf3f','#2fd0e0']
   for(let a=0;a<4;a++)for(let b=0;b<3;b++){const x=760+a*300,y=280+b*210;r(x,y,260,170,'#15151f',7,8);r(x+12,y+12,236,146,grad(x,y,x+236,y+146,sc[(a+b)%6],sc[(a+b+2)%6]),0,4);o(x+90,y+80,30,30,'#ffffff66',0)}

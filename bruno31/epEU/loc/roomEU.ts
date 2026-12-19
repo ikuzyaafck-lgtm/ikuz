@@ -1,12 +1,13 @@
 // roomEU — Bruno's bedroom today: bed, desk with laptop, poster, plant, window (night sky).
 import {registerLoc,LW,LH} from '../kit'
+// window glass (layer 0) for night/day light passes; bed (layer 1) top y 980, x 80..960; desk x 1880..2480 (laptop screen at 2150,935)
+export const ROOMWIN={x:1725,y:245,w:510,h:470},LAPTOP=[2150,935]
 registerLoc('roomEU',(c,j,P)=>{
  const {r,o,p,line,glow,txt,grad,rnd}=P
  if(j===0){
   r(-20,-20,LW+40,LH+40,grad(0,0,0,LH,'#b7c9e8','#9fb3d8'),0)
-  r(1700,220,560,520,'#e8e8f0',8,8);r(1725,245,510,470,grad(0,245,0,715,'#1a2350','#34407a'),5)
-  for(let k=0;k<14;k++)o(1750+rnd()*460,260+rnd()*300,3,3,'#fff',0);o(2120,330,40,40,'#fff6d0',0)
-  for(let k=0;k<6;k++){const x=1740+k*85,h=120+(k*53)%120;r(x,715-h,70,h,'#171b33',0);if(k%2)r(x+20,715-h+30,20,26,'#ffd27a',0)}
+  r(1700,220,560,520,'#e8e8f0',8,8);r(1725,245,510,470,grad(0,245,0,715,'#5fb6f0','#bfe6ff'),5);o(1840,330,70,26,'#fff',0);o(2100,300,60,22,'#fff',0)
+  for(let k=0;k<6;k++){const x=1740+k*85,h=120+(k*53)%120;r(x,715-h,70,h,['#f2c9a0','#cfd8f0','#e8b8c8'][k%3],4);r(x+20,715-h+30,20,26,'#6fa0d0',0)}
   line('#e8e8f0',8,1980,245,1980,715)
   r(420,280,300,400,'#ff6a3d',7,6);o(570,420,90,90,'#ffcf3f',6);txt('GAME',570,600,48,'#fff')
   r(860,620,560,22,'#8a5a3a',6);for(let k=0;k<5;k++)r(880+k*100,520,70,100,['#e5302a','#2fb8d0','#ffcf3f','#7cc55a','#c45bff'][k],5,4)

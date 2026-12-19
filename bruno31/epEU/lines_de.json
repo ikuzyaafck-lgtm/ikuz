@@ -1,0 +1,352 @@
+[
+[
+"hook",
+"Viertausendneunhundertsiebenundneunzig. Achtundneunzig. Neunundneunzig. … Abgelehnt.",
+"Флешфорвард: ночная заправка, касса. «4997… 98… 99… Отклонено.» → чёрный экран «3 TAGE VORHER» 2 с без голоса",
+"tanke_night",
+"night"
+],
+[
+"wake",
+"Du wachst auf. Dein Handy vibriert. Eine Nachricht. Unbekannte Nummer.",
+"Просыпаешься. Вибрирует телефон. Сообщение. Неизвестный номер.",
+"bedroom",
+"fresh"
+],
+[
+"msg1",
+"„Ab jetzt bekommst du jede Sekunde einen Euro. Viel Spaß.“",
+"«С этого момента ты получаешь евро каждую секунду. Удачи.»",
+"bedroom",
+"fresh"
+],
+[
+"app",
+"Du öffnest deine Bank-App. Siebenundvierzig Euro. Achtundvierzig. Neunundvierzig. Das Geld wächst. Live.",
+"Открываешь банк: 47, 48, 49 €. Деньги растут. В прямом эфире.",
+"bedroom",
+"fresh"
+],
+[
+"rules",
+"Dann kommt die zweite Nachricht. „Regel eins: Jeder Kauf setzt dein Konto auf null. Regel zwei: Wenn du fünftausend Sekunden lang nichts kaufst … passiert etwas.“",
+"Второе сообщение: «Правило 1: любая покупка обнуляет счёт. Правило 2: если 5000 секунд ничего не купишь… что-то случится.»",
+"bedroom",
+"fresh"
+],
+[
+"calc",
+"Fünftausend Sekunden. Das sind eine Stunde, dreiundzwanzig Minuten und zwanzig Sekunden. Und was dann passiert, schreibt dir niemand.",
+"5000 секунд — это 1 ч 23 мин 20 с. А что будет потом — никто не пишет.",
+"bedroom",
+"fresh"
+],
+[
+"kitchen",
+"Okay. Erst mal Frühstück. Du sitzt in der Küche und starrst aufs Handy. Dreihundert Euro. Vierhundert. Wurst starrt auch. Sie versteht nur nicht, warum du seit zwanzig Minuten nicht blinzelst.",
+"Кухня, завтрак, смотришь в телефон: 300, 400 €. Вурст тоже смотрит — не понимает, почему ты 20 минут не моргаешь.",
+"kitchen",
+"fresh"
+],
+[
+"cafe",
+"Du holst dir einen Kaffee. Zwei Euro achtzig. Du zahlst mit dem Handy. Piep. Und dein Konto? Null. Neunhundertvierzig Euro, weg. Für einen Kaffee.",
+"Кофе за 2,80. Оплата телефоном. Пик. Счёт — ноль. 940 € пропали. За кофе.",
+"cafe",
+"fresh"
+],
+[
+"lesson",
+"Erste Lektion: Wer klein kauft, verliert groß. Also wartest du. Bis kurz vor fünftausend. Und dann kaufst du etwas Richtiges.",
+"Урок 1: покупаешь мелочь — теряешь много. Значит, ждать почти до 5000 и купить что-то стоящее.",
+"cafe",
+"fresh"
+],
+[
+"q1",
+"Was würdest du dir für fünftausend Euro kaufen?",
+"ВОПРОС 1: Что бы ты купил за 5000 €? (карточка ≤3 с + 2 с музыки)",
+"cafe",
+"fresh"
+],
+[
+"bus",
+"Vormittag. Du fährst Bus. Viertausend Euro auf dem Konto, Zeit genug. Die Heizung ist warm, der Bus schaukelt … und du schläfst ein.",
+"Полдень, автобус. 4000 €, времени полно. Тепло, укачивает… засыпаешь.",
+"bus",
+"fresh"
+],
+[
+"buswake",
+"Du schreckst hoch. Blick aufs Handy: dreitausendfünfhundert. Puh. Noch fast eine halbe Stunde.",
+"Просыпаешься в испуге: 3500. Фух, ещё почти полчаса.",
+"bus",
+"fresh"
+],
+[
+"frozen",
+"Moment. Die Zahl bewegt sich nicht. Das Handy hängt. Du startest es neu … Viertausendsiebenhundert. Noch fünf Minuten!",
+"Стоп. Цифра не двигается — телефон завис. Перезагрузка… 4700. Осталось 5 минут!",
+"bus",
+"fresh"
+],
+[
+"kiosk",
+"Du springst aus dem Bus, rennst zum nächsten Kiosk und kaufst das Erste, was du siehst. Hundefutter. Drei Euro neunzig.",
+"Выскакиваешь, бежишь к киоску, покупаешь первое попавшееся. Корм для собаки, 3,90.",
+"kiosk",
+"gold"
+],
+[
+"regret",
+"Viertausendsiebenhundert Euro für eine Dose Hundefutter. Wurst findet das übrigens großartig. Du nicht. Du hättest einen Fernseher haben können.",
+"4700 € за банку корма. Вурст в восторге. Ты — нет. Мог бы телевизор купить.",
+"kiosk",
+"gold"
+],
+[
+"afternoon",
+"Am Nachmittag machst du es besser. Du wartest bis viertausendachthundert. Und kaufst einen E-Scooter. Na also.",
+"После обеда делаешь правильно: ждёшь до 4800 и берёшь электросамокат. Вот так.",
+"street",
+"overcast"
+],
+[
+"bait_like",
+"Wenn du jetzt schon schwitzt: Lass ein Like da.",
+"Байт: Если уже вспотел — поставь лайк.",
+"street",
+"overcast"
+],
+[
+"night1",
+"Dann kommt die Nacht. Und du merkst: Fünftausend Sekunden sind weniger als ein halber Schlaf. Wecker auf eine Stunde und zwanzig Minuten.",
+"Ночь. 5000 секунд — меньше половины сна. Будильник на 1 ч 20 мин.",
+"bedroom",
+"evening>night"
+],
+[
+"alarms",
+"Zwei Uhr. Wecker. Du bestellst ein Kopfkissen. Drei Uhr zwanzig. Wecker. Ein Mixer. Vier Uhr vierzig. Wecker. Du weißt nicht mal mehr, was du kaufst.",
+"2:00 будильник — подушка онлайн. 3:20 — блендер. 4:40 — уже не знаешь, что покупаешь.",
+"bedroom",
+"night"
+],
+[
+"q2",
+"Und jedes Mal, wenn du die Augen zumachst, nur eine Frage: Was passiert bei fünftausend?",
+"ВОПРОС 2: …и каждый раз одна мысль: что случится на 5000? (карточка ≤3 с)",
+"bedroom",
+"night"
+],
+[
+"courier",
+"Um halb acht klingelt es. Der Kurier. Mit einem Kissen, einem Mixer … und einem Schlauchboot. Keine Ahnung, warum.",
+"7:30 звонок. Курьер: подушка, блендер… и надувная лодка. Без понятия зачем.",
+"stairs",
+"fresh"
+],
+[
+"day2",
+"Tag zwei. Diesmal hast du einen Plan. Kein Hundefutter mehr. Du wartest bis viertausendfünfhundert und kaufst endlich den Fernseher. Du steigst in den Zug in die Stadt. Fünfzehn Minuten Fahrt. Genug Zeit.",
+"День 2. План: ждёшь до 4500 и берёшь наконец телевизор. Поезд в город, 15 минут. Времени хватит.",
+"platform",
+"gold"
+],
+[
+"delay",
+"Dann die Durchsage: „Sehr geehrte Fahrgäste, unsere Weiterfahrt verzögert sich um wenige Minuten.“",
+"Объявление: «Уважаемые пассажиры, задержка на несколько минут.»",
+"train",
+"overcast"
+],
+[
+"delay2",
+"Noch zwölf Minuten. „Die Verzögerung beträgt jetzt weitere zehn Minuten.“ Noch sieben. Aussteigen geht nicht. Online kaufen auch nicht. Kein Netz. Du sitzt da und zählst mit.",
+"Осталось 12 мин. «Задержка ещё на 10 минут.» Осталось 7. Не выйти, онлайн не купить — нет сети. Сидишь и считаешь.",
+"train",
+"overcast"
+],
+[
+"arrive",
+"Der Zug hält. Noch drei Minuten. Die Türen gehen auf, und du rennst. Am Bäcker vorbei. Am Kiosk vorbei. Nicht schon wieder Hundefutter.",
+"Поезд встал. 3 минуты. Двери — и бежишь. Мимо пекарни, мимо киоска. Только не корм опять.",
+"station_exit",
+"overcast"
+],
+[
+"store",
+"Elektromarkt. Du zeigst auf den größten Fernseher und rennst zur Kasse.",
+"Магазин электроники. Тычешь в самый большой телевизор и к кассе.",
+"elektro",
+"inside"
+],
+[
+"till",
+"Die Kassiererin scannt. Ganz … langsam. Zehn Sekunden. „Möchten Sie eine Tüte?“ Sieben. Fünf. „Bitte bezahlen.“ Vier. Drei. Zwei …",
+"Кассирша сканирует… медленно. 10 секунд. «Пакет нужен?» 7. 5. «Оплатите, пожалуйста.» 4. 3. 2…",
+"elektro",
+"inside"
+],
+[
+"paid",
+"Piep. Null. Gekauft. Du stehst draußen, mit einem Fernseher für viertausendneunhundert Euro, und zitterst immer noch.",
+"Пик. Ноль. Куплено. Стоишь на улице с телевизором за 4900 € и всё ещё трясёшься.",
+"street",
+"overcast"
+],
+[
+"felix",
+"Genau da kommt dein bester Kumpel Felix. „Krass! Den wollte ich auch! Woher hast du das Geld?“ Du überlegst. Lange. Und dann erzählst du ihm alles.",
+"Тут лучший друг Феликс: «Ого! Я такой же хотел! Откуда деньги?» Долго думаешь… и рассказываешь всё.",
+"street",
+"evening"
+],
+[
+"felix2",
+"Felix nickt. „Also … du kriegst Geld fürs Atmen?“ „Für Sekunden, Felix.“ „Ich atme auch Sekunden.“",
+"Феликс кивает: «То есть… тебе платят за то, что дышишь?» — «За секунды, Феликс.» — «Я тоже секунды дышу.»",
+"street",
+"evening"
+],
+[
+"bait_abo",
+"Kurz dazwischen: Wenn du wissen willst, wie das ausgeht, abonnier den Kanal. Denn gleich wird es ernst.",
+"Байт: Хочешь знать, чем кончится — подпишись. Сейчас станет серьёзно.",
+"street",
+"evening"
+],
+[
+"plan",
+"Ihr macht einen Plan. Schichten. Einer schläft, der andere wacht mit deinem Handy. Und bei viertausend geht einer zur Tankstelle und kauft irgendwas.",
+"План: смены. Один спит, другой дежурит с телефоном. На 4000 — на заправку, купить что угодно.",
+"felix_room",
+"evening"
+],
+[
+"rich",
+"Felix rechnet: einen Euro pro Sekunde, das sind über sechsundachtzigtausend Euro am Tag. Über einunddreißig Millionen im Jahr. „Wir sind Millionäre! Was soll da schiefgehen?“ „Nichts“, sagst du. Wurst ist sich da nicht so sicher.",
+"Феликс считает: 86 тысяч в день, больше 31 миллиона в год. «Мы миллионеры! Что может пойти не так?» — «Ничего». Вурст не уверена (крупно).",
+"felix_room",
+"evening"
+],
+[
+"night2",
+"Nacht zwei. Felix sitzt im Dunkeln, das Handy leuchtet ihm ins Gesicht. Du schläfst. Felix geht zur Tankstelle, kauft einen Kaugummi, kommt zurück. Wechsel. Jetzt schläft Felix, und du sitzt im blauen Licht. Es funktioniert.",
+"Монтаж ночи 2 (~15 с): Феликс в темноте, телефон светит в лицо; ты спишь; он на заправку — жвачка — назад; смена: он спит, ты в синем свете. Работает.",
+"montage_night2",
+"night"
+],
+[
+"day3",
+"Der dritte Tag läuft wie ein Uhrwerk. Kaufen. Warten. Kaufen. Eine Konsole, zwei Fahrräder, ein Massagesessel. Und kein Platz mehr in der Wohnung.",
+"День 3 как часы: купил, ждёшь, купил. Приставка, два велика, массажное кресло. Места в квартире больше нет.",
+"montage_day3",
+"fresh>gold>overcast>evening"
+],
+[
+"night3",
+"Nacht drei. Drei Uhr morgens. Felix hat Schicht. Viertausendzweihundert. Er hält das Handy ans Terminal … „Abgelehnt.“ Nochmal. „Abgelehnt.“",
+"Ночь 3, 3 часа. Смена Феликса. 4200. Телефон к терминалу… «Отклонено». Ещё раз — «Отклонено».",
+"tanke_night",
+"night"
+],
+[
+"wakeup",
+"Felix rennt zurück und rüttelt dich wach. Du verstehst gar nichts. Dann liest du die Nachricht deiner Bank: „Ihr Konto wurde vorläufig gesperrt. Verdacht auf Geldwäsche.“ Und plötzlich bist du hellwach.",
+"Феликс бежит назад, трясёт тебя. Ты сонный, ничего не понимаешь. Сообщение банка: «Счёт временно заблокирован. Подозрение в отмывании денег.» Ты резко проснулся.",
+"bedroom",
+"night"
+],
+[
+"hotline",
+"Ihr ruft die Hotline an. „Ich bekomme jede Sekunde einen Euro.“ Stille. „Von wem?“ „Weiß ich nicht.“ Sie glaubt dir kein Wort.",
+"Звонок на горячую линию: «Мне каждую секунду приходит евро.» Тишина. «От кого?» — «Не знаю.» Не верит ни слову.",
+"bedroom",
+"night"
+],
+[
+"prove",
+"Also schickst du Screenshots. Zehn Sekunden später: zehn Euro mehr. Sie sieht es live. Lange Pause. „Ihr Konto ist wieder frei.“",
+"Шлёшь скриншоты. Через 10 секунд +10 €. Она видит вживую. Пауза. «Ваш счёт разблокирован.»",
+"bedroom",
+"night"
+],
+[
+"relief",
+"Viertausendfünfhundert. Noch acht Minuten. Puh. Felix ist fertig. „Ich geh schlafen. Du machst das.“ Schlafen kannst du nach so einer Nacht sowieso nicht.",
+"4500, ещё 8 минут. Фух. Феликс без сил: «Я спать. Давай ты.» Тебе после такого всё равно не уснуть.",
+"bedroom",
+"night"
+],
+[
+"wurst",
+"Du ziehst die Jacke an. Und da sitzt Wurst. Drei Tage lang habt ihr gekauft: Fernseher, Konsole, Massagesessel. Und für sie? Eine Dose Hundefutter.",
+"Надеваешь куртку. А там сидит Вурст. Три дня вы покупали: телевизор, приставку, кресло. А ей? Банку корма.",
+"hall",
+"night"
+],
+[
+"grab",
+"Wurst springt. Schnappt sich das Handy. Und rennt.",
+"Вурст прыгает, хватает телефон — и убегает. (Бруно 0,4 с в ахуе)",
+"hall",
+"night"
+],
+[
+"chase",
+"Eine Sekunde stehst du nur da. Dann rennst du hinterher. Die Treppe runter, über den Bolzplatz. Das Ganze wird … unschön.",
+"Секунду просто стоишь. Потом за ней. Вниз по лестнице, через Bolzplatz. Всё становится… некрасиво. (драка, оба злые)",
+"bolzplatz",
+"night"
+],
+[
+"gotit",
+"Du hast das Handy. Puh. Viertausendneunhundertsechzig. Noch vierzig Sekunden.",
+"Телефон у тебя. Фух. 4960. Осталось 40 секунд. (бежит на заправку)",
+"bolzplatz",
+"night"
+],
+[
+"station",
+"Die Tankstelle. Du stürzt rein. Und niemand ist da. Die Kassiererin steht draußen. Rauchpause.",
+"Заправка. Влетаешь — никого. Кассирша снаружи. Перекур.",
+"tanke_night",
+"night"
+],
+[
+"count",
+"Fünf. Vier. Drei. Zwei. Eins.",
+"5. 4. 3. 2. 1. → 5000: только звуки и напряжённая музыка, без текста",
+"tanke_night",
+"night"
+],
+[
+"after",
+"Eine neue Nachricht. Nur ein Wort: „Nein.“ Dann aktualisiert sich die App. Und die Zahl läuft wieder. Nur … in die andere Richtung.",
+"Сообщение от незнакомца, одно слово: «Нет.» Приложение обновляется. Цифры снова бегут… только в другую сторону.",
+"tanke_night",
+"night"
+],
+[
+"cashier",
+"Die Kassiererin kommt rein. „Na, mein Lieber, was darf’s sein?“ „Nichts mehr.“",
+"Кассирша: «Ну, дорогой, что тебе?» — «Уже ничего.»",
+"tanke_night",
+"night"
+],
+[
+"felixend",
+"Du gehst zu Felix. Minus zweihundert Euro. Minus zweihunderteins. Ihr starrt beide aufs Handy. Und dann kommt die letzte Nachricht: „Regel drei: Jetzt zahlst du zurück. Jede Sekunde.“",
+"Идёшь к Феликсу. −200 €. −201. Оба смотрите в телефон. Последнее сообщение: «Правило 3: теперь ты платишь обратно. Каждую секунду.»",
+"felix_room",
+"night"
+],
+[
+"outro",
+"Wie es weitergeht? Wenn du es wissen willst: Abonnier den Kanal und lass ein Like da. Vielleicht gibt es einen zweiten Teil.",
+"Что дальше? Хочешь узнать — подпишись и поставь лайк. Может, будет вторая часть.",
+"felix_room",
+"night"
+]
+]

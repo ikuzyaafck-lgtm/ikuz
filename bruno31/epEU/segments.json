@@ -1,0 +1,206 @@
+[
+ {
+  "id": "A",
+  "name": "hook",
+  "lines": [
+   "hook"
+  ],
+  "owner": 1
+ },
+ {
+  "id": "B",
+  "name": "wake",
+  "lines": [
+   "wake",
+   "msg1",
+   "app",
+   "rules",
+   "calc"
+  ],
+  "owner": 1
+ },
+ {
+  "id": "C",
+  "name": "kitchen",
+  "lines": [
+   "kitchen"
+  ],
+  "owner": 1
+ },
+ {
+  "id": "D",
+  "name": "cafe",
+  "lines": [
+   "cafe",
+   "lesson",
+   "q1"
+  ],
+  "owner": 2
+ },
+ {
+  "id": "E",
+  "name": "bus",
+  "lines": [
+   "bus",
+   "buswake",
+   "frozen"
+  ],
+  "owner": 2
+ },
+ {
+  "id": "F",
+  "name": "kiosk",
+  "lines": [
+   "kiosk",
+   "regret"
+  ],
+  "owner": 2
+ },
+ {
+  "id": "G",
+  "name": "scooter",
+  "lines": [
+   "afternoon",
+   "bait_like"
+  ],
+  "owner": 2
+ },
+ {
+  "id": "H",
+  "name": "night1",
+  "lines": [
+   "night1",
+   "alarms",
+   "q2"
+  ],
+  "owner": 2
+ },
+ {
+  "id": "I",
+  "name": "courier",
+  "lines": [
+   "courier"
+  ],
+  "owner": 3
+ },
+ {
+  "id": "J",
+  "name": "platform",
+  "lines": [
+   "day2"
+  ],
+  "owner": 3
+ },
+ {
+  "id": "K",
+  "name": "train",
+  "lines": [
+   "delay",
+   "delay2"
+  ],
+  "owner": 3
+ },
+ {
+  "id": "L",
+  "name": "run",
+  "lines": [
+   "arrive"
+  ],
+  "owner": 3
+ },
+ {
+  "id": "M",
+  "name": "elektro",
+  "lines": [
+   "store",
+   "till"
+  ],
+  "owner": 3
+ },
+ {
+  "id": "N",
+  "name": "tvfelix",
+  "lines": [
+   "paid",
+   "felix",
+   "felix2",
+   "bait_abo"
+  ],
+  "owner": 3
+ },
+ {
+  "id": "O",
+  "name": "plan",
+  "lines": [
+   "plan",
+   "rich"
+  ],
+  "owner": 4
+ },
+ {
+  "id": "P",
+  "name": "night2",
+  "lines": [
+   "night2"
+  ],
+  "owner": 4
+ },
+ {
+  "id": "Q",
+  "name": "day3",
+  "lines": [
+   "day3"
+  ],
+  "owner": 4
+ },
+ {
+  "id": "R",
+  "name": "bank",
+  "lines": [
+   "night3",
+   "wakeup",
+   "hotline",
+   "prove",
+   "relief"
+  ],
+  "owner": 4
+ },
+ {
+  "id": "S",
+  "name": "grab",
+  "lines": [
+   "wurst",
+   "grab"
+  ],
+  "owner": 4
+ },
+ {
+  "id": "T",
+  "name": "chase",
+  "lines": [
+   "chase",
+   "gotit"
+  ],
+  "owner": 4
+ },
+ {
+  "id": "U",
+  "name": "tanke",
+  "lines": [
+   "station",
+   "count",
+   "after",
+   "cashier"
+  ],
+  "owner": 1
+ },
+ {
+  "id": "V",
+  "name": "end",
+  "lines": [
+   "felixend",
+   "outro"
+  ],
+  "owner": 4
+ }
+]

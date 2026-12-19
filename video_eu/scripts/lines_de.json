@@ -1,0 +1,252 @@
+[
+[
+"hook",
+"tanke_night",
+"[tense] Viertausendneunhundertsiebenundneunzig. Achtundneunzig. Neunundneunzig. … Abgelehnt."
+],
+[
+"wake",
+"bedroom",
+"Du wachst auf. Dein Handy vibriert. Eine Nachricht. Unbekannte Nummer."
+],
+[
+"msg1",
+"bedroom",
+"„Ab jetzt bekommst du jede Sekunde einen Euro. Viel Spaß.“"
+],
+[
+"app",
+"bedroom",
+"Du öffnest deine Bank-App. Siebenundvierzig Euro. Achtundvierzig. Neunundvierzig. Das Geld wächst. Live."
+],
+[
+"rules",
+"bedroom",
+"Dann kommt die zweite Nachricht. „Regel eins: Jeder Kauf setzt dein Konto auf null. Regel zwei: Wenn du fünftausend Sekunden lang nichts kaufst … passiert etwas.“"
+],
+[
+"calc",
+"bedroom",
+"Fünftausend Sekunden. Das sind eine Stunde, dreiundzwanzig Minuten und zwanzig Sekunden. Und was dann passiert, schreibt dir niemand."
+],
+[
+"kitchen",
+"kitchen",
+"Okay. Erst mal Frühstück. Du sitzt in der Küche und starrst aufs Handy. Dreihundert Euro. Vierhundert. Wurst starrt auch. Sie versteht nur nicht, warum du seit zwanzig Minuten nicht blinzelst."
+],
+[
+"cafe",
+"cafe",
+"Du holst dir einen Kaffee. Zwei Euro achtzig. Du zahlst mit dem Handy. Piep. Und dein Konto? Null. Neunhundertvierzig Euro, weg. Für einen Kaffee."
+],
+[
+"lesson",
+"cafe",
+"Erste Lektion: Wer klein kauft, verliert groß. Also wartest du. Bis kurz vor fünftausend. Und dann kaufst du etwas Richtiges."
+],
+[
+"q1",
+"cafe",
+"Was würdest du dir für fünftausend Euro kaufen?"
+],
+[
+"bus",
+"bus",
+"Vormittag. Du fährst Bus. Viertausend Euro auf dem Konto, Zeit genug. Die Heizung ist warm, der Bus schaukelt … und du schläfst ein."
+],
+[
+"buswake",
+"bus",
+"Du schreckst hoch. Blick aufs Handy: dreitausendfünfhundert. Puh. Noch fast eine halbe Stunde."
+],
+[
+"frozen",
+"bus",
+"[panicked] Moment. Die Zahl bewegt sich nicht. Das Handy hängt. Du startest es neu … Viertausendsiebenhundert. Noch fünf Minuten!"
+],
+[
+"kiosk",
+"kiosk",
+"Du springst aus dem Bus, rennst zum nächsten Kiosk und kaufst das Erste, was du siehst. Hundefutter. Drei Euro neunzig."
+],
+[
+"regret",
+"kiosk",
+"Viertausendsiebenhundert Euro für eine Dose Hundefutter. Wurst findet das übrigens großartig. Du nicht. Du hättest einen Fernseher haben können."
+],
+[
+"afternoon",
+"street",
+"Am Nachmittag machst du es besser. Du wartest bis viertausendachthundert. Und kaufst einen E-Scooter. Na also."
+],
+[
+"bait_like",
+"street",
+"Wenn du jetzt schon schwitzt: Lass ein Like da."
+],
+[
+"night1",
+"bedroom",
+"Dann kommt die Nacht. Und du merkst: Fünftausend Sekunden sind weniger als ein halber Schlaf. Wecker auf eine Stunde und zwanzig Minuten."
+],
+[
+"alarms",
+"bedroom",
+"Zwei Uhr. Wecker. Du bestellst ein Kopfkissen. Drei Uhr zwanzig. Wecker. Ein Mixer. Vier Uhr vierzig. Wecker. Du weißt nicht mal mehr, was du kaufst."
+],
+[
+"q2",
+"bedroom",
+"Und jedes Mal, wenn du die Augen zumachst, nur eine Frage: Was passiert bei fünftausend?"
+],
+[
+"courier",
+"stairs",
+"Um halb acht klingelt es. Der Kurier. Mit einem Kissen, einem Mixer … und einem Schlauchboot. Keine Ahnung, warum."
+],
+[
+"day2",
+"platform",
+"Tag zwei. Diesmal hast du einen Plan. Kein Hundefutter mehr. Du wartest bis viertausendfünfhundert und kaufst endlich den Fernseher. Du steigst in den Zug in die Stadt. Fünfzehn Minuten Fahrt. Genug Zeit."
+],
+[
+"delay",
+"train",
+"Dann die Durchsage: „Sehr geehrte Fahrgäste, unsere Weiterfahrt verzögert sich um wenige Minuten.“"
+],
+[
+"delay2",
+"train",
+"Noch zwölf Minuten. „Die Verzögerung beträgt jetzt weitere zehn Minuten.“ Noch sieben. Aussteigen geht nicht. Online kaufen auch nicht. Kein Netz. Du sitzt da und zählst mit."
+],
+[
+"arrive",
+"station_exit",
+"Der Zug hält. Noch drei Minuten. Die Türen gehen auf, und du rennst. Am Bäcker vorbei. Am Kiosk vorbei. Nicht schon wieder Hundefutter."
+],
+[
+"store",
+"elektro",
+"Elektromarkt. Du zeigst auf den größten Fernseher und rennst zur Kasse."
+],
+[
+"till",
+"elektro",
+"[nervous] Die Kassiererin scannt. Ganz … langsam. Zehn Sekunden. „Möchten Sie eine Tüte?“ Sieben. Fünf. „Bitte bezahlen.“ Vier. Drei. Zwei …"
+],
+[
+"paid",
+"street",
+"Piep. Null. Gekauft. Du stehst draußen, mit einem Fernseher für viertausendneunhundert Euro, und zitterst immer noch."
+],
+[
+"felix",
+"street",
+"Genau da kommt dein bester Kumpel Felix. „Krass! Den wollte ich auch! Woher hast du das Geld?“ Du überlegst. Lange. Und dann erzählst du ihm alles."
+],
+[
+"felix2",
+"street",
+"Felix nickt. „Also … du kriegst Geld fürs Atmen?“ „Für Sekunden, Felix.“ „Ich atme auch Sekunden.“"
+],
+[
+"bait_abo",
+"street",
+"Kurz dazwischen: Wenn du wissen willst, wie das ausgeht, abonnier den Kanal. Denn gleich wird es ernst."
+],
+[
+"plan",
+"felix_room",
+"Ihr macht einen Plan. Schichten. Einer schläft, der andere wacht mit deinem Handy. Und bei viertausend geht einer zur Tankstelle und kauft irgendwas."
+],
+[
+"rich",
+"felix_room",
+"Felix rechnet: einen Euro pro Sekunde, das sind über sechsundachtzigtausend Euro am Tag. Über einunddreißig Millionen im Jahr. „Wir sind Millionäre! Was soll da schiefgehen?“ „Nichts“, sagst du. Wurst ist sich da nicht so sicher."
+],
+[
+"night2",
+"montage_night2",
+"Nacht zwei. Felix sitzt im Dunkeln, das Handy leuchtet ihm ins Gesicht. Du schläfst. Felix geht zur Tankstelle, kauft einen Kaugummi, kommt zurück. Wechsel. Jetzt schläft Felix, und du sitzt im blauen Licht. Es funktioniert."
+],
+[
+"day3",
+"montage_day3",
+"Der dritte Tag läuft wie ein Uhrwerk. Kaufen. Warten. Kaufen. Eine Konsole, zwei Fahrräder, ein Massagesessel. Und kein Platz mehr in der Wohnung."
+],
+[
+"night3",
+"tanke_night",
+"[tense] Nacht drei. Drei Uhr morgens. Felix hat Schicht. Viertausendzweihundert. Er hält das Handy ans Terminal … „Abgelehnt.“ Nochmal. „Abgelehnt.“"
+],
+[
+"wakeup",
+"bedroom",
+"Felix rennt zurück und rüttelt dich wach. Du verstehst gar nichts. Dann liest du die Nachricht deiner Bank: „Ihr Konto wurde vorläufig gesperrt. Verdacht auf Geldwäsche.“ Und plötzlich bist du hellwach."
+],
+[
+"hotline",
+"bedroom",
+"Ihr ruft die Hotline an. „Ich bekomme jede Sekunde einen Euro.“ Stille. „Von wem?“ „Weiß ich nicht.“ Sie glaubt dir kein Wort."
+],
+[
+"prove",
+"bedroom",
+"Also schickst du Screenshots. Zehn Sekunden später: zehn Euro mehr. Sie sieht es live. Lange Pause. „Ihr Konto ist wieder frei.“"
+],
+[
+"relief",
+"bedroom",
+"Viertausendfünfhundert. Noch acht Minuten. Puh. Felix ist fertig. „Ich geh schlafen. Du machst das.“ Schlafen kannst du nach so einer Nacht sowieso nicht."
+],
+[
+"wurst",
+"hall",
+"Du ziehst die Jacke an. Und da sitzt Wurst. Drei Tage lang habt ihr gekauft: Fernseher, Konsole, Massagesessel. Und für sie? Eine Dose Hundefutter."
+],
+[
+"grab",
+"hall",
+"[shocked] Wurst springt. Schnappt sich das Handy. Und rennt."
+],
+[
+"chase",
+"bolzplatz",
+"Eine Sekunde stehst du nur da. Dann rennst du hinterher. Die Treppe runter, über den Bolzplatz. Das Ganze wird … unschön."
+],
+[
+"gotit",
+"bolzplatz",
+"Du hast das Handy. Puh. Viertausendneunhundertsechzig. Noch vierzig Sekunden."
+],
+[
+"station",
+"tanke_night",
+"Die Tankstelle. Du stürzt rein. Und niemand ist da. Die Verkäuferin steht draußen. Rauchpause."
+],
+[
+"count",
+"tanke_night",
+"[tense] Fünf. Vier. Drei. Zwei. Eins."
+],
+[
+"after",
+"tanke_night",
+"[quietly] Eine neue Nachricht. Nur ein Wort: „Nein.“ Dann aktualisiert sich die App. Und die Zahl läuft wieder. Nur … in die andere Richtung."
+],
+[
+"cashier",
+"tanke_night",
+"Die Kassiererin kommt rein. „Na, mein Lieber, was darf’s sein?“ „Nichts mehr.“"
+],
+[
+"felixend",
+"felix_room",
+"Du gehst zu Felix. Minus zweihundert Euro. Minus zweihunderteins. Ihr starrt beide aufs Handy. Und dann kommt die letzte Nachricht: „Regel drei: Jetzt zahlst du zurück. Jede Sekunde.“"
+],
+[
+"outro",
+"felix_room",
+"Wie es weitergeht? Wenn du es wissen willst: Abonnier den Kanal und lass ein Like da. Vielleicht gibt es einen zweiten Teil."
+]
+]
