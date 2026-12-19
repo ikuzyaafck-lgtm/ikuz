@@ -4,3 +4,7 @@
 - WAITING: user approval of the two tests. Do NOT start a full episode before approval.
 - Next CTA letter for Shorts: unknown (ask / read from ChatGPT's STATUS).
 - Pending project: long video "1997" (old engine, /home/user/project/video_97) — to be rebuilt on Bruno 3.1 after approval.
+
+## 2026-12-19 — решение Кузи
+- Следующие выпуски: ТОЛЬКО длинные видео, шортсы не делаем (экономим лимит). Делать длинные экономно, с запасом лимита.
+- Последний выпуск: «1 € pro Sekunde» (epEU) — длинное, превью, тексты и шортс сданы.
