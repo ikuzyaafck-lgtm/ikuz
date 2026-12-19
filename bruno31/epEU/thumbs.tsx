@@ -21,11 +21,11 @@ function quote(c,s,x,y,n,col,align:CanvasTextAlign='left',rot=-.035){c.save();c.
 // pink hand note + curved arrow from (x,y) to (ax,ay)
 function note(c,lines:string[],x,y,n,ax,ay,bend=1,rot=-.08){c.save();c.translate(x,y);c.rotate(rot);c.transform(1,0,-.18,1,0,0)
  c.font='900 '+n+'px '+F;c.textAlign='center';c.textBaseline='middle';c.lineJoin='round'
- lines.forEach((s,i)=>{const yy=i*n*1.05;c.lineWidth=n*.28;c.strokeStyle='#ffffff';c.strokeText(s,0,yy);c.lineWidth=n*.16;c.strokeStyle='#1a0716';c.strokeText(s,0,yy);c.fillStyle='#ff2fb4';c.fillText(s,0,yy)})
+ lines.forEach((s,i)=>{const yy=i*n*1.05;c.lineWidth=n*.26;c.strokeStyle='#1a0716';c.strokeText(s,0,yy);c.fillStyle='#ff2fb4';c.fillText(s,0,yy)})
  c.restore()
  const sx=x+(ax>x?60:-60)*(lines.length>1?1:1),sy=y+lines.length*n*.9,mx=(sx+ax)/2+bend*120,my=(sy+ay)/2-bend*40
  const ang=Math.atan2(ay-my,ax-mx)
- for(const [w,col] of [[26,'#ffffff'],[16,'#1a0716'],[9,'#ff2fb4']] as const){c.save();c.lineCap='round';c.lineJoin='round';c.lineWidth=w;c.strokeStyle=col
+ for(const [w,col] of [[22,'#1a0716'],[10,'#ff2fb4']] as const){c.save();c.lineCap='round';c.lineJoin='round';c.lineWidth=w;c.strokeStyle=col
   c.beginPath();c.moveTo(sx,sy);c.quadraticCurveTo(mx,my,ax,ay);c.stroke()
   c.beginPath();c.moveTo(ax-48*Math.cos(ang-.5),ay-48*Math.sin(ang-.5));c.lineTo(ax,ay);c.lineTo(ax-48*Math.cos(ang+.5),ay-48*Math.sin(ang+.5));c.stroke();c.restore()}}
 // neon money tag
@@ -51,22 +51,30 @@ function pencil(c,s,x,y,n,col,dark,rot=-.035,seed=3){let r=seed;const R=()=>{r=(
  c.save();set(c);c.lineWidth=n*.1;c.strokeStyle='#120c18';c.strokeText(s,0,0);c.restore()
  c.drawImage(o,0,0)
  c.save();set(c);c.lineWidth=3.2;c.strokeStyle='#120c18';for(let k=0;k<2;k++){c.save();c.translate(R()*7,R()*7);c.strokeText(s,0,0);c.restore()}c.restore()}
+const COL={y:['#fff37a','#ffc21a','#ff9a00'],g:['#d8ff5a','#7cf03a','#22b14c'],r:['#ff8a6a','#ff3b3b','#d4001f']}
+function fat(c,s,x,y,n,k,rot=-.035){const g0=COL[k];c.save();c.translate(x,y);c.rotate(rot);c.transform(1,0,-.2,1,0,0);c.scale(.92,1)
+ c.font='900 '+n+'px '+F;c.textAlign='left';c.textBaseline='alphabetic';c.lineJoin='round'
+ c.fillStyle='#0b0710';c.strokeStyle='#0b0710';c.lineWidth=n*.4;c.strokeText(s,n*.06,n*.09);c.fillText(s,n*.06,n*.09)
+ c.lineWidth=n*.3;c.strokeStyle='#120c18';c.strokeText(s,0,0)
+ const g=c.createLinearGradient(0,-n*.75,0,0);g.addColorStop(0,g0[0]);g.addColorStop(.5,g0[1]);g.addColorStop(1,g0[2])
+ c.fillStyle=g;c.strokeStyle=g;c.lineWidth=n*.07;c.strokeText(s,0,0);c.fillText(s,0,0)
+ c.globalAlpha=.35;c.fillStyle='#ffffff';c.save();c.beginPath();c.rect(-50,-n*.78,4000,n*.2);c.clip();c.fillText(s,0,0);c.restore();c.restore()}
 function softBg(c,kind,Z,fx,fy,v,glows){view2(c,kind,Z,fx,fy,26);tod(c,v);for(const [x,y,r,col,a] of glows)light(c,x,y,r,col,a)}
 const DRAW=[
  (c)=>{ // 1: the premise as a paradox
   softBg(c,'felixEU',1.2,1500,800,1.6,[[1350,520,1000,'#3a7bff',.55],[300,200,700,'#ffb04a',.25]])
   bruno(c,640,1800,1650,.3,{pose:'phone',face:'worried'})
   phoneUI(c,1260,620,270,.1,'4.998 €');light(c,1260,620,560,'#2f7bff',.5)
-  pencil(c,'ICH DARF NICHT',60,165,128,'#ffe14d','#b06a00')
-  pencil(c,'REICH WERDEN.',80,315,150,'#7dff5a','#1f7a12',-.035,9)
+  fat(c,'ICH DARF NICHT',60,170,130,'y')
+  fat(c,'REICH WERDEN.',80,330,150,'g')
   note(c,['BEI 5.000 €','PASSIERT WAS…'],1640,170,58,1410,470,.6,.06)
   vign(c,.6)},
  (c)=>{ // 2: one euro before the limit
   softBg(c,'tankeEU',1.3,1900,900,1.5,[[1250,560,900,'#ff2a3a',.45],[1500,120,800,'#fff1c4',.3]])
   bruno(c,640,1780,1650,.3,{pose:'phone',face:'scared'})
   phoneUI(c,1250,610,270,.12,'4.999 €',0,'NOCH 00:01');light(c,1250,610,560,'#2f7bff',.45)
-  pencil(c,'STOPP!',70,180,180,'#ff4a5a','#7a0010')
-  pencil(c,'NUR NOCH 1 €.',90,345,160,'#ffe14d','#b06a00',-.035,9)
+  fat(c,'STOPP!',70,185,185,'r')
+  fat(c,'NUR NOCH 1 €.',90,350,160,'y')
   note(c,['BLOSS','NICHT 5.000!'],1640,170,62,1410,460,.6,.06)
   vign(c,.6)},
  (c)=>{ // 3: the rule — smug Bruno, Felix can't believe it
@@ -74,8 +82,8 @@ const DRAW=[
   felix(c,1600,1700,1300,.3,'shock')
   bruno(c,640,1800,1650,.3,{pose:'phone',face:'smug'})
   phoneUI(c,1200,640,250,-.1,'+1 €');light(c,1200,640,520,'#2f7bff',.45)
-  pencil(c,'JEDE SEKUNDE',60,165,132,'#7dff5a','#1f7a12')
-  pencil(c,'1 € GESCHENKT.',80,315,142,'#ffe14d','#b06a00',-.035,9)
+  fat(c,'JEDE SEKUNDE',60,170,132,'y')
+  fat(c,'1 € GESCHENKT.',80,325,142,'g')
   note(c,['ABER NIE','ÜBER 5.000!'],1660,170,60,1360,450,.6,.05)
   vign(c,.55)},
 ]
