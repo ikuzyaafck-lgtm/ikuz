@@ -1,7 +1,7 @@
 // epMIL HUD: money counter + day badge, ALWAYS on screen top-left (Кузя 20.12).
 //   moneyHud(c,t,val,day,{pop,red,alpha})  val in €, day 0 = no badge; pop = seconds since last change (bounce), red = drop flash
 const F='Montserrat, sans-serif'
-export const eur=(v)=>Math.round(v).toString().replace(/\B(?=(\d{3})+(?!\d))/g,'.')+' €'
+export const eur=(v)=>{if(v<100&&Math.abs(v-Math.round(v))>.01)return v.toFixed(2).replace('.',',')+' €';return Math.round(v).toString().replace(/\B(?=(\d{3})+(?!\d))/g,'.')+' €'}
 export function moneyHud(c,t,val,day,o:any={}){
  const a=o.alpha??1;if(a<=0)return
  const pop=o.pop??9,red=o.red??0,b=pop<.35?1+.22*Math.sin(pop/.35*Math.PI):1

@@ -5,6 +5,7 @@ import {shadow} from '../core/style'
 import {view2,light,smooth,clamp,mix,sin,cos,PI} from './kit'
 import {lookBg,lookChars} from './look'
 import {brunoFit,extraSuit} from './outfit'
+import {crowdP,boss} from './people'
 import {handsInsert,bottle,plus,lampProp,bowl,wurstCart,taxi,rain,lightning,dust,speed} from './props'
 import * as OF from './loc/officeMIL'
 import * as BR from './loc/bridgeMIL'
@@ -24,7 +25,7 @@ const add=(t0,t1,draw,money)=>SHOTS.push({t0,t1,draw,money})
 add(0,1.95,(c,t,u)=>{
  if(t<1.1){cam(c,'officeMIL',[1,1300,860],[1.25,1300,930],t/1.1,'gold',()=>{
    shadow(c,1060,OF.FLOOR,150);brunoFit(c,1060,OF.FLOOR,640,t,{pose:'point',face:'smug'},'suit',0)
-   shadow(c,1560,OF.FLOOR,150);extraSuit(c,1560,OF.FLOOR,640,t*.2,1)})
+   shadow(c,1560,OF.FLOOR,150);boss(c,1560,OF.FLOOR,640,t,{pose:'point',face:'smile',flip:true})})
    light(c,1500,300,700,'#ffb347',.25)}
  else{view2(c,'officeMIL',1.9,1300,1000,10);lookBg(c,'gold');c.fillStyle='rgba(20,10,30,.25)';c.fillRect(0,0,1920,1080);handsInsert(c,smooth((t-1.1)/.8)*.97,t)}
 },(t)=>({v:50000000,day:0}))
@@ -44,15 +45,15 @@ add(4.55,6.35,(c,t,u)=>{cam(c,'pfandMIL',[1.12,1480,900],[1.4,1620,960],u,'insid
 
 // 4 · Flohmarkt: Bruno repairs the broken lamp at the work table → it lights up, +20 € (Tag 5: 1.000 €)
 add(6.35,8.2,(c,t,u)=>{cam(c,'fleaMIL',[1.0,1250,850],[1.6,1300,960],u,'gold',()=>{
-  FL.STALLS.forEach((S,k)=>{const [x,y,h]=S.vendor;shadow(c,x,y,h*.25);extra(c,x,y,h,t+k,[2,4,0][k%3]);FL.fleaFront(c,k)})
-  for(let i=0;i<2;i++){const x=i?2450-(t-6.35)*70:250+(t-6.35)*70;shadow(c,x,1450,110);extra(c,x,1450,560,t*1.5+i,[3,0][i])}
+  FL.STALLS.forEach((S,k)=>{const [x,y,h]=S.vendor;shadow(c,x,y,h*.25);crowdP(c,x,y,h,t+k,k+3);FL.fleaFront(c,k)})
+  for(let i=0;i<2;i++){const x=i?2450-(t-6.35)*70:250+(t-6.35)*70;shadow(c,x,1450,110);crowdP(c,x,1450,560,t*1.5+i,i+8,{flip:i===1})}
   const [hx,hy,hh]=FL.REPAIR.hero,on=t>7.15?1:0;shadow(c,hx,hy,150);brunoFit(c,hx,hy,hh,t,{pose:on?'wave':'idle',face:on?'grin':'think'},'dirty',.9)
   FL.repairFront(c);lampProp(c,FL.LAMPSPOT[0]-170,FL.LAMPSPOT[1],170,on*(0.8+.2*sin(t*20)))
   plus(c,FL.LAMPSPOT[0]-170,FL.LAMPSPOT[1]-260,64,(t-7.2)/.9,'+20 €')})},
  (t)=>({v:t<7.2?980:1000,day:5,pop:t<7.2?9:t-7.2}))
 
 // 5 · Suppenküche: Bruno's soup (close) → camera flies back, the whole hall eats (Bruno ≈10 %) → cut: Felix ladles soup
-const seatFill=(c,k,t,skip=-1)=>{SO.SEATS[k].forEach(([x,y,h],i)=>{if(i!==skip)extra(c,x,y,h,t*.3+i+k,[0,1,2,3,4][(i+k*2)%5])})}
+const seatFill=(c,k,t,skip=-1)=>{SO.SEATS[k].forEach(([x,y,h],i)=>{if(i!==skip)crowdP(c,x,y,h,t*.3+i+k,i*3+k*5)})}
 add(8.2,9.35,(c,t,u)=>{const k=E(clamp((t-8.3)/.95)),v=view2(c,'soupMIL',mix(1.7,.82,k),mix(790,1300,k),mix(1000,785,k));lookBg(c,'inside')
   v.far(()=>{for(const r of [0,1,2]){seatFill(c,r,t);SO.soupFront(c,r)}})
   v.mid(()=>{seatFill(c,3,t);SO.soupFront(c,3);seatFill(c,4,t,1);const [x,y,h]=SO.HERO;brunoFit(c,x,y,h,t,{pose:'idle',face:'happy'},'dirty',1);SO.soupFront(c,4)
@@ -70,10 +71,10 @@ const QP:number[][]=(()=>{const out:number[][]=[];const Q=ST.QUEUE;let d=40
  return out.sort((p,q)=>p[1]-q[1])})()
 // 6 · Stadion: wide — huge queue to the WURST cart, Wurst on top → push in to the cart
 add(10.4,12.0,(c,t,u)=>{cam(c,'stadiumMIL',[.82,1300,760],[1.55,1600,960],u,'gold',()=>{
-  QP.forEach(([x,y],i)=>{const s=ST.stadiumS(y);if(y<ST.CART.y){shadow(c,x,y,60*s);extra(c,x,y,600*s,t+i*.37,[0,1,2,3,4][i%5])}})
+  QP.forEach(([x,y],i)=>{const s=ST.stadiumS(y);if(y<ST.CART.y){shadow(c,x,y,60*s);crowdP(c,x,y,600*s,t+i*.37,i)}})
   const C=ST.CART,s=C.s;shadow(c,C.x,C.y-6,170*s);wurstCart(c,C.x,C.y,s*1.05,t);wurst(c,C.x-60*s,C.y-445*s,180*s,t,{face:'happy'})
   shadow(c,C.x+360*s,C.y+10,150*s);brunoFit(c,C.x+360*s,C.y+10,640*s,t,{pose:'wave',face:'grin'},'dirty',.6)
-  QP.forEach(([x,y],i)=>{const s2=ST.stadiumS(y);if(y>=ST.CART.y){shadow(c,x,y,60*s2);extra(c,x,y,600*s2,t+i*.37,[0,1,2,3,4][i%5])}})})},
+  QP.forEach(([x,y],i)=>{const s2=ST.stadiumS(y);if(y>=ST.CART.y){shadow(c,x,y,60*s2);crowdP(c,x,y,600*s2,t+i*.37,i)}})})},
  (t)=>{const k=clamp((t-10.5)/1.2);return {v:Math.round(lerpMoney(4200,5000,k)/10)*10,day:15,pop:k<1?.3:t-11.7}})
 
 // 7 · Stadtfest storm: dark, rain, lightning, tents fly away; money crashes to 0
@@ -95,7 +96,7 @@ add(13.4,14.45,(c,t,u)=>{const k=E(clamp((t-13.4)/.9)),tx=mix(2900,BR.TAXI.x,k)
   if(k<.95)speed(c,tx+340,BR.TAXI.y-200,180*(1-k),3,.6)})},
  (t)=>({v:999200,day:50,red:.5}))
 add(14.45,15.6,(c,t,u)=>{cam(c,'bridgeMIL',[1.25,1250,1060],[1.5,1230,1110],u,'fresh',()=>{
-  shadow(c,1700,BR.FLOOR,150);extraSuit(c,1700,BR.FLOOR,630,t*.2,1,1)
+  shadow(c,1700,BR.FLOOR,150);boss(c,1700,BR.FLOOR,640,t,{pose:'idle',face:'surprised',flip:true,tilt:-.05})
   shadow(c,1220,BR.FLOOR,150);brunoFit(c,1220,BR.FLOOR,640,t,{pose:'idle',face:'grin'},'suit',Math.max(0,.9-(t-14.6)*1.2))
   dust(c,1190,BR.FLOOR-330,160,((t-14.6)%.55)/.55);dust(c,1250,BR.FLOOR-200,140,((t-14.85)%.55)/.55)
   const wx=mix(500,1000,clamp((t-14.6)/.7));shadow(c,wx,BR.FLOOR,70);wurst(c,wx,BR.FLOOR,180,t,{pose:wx<990?'run':'idle',face:'happy'})})},

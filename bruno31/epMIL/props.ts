@@ -13,7 +13,7 @@ export function handsInsert(c,g,t){
   c.quadraticCurveTo(70,60,30,90);c.quadraticCurveTo(-60,110,-200,85);c.closePath();c.fillStyle=skin;c.fill();c.lineWidth=8;c.strokeStyle=INK;c.stroke()
   c.beginPath();c.moveTo(-40,-60);c.quadraticCurveTo(10,-40,-10,-10);c.lineWidth=6;c.stroke()   // thumb crease
   c.restore()}
- arm(-1,'#5a5f6e','#f4f4f8','#e9b98e',560+6*sin(t*3))
+ arm(-1,'#2c2c38','#f4f4f8','#f2cfae',560+6*sin(t*3))
  arm(1,'#27355a','#f4f4f8','#f4d0ae',540+6*sin(t*3+1))
  if(g>.96){c.save();c.globalAlpha=(g-.96)/.04;for(let k=0;k<8;k++){const a=k/8*2*PI;c.strokeStyle='#ffd34a';c.lineWidth=10;c.lineCap='round';c.beginPath();c.moveTo(960+cos(a)*190,550+sin(a)*190);c.lineTo(960+cos(a)*260,550+sin(a)*260);c.stroke()}c.restore()}
 }
