@@ -23,3 +23,12 @@
   - звук в тизерах временный, без озвучки ⚑;
   - отправить лёгкие MP4;
   - локации потом переиспользовать в полных видео.
+- ✅ 4 тизера (без звука) готовы и отправлены: epFB/out/Fussball_Teaser.mp4, epNB/t1..t3/out/Nachbar*_Teaser.mp4
+  - Локации готовы:
+    - футбол (epFB/loc): stadiumNightFB/DayFB, finalStadiumFB, trainingFB, lockerFB;
+    - сосед (epNB/loc): flatNB_living/kitchen (messy/clean/studio-заготовка), flatNB_sky, stairsNB, shopNB, bathNB, depotNB, cityRainNB, neighbourFlatNB, doorNB, studioKitchenNB, hallNB, officeNightNB, restaurantNB.
+  - Ограничение камеры: Z ≥ ~0.9 (дальний слой 2600 px).
+  - Нет позы «сидит»: обёртка sitting() в epNB/t1/nb1kit.ts, ноги простоваты.
+  - Нет позы «на велике»: Томас едет стоя на педалях.
+  - Тренер-футбол в берете.
+  - Счётчик доверия в тизере 2 начинается с 0 % (по сценарию −100).
