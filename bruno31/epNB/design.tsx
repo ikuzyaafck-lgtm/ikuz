@@ -6,13 +6,15 @@ const sheet=(title,keys,src,face)=>()=>{const f=useCurrentFrame(),r=useRef<HTMLC
   c.fillStyle='#2a1e18';c.font='900 54px sans-serif';c.textAlign='center';c.fillText(title,960,80)
   const n=keys.length,step=1920/n
   keys.forEach((k,i)=>{const x=step*(i+.5),y=930;c.fillStyle='rgba(0,0,0,.18)';c.beginPath();c.ellipse(x,y,90,16,0,0,7);c.fill()
-   person(c,x,y,700,1,{face},src[k]);c.fillStyle='#2a1e18';c.font='bold 32px sans-serif';c.fillText(src[k].label,x,1005)})},[f])
+   person(c,x,y,700,1,{face},src[k]);c.fillStyle='#2a1e18';c.font='bold '+(n>4?24:32)+'px sans-serif';c.fillText(src[k].label,x,1005)})},[f])
  return <canvas ref={r} width={1920} height={1080}/>}
-const T=sheet('THOMAS · 5 Stile (vorher)',['strick','leder','hoodie','karo','parka'],THOMAS,'worried')
-const E=sheet('THOMAS · Entwicklung',['karo','s2','s3'],{...THOMAS,karo:{...THOMAS.karo,label:'Teil 1 · vorher, Stoppeln'}},'neutral')
-const L=sheet('LENA · Varianten',['a','b','c','d','chef','dress'],LENA,'neutral')
+const T=sheet('THOMAS · 5 Stile (vorher)',['t1'],THOMAS,'worried')
+const E=sheet('THOMAS · Entwicklung',['t1','t2','t3'],THOMAS,'neutral')
+const F=sheet('THOMAS & LENA · freigegeben',['t1','t2','t3','home','chef','dress'],{...THOMAS,...LENA},'neutral')
+const L=sheet('LENA · Varianten',['home','chef','dress'],LENA,'neutral')
 registerRoot(()=><>
 <Composition id="T" component={T} durationInFrames={1} fps={30} width={1920} height={1080}/>
 <Composition id="E" component={E} durationInFrames={1} fps={30} width={1920} height={1080}/>
+<Composition id="F" component={F} durationInFrames={1} fps={30} width={1920} height={1080}/>
 <Composition id="L" component={L} durationInFrames={1} fps={30} width={1920} height={1080}/>
 </>)

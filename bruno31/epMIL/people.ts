@@ -63,23 +63,41 @@ export function man(c:C,kind:any,x:number,y:number,h:number,t:number,o:Options={
     c.rotate(angle); c.translate(-4,126); c.rotate(s*knee);
     c.translate(-46,-50); B.drawShin(c,kind,lw);c.restore();
   }
-  c.save();c.translate(-126,386);B.drawPelvis(c,kind,lw);c.restore();
+  const TR0:any=kind==='rival'?null:(o as any).trousers, NEWTR=!!(TR0&&TR0.flare)
+  if(!NEWTR){c.save();c.translate(-126,386);B.drawPelvis(c,kind,lw);c.restore();}
   for(const s of [-1,1]){
     const angle=moving?Math.min(.09,-.15-s*(run?.57:.28)*beat):0;
     c.save();c.scale(s*d,1);c.translate(56,470); c.rotate(angle);
-    c.translate(-80,-90);B.drawThigh(c,kind,lw);c.restore();
+    c.translate(-80,-90);if(!NEWTR)B.drawThigh(c,kind,lw);c.restore();
   }
-  if(kind==='rival'){c.fillStyle='#22222a';c.fillRect(-90,380,180,150)}
-  if(kind==='rival')for(const s of [-1,1]){ // straight suit trousers over the wide-shorts geometry (hip → knee → ankle)
+  // long trousers: rival suit (default) or o.trousers={c,w,ol} for other kinds (Nachbar episode); o.skirt={c,len} draws a dress skirt
+  const TR:any=kind==='rival'?{c:'#22222a',w:1}:(o as any).trousers, TC=TR?TR.c:'#22222a', TW=TR?(TR.w||1):1
+  if(TR){c.fillStyle=TC;c.fillRect(-90*TW,380,180*TW,150)}
+  if(TR&&TR.flare){ // baggy / straight long trousers: pass 0 = filled+outlined, pass 1 = fill shrunk by the outline width (hides inner overlaps), then one centre seam
+    for(const pass of [0,1])for(const s of [-1,1]){
+      const stride=moving?(run?.57:.28)*beat:0, angle=moving?Math.min(.09,-.15-s*stride):0;
+      const knee=moving?Math.max(0,cos(ph)*s)*(run?.92:.45):0, sh=pass?lw*.75:0;
+      const tube=(x0:number,y0:number,x1:number,y1:number,w0:number,w1:number)=>{c.beginPath();c.moveTo(x0-w0+sh,y0+sh);c.lineTo(x0+w0-sh,y0+sh);c.lineTo(x1+w1-sh,y1-sh);c.lineTo(x1-w1+sh,y1-sh);c.closePath();c.fillStyle=TC;c.fill();if(!pass){c.lineWidth=lw;c.strokeStyle='#120c14';c.stroke()}}
+      const wU=74*TW,wK=66*TW*(.5+.5*TR.flare),wA=56*TW*TR.flare;
+      c.save();c.scale(s*d,1);c.translate(56,470);c.rotate(angle);tube(-14,-96,-4,140,wU,wK);c.translate(-4,126);c.rotate(s*knee);tube(0,-30,0,TROUSER_END,wK,wA);c.restore();
+    }
+    if(!moving){c.beginPath();c.moveTo(0,520);c.lineTo(0,470+126+TROUSER_END-6);c.lineWidth=lw*.8;c.strokeStyle='#120c14';c.stroke()}
+  }
+  else if(TR)for(const s of [-1,1]){ // straight suit trousers over the wide-shorts geometry (hip → knee → ankle)
     const stride=moving?(run?.57:.28)*beat:0, angle=moving?Math.min(.09,-.15-s*stride):0;
     const knee=moving?Math.max(0,cos(ph)*s)*(run?.92:.45):0;
-    const tube=(x0:number,y0:number,x1:number,y1:number,w0:number,w1:number)=>{c.beginPath();c.moveTo(x0-w0,y0);c.lineTo(x0+w0,y0);c.lineTo(x1+w1,y1);c.lineTo(x1-w1,y1);c.closePath();c.fillStyle='#22222a';c.fill();c.lineWidth=lw;c.strokeStyle='#120c14';c.stroke()}
+    const tube=(x0:number,y0:number,x1:number,y1:number,w0:number,w1:number)=>{c.beginPath();c.moveTo(x0-w0,y0);c.lineTo(x0+w0,y0);c.lineTo(x1+w1,y1);c.lineTo(x1-w1,y1);c.closePath();c.fillStyle=TC;c.fill();c.lineWidth=lw;c.strokeStyle='#120c14';c.stroke()}
     c.save();c.scale(s*d,1);c.translate(56,470);c.rotate(angle);
-    tube(-14,-96,-4,140,74,62);c.translate(-4,126);c.rotate(s*knee);tube(0,-20,0,TROUSER_END,58,46);
-    c.beginPath();c.arc(0,0,54,0,2*PI);c.fillStyle='#22222a';c.fill();c.restore();
+    tube(-14,-96,-4,140,74*TW,62*TW);c.translate(-4,126);c.rotate(s*knee);tube(0,-20,0,TROUSER_END,58*TW,46*TW);
+    c.beginPath();c.arc(0,0,54*TW,0,2*PI);c.fillStyle=TC;c.fill();c.restore();
   }
+  const SK:any=(o as any).skirt
+  if(SK){const L=SK.len||250;c.beginPath();c.moveTo(-104,372);c.lineTo(104,372);c.lineTo(150,372+L);c.quadraticCurveTo(0,372+L+26,-150,372+L);c.closePath();c.fillStyle=SK.c;c.fill();c.lineWidth=lw;c.strokeStyle='#120c14';c.stroke()}
   c.translate(0,460);c.rotate(lean);c.scale(1,1+.009*breath);c.translate(0,-460);
-  c.save();c.translate(-256,0);B.drawBody(c,kind,lw,false);c.restore();
+  c.save();c.translate(-256,0);
+  if(NEWTR){const rr=(c as any).roundRect;(c as any).roundRect=function(x:number,y:number,w:number,h:number,r:any){if(w===28&&y===440)return;return rr.call(this,x,y,w,h,r)};try{B.drawBody(c,kind,lw,false)}finally{(c as any).roundRect=rr}} // hide the body's thin pant legs under long trousers
+  else B.drawBody(c,kind,lw,false);
+  c.restore();
   // Preserve the question mark orientation even when changing the direction of the action.
   for(const s of [-1,1]){
     const main=s===1;
