@@ -1,0 +1,32 @@
+LENA – Teil 1. Голос: Ela – Empathetic & Warm (SJJe86Va82zRzg6zi2dX), eleven_v3.
+Каждая реплика — ОТДЕЛЬНЫЙ файл: L01.mp3, L02.mp3 … Копируй только строку после «>>».
+
+L01  (после фразы Бена: «Ein Koffer im Flur. Eine Frau in der Tür.»)
+>> [cold] Ich gehe. Für immer.
+
+L02  (после фразы Бена: «Und dann schreit eine Frau.»)
+>> [shouting] Ich kann nicht mehr! Ich halte das nicht mehr aus!
+
+L03  (после фразы Бена: «Sie bleibt stehen.»)
+>> [bitter] Ja. Ich hab Hunger. Morgen fahre ich zu meiner Mutter. Dort esse ich.
+
+L04  (после фразы Бена: «Am Morgen kommt sie in die Küche. Und bleibt wie angewurzelt stehen.»)
+>> [shocked] Was… ist hier passiert? Er hat aufgeräumt?
+
+L05  (после фразы Бена: «Sie schaut auf die saubere Küche. Auf den Teller. Auf den Zettel.»)
+>> [suspicious] Nein. Irgendwas stimmt nicht. Bestimmt will er wieder Geld.
+
+L06  (после фразы Бена: «Sie schaut dich an, als wärst du verrückt geworden.»)
+>> [bitter] Du weißt es nicht mehr? Du warst betrunken. Du hast ihn verkauft. Fürs Kasino. Wie unser ganzes Geld. Wie unser Auto.
+
+L07  (после фразы Бена: «Du setzt dich. Das… war ich nicht.»)
+>> [tired] Doch. Du warst betrunken. Wie immer.
+
+L08  (после фразы Бена: «Haben wir… gar kein Geld mehr?»)
+>> [cold] Nichts.
+
+L09  (после фразы Бена: «Du gehst zu ihr.»)
+>> [sad] Das sagst du mir jedes Mal.
+
+L10  (после фразы Бена: «Sie nimmt den Koffer.»)
+>> [quietly] Ich gehe.

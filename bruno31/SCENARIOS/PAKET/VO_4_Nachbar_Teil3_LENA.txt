@@ -1,0 +1,29 @@
+LENA – Teil 3. Голос: Ela – Empathetic & Warm (SJJe86Va82zRzg6zi2dX), eleven_v3.
+Каждая реплика — ОТДЕЛЬНЫЙ файл: L01.mp3, L02.mp3 … Копируй только строку после «>>».
+
+L01  (после фразы Бена: «Lena setzt sich dir gegenüber. Sie schiebt dir einen Zettel hin.»)
+>> [serious] Ich helfe dir. Ein letztes Mal. Kauf mir, was auf dieser Liste steht.
+
+L02  (после фразы Бена: «Du kochst?»)
+>> [bitter] Ich hatte ein Restaurant, Thomas. Mit Stern. Wer hätte gedacht, dass du auch das im Kasino verspielst.
+
+L03  (после фразы Бена: «Bis Freitag schaffen wir nie zweihunderttausend.»)
+>> [shouting] Ich schaff das nicht! Acht Bestellungen! Hilf mir wenigstens ein bisschen!
+
+L04  (после фразы Бена: «Zu Hause erzählst du es Lena.»)
+>> [shouting] Du entscheidest schon wieder für mich! Du hast dich nicht geändert! Und ich hab dir geglaubt!
+
+L05  (после фразы Бена: «Lena steht in der Tür. Sie hat alles gehört.»)
+>> [scared] Sie nehmen uns die Wohnung?
+
+L06  (после фразы Бена: «Eine lange Pause.»)
+>> [quietly] Okay. Ein letztes Mal.
+
+L07  (после фразы Бена: «Lena umarmt dich.»)
+>> [tearful] Danke, dass du zurückgekommen bist.
+
+L08  (после фразы Бена: «Lena kommt raus. Sie sieht einen Typen mit roter Kappe.»)
+>> [curious] Kennen wir uns?… Diese Augen… Ich kenne diese Augen. Aber du bist nicht mein Mann.
+
+L09  (после фразы Бена: «Und du erzählst ihr alles.»)
+>> [emotional] Ich wusste es. Irgendwas war passiert. Du warst in seinem Körper… aber das warst du. Deine Seele.
