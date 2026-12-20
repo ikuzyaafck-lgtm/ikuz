@@ -1,0 +1,47 @@
+[
+ {
+  "voice_id": "1iF3vHdwHKuVKSPDK23Z",
+  "name": "Louisa - Warm and Hopeful",
+  "public_owner_id": "fc698e27298891e9920d2cb7cfa4ba25244b21c749c51d321503a2438a250fe5",
+  "preview_url": "https://storage.googleapis.com/eleven-public-prod/database/user/SfMZhHXQrDXNxeDpoOcOBcnCCKf1/voices/1iF3vHdwHKuVKSPDK23Z/44e680b3-5fdb-4503-9395-6594d3bc8b14.mp3",
+  "description": "german, adult, emotional, warm",
+  "age": "middle_aged",
+  "accent": "standard"
+ },
+ {
+  "voice_id": "dCnu06FiOZma2KVNUoPZ",
+  "name": "Mila - Confident and Opinionated",
+  "public_owner_id": "dfad8b2f4835158499a4fc8aa6b1570d022c5196a553d7fca7788446fb3fa4a6",
+  "preview_url": "https://api.us.elevenlabs.io/v1/voices/dCnu06FiOZma2KVNUoPZ/previews/audio?payload=eyJ2b2ljZV9zb3VyY2UiOiJjdXN0b20iLCJ3b3Jrc3BhY2VfaWQiOiI4ODU4NDQ0MTg2OGY0NDMzYTA2YmYxMTk3YWVkYTAzYSIsImZpbGVuYW1lIjoiZDhsaW1rTkVMRnRzWVZLRHVnaUYubXAzIiwidGltZXN0YW1wIjoxNzk3Nzg2MDAwMDAwMDAwfQ%3D%3D",
+  "description": "Female, 20s - 30s, opinionated and confident, yet soft and empathetic, with a relaxed creak at times. Native German.",
+  "age": "young",
+  "accent": "standard"
+ },
+ {
+  "voice_id": "cqPdIo76zSHFDcSZpFov",
+  "name": "Sabrina - Authentic and Engaging",
+  "public_owner_id": "27d5229a2b7f0ead84c98f9c79cb5943a814ecc3eb3c123473366ceccb1c2f9d",
+  "preview_url": "https://storage.googleapis.com/eleven-public-prod/database/workspace/41cf21e3bb7842a7b146dc8c69543837/voices/cqPdIo76zSHFDcSZpFov/lSBmGUQfhjRp9xPgd4OF.mp3",
+  "description": "Sabrina is a warm and expressive voice that brings your message to life. With a calm, articulate tone and subtle emotional depth, she creates an instant connection with listeners. Perfect for social media, audiobooks, podcasts, narration and storytelling, this voice delivers with clarity, empathy and elegance. A trusted choice for anyone looking to inform, inspire or move their audience. Also ideal for call agents, advertising and e-learning scenarios.",
+  "age": "middle_aged",
+  "accent": "standard"
+ },
+ {
+  "voice_id": "AnvlJBAqSLDzEevYr9Ap",
+  "name": "Ava - Youthful, Authentic and Friendly",
+  "public_owner_id": "9104f466a293c99963e66f347b8faf904dc65dec464c358ebfd0a893a325ef96",
+  "preview_url": "https://storage.googleapis.com/eleven-public-prod/custom/voices/AnvlJBAqSLDzEevYr9Ap/WMSO4Wuwrzy81szsGlvY.mp3",
+  "description": "A youthful and well-spoken female German voice. Perfect for German language, but great for English with a German accent too. \r\nHer neutral accent is easily understandable and perfect for accurate German narration or voiceovers of audiobooks, advertising, gaming and social media. \r\nEine jugendliche, frische und wortgewandte weibliche deutsche Stimme. Die Studioqualität garantiert, dass sie mit ihrer klaren und fesselnden Stimme ihre Audio-Projekte bereichern wird. ",
+  "age": "young",
+  "accent": "standard"
+ },
+ {
+  "voice_id": "SJJe86Va82zRzg6zi2dX",
+  "name": "Ela - Empathetic & Warm",
+  "public_owner_id": "1c07ef5740387faa0fd1f7e624ce51055c0b270674ab3da0f0e22c2882bce3c4",
+  "preview_url": "https://api.us.elevenlabs.io/v1/voices/SJJe86Va82zRzg6zi2dX/previews/audio?payload=eyJ2b2ljZV9zb3VyY2UiOiJjdXN0b20iLCJ3b3Jrc3BhY2VfaWQiOiJiNjZlZWQ5NWRjZTU0N2NhOTdmZmQ5ZGNhYjQ1ZmZiYiIsImZpbGVuYW1lIjoieUt0YnRBVmdoVmJnUFRGQTUybEMubXAzIiwidGltZXN0YW1wIjoxNzk3Nzg2MDAwMDAwMDAwfQ%3D%3D",
+  "description": "Young German female voice for customer support and AI voice agents. Soft, genuine, and gently reassuring, with a calm, natural flow that feels attentive and present. Speaks clearly with smooth pacing, making every message easy to follow. Ideal for call centers, virtual assistants, onboarding, helpdesk, FAQ narration etc. Creates a friendly, supportive atmosphere that builds trust and keeps interactions relaxed and human.",
+  "age": "young",
+  "accent": "standard"
+ }
+]
