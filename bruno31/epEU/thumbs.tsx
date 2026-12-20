@@ -111,6 +111,33 @@ function cover2(c){const W=1080,H=1920
  fat(c,'KEINER',70,240,200,'w');fat(c,'AN DER KASSE?!',45,410,118,'c')
  note(c,['DIE VERKÄUFERIN','RAUCHT DRAUSSEN…'],780,1180,46,900,1390,.3,.04)
  const g=c.createRadialGradient(540,960,600,540,960,1400);g.addColorStop(0,'#00000000');g.addColorStop(1,'rgba(4,6,20,.65)');c.fillStyle=g;c.fillRect(0,0,W,H)}
+// cover3: reference style — huge scared Bruno close-up, clear story: 4.999 €, 1 second, till empty (sign), cashier smoking outside
+function cover3(c){const W=1080,H=1920,T=.3
+ view2(c,'tankeEU',1.35,1700,820,7,W,H);tod(c,.55,1,W,H);light(c,800,700,700,'#ffb347',.35)
+ // glass door, outside: sunset + cashier smoking
+ const dx=600,dy=520,dw=440,dh=600
+ c.save();c.beginPath();c.rect(dx,dy,dw,dh);c.clip()
+ const sk=c.createLinearGradient(0,dy,0,dy+dh);sk.addColorStop(0,'#ff7a2a');sk.addColorStop(.6,'#ffc04d');sk.addColorStop(1,'#8a5a4a');c.fillStyle=sk;c.fillRect(dx,dy,dw,dh)
+ c.fillStyle='#5b4a52';c.fillRect(dx,dy+dh-110,dw,110)
+ shadow(c,840,dy+dh-40,120);extra(c,820,dy+dh-40,500,T,2)
+ // cigarette in hand-height + smoke
+ c.save();c.lineCap='round';c.lineWidth=12;c.strokeStyle='#1a0716';c.beginPath();c.moveTo(888,dy+dh-290);c.lineTo(938,dy+dh-308);c.stroke();c.lineWidth=6;c.strokeStyle='#fff';c.stroke();c.fillStyle='#ff5a1f';c.beginPath();c.arc(940,dy+dh-309,7,0,7);c.fill();c.restore()
+ for(const [x,y,r] of [[948,dy+dh-345,14],[958,dy+dh-380,19],[946,dy+dh-422,24],[962,dy+dh-472,29]]){c.save();c.globalAlpha=.8;c.fillStyle='#c9c4cf';c.beginPath();c.arc(x,y,r,0,7);c.fill();c.restore()}
+ c.globalAlpha=.25;c.fillStyle='#fff';c.beginPath();c.moveTo(dx+40,dy);c.lineTo(dx+130,dy);c.lineTo(dx+10,dy+260);c.lineTo(dx,dy+200);c.fill();c.restore()
+ c.save();c.lineWidth=26;c.strokeStyle='#2a2f3a';c.strokeRect(dx,dy,dw,dh);c.lineWidth=8;c.strokeStyle='#120c18';c.strokeRect(dx-13,dy-13,dw+26,dh+26);c.strokeRect(dx+13,dy+13,dw-26,dh-26);c.restore()
+ // counter + till + cardboard sign
+ c.save();c.lineJoin='round';c.lineWidth=10;c.strokeStyle='#120c18'
+ c.beginPath();c.rect(380,1230,760,700);c.fillStyle='#d8433a';c.fill();c.stroke();c.beginPath();c.rect(360,1190,780,60);c.fillStyle='#f2efe9';c.fill();c.stroke()
+ c.beginPath();c.roundRect(900,1040,150,150,12);c.fillStyle='#2b2d38';c.fill();c.stroke();c.beginPath();c.rect(915,1060,120,70);c.fillStyle='#7dffd8';c.fill();c.stroke()
+ c.translate(850,1150);c.rotate(-.05);c.beginPath();c.rect(-210,-115,420,230);c.fillStyle='#d9a866';c.fill();c.stroke()
+ c.font='900 60px '+F;c.textAlign='center';c.fillStyle='#1a0716';c.fillText('BIN GLEICH',0,-18);c.fillText('ZURÜCK!',0,60);c.restore()
+ // huge Bruno close-up + Wurst + phone
+ bruno(c,220,2850,2150,T,{pose:'idle',face:'scared'})
+ wurst(c,1060,1905,330,T,{face:'scared',flip:true})
+ phoneUI(c,590,1570,240,.14,'4.999 €',1,'NOCH 00:01');light(c,590,1570,420,'#ff3b3b',.35)
+ // action marks
+ for(const [a,l] of [[-.5,70],[-.15,85],[.2,70]]){c.save();c.translate(560,1250);c.rotate(a);c.lineCap='round';c.lineWidth=22;c.strokeStyle='#120c18';c.beginPath();c.moveTo(0,-40);c.lineTo(0,-40-l);c.stroke();c.lineWidth=10;c.strokeStyle='#ffd21a';c.stroke();c.restore()}
+ fat(c,'4.999 €',60,300,250,'y',-.02);fat(c,'NOCH 1 SEKUNDE!',60,470,112,'r',-.02)}
 function cover(c){const W=1080,H=1920
  view2(c,'tankeEU',2.1,1900,800,26,W,H);tod(c,1.5,1,W,H);light(c,600,1100,900,'#2f7bff',.45);light(c,540,300,800,'#ff3b4a',.3)
  bruno(c,430,2350,1900,.3,{pose:'idle',face:'scared'})
@@ -118,6 +145,6 @@ function cover(c){const W=1080,H=1920
  fat(c,'NOCH 3',70,250,190,'r');fat(c,'SEKUNDEN.',60,440,165,'y')
  note(c,['ÜBER 5.000 €','BIN ICH ERLEDIGT!'],700,600,56,850,760,.4,.04)
  const g=c.createRadialGradient(540,960,600,540,960,1400);g.addColorStop(0,'#00000000');g.addColorStop(1,'rgba(8,4,16,.6)');c.fillStyle=g;c.fillRect(0,0,W,H)}
-const VC=()=>{const f=useCurrentFrame(),r=useRef<HTMLCanvasElement>(null);useLayoutEffect(()=>{const c=r.current!.getContext('2d')!;c.fillStyle='#000';c.fillRect(0,0,1080,1920);(f?cover2:cover)(c)},[f]);return <canvas ref={r} width={1080} height={1920}/>}
+const VC=()=>{const f=useCurrentFrame(),r=useRef<HTMLCanvasElement>(null);useLayoutEffect(()=>{const c=r.current!.getContext('2d')!;c.fillStyle='#000';c.fillRect(0,0,1080,1920);[cover,cover2,cover3][f](c)},[f]);return <canvas ref={r} width={1080} height={1920}/>}
 const V=()=>{const f=useCurrentFrame(),r=useRef<HTMLCanvasElement>(null);useLayoutEffect(()=>{const c=r.current!.getContext('2d')!;c.fillStyle='#000';c.fillRect(0,0,1920,1080);DRAW[f](c)},[f]);return <canvas ref={r} width={1920} height={1080}/>}
-registerRoot(()=><><Composition id="ThumbsEU" component={V} durationInFrames={5} fps={30} width={1920} height={1080}/><Composition id="CoverEU" component={VC} durationInFrames={2} fps={30} width={1080} height={1920}/></>)
+registerRoot(()=><><Composition id="ThumbsEU" component={V} durationInFrames={5} fps={30} width={1920} height={1080}/><Composition id="CoverEU" component={VC} durationInFrames={3} fps={30} width={1080} height={1920}/></>)
