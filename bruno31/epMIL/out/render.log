@@ -1,0 +1,32 @@
+chunk 0 0-1749 15:06:26
+Bruno v1.0 OK: 17 files
+Detected differing memory amounts:
+Memory reported by CGroup: 8796093017141.32 MB
+Memory reported by /proc/meminfo MemAvailable: 14289.52 MB
+You might have inadvertently set the --memory flag of `docker run` to a value that is higher than the global Docker memory limit.
+Using the lower amount of memory for calculation.
+Detected differing memory amounts:
+Memory reported by CGroup: 8796093016966.78 MB
+Memory reported by /proc/meminfo MemAvailable: 14156.29 MB
+You might have inadvertently set the --memory flag of `docker run` to a value that is higher than the global Docker memory limit.
+Using the lower amount of memory for calculation.
+Detected differing memory amounts:
+Memory reported by CGroup: 8796093017272.98 MB
+Memory reported by /proc/meminfo MemAvailable: 14304.79 MB
+You might have inadvertently set the --memory flag of `docker run` to a value that is higher than the global Docker memory limit.
+Using the lower amount of memory for calculation.
+Detected differing memory amounts:
+Memory reported by CGroup: 8796093017158.45 MB
+Memory reported by /proc/meminfo MemAvailable: 14261.57 MB
+You might have inadvertently set the --memory flag of `docker run` to a value that is higher than the global Docker memory limit.
+Using the lower amount of memory for calculation.
+Detected differing memory amounts:
+Memory reported by CGroup: 8796093017157.36 MB
+Memory reported by /proc/meminfo MemAvailable: 14261.57 MB
+You might have inadvertently set the --memory flag of `docker run` to a value that is higher than the global Docker memory limit.
+Using the lower amount of memory for calculation.
+Detected differing memory amounts:
+Memory reported by CGroup: 8796093017157.19 MB
+Memory reported by /proc/meminfo MemAvailable: 14261.57 MB
+You might have inadvertently set the --memory flag of `docker run` to a value that is higher than the global Docker memory limit.
+Using the lower amount of memory for calculation.

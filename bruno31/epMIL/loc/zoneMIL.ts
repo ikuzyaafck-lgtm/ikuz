@@ -30,7 +30,7 @@ export const SHOPWIN:number[][]=[],UPWIN:number[][]=[],TOWERWIN:number[][]=[]
 HOUSES.forEach((H,i)=>{SHOPWIN.push([H.x+40,850,170,190]);SHOPWIN.push([H.x+250,850,110,190])
  for(let f=0;f<3;f++)for(let k=0;k<3;k++)UPWIN.push([H.x+48+k*112,H.top+120+f*130,80,92,(i*3+f*5+k*7)%3===0?1:0])})
 export const TOWERS=[{x:-200,w:420,top:120,col:'#7fb4e0'},{x:330,w:300,top:250,col:'#9cc6e6'},{x:900,w:380,top:40,col:'#5f9fd6'},{x:1500,w:300,top:200,col:'#8fbfe3'},{x:1950,w:440,top:70,col:'#6aa8dc'},{x:2500,w:420,top:180,col:'#8ab8de'}]
-TOWERS.forEach((T,i)=>{for(let y=T.top+40;y<620;y+=48)for(let x=T.x+24;x<T.x+T.w-40;x+=56)TOWERWIN.push([x,y,(x*7+y*3+i)%5===0?1:0])})
+TOWERS.forEach((T,i)=>{for(let y=T.top+40;y<620;y+=48)for(let x=T.x+24;x<T.x+T.w-40;x+=56)TOWERWIN.push([x,y,(x*7+y*3+i)%9===0?1:0])})
 const INK='#211424'
 registerLoc('zoneMIL',(c,j,P)=>{
  const {r,o,p,line,glow,txt,grad,rnd}=P
@@ -101,6 +101,13 @@ registerLoc('zoneMIL',(c,j,P)=>{
   // drain gutter lines
   for(const sx of [-1,1]){const bx=(yy)=>vx+sx*1250*zoneS(yy);line('#9a8a72',8,bx(y0),y0,bx(1600),1600)}
   c.restore()
+  // corner buildings at both edges (nearer than the shop row; they hide the far-layer edges at Z .8)
+  for(const sd of [-1,1]){const x0=sd<0?-320:2370,w=550,cx=sd<0?x0+w:x0
+   r(x0,-320,w,1340,sd<0?'#c0583e':'#7aa0c8',8);for(let yy=-300;yy<1000;yy+=44)line(sd<0?'#a0442e55':'#5a80a855',3,x0,yy,x0+w,yy)
+   for(let f=0;f<5;f++){const wy=-200+f*190,wx=sd<0?x0+w-190:x0+60;r(wx-8,wy-8,146,156,'#fffaf0',6,6);r(wx,wy,130,140,grad(0,wy,0,wy+140,'#8fc6ec','#4f86c0'),5,4);line('#fffaf0',6,wx+65,wy,wx+65,wy+140)}
+   r(sd<0?x0+w-230:x0+40,800,190,200,grad(0,800,0,1000,'#d9f0ff','#9cc6e0'),6,4)
+   r(sd<0?x0+w-250:x0+20,730,230,64,sd<0?'#2a2a34':'#ffcf3f',6,8);txt(sd<0?'KIOSK':'CAFÉ',sd<0?x0+w-135:x0+135,762,40,sd<0?'#ffcf3f':INK,0)
+   line(INK,8,cx,-320,cx,1000)}
   // shop-front shadow strip
   r(-320,y0,LW+640,16,'#00000022',0)
   const S=(x,yy,fn)=>{const s=zoneS(yy);c.save();c.translate(x,yy);c.scale(s,s);fn(s);c.restore()}
@@ -153,9 +160,9 @@ export function fountainWater(c,t,a=1){const F=FOUNTAIN,s=zoneS(F.y);c.save();c.
 // night/evening light pass: call right after lookBg (before characters). n = nightAmt(L) 0..1
 export function zoneLights(c,v,n,t=0){if(n<=0)return
  v.far(()=>{c.save();c.globalCompositeOperation='lighter'
-  for(const [x,y,w,h] of SHOPWIN){c.globalAlpha=.75*n;const g=c.createLinearGradient(0,y,0,y+h);g.addColorStop(0,'#ffcf7a');g.addColorStop(1,'#ff9a3a');c.fillStyle=g;c.fillRect(x,y,w,h)}
+  for(const [x,y,w,h] of SHOPWIN){c.globalAlpha=.5*n;const g=c.createLinearGradient(0,y,0,y+h);g.addColorStop(0,'#ffcf7a');g.addColorStop(1,'#ff9a3a');c.fillStyle=g;c.fillRect(x,y,w,h)}
   for(const [x,y,w,h,on] of UPWIN)if(on){c.globalAlpha=.6*n;c.fillStyle='#ffd88a';c.fillRect(x,y,w,h)}
-  for(const [x,y,on] of TOWERWIN)if(on){c.globalAlpha=.7*n;c.fillStyle='#bfe6ff';c.fillRect(x,y,40,26)}
+  for(const [x,y,on] of TOWERWIN)if(on){c.globalAlpha=.55*n;c.fillStyle='#ffe6a8';c.fillRect(x,y,36,22)}
   c.restore()
   for(const [x,y,w,h] of SHOPWIN)light(c,x+w/2,y+h,w*1.3,'#ffb050',.5*n)
   for(const H of HOUSES)light(c,H.x+H.w/2,800,160,'#ffffff',.25*n)})

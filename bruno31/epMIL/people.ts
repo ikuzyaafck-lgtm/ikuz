@@ -42,6 +42,7 @@ function prop(c:C,pose:string){
   }
   c.restore();
 }
+const TROUSER_END=118
 export function man(c:C,kind:any,x:number,y:number,h:number,t:number,o:Options={}){
   const pose=o.pose||'idle', run=pose==='run', walk=pose==='walk', moving=run||walk;
   const f=(o.face||(pose==='listen'?'curious':run||pose==='panic'?'panic':'neutral')) as B.Expression;
@@ -52,6 +53,7 @@ export function man(c:C,kind:any,x:number,y:number,h:number,t:number,o:Options={
   const ph=(run?15:8)*t, beat=sin(ph), breath=sin(t*3.1), listen=pose==='listen'?(o.listen??1):0;
   const lift=moving?(run?33:8)*beat*beat:0;
   const lean=(o.tilt||0)+d*(listen*.78+(run?.16:walk?.03:0)+.017*sin(t*3));
+  const SP:any=(B as any).SPECS[kind],bak=[SP.shorts,SP.shoes];if(kind==='rival'){SP.shorts='#22222a';SP.shoes='#1a1414'}else{if(!SP.shorts)SP.shorts=SP.pants;if(!SP.shoes)SP.shoes='#3a2e2a'} // runtime-only: suit trousers + black shoes (core file untouched)
   c.save();c.translate(x,y);c.scale(k,k);c.translate(0,-756-lift);
   // Articulated legs use the original shin and mirrored thigh sections.
   for(const s of [-1,1]){
@@ -66,6 +68,15 @@ export function man(c:C,kind:any,x:number,y:number,h:number,t:number,o:Options={
     const angle=moving?Math.min(.09,-.15-s*(run?.57:.28)*beat):0;
     c.save();c.scale(s*d,1);c.translate(56,470); c.rotate(angle);
     c.translate(-80,-90);B.drawThigh(c,kind,lw);c.restore();
+  }
+  if(kind==='rival'){c.fillStyle='#22222a';c.fillRect(-90,380,180,150)}
+  if(kind==='rival')for(const s of [-1,1]){ // straight suit trousers over the wide-shorts geometry (hip → knee → ankle)
+    const stride=moving?(run?.57:.28)*beat:0, angle=moving?Math.min(.09,-.15-s*stride):0;
+    const knee=moving?Math.max(0,cos(ph)*s)*(run?.92:.45):0;
+    const tube=(x0:number,y0:number,x1:number,y1:number,w0:number,w1:number)=>{c.beginPath();c.moveTo(x0-w0,y0);c.lineTo(x0+w0,y0);c.lineTo(x1+w1,y1);c.lineTo(x1-w1,y1);c.closePath();c.fillStyle='#22222a';c.fill();c.lineWidth=lw;c.strokeStyle='#120c14';c.stroke()}
+    c.save();c.scale(s*d,1);c.translate(56,470);c.rotate(angle);
+    tube(-14,-96,-4,140,74,62);c.translate(-4,126);c.rotate(s*knee);tube(0,-20,0,TROUSER_END,58,46);
+    c.beginPath();c.arc(0,0,54,0,2*PI);c.fillStyle='#22222a';c.fill();c.restore();
   }
   c.translate(0,460);c.rotate(lean);c.scale(1,1+.009*breath);c.translate(0,-460);
   c.save();c.translate(-256,0);B.drawBody(c,kind,lw,false);c.restore();
@@ -108,7 +119,7 @@ export function man(c:C,kind:any,x:number,y:number,h:number,t:number,o:Options={
   }
   c.translate(0,17); c.rotate(.036*sin(3.4*t)+d*(.29*listen+(run?.055*sin(ph):0)+(pose==='panic'?.11*sin(12*t):0)));
   c.translate(-256,-438); B.drawHead(c,kind,face,lw,variant);
-  c.restore()
+  c.restore();SP.shorts=bak[0];SP.shoes=bak[1]
 }
 
 

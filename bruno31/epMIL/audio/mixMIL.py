@@ -24,7 +24,7 @@ def looped(name, total):
 B = {k: looped(k, END+2) for k in ('lofi','hope','clock','rainpiano')}
 for k in B: B[k] *= 10**((-35-rms_db(B[k]))/20)
 T6 = 6.0
-plan = [(0,'clock',T6),(7.0,'hope',1),(15.0,'rainpiano',1),(56.3,'lofi',0),(102.0,'lofi',2),(122.06,'lofi',0),
+plan = [(0,'clock',T6),(7.0,'hope',1),(15.0,'rainpiano',1),(43.5,'hope',0),(56.3,'lofi',0),(102.0,'lofi',2),(122.06,'lofi',0),
         (129.0,'clock',T6),(156.0,'rainpiano',0),(170.0,'hope',3),(203.0,'clock',T6-2),(240.0,'clock',T6),
         (267.85,None,0),(268.6,'rainpiano',0),(300.0,'hope',3)]
 XF = int(1.5*SR); mus = np.zeros((N,2), np.float32)
@@ -38,11 +38,13 @@ for j,(t0,k,db) in enumerate(plan):
     mus[a:b] += B[k][a:b]*(e*10**(db/20))[:,None]
 gain = np.ones(N, np.float32)
 for q in VO['questions']:
-    a, b = int(q*SR), int((q+1.3)*SR); gain[a:b] = 1 + .45*np.sin(np.linspace(0, np.pi, b-a))
+    a, b = int(q*SR), int((q+1.3)*SR); gain[a:b] = 1 + 3.0*np.sin(np.linspace(0, np.pi, b-a))**.5
 env = box(box((np.abs(vo) > 3e-3).astype(np.float32), int(.05*SR)), int(.3*SR)); gain *= 1 - .2*np.clip(env*4, 0, 1)
 bl0, bl1 = int(267.85*SR), int(268.5*SR); gain[bl0:bl1] = 0
 last = max(s['e'] for s in VO['segs']); fa = int((last+.6)*SR); fo = int(2.4*SR); gain[fa:fa+fo] *= np.linspace(1,0,len(gain[fa:fa+fo])); gain[fa+fo:] = 0
-mo = mus*gain[:,None]; w = int(.5*SR); p = np.sqrt(box((mo**2).mean(1), w))+1e-9; g2 = box(np.minimum(1, 10**(-28/20)/p), w); mo *= g2[:,None]; out += mo
+mo = mus*gain[:,None]; w = int(.5*SR); p = np.sqrt(box((mo**2).mean(1), w))+1e-9; cap = np.full(N, 10**(-28/20), np.float32)
+for q in VO['questions']: cap[int((q-.1)*SR):int((q+1.1)*SR)] = 10**(-17/20)   # the 1-s music moment after each question is clearly audible
+g2 = box(np.minimum(1, cap/p), w); mo *= g2[:,None]; out += mo
 cues = []
 for f in sorted(glob.glob(H + '/../scenes/P*.cues.json')): cues += json.load(open(f))
 cache = {}

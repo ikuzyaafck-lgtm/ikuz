@@ -8,7 +8,7 @@
 //  'hqOutMIL'  the glass HQ building from the plaza (golden evening): blue-green glass facade, huge FRISCHMARKT sign on the roof
 //              edge, glass entrance with sliding doors (DOOR), flags, planters, deep paved plaza (depth-scaled: hqS(y)).
 // Colour key: fresh FRISCHMARKT green + white + light oak, warm golden window light. Text German only.
-// Camera ('hqMIL'): Z .8 → fx 1250..1350, fy 780..860; Z 1 → fx 1000..1600. ('hqOutMIL'): Z .8 → fx 1250..1350, fy 780..860.
+// Camera: 'hqMIL' Z ≥ .8 (fx 1250..1350 at .8); 'hqOutMIL' Z ≥ .9 (far-layer sky would show its edge at the top corners below that).
 import {registerLoc,LW,LH} from '../kit'
 const INKC='#211424',GREEN='#2fae4e',DGREEN='#1d7a36'
 // ---- meeting room (layer 1 coords)

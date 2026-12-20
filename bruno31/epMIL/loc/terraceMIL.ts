@@ -52,12 +52,16 @@ registerLoc('terraceMIL',(c,j,P)=>{
   // river winding from the bottom left to the horizon (sunset reflection)
   c.save();c.beginPath();c.moveTo(1290,HORIZ+8);c.bezierCurveTo(1200,900,1260,960,1080,1030);c.bezierCurveTo(880,1110,760,1250,520,LH+30);c.lineTo(980,LH+30)
   c.bezierCurveTo(1100,1260,1180,1130,1240,1060);c.bezierCurveTo(1320,970,1300,900,1320,HORIZ+8);c.closePath()
-  c.fillStyle=grad(0,HORIZ,0,LH,'#ffcf8a','#ff8a6a','#c45a8a');c.fill();c.lineWidth=5;c.strokeStyle=INK;c.stroke()
+  c.fillStyle=grad(0,HORIZ,0,LH,'#ffcf8a','#4fb8c0','#2a8a9a');c.fill();c.lineWidth=5;c.strokeStyle=INK;c.stroke()
   c.globalAlpha=.7;for(let k=0;k<16;k++){const y=HORIZ+30+k*k*2.6;line('#fff2c8',3,1180-k*22,y,1230-k*18,y)}c.restore()
   // the old bridge (rust-orange girder, piers, tiny lamps) across the river
-  const B=BRIDGEF;r(B.x-330,B.y-20,660,22,'#b9ad9c',4);r(B.x-330,B.y+2,660,26,'#d0642e',4)
-  for(const dx of [-200,0,200])r(B.x+dx-12,B.y+28,24,40,'#9a8e80',3)
-  for(let k=0;k<7;k++)line(INK,3,B.x-300+k*100,B.y-20,B.x-300+k*100,B.y-38),o(B.x-300+k*100,B.y-40,4,4,'#ffe6a0',0)
+  const B=BRIDGEF
+  for(const dx of [-220,0,220])r(B.x+dx-14,B.y+10,28,70,'#9a8e80',3)                         // stone piers in the water
+  for(const dx of [-330,-110,110]){c.beginPath();c.moveTo(B.x+dx,B.y+4);c.quadraticCurveTo(B.x+dx+110,B.y-40,B.x+dx+220,B.y+4);c.lineTo(B.x+dx+220,B.y+16);c.quadraticCurveTo(B.x+dx+110,B.y-20,B.x+dx,B.y+16);c.closePath();c.fillStyle='#d0642e';c.fill();c.lineWidth=3;c.strokeStyle=INK;c.stroke()}
+  r(B.x-350,B.y-34,700,16,'#b9ad9c',4);r(B.x-350,B.y-18,700,20,'#d0642e',4)                 // deck + rust-orange girder
+  for(let k=0;k<8;k++){line(INK,3,B.x-320+k*91,B.y-34,B.x-320+k*91,B.y-56);o(B.x-320+k*91,B.y-58,5,5,'#ffe6a0',2)}
+  line(INK,3,B.x-350,B.y-46,B.x+350,B.y-46)
+  r(B.x-200,B.y-50,30,14,'#e5302a',2,3);r(B.x+120,B.y-50,30,14,'#3a7bd5',2,3)                  // tiny cars
   glow(B.x,B.y,220,'#ffd08a55')
   // two navy neighbour towers (left and right), lit windows, warm rim
   for(const [x,w,top] of [[-40,330,260],[2260,380,180]]){r(x,top,w,LH-top+20,grad(x,0,x+w,0,'#2b2f63','#1c2148'),6)

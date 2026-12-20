@@ -14,3 +14,11 @@ Day 50: 18:00 supermarket chain cancels. 20:00 calls, all no. Felix + people fro
 Wakes under the same bridge in his suit. Taxi, the deal partner (crumpled, red eyes): «Herr Bruno! 50 Tage verschwunden!» – hand out like in the hook. Bruno stands up, brushes dust off; Felix runs in → hug; Wurst jumps him, licks his face (drool); partner confused. Phone: Vorbestellungen 1.000.031 €. Deal: yes, tower — but a soup kitchen downstairs, Felix partner. Moral, CTA.
 ## Rules (Кузя)
 Money counter ALWAYS top-left + TAG X/50 often. 1 s music after each question. Camera always moving, Bruno sometimes small (10–25 %). Crowd with different faces; boss only in office/finale.
+
+## Stage 20.12 15:10 — assembly
+- P1..P5 scenes done by agents (all verify OK); reviewed by contact sheets. Fixes: P3 money continuity (vet −3.000 €, no TAG 33), P4 ticker removed (HUD only),
+  hudTrack viral numbers jump on the spoken words, 1.000.031 € shown exactly; people.ts: partner (rival) gets real suit trousers + black shoes,
+  crowd shoes colour defined (runtime spec patch, core untouched).
+- New music beds audio/music3.py → audio/music/{lofi,hope,clock,rainpiano}.wav; mixMIL.py switched; question pauses +12 dB swell.
+- Thumbs: thumbs.tsx (ThumbsMIL) → out/thumbs/Thumb1_Gestern_Heute / Thumb2_50_Tage / Thumb3_Tag50.jpg. Texts: out/Bruno_Millionaer_Texte.md.
+- Render: out/render_all.sh (6 chunks, resume-safe) → out/LongMIL_video.mp4; then mux with out/Bruno_Millionaer_mix.wav → Final + Light.
