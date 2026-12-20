@@ -96,5 +96,15 @@ for(const face of ['sly','worried'])DRAW.push((c)=>{
   fat(c,'ICH DARF NICHT',60,170,130,'y');fat(c,'REICH WERDEN.',80,330,150,'g')
   note(c,['ÜBER 5.000 €','BIN ICH ERLEDIGT!'],1560,170,54,1300,420,-.4,.05)
   vign(c,.55)})
+
+// vertical cover for the Short (1080×1920): same approved look (thumb v4) rearranged for 9:16
+function cover(c){const W=1080,H=1920
+ view2(c,'tankeEU',2.1,1900,800,26,W,H);tod(c,1.5,1,W,H);light(c,600,1100,900,'#2f7bff',.45);light(c,540,300,800,'#ff3b4a',.3)
+ bruno(c,430,2350,1900,.3,{pose:'idle',face:'scared'})
+ phoneUI(c,840,1090,300,.12,'4.999 €',0,'NOCH 00:01');light(c,840,1090,600,'#2f7bff',.5)
+ fat(c,'NOCH 3',70,250,190,'r');fat(c,'SEKUNDEN.',60,440,165,'y')
+ note(c,['ÜBER 5.000 €','BIN ICH ERLEDIGT!'],700,600,56,850,760,.4,.04)
+ const g=c.createRadialGradient(540,960,600,540,960,1400);g.addColorStop(0,'#00000000');g.addColorStop(1,'rgba(8,4,16,.6)');c.fillStyle=g;c.fillRect(0,0,W,H)}
+const VC=()=>{const r=useRef<HTMLCanvasElement>(null);useLayoutEffect(()=>{const c=r.current!.getContext('2d')!;c.fillStyle='#000';c.fillRect(0,0,1080,1920);cover(c)},[]);return <canvas ref={r} width={1080} height={1920}/>}
 const V=()=>{const f=useCurrentFrame(),r=useRef<HTMLCanvasElement>(null);useLayoutEffect(()=>{const c=r.current!.getContext('2d')!;c.fillStyle='#000';c.fillRect(0,0,1920,1080);DRAW[f](c)},[f]);return <canvas ref={r} width={1920} height={1080}/>}
-registerRoot(()=><Composition id="ThumbsEU" component={V} durationInFrames={5} fps={30} width={1920} height={1080}/>)
+registerRoot(()=><><Composition id="ThumbsEU" component={V} durationInFrames={5} fps={30} width={1920} height={1080}/><Composition id="CoverEU" component={VC} durationInFrames={1} fps={30} width={1080} height={1920}/></>)
