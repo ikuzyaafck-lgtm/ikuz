@@ -79,7 +79,7 @@ export function man(c:C,kind:any,x:number,y:number,h:number,t:number,o:Options={
       const knee=moving?Math.max(0,cos(ph)*s)*(run?.92:.45):0, sh=pass?lw*.75:0;
       const tube=(x0:number,y0:number,x1:number,y1:number,w0:number,w1:number)=>{c.beginPath();c.moveTo(x0-w0+sh,y0+sh);c.lineTo(x0+w0-sh,y0+sh);c.lineTo(x1+w1-sh,y1-sh);c.lineTo(x1-w1+sh,y1-sh);c.closePath();c.fillStyle=TC;c.fill();if(!pass){c.lineWidth=lw;c.strokeStyle='#120c14';c.stroke()}}
       const wU=74*TW,wK=66*TW*(.5+.5*TR.flare),wA=56*TW*TR.flare;
-      c.save();c.scale(s*d,1);c.translate(56,470);c.rotate(angle);tube(-14,-96,-4,140,wU,wK);c.translate(-4,126);c.rotate(s*knee);tube(0,-30,0,TROUSER_END,wK,wA);c.restore();
+      c.save();c.scale(s*d,1);c.translate(56,470);c.rotate(angle);if(Math.abs(knee)<.02)tube(-14,-96,-4,126+TROUSER_END,wU,wA);else{tube(-14,-96,-4,140,wU,wK);c.translate(-4,126);c.rotate(s*knee);tube(0,-30,0,TROUSER_END,wK,wA)}c.restore();
     }
     if(!moving){c.beginPath();c.moveTo(0,520);c.lineTo(0,470+126+TROUSER_END-6);c.lineWidth=lw*.8;c.strokeStyle='#120c14';c.stroke()}
   }
