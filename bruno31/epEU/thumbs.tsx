@@ -51,7 +51,7 @@ function pencil(c,s,x,y,n,col,dark,rot=-.035,seed=3){let r=seed;const R=()=>{r=(
  c.save();set(c);c.lineWidth=n*.1;c.strokeStyle='#120c18';c.strokeText(s,0,0);c.restore()
  c.drawImage(o,0,0)
  c.save();set(c);c.lineWidth=3.2;c.strokeStyle='#120c18';for(let k=0;k<2;k++){c.save();c.translate(R()*7,R()*7);c.strokeText(s,0,0);c.restore()}c.restore()}
-const COL={y:['#fff37a','#ffc21a','#ff9a00'],g:['#d8ff5a','#7cf03a','#22b14c'],r:['#ff8a6a','#ff3b3b','#d4001f']}
+const COL={c:['#c8fbff','#3fe3ff','#0a9bd6'],w:['#ffffff','#eef0ff','#c9cde8'],y:['#fff37a','#ffc21a','#ff9a00'],g:['#d8ff5a','#7cf03a','#22b14c'],r:['#ff8a6a','#ff3b3b','#d4001f']}
 function fat(c,s,x,y,n,k,rot=-.035){const g0=COL[k];c.save();c.translate(x,y);c.rotate(rot);c.transform(1,0,-.2,1,0,0);c.scale(.92,1)
  c.font='900 '+n+'px '+F;c.textAlign='left';c.textBaseline='alphabetic';c.lineJoin='round'
  c.fillStyle='#0b0710';c.strokeStyle='#0b0710';c.lineWidth=n*.4;c.strokeText(s,n*.06,n*.09);c.fillText(s,n*.06,n*.09)
@@ -98,6 +98,19 @@ for(const face of ['sly','worried'])DRAW.push((c)=>{
   vign(c,.55)})
 
 // vertical cover for the Short (1080×1920): same approved look (thumb v4) rearranged for 9:16
+function cover2(c){const W=1080,H=1920
+ view2(c,'tankeEU',1.55,2050,950,14,W,H);tod(c,1.7,1,W,H)
+ light(c,540,760,900,'#ff1f3f',.55);light(c,820,1500,700,'#3fe3ff',.35)
+ // giant glowing 3 behind Bruno
+ c.save();c.translate(760,830);c.font='900 760px Montserrat, sans-serif';c.textAlign='center';c.textBaseline='middle';c.shadowColor='#ff1f3f';c.shadowBlur=90
+ c.lineJoin='round';c.lineWidth=40;c.strokeStyle='#2a0006';c.strokeText('3',0,0);c.fillStyle='#ff2a40';c.fillText('3',0,0);c.shadowBlur=0;c.globalAlpha=.35;c.fillStyle='#fff';c.fillText('3',-12,-14);c.restore()
+ // empty till on the right: dark terminal + 'KASSE' sign glow
+ c.save();c.lineWidth=10;c.strokeStyle='#120c18';c.beginPath();c.roundRect(700,1520,420,420,20);c.fillStyle='#1e6f78';c.fill();c.stroke();c.beginPath();c.roundRect(760,1380,190,150,14);c.fillStyle='#1b1b24';c.fill();c.stroke();c.fillStyle='#9fffe0';c.fillRect(780,1400,150,70);c.restore()
+ shadow(c,300,1890,220);bruno(c,300,1890,1080,.25,{pose:'run',face:'scared'})
+ for(let k=0;k<4;k++){c.save();c.globalAlpha=.7-k*.13;c.lineWidth=12;c.lineCap='round';c.strokeStyle='#fff';c.beginPath();c.moveTo(80-k*10,1100+k*90);c.lineTo(-60,1100+k*90);c.stroke();c.restore()}
+ fat(c,'KEINER',70,240,200,'w');fat(c,'AN DER KASSE?!',45,410,118,'c')
+ note(c,['DIE VERKÄUFERIN','RAUCHT DRAUSSEN…'],780,1180,46,900,1390,.3,.04)
+ const g=c.createRadialGradient(540,960,600,540,960,1400);g.addColorStop(0,'#00000000');g.addColorStop(1,'rgba(4,6,20,.65)');c.fillStyle=g;c.fillRect(0,0,W,H)}
 function cover(c){const W=1080,H=1920
  view2(c,'tankeEU',2.1,1900,800,26,W,H);tod(c,1.5,1,W,H);light(c,600,1100,900,'#2f7bff',.45);light(c,540,300,800,'#ff3b4a',.3)
  bruno(c,430,2350,1900,.3,{pose:'idle',face:'scared'})
@@ -105,6 +118,6 @@ function cover(c){const W=1080,H=1920
  fat(c,'NOCH 3',70,250,190,'r');fat(c,'SEKUNDEN.',60,440,165,'y')
  note(c,['ÜBER 5.000 €','BIN ICH ERLEDIGT!'],700,600,56,850,760,.4,.04)
  const g=c.createRadialGradient(540,960,600,540,960,1400);g.addColorStop(0,'#00000000');g.addColorStop(1,'rgba(8,4,16,.6)');c.fillStyle=g;c.fillRect(0,0,W,H)}
-const VC=()=>{const r=useRef<HTMLCanvasElement>(null);useLayoutEffect(()=>{const c=r.current!.getContext('2d')!;c.fillStyle='#000';c.fillRect(0,0,1080,1920);cover(c)},[]);return <canvas ref={r} width={1080} height={1920}/>}
+const VC=()=>{const f=useCurrentFrame(),r=useRef<HTMLCanvasElement>(null);useLayoutEffect(()=>{const c=r.current!.getContext('2d')!;c.fillStyle='#000';c.fillRect(0,0,1080,1920);(f?cover2:cover)(c)},[f]);return <canvas ref={r} width={1080} height={1920}/>}
 const V=()=>{const f=useCurrentFrame(),r=useRef<HTMLCanvasElement>(null);useLayoutEffect(()=>{const c=r.current!.getContext('2d')!;c.fillStyle='#000';c.fillRect(0,0,1920,1080);DRAW[f](c)},[f]);return <canvas ref={r} width={1920} height={1080}/>}
-registerRoot(()=><><Composition id="ThumbsEU" component={V} durationInFrames={5} fps={30} width={1920} height={1080}/><Composition id="CoverEU" component={VC} durationInFrames={1} fps={30} width={1080} height={1920}/></>)
+registerRoot(()=><><Composition id="ThumbsEU" component={V} durationInFrames={5} fps={30} width={1920} height={1080}/><Composition id="CoverEU" component={VC} durationInFrames={2} fps={30} width={1080} height={1920}/></>)
