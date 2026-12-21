@@ -34,3 +34,6 @@
   - Счётчик доверия в тизере 2 начинается с 0 % (по сценарию −100).
 - ✅ 2026-12-20: +6 локаций для «Nachbar» (epNB/loc): houseFacadeNB (фасад №12, facadeView для сверхширокого), bedroomNB (inBed, чемодан), grandmaFlatNB (teaSet, кукушка, seated), policeNB (стойка, скамейка), vogelFlatNB (дверь «Dr. H. Vogel» + кабинет), trainNB (анимированное окно). Пробы: loc_probe2.tsx / loc_probe3.tsx. Пределы камеры: fx∈[1000/Z, 2600−1000/Z], fy≤1500−562/Z. Ночью в помещениях — look 'inside'/'evening'.
 - ⏰ Напоминание 2026-12-21 02:00 Berlin: проверить локации + подготовить ответ «не скучно ли» (сколько локаций в каждой серии), предложить +5 сериал / +2–3 футбол — делать только после ответа Кузи.
+- ✅ 2026-12-21: +6 локаций. Футбол (epFB/loc): villaFB (villaKind, phoneCalls 312), hospitalFB (road+ambulance, corridor OP, op room, onStretcher), tunnelPressFB (tunnelKind/pressKind, LINE_HOME/AWAY, pressCrowd/Flashes), sportsBarFB (tvScreen со счётом, fansFB moods). Сосед (epNB/loc): techShopNB (fridgeTag цена, cart), spielhalleNB (slotSeat, рулетка). Пробы: epFB/loc_probe5/6.tsx, epNB/loc_probe4.tsx.
+  - Итог: сосед 22 новых, футбол 8 новых + старые (Bolzplatz, stadiumMIL, zoneMIL, busEU, parkMIL).
+  - ⚑ В эпизоде: игроки/медики — kitMan без шляп/усов/пучков; персонажи только лицом в камеру; тексты озвучки НЕ меняем (локации под них).
