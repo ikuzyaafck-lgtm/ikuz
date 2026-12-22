@@ -37,3 +37,4 @@
 - ✅ 2026-12-21: +6 локаций. Футбол (epFB/loc): villaFB (villaKind, phoneCalls 312), hospitalFB (road+ambulance, corridor OP, op room, onStretcher), tunnelPressFB (tunnelKind/pressKind, LINE_HOME/AWAY, pressCrowd/Flashes), sportsBarFB (tvScreen со счётом, fansFB moods). Сосед (epNB/loc): techShopNB (fridgeTag цена, cart), spielhalleNB (slotSeat, рулетка). Пробы: epFB/loc_probe5/6.tsx, epNB/loc_probe4.tsx.
   - Итог: сосед 22 новых, футбол 8 новых + старые (Bolzplatz, stadiumMIL, zoneMIL, busEU, parkMIL).
   - ⚑ В эпизоде: игроки/медики — kitMan без шляп/усов/пучков; персонажи только лицом в камеру; тексты озвучки НЕ меняем (локации под них).
+- 📅 График выкладки (со слов Кузи, 2026-12-22): 1997 — ✅ выложено; «1 € pro Sekunde» — ~24.12; «Millionär → obdachlos» — 27.12 (⚑ порядок 2-го/3-го уточнить); дальше Сосед 1–3 + Футбол (делаем в пятницу, выходят по своему графику). Всего 7 лонгов на Bruno 3.1.
