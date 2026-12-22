@@ -20,10 +20,10 @@ function quote(c,s,x,y,n,col,align:CanvasTextAlign='left',rot=-.035){c.save();c.
  c.lineWidth=n*.26;c.strokeStyle='#120c18';c.strokeText(s,0,0)
  const g=c.createLinearGradient(0,-n*.8,0,0);g.addColorStop(0,col==='o'?'#ffb13a':'#ffffff');g.addColorStop(1,col==='o'?'#ff6a00':'#e9e9ef');c.fillStyle=g;c.fillText(s,0,0);c.restore()}
 // pink hand note + curved arrow from (x,y) to (ax,ay)
-function note(c,lines:string[],x,y,n,ax,ay,bend=1,rot=-.08){c.save();c.translate(x,y);c.rotate(rot);c.transform(1,0,-.18,1,0,0)
+function note(c,lines:string[],x,y,n,ax,ay,bend=1,rot=-.08,arrow=true){c.save();c.translate(x,y);c.rotate(rot);c.transform(1,0,-.18,1,0,0)
  c.font='900 '+n+'px '+F;c.textAlign='center';c.textBaseline='middle';c.lineJoin='round'
  lines.forEach((s,i)=>{const yy=i*n*1.05;c.lineWidth=n*.26;c.strokeStyle='#1a0716';c.strokeText(s,0,yy);c.fillStyle='#ff2fb4';c.fillText(s,0,yy)})
- c.restore()
+ c.restore();if(!arrow)return
  const sx=x+(ax>x?60:-60)*(lines.length>1?1:1),sy=y+lines.length*n*.9,mx=(sx+ax)/2+bend*120,my=(sy+ay)/2-bend*40
  const ang=Math.atan2(ay-my,ax-mx)
  for(const [w,col] of [[22,'#1a0716'],[10,'#ff2fb4']] as const){c.save();c.lineCap='round';c.lineJoin='round';c.lineWidth=w;c.strokeStyle=col
@@ -77,7 +77,7 @@ const DRAW=[
   c.save();c.lineWidth=26;c.strokeStyle=INK;c.beginPath();c.moveTo(1060,0);c.lineTo(860,1080);c.stroke();c.lineWidth=10;c.strokeStyle='#fff';c.stroke();c.restore()
   fat(c,'GESTERN',40,120,118,'y');fat(c,'MILLIONÄR.',50,250,128,'g')
   fat(c,'HEUTE',1170,120,118,'w');fat(c,'OBDACHLOS.',1110,250,128,'r')
-  note(c,['50 TAGE FÜR','1 MILLION?!'],1010,975,52,1230,560,-.6,-.04)
+  note(c,['50 TAGE FÜR','1 MILLION?!'],960,925,80,0,0,0,-.04,false)
   vign(c,.5)},
  (c)=>{ // 2: the note — 50 days or forever
   softBg(c,'bridgeMIL',1.35,1250,900,1.6,[[1300,500,900,'#ffb04a',.35],[400,200,700,'#7fb0ff',.3]])
