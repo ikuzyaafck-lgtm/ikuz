@@ -70,15 +70,32 @@ function phoneM(c,x,y,s,rot,amt,badge,bcol='#ff3b5c',head='KONTO'){c.save();c.tr
  c.lineWidth=n*.16;c.strokeStyle=INK;c.strokeText(amt,0,-h*.08);c.fillStyle='#ffffff';c.fillText(amt,0,-h*.08)
  c.font='900 '+(40*s/250)+'px '+F;const bw=c.measureText(badge).width+50*s/250;c.beginPath();c.roundRect(-bw/2,h*.16-32*s/250,bw,64*s/250,32*s/250);c.fillStyle=bcol;c.fill();c.lineWidth=6;c.strokeStyle=INK;c.stroke();c.fillStyle='#fff';c.fillText(badge,0,h*.16+2)
  c.restore()}
+
+// thumb-only fixes (v2): red hoodie arm left visible under the suit in 'wave' → navy; extra grime for the homeless Bruno; saturation boost
+function suitFixed(c){const o=document.createElement('canvas');o.width=1920;o.height=1080;const q=o.getContext('2d',{willReadFrequently:true})!
+ brunoFit(q,520,1700,1500,.3,{pose:'wave',face:'smug'},'suit',0)
+ const x0=650,y0=560,im=q.getImageData(x0,y0,400,300),d=im.data  // raised arm only (tie and cap are outside this box)
+ for(let i=0;i<d.length;i+=4){if(d[i+3]<20)continue;const R=d[i],G=d[i+1],B=d[i+2];if(R>110&&R>G*1.8&&R>B*1.6){const L=(R+G+B)/312;d[i]=39*L*1.55;d[i+1]=53*L*1.55;d[i+2]=90*L*1.55}}
+ q.putImageData(im,x0,y0);c.drawImage(o,0,0)}
+function dirtier(c,mk,fcx,fcy,fr){const o=document.createElement('canvas');o.width=1920;o.height=1080;const q=o.getContext('2d')!
+ mk()(q);q.save();q.globalCompositeOperation='source-atop'
+ q.beginPath();q.rect(0,0,1920,1080);q.arc(fcx,fcy,fr,0,2*PI,true);q.clip('evenodd')  // never touch the face/cap
+ q.fillStyle='rgba(74,52,30,.28)';q.fillRect(0,0,1920,1080)
+ let r=29;const R=()=>{r=(r*16807)%2147483647;return r/2147483647}
+ for(let n=0;n<140;n++){const x=1000+R()*920,y=640+R()*440,rr=6+R()*26;q.fillStyle=['rgba(70,46,26,.55)','rgba(40,30,22,.5)','rgba(110,82,48,.45)'][n%3];q.beginPath();q.ellipse(x,y,rr*1.5,rr,R()*3,0,2*PI);q.fill()}
+ for(let n=0;n<26;n++){const x=1050+R()*860,y=680+R()*400;q.strokeStyle='rgba(50,34,22,.5)';q.lineWidth=5+R()*6;q.lineCap='round';q.beginPath();q.moveTo(x,y);q.lineTo(x+(R()-.5)*60,y+20+R()*50);q.stroke()}
+ q.restore();c.drawImage(o,0,0)}
+function saturate(c,k){const o=document.createElement('canvas');o.width=1920;o.height=1080;const q=o.getContext('2d')!;q.drawImage(c.canvas,0,0)
+ c.save();c.filter='saturate('+k+') contrast(1.06)';c.drawImage(o,0,0);c.restore()}
 const DRAW=[
  (c)=>{ // 1: split — yesterday suit in the gold office | today dirty under the bridge
-  clipSide(c,true,()=>{softBg(c,'officeMIL',1.2,1200,820,1.0,[[700,400,900,'#ffcf5a',.55]]);brunoFit(c,520,1700,1500,.3,{pose:'wave',face:'smug'},'suit',0)})
-  clipSide(c,false,()=>{softBg(c,'bridgeMIL',1.3,1350,880,1.5,[[1500,300,800,'#7fb0ff',.35]]);brunoFit(c,1380,1720,1500,.3,{pose:'shrug',face:'scared'},'dirty',1)})
+  clipSide(c,true,()=>{softBg(c,'officeMIL',1.2,1200,820,1.0,[[700,400,900,'#ffcf5a',.55]]);suitFixed(c)})
+  clipSide(c,false,()=>{softBg(c,'bridgeMIL',1.3,1350,880,1.5,[[1500,300,800,'#7fb0ff',.35]]);dirtier(c,()=>(cc)=>brunoFit(cc,1380,1720,1500,.3,{pose:'shrug',face:'scared'},'dirty',1),1400,575,265)})
   c.save();c.lineWidth=26;c.strokeStyle=INK;c.beginPath();c.moveTo(1060,0);c.lineTo(860,1080);c.stroke();c.lineWidth=10;c.strokeStyle='#fff';c.stroke();c.restore()
   fat(c,'GESTERN',40,120,118,'y');fat(c,'MILLIONÄR.',50,250,128,'g')
   fat(c,'HEUTE',1170,120,118,'w');fat(c,'OBDACHLOS.',1110,250,128,'r')
   note(c,['50 TAGE FÜR','1 MILLION?!'],960,925,80,0,0,0,-.04,false)
-  vign(c,.5)},
+  vign(c,.5);saturate(c,1.35)},
  (c)=>{ // 2: the note — 50 days or forever
   softBg(c,'bridgeMIL',1.35,1250,900,1.6,[[1300,500,900,'#ffb04a',.35],[400,200,700,'#7fb0ff',.3]])
   brunoFit(c,620,1800,1650,.3,{pose:'phone',face:'scared'},'dirty',1)
