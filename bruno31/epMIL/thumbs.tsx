@@ -73,10 +73,19 @@ function phoneM(c,x,y,s,rot,amt,badge,bcol='#ff3b5c',head='KONTO'){c.save();c.tr
 
 // thumb-only fixes (v2): red hoodie arm left visible under the suit in 'wave' → navy; extra grime for the homeless Bruno; saturation boost
 function suitFixed(c){const o=document.createElement('canvas');o.width=1920;o.height=1080;const q=o.getContext('2d',{willReadFrequently:true})!
- brunoFit(q,520,1700,1500,.3,{pose:'wave',face:'smug'},'suit',0)
+ brunoFit(q,520,1700,1500,.3,{pose:'wave',face:'smug',bow:true,plain:true},'suit',0)
  const x0=650,y0=560,im=q.getImageData(x0,y0,400,300),d=im.data  // raised arm only (tie and cap are outside this box)
  for(let i=0;i<d.length;i+=4){if(d[i+3]<20)continue;const R=d[i],G=d[i+1],B=d[i+2];if(R>110&&R>G*1.8&&R>B*1.6){const L=(R+G+B)/312;d[i]=39*L*1.55;d[i+1]=53*L*1.55;d[i+2]=90*L*1.55}}
- q.putImageData(im,x0,y0);c.drawImage(o,0,0)}
+ q.putImageData(im,x0,y0)
+ // v4: suit without buttons/pocket square/long tie (outfit options), plus a bit of neck and a red bow tie
+ q.save();q.lineJoin='round';q.lineWidth=9;q.strokeStyle='#211424'
+ q.beginPath();q.rect(491,736,62,58);q.fillStyle='#f2c9a4';q.fill()            // neck
+ q.beginPath();q.moveTo(491,744);q.lineTo(491,792);q.moveTo(553,744);q.lineTo(553,792);q.stroke()
+ q.save();q.beginPath();q.rect(486,700,72,80);q.clip();q.beginPath();q.arc(535,484,266,.3,PI-.3);q.fillStyle='#f6d2b0';q.fill();q.stroke();q.restore() // chin contour over the neck
+ q.fillStyle='#f4f4f8';for(const sd of [-1,1]){q.beginPath();q.moveTo(522,800);q.lineTo(522+sd*52,772);q.lineTo(522+sd*44,818);q.closePath();q.fill();q.stroke()} // collar
+ q.fillStyle='#d81e2a';for(const sd of [-1,1]){q.beginPath();q.moveTo(522,804);q.lineTo(522+sd*58,780);q.lineTo(522+sd*58,830);q.closePath();q.fill();q.stroke()} // bow
+ q.beginPath();q.roundRect(507,790,30,28,7);q.fillStyle='#b5121e';q.fill();q.stroke()
+ q.restore();c.drawImage(o,0,0)}
 function dirtier(c,mk,fcx,fcy,fr){const o=document.createElement('canvas');o.width=1920;o.height=1080;const q=o.getContext('2d')!
  mk()(q);q.save();q.globalCompositeOperation='source-atop'
  q.beginPath();q.rect(0,0,1920,1080);q.arc(fcx,fcy,fr,0,2*PI,true);q.clip('evenodd')  // never touch the face/cap

@@ -3,6 +3,7 @@
 // his silhouette. Face/cap zone is never painted (rule: no lines on faces).
 //   brunoFit(c,x,y,h,t,o,'dirty', grime 0..1)  homeless: faded hoodie, stains, patches, dusty shorts
 //   brunoFit(c,x,y,h,t,o,'suit',  dust 0..1)   navy suit, white shirt, red tie (dust = grey dust on the suit, brushed off)
+//     o.bow → no long tie (draw a bow yourself); o.plain → no gold buttons, no pocket square
 //   brunoFit(c,x,y,h,t,o,'clean')              plain core Bruno
 // Zones (fraction of h above the feet, measured on the core model): cap/head > .64, hoodie .24–.64, shorts .125–.24,
 // legs .05–.125, shoes < .05; hands sit at ≈ .34–.37.
@@ -45,12 +46,12 @@ export function brunoFit(c,x,y,h,t,o:any={},fit='clean',k=1){
   g.fillStyle='#27355a';g.fillRect(X-8.6*u,Y(.6),17.2*u,Y(.255)-Y(.6))
   g.strokeStyle='#0d1222';g.lineWidth=.8*u;g.beginPath();g.moveTo(X,Y(.5));g.lineTo(X,Y(.255));g.stroke()
   g.fillStyle='#f4f4f8';g.beginPath();g.moveTo(X-5.2*u,Y(.635));g.lineTo(X+5.2*u,Y(.635));g.lineTo(X,Y(.5));g.closePath();g.fill()
-  g.fillStyle='#d4282e';g.beginPath();g.moveTo(X-1.3*u,Y(.627));g.lineTo(X+1.3*u,Y(.627));g.lineTo(X+1.9*u,Y(.52));g.lineTo(X,Y(.495));g.lineTo(X-1.9*u,Y(.52));g.closePath();g.fill()
+  if(!o.bow){g.fillStyle='#d4282e';g.beginPath();g.moveTo(X-1.3*u,Y(.627));g.lineTo(X+1.3*u,Y(.627));g.lineTo(X+1.9*u,Y(.52));g.lineTo(X,Y(.495));g.lineTo(X-1.9*u,Y(.52));g.closePath();g.fill()}
   g.strokeStyle='#0d1222';g.lineWidth=.9*u;g.lineJoin='round'
   for(const sd of [-1,1]){g.beginPath();g.moveTo(X+sd*5.2*u,Y(.635));g.lineTo(X,Y(.5));g.stroke()
    g.fillStyle='#1b2643';g.beginPath();g.moveTo(X+sd*5.6*u,Y(.632));g.lineTo(X+sd*1*u,Y(.5));g.lineTo(X+sd*8.6*u,Y(.56));g.closePath();g.fill();g.stroke()}
-  g.fillStyle='#e9c14a';for(const yy of [.45,.38,.31])g.beginPath(),g.arc(X+1.3*u,Y(yy),.85*u,0,7),g.fill()
-  g.fillStyle='#f4f4f8';g.beginPath();g.moveTo(X+dir*(-7.5*u),Y(.565));g.lineTo(X+dir*(-4*u),Y(.565));g.lineTo(X+dir*(-5.7*u),Y(.545));g.closePath();g.fill() // pocket square
+  if(!o.plain)g.fillStyle='#e9c14a';if(!o.plain)for(const yy of [.45,.38,.31])g.beginPath(),g.arc(X+1.3*u,Y(yy),.85*u,0,7),g.fill()
+  if(!o.plain){g.fillStyle='#f4f4f8';g.beginPath();g.moveTo(X+dir*(-7.5*u),Y(.565));g.lineTo(X+dir*(-4*u),Y(.565));g.lineTo(X+dir*(-5.7*u),Y(.545));g.closePath();g.fill()} // pocket square
   if(k>0){g.globalAlpha=Math.min(1,k);for(let n=0;n<34;n++){const a=rnd()*2-1,b=.13+rnd()*.5,r=(.6+rnd()*2)*u;g.fillStyle=n%3?'rgba(176,160,138,.6)':'rgba(130,114,98,.55)';g.beginPath();g.ellipse(X+a*20*u,Y(b),r*1.4,r,rnd()*3,0,7);g.fill()}g.globalAlpha=1}
  }else{
   const kk=Math.max(0,Math.min(1,k))
