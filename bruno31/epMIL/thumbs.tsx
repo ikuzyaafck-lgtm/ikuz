@@ -97,8 +97,8 @@ const DRAW=[
   clipSide(c,true,()=>{softBg(c,'officeMIL',1.2,1200,820,1.0,[[700,400,900,'#ffcf5a',.55]]);suitFixed(c)})
   clipSide(c,false,()=>{softBg(c,'bridgeMIL',1.3,1350,880,1.5,[[1500,300,800,'#7fb0ff',.35]]);dirtier(c,()=>(cc)=>brunoFit(cc,1380,1720,1500,.3,{pose:'shrug',face:'scared'},'dirty',1),1400,575,265)})
   c.save();c.lineWidth=26;c.strokeStyle=INK;c.beginPath();c.moveTo(1060,0);c.lineTo(860,1080);c.stroke();c.lineWidth=10;c.strokeStyle='#fff';c.stroke();c.restore()
-  fat(c,'GESTERN',40,120,118,'y');fat(c,'MILLIONÄR.',50,250,128,'g')
-  fat(c,'HEUTE',1170,120,118,'w');fat(c,'OBDACHLOS.',1110,250,128,'r')
+  fat(c,'GESTERN',40,120,118,'y');fat(c,'MILLIONÄR',50,250,128,'g')
+  fat(c,'HEUTE',1170,120,118,'w');fat(c,'OBDACHLOS',1110,250,128,'r')
   note(c,['50 TAGE FÜR','1 MILLION?!'],960,925,80,0,0,0,-.04,false)
   vign(c,.5);saturate(c,1.35)},
  (c)=>{ // 2: the note — 50 days or forever
