@@ -231,7 +231,7 @@ add(B.fuer-.1,B.begeis-.1,(c,t,u)=>{cam(c,'cityRainNB',[1.6,1800,1110],[1.7,1790
   castP(c,lx,ly,600*ls,t,{pose:'idle',face:'happy',flip:true},DAME)
   dog(c,wx,wy,180*ts,t,{face:'surprised',flip:true});cake(c,wx-110*ts,wy+4,1.0*ts,0)
   plus(c,tx,ty-700*ts,64,(t-TIP)/1.1,'+20 € TRINKGELD')})
- bubble(c,1350,240,1,(t-B.fuer)/.3,['Für den Hund!'],76,1)})
+ bubble(c,1600,560,.85,(t-B.fuer)/.3,['Für den Hund!'],76,-1)})
 // 11 · close-up Wurst eats the cake, hearts (delight peak)
 add(B.begeis-.1,B.abends-.1,(c,t,u)=>{cam(c,'cityRainNB',[2.6,1780,1240],[2.9,1780,1250],u,'gold',()=>{
   const [wx,wy]=CI.cityAt(720,1400);const bite=clamp((t-B.begeis)/1.2)

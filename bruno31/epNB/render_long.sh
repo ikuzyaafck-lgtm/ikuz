@@ -6,7 +6,7 @@ END=$(python3 -c "import json;print(json.load(open('$EP/audio/vo_final.json'))['
 mkdir -p $EP/out/chunks
 for a in $(seq 0 $S $((N-1))); do b=$((a+S-1)); [ $b -ge $N ] && b=$((N-1))
   f=$EP/out/chunks/c$i.mp4
-  if [ ! -s $f.done ]; then echo "chunk $i $a-$b $(date +%T)"; node ep97/render97.cjs $EP/full.tsx $ID $f $a-$b > $EP/out/chunks/c$i.log 2>&1 && touch $f.done || { echo FAIL chunk $i; tail -5 $EP/out/chunks/c$i.log; exit 1; }; fi
+  if [ ! -e $f.done ]; then echo "chunk $i $a-$b $(date +%T)"; node ep97/render97.cjs $EP/full.tsx $ID $f $a-$b > $EP/out/chunks/c$i.log 2>&1 && touch $f.done || { echo FAIL chunk $i; tail -5 $EP/out/chunks/c$i.log; exit 1; }; fi
   i=$((i+1)); done
 (cd $EP/out/chunks && ls c*.mp4 | sort -V | sed 's/^/file /' > list.txt && ffmpeg -v error -y -f concat -i list.txt -c copy ../video.mp4) || exit 1
 python3 -I epNB/audio/mixLong.py $EP $EP/out/mix.wav || exit 1

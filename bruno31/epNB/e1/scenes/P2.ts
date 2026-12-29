@@ -11,7 +11,7 @@ import {shadow} from '../../../core/style'
 import {T} from '../T'
 import {view2,smooth,clamp,mix,sin,cos,PI,light,darkness} from '../../../epMIL/kit'
 import {lookBg,lookChars} from '../../../epMIL/look'
-import {flash,shake} from '../../../epMIL/hud'
+import {shake} from '../../../epMIL/hud'
 import {bottle} from '../../../epMIL/props'
 import {person,THOMAS,LENA,Look} from '../../chars'
 import {MEYER,castP} from '../../cast'
@@ -38,6 +38,8 @@ const R=(c,x,y,w,h,f,l=6,d=0)=>{c.beginPath();if(d)c.roundRect(x,y,w,h,d);else c
 const O=(c,x,y,a,b,f,l=6)=>{c.beginPath();c.ellipse(x,y,a,b,0,0,2*PI);if(f){c.fillStyle=f;c.fill()}if(l){c.lineWidth=l;c.strokeStyle=INK;c.stroke()}}
 const TX=(c,s,x,y,n,f,k=INK,font='900 ')=>{c.save();c.font=font+n+'px '+F;c.textAlign='center';c.textBaseline='middle';c.lineJoin='round';if(k){c.lineWidth=n*.2;c.strokeStyle=k;c.strokeText(s,x,y)}c.fillStyle=f;c.fillText(s,x,y);c.restore()}
 type Cam=[number,number,number]
+// soft white flash (peak a), u 0..1
+const soft=(c,u,a)=>{if(u<0||u>1)return;c.save();c.globalAlpha=a*(u<.15?u/.15:1-(u-.15)/.85);c.fillStyle='#fff';c.fillRect(0,0,1920,1080);c.restore()}
 function cam(c,kind,a:Cam,b:Cam,u,L,mid,post?,lin=false){const k=lin?clamp(u):E(u),v=view2(c,kind,mix(a[0],b[0],k),mix(a[1],b[1],k),mix(a[2],b[2],k));lookBg(c,L);v.mid(()=>mid(v));v.front();lookChars(c,L);if(post)post(v);return v}
 const NIGHT=(c)=>tint(c,'#5a64a0',.28)            // indoor night: cool ambience, lamps carry the warmth (as in the teaser)
 const S:any[]=[];const add=(t0,t1,draw)=>S.push({t0,t1,draw})
@@ -136,7 +138,7 @@ add(B.fenster-.15,B.unterhemd-.2,(c,t,u)=>{const v=cam(c,KN,[1.25,1700,850],[1.5
   guy(c,tx,1400,560,blinkClock(t,BLINK),{pose:k<1?'walk':'idle',face:'curious',flip:true},THOMAS.t1)})
  kpost(v,t)(c)})
 // 5 · close two-shot: stains, stubble — Thomas blinks, the reflection blinks HALF A SECOND LATER
-add(B.unterhemd-.2,B.wer-.15,(c,t,u)=>{const v=cam(c,KN,[2.05,1880,760],[2.35,1900,735],u,'evening',()=>{
+add(B.unterhemd-.2,B.wer-.15,(c,t,u)=>{const v=cam(c,KN,[1.8,1870,765],[2.02,1890,748],u,'evening',()=>{
   kitchenSet(c,t,{tower:false});reflection(c,t,RX,RY,RH,'worried',true)
   guy(c,1735,1400,560,blinkClock(t,BLINK),{pose:'idle',face:'worried',flip:true},THOMAS.t1)})
  kpost(v,t)(c)})
@@ -151,7 +153,7 @@ add(B.brief-.1,B.wand-.15,(c,t,u)=>{const v=view2(c,KN,mix(2.3,2.45,u),2060,1120
  const k=E((t-B.brief)/.7);envelope(c,960,mix(1350,540,k),mix(.9,1.12,E(u)),mix(.25,-.04,k)+.01*sin(t*2))
  if(t>B.thomas){c.save();c.globalAlpha=.25*(1-clamp((t-B.thomas)/.4));c.fillStyle='#fff';c.fillRect(0,0,1920,1080);c.restore()}})
 // 8 · wedding photo on the wall: frame (medium) → push in on the laughing bride
-add(B.wand-.15,B.daneben-.1,(c,t,u)=>{const k=E((t-B.frau)/1.6)
+add(B.wand-.15,B.daneben-.1,(c,t,u)=>{const k=E(u)*.85+.15*clamp(u)
  const v=view2(c,KN,mix(1.9,3.3,k),mix(1560,WP.x-WP.w*.17,k),mix(560,WP.y+10,k));lookBg(c,'evening')
  v.mid(()=>{kitchenSet(c,t,{tower:false})});v.front();lookChars(c,'evening');NIGHT(c);v.mid(()=>{KI.kitchenLights(c,'messy',1,t);light(c,WP.x,WP.y,260,'#ffe0a0',.25)});vignette(c,.5)})
 // 9 · pan to the happy man in the photo
@@ -162,7 +164,7 @@ add(B.erkennst-.1,B.schlaf-.15,(c,t,u)=>{const hit=t-B.dasbist,[sx,sy]=hit>0&&hi
  c.save();c.translate(sx,sy);const v=cam(c,KN,[1.35,1640,640],[1.5,1700,630],u,'evening',()=>{
   kitchenSet(c,t,{tower:false});guy(c,1880,1190,560*KI.ksS(1190),t,{pose:hit>0?'idle':'point',face:hit>0?'shocked':'curious',flip:true},THOMAS.t1)})
  kpost(v,t)(c);c.restore()
- kwI(c,t,B.dasbist,B.schlaf-.1,'DAS BIST DU.',620,820,130,'#ffffff','#ffd34a');flash(c,(t-B.dasbist)/.35)})
+ kwI(c,t,B.dasbist,B.schlaf-.1,'DAS BIST DU.',620,820,130,'#ffffff','#ffd34a');soft(c,(t-B.dasbist)/.35,.45)})
 // ================================================================= BEDROOM
 const BN=BR.bedroomKind('night')
 const bpost=(v,t)=>(c)=>{NIGHT(c);v.mid(()=>BR.bedroomLights(c,.45,t,0,1));vignette(c,.6)}
@@ -244,9 +246,9 @@ add(B.er-.1,B.stehst-.1,(c,t,u)=>{cam(c,SN,[1.3,1100,870],[1.25,1120,880],u,'eve
   bagsFloor(c,TXF+190,FLOORY+10,.8,t);guy(c,TXF,FLOORY,TH,t,{pose:'idle',face:'worried',flip:true},THOMAS.t1)},(v)=>stairsPost(c,v,t))})
 // 24 · Thomas alone with the bags: wide → push in, «MINUS 110 %» hit (shake + flash)
 add(B.stehst-.1,B.q-.1,(c,t,u)=>{const hit=t-B.minus,[sx,sy]=hit>0&&hit<.5?shake(t,16*(1-hit/.5)):[0,0];c.save();c.translate(sx,sy)
- cam(c,SN,[.92,1200,800],[1.45,TXF+60,950],u,'evening',()=>{
+ cam(c,SN,[.92,1200,800],[1.22,TXF,860],u,'evening',()=>{
   bagsFloor(c,TXF+190,FLOORY+10,.8,t);guy(c,TXF,FLOORY,TH,t,{pose:hit>0?'shrug':'idle',face:hit>0?'shocked':'worried',flip:Math.floor(t/1.4)%2===0},THOMAS.t1)},(v)=>stairsPost(c,v,t))
- c.restore();flash(c,hit/.4);kwI(c,t,B.minus,B.q-.1,'MINUS 110 %',1180,300,150,'#ff8a7a','#c4001a')})
+ c.restore();soft(c,hit/.4,.5);kwI(c,t,B.minus,B.q-.1,'MINUS 110 %',1180,300,150,'#ff8a7a','#c4001a')})
 // 25 · QUESTION 1: slow push-in on the stairwell, the lamp flickers; keeps moving through the 1-s pause
 add(B.q-.1,B.t1+.01,(c,t,u)=>{cam(c,SN,[1.0,1300,800],[1.32,1430,820],u,'evening',()=>{
   bagsFloor(c,TXF+190,FLOORY+10,.8,t);guy(c,TXF,FLOORY,TH,t,{pose:'idle',face:t<135.5?'worried':'think',flip:t>135},THOMAS.t1)},(v)=>stairsPost(c,v,t),true)

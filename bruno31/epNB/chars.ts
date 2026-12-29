@@ -10,6 +10,7 @@ const near=(d,i,c,t=26)=>Math.abs(d[i]-c[0])<t&&Math.abs(d[i+1]-c[1])<t&&Math.ab
 let off:any=null,pat:any=null
 export type Look={kind:string,patch:any,inner?:string,stubble?:number,stains?:number,flannel?:string,torn?:boolean,buttons?:string,toque?:boolean,stripe?:string,label?:string,trousers?:any,skirt?:any,pstains?:number}
 export function person(c,x,y,h,t,o:any,L:Look){
+ const _FX:any={happy:'smile',sad:'worried',angry:'annoyed',shock:'shocked',scream:'aah'};if(o&&_FX[o.face])o={...o,face:_FX[o.face]}
  const m=c.getTransform(),sc0=Math.hypot(m.a,m.b)||1,W=h*1.3,H=h*1.25,FY=H-h*.05,s=Math.min(sc0,1600/W)
  if(!off){off=document.createElement('canvas');pat=document.createElement('canvas')}
  const pw=Math.ceil(W*s),ph=Math.ceil(H*s);for(const cv of [off,pat]){if(cv.width<pw)cv.width=pw;if(cv.height<ph)cv.height=ph}

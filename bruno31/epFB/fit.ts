@@ -11,6 +11,7 @@ import {man} from '../epMIL/people'
 let off:HTMLCanvasElement|null=null
 const hexRGB=(h)=>[parseInt(h.slice(1,3),16),parseInt(h.slice(3,5),16),parseInt(h.slice(5,7),16)]
 export function brunoKit(c,x,y,h,t,o:any={},num='9'){
+ const _FX:any={happy:'smile',sad:'worried',angry:'annoyed',shock:'shocked',scream:'aah'};if(o&&_FX[o.face])o={...o,face:_FX[o.face]}
  const m=c.getTransform(),sc0=Math.hypot(m.a,m.b)||1
  const W=h*1.5,H=h*1.16,FY=H-h*.05
  const s=Math.min(sc0,2200/W)
@@ -48,6 +49,7 @@ export const KIT_AWAY={shirt:'#d92a2a',dark:'#a81818',pants:'#f2f2f2'}
 export const KIT_KEEPER={shirt:'#38d16a',dark:'#1f9a4a',pants:'#1b1b22'}
 export const KIT_COACH={shirt:'#26324f',dark:'#1a2340',pants:'#26324f'}
 export function kitMan(c,kind,x,y,h,t,o:any={},K:any=KIT_HOME){
+ const _FX:any={happy:'smile',sad:'worried',angry:'annoyed',shock:'shocked',scream:'aah'};if(o&&_FX[o.face])o={...o,face:_FX[o.face]}
  const SP:any=(B as any).SPECS[kind],bak=[SP.shirt,SP.shirtDark,SP.pants]
  SP.shirt=K.shirt;SP.shirtDark=K.dark;SP.pants=K.pants
  try{man(c,kind,x,y,h,t,o)}finally{SP.shirt=bak[0];SP.shirtDark=bak[1];SP.pants=bak[2]}

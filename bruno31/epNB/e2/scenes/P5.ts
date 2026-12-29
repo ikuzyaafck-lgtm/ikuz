@@ -134,11 +134,11 @@ add(B.ziehen-.05,IMPACT+.5,(c,t,u)=>{const hit=t-IMPACT,amp=hit>0&&hit<.45?18*(1
 // 11 · silence: dust settles, low angle — an old ball and a hat roll out of the wardrobe
 add(IMPACT+.5,B.unten-.05,(c,t,u)=>{cam(c,'neighbourFlatNB',[1.3,1000,1080],[1.38,1080,1080],u,'inside',(v)=>{
   wardrobeState(c,t);NF.wardrobeFallDust(c,WX-700,NF.WR.y,1,.55+(t-IMPACT-.5)*.25)
-  lady(c,BECKER,1650,1430,t+1,{pose:'idle',face:'shocked',flip:true});lady(c,MEYER,1870,1440,t,{pose:'idle',face:'scared',flip:true});crashProps(c,t)},{pre:(v)=>flatLights(v,.4),lin:1})
+  lady(c,BECKER,1650,1430,t+1,{pose:'idle',face:'shocked',flip:true});crashProps(c,t)},{pre:(v)=>flatLights(v,.4),lin:1})
  kwPill(c,t,IMPACT+.5,IMPACT+.75,'KRACH!',1250,300,90,'#ffd23a','#e5302a')})
 // 12 · downstairs: Thomas' flat, dust trickles from the ceiling, the lamp light jitters, Wurst barks
 add(B.unten-.05,B.gehst-.05,(c,t,u)=>{const k=t-B.unten,amp=k<.3?7*(1-k/.3):0;c.save();shakeOn(c,t,amp)
- cam(c,LV.livingKind('day'),[.98,1480,830],[1.06,1500,850],u,'inside',(v)=>{
+ cam(c,LV.livingKind('day'),[.9,1460,870],[.95,1480,880],u,'inside',(v)=>{
   LV.livingLights(c,.5+.3*(k<.6?sin(k*60)*.5+.5:1),t)
   thomas(c,1600,1400,t,{pose:k<.5?'idle':'shrug',face:k<.3?'surprised':'curious'},560)
   dog(c,1340,1400,157,t,{pose:'bark',face:'bark',flip:true})
@@ -162,15 +162,15 @@ add(B.hinter-.05,B.versch-.1,(c,t,u)=>{cam(c,'neighbourFlatNB',[1.3,1640,990],[1
 // 15 · landing: «VERSCHWINDE!» bursts through the door, Thomas leans back
 add(B.versch-.1,B.sagst-.05,(c,t,u)=>{const amp=clamp(1-(t-B.versch)/.4)*12;c.save();shakeOn(c,t,amp)
  cam(c,ST.stairsKind('day'),[1.7,1930,420],[1.6,1920,430],u,'inside',()=>{ST.stairsLights(c,1,1)
-  thomas(c,1775-E((t-B.versch)/.25)*30,ST.LANDING,t,{pose:'panic',face:'surprised',flip:true},H2);dog(c,1625,ST.LANDING,WH2,t,{pose:'idle',face:'scared'})})
+  thomas(c,1775-E((t-B.versch)/.25)*30,ST.LANDING,t,{pose:'panic',face:'surprised',flip:true},H2);dog(c,1646,600,WH2,t,{pose:'idle',face:'scared'})})
  c.restore();kwI(c,t,B.versch,B.sagst,'VERSCHWINDE!',1160,880,110,'#ff5a50','#c4001a')})
 // 16 · Thomas calm at the door: «Ich will mich nicht beschweren. Ich will helfen.» — close, slow push-in
 add(B.sagst-.05,B.schrank2-.05,(c,t,u)=>cam(c,ST.stairsKind('day'),[1.85,1830,400],[2.05,1820,390],u,'inside',()=>{ST.stairsLights(c,1,1)
   const talk=t>B.sagst+1.4;thomas(c,1775,ST.LANDING,t,{pose:t>B.helfen-.1?'shrug':'idle',face:talk?(sin(t*11)>0?'talk':'smile'):'smile',flip:true},H2)
-  dog(c,1625,ST.LANDING,WH2,t,{pose:'idle',face:'listening'})},{lin:1}))
+  dog(c,1646,600,WH2,t,{pose:'idle',face:'listening'})},{lin:1}))
 // 17 · «Der Schrank ist zu schwer für euch.» — wider on the landing, he points at the door
 add(B.schrank2-.05,B.schauen-.05,(c,t,u)=>cam(c,ST.stairsKind('day'),[1.4,1900,500],[1.46,1930,480],u,'inside',()=>{ST.stairsLights(c,1,1)
-  thomas(c,1770,ST.LANDING,t,{pose:'point',face:sin(t*11)>0?'talk':'smile'},H2);dog(c,1625,ST.LANDING,WH2,t,{pose:'idle',face:'happy'})}))
+  thomas(c,1770,ST.LANDING,t,{pose:'point',face:sin(t*11)>0?'talk':'smile'},H2);dog(c,1646,600,WH2,t,{pose:'idle',face:'happy'})}))
 // 18 · inside: the two look at each other
 add(B.schauen-.05,B.ganz-.05,(c,t,u)=>cam(c,'neighbourFlatNB',[1.55,1720,1000],[1.62,1710,990],u,'inside',(v)=>{
   wr(c,WX,-PI/2,'l');crashProps(c,99);const k=t>B.schauen+.5
@@ -178,7 +178,7 @@ add(B.schauen-.05,B.ganz-.05,(c,t,u)=>cam(c,'neighbourFlatNB',[1.55,1720,1000],[
 // 19 · landing: very slowly the door opens, the ladies peek out
 add(B.ganz-.05,B.hebst-.02,(c,t,u)=>cam(c,ST.stairsKind('day'),[1.5,1900,470],[1.62,1920,450],u,'inside',()=>{ST.stairsLights(c,1,1)
   const op=E((t-B.ganz-.1)/1.5);door3(c,t,op,op)
-  thomas(c,1775,ST.LANDING,t,{pose:op>.6?'wave':'idle',face:'smile',flip:true},H2);dog(c,1625,ST.LANDING,WH2,t,{pose:'idle',face:'happy'})},{lin:1}))
+  thomas(c,1775,ST.LANDING,t,{pose:op>.6?'wave':'idle',face:'smile',flip:true},H2);dog(c,1646,600,WH2,t,{pose:'idle',face:'happy'})},{lin:1}))
 // 20 · Thomas lifts the wardrobe (big effort … then easy), carries it to its place and sets it down; Wurst runs after him
 const TGT=1600
 function liftState(t){if(t<B.traegst){const e=clamp((t-B.hebst-.15)/(B.traegst-B.hebst-.2)),k=e<.7?e/.7*.35:.35+(e-.7)/.3*.65;return {x:WX,ang:-PI/2*(1-k)+(e<.7?.012*sin(t*40):0),lift:0,phase:0}}
