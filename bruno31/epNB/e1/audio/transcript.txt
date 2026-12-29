@@ -1,7 +1,7 @@
-   0.00    4.46 Ein Koffer im Flur, eine Frau in der Tür, gestern Abend bist du
-   4.64    5.10 LENA Ich gehe.
-   5.68    6.38 LENA Für immer.
-   6.78   13.62 ganz normal eingeschlafen und in einem fremden Leben aufgewacht, in einem Leben, in dem dich alle hassen.
+   0.00    2.78 Ein Koffer im Flur, eine Frau in der Tür,
+   3.28    3.74 LENA Ich gehe.
+   4.32    5.02 LENA Für immer.
+   5.74   13.62 gestern Abend bist du ganz normal eingeschlafen und in einem fremden Leben aufgewacht, in einem Leben, in dem dich alle hassen.
   14.12   23.00 Die Nacht davor, du machst die Augen auf, fremde Decke, fremdes Sofa, es riecht nach Bier und kaltem Rauch und dann schreit eine Frau.
   23.65   24.73 LENA Ich kann nicht mehr!
   25.13   26.49 LENA Ich halte das nicht mehr aus!

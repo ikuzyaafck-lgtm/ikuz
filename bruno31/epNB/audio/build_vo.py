@@ -28,9 +28,11 @@ def find_end(W, phrase, start_idx):
         if r > .97: break
     r, i = best
     seg = hay[i:i + n + 2]; sm = difflib.SequenceMatcher(None, pw, seg)
-    last = max((b.b + b.size - 1 for b in sm.get_matching_blocks() if b.size), default=n - 1)
+    blocks = [b for b in sm.get_matching_blocks() if b.size]
+    last = max((b.b + b.size - 1 for b in blocks), default=n - 1)
+    lastA = max((b.a + b.size - 1 for b in blocks), default=n - 1)
     j = i + last
-    for _ in range(4):   # anchor ends mid-sentence in the ASR (numbers as digits etc.): extend to the end of the sentence
+    for _ in range(4 if lastA < n - 1 else 0):   # anchor ends mid-sentence in the ASR (numbers as digits etc.): extend to the end of the sentence
         if re.search(r'[.!?…]$', W[j][2]) or j + 1 >= len(W): break
         j += 1
     return j, r

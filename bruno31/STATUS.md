@@ -38,3 +38,10 @@
   - Итог: сосед 22 новых, футбол 8 новых + старые (Bolzplatz, stadiumMIL, zoneMIL, busEU, parkMIL).
   - ⚑ В эпизоде: игроки/медики — kitMan без шляп/усов/пучков; персонажи только лицом в камеру; тексты озвучки НЕ меняем (локации под них).
 - 📅 График выкладки (со слов Кузи, 2026-12-22): 1997 — ✅ выложено; «1 € pro Sekunde» — ~24.12; «Millionär → obdachlos» — 27.12 (⚑ порядок 2-го/3-го уточнить); дальше Сосед 1–3 + Футбол (делаем в пятницу, выходят по своему графику). Всего 7 лонгов на Bruno 3.1.
+
+## 2026-12-29 — ПАЧКА 4 ЛОНГОВ (Сосед 1–3 + Футбол) из озвучки Кузи
+- Голоса: epNB/audio/src (FB_ben, T1–T3_ben, T1–T3_lena). ASR: epNB/audio/asr. Сборка дорожки: epNB/audio/build_vo.py <T1|T2|T3|FB> → <EP>/audio/vo.wav, vo_final.json, transcript.txt (Лена вставлена после якорей, 1 с после 3 вопросов).
+- Эпизоды: epNB/e1 (6:20, 6 частей), epNB/e2 (6:00, 7 частей), epNB/e3 (7:02), epFB/full (6:46). Части делают агенты по LONG_BRIEF.md → <EP>/scenes/P*.ts + .cues.json + .hud.json.
+- Общие соседи: epNB/cast.ts (MEYER, BECKER, OMA, VOGEL, COP, KRALLE). HUD/сборка: epNB/longkit.ts, epNB/make_full.py, рендер+микс: epNB/render_long.sh <EP> <Comp> <Name>, микс epNB/audio/mixLong.py (music_plan.json), SRT epNB/audio/srt.py, музыка epNB/audio/music4.py (pluck, courier, drama, epic, warm, heart).
+- Новые локации: epFB/loc/billboardStreetFB, loewenFB (готовы); epNB/loc/discountNB, longStreetNB; brunoRoomNB, epFB/loc/gymFB, gardenFB (в работе).
+- Точка продолжения: дождаться частей e1/e2 → make_full → проверка кадров → render_long. Затем агенты e3 и FB.
