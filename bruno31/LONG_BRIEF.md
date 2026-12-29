@@ -74,5 +74,5 @@ build the other parts in parallel; the lead assembles, adds the global HUD, musi
   `export CHROME=$(ls -d /opt/pw-browsers/chromium_headless_shell-*/*/chrome-headless-shell|head -1); SCALE=.5 node ep97/stills.cjs <EP>/probe_<PART>.tsx Probe<PART> <EP>/chk/<PART> …frames`
   Look at EVERY still (Read tool). Check at least one frame every ~1.5 s of your part. Fix overlaps, cut faces/text, empty edges,
   floating people (contact shadows!), wrong scale (Wurst knee-high), statics, text over faces, things in the HUD corner. Then `node verify.cjs` (must be OK).
-- Disk is tight: delete /tmp/remotion-webpack-bundle-* folders after your stills runs. Don't commit. Don't render video.
+- Disk is tight, but NEVER delete /tmp/remotion-webpack-bundle-* globally (other agents render in parallel). Best: copy ep97/stills.cjs into your scratchpad with its own outDir for the bundle and delete only that. Also pass your own port (e.g. a random 4xxxx) to the stills/render server — the default port is shared. If a run fails with «bundle index.html does not exist», just rerun. Never write files directly into the shared scratchpad root; use your own subfolder. Don't commit. Don't render video.
 - Report (Russian, short): files, shot list with times, locations used/built, retention items done, anything unresolved.
