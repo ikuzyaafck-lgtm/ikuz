@@ -4,7 +4,7 @@
 
 [serious] Was bisher geschah.
 
-[calm] Du bist im Körper von Thomas aufgewacht. Dem schlimmsten Nachbarn im ganzen Haus. Er hat alles verspielt. Sogar den Kühlschrank. Und seine Frau Lena ist gegangen.
+[calm] Du bist Thomas. Der schlimmste Nachbar im Haus. Alles verspielt. Die Frau ist weg.
 
 [soft] Nur eine glaubt dir: Wurst.
 
@@ -37,6 +37,8 @@ Wurst sitzt auf dem Badvorleger und schaut zu.
 [pleading] Bitte bezahlen Sie mich jeden Tag. Ich brauche das Geld wirklich.
 
 [skeptical] Er sagt: Ein Tag Probe. Dann sehen wir.
+
+[serious] Und noch was: Verlierst du ein einziges Paket – bist du raus.
 
 [curious] Würdest du ganz unten anfangen – für jemanden, der dich verlassen hat?
 
@@ -131,6 +133,8 @@ Ich hab die Küche gestrichen.
 Hier sind hundert Euro für dich. Hier sind hundert Euro. Hundert Euro.
 
 [whispers] Ich vermisse dich.
+
+[soft] Und die letzte Nachricht: ein Foto. Wurst. Schlafend. Im Karton vom neuen Kühlschrank.
 
 [soft] Sie weint. Und lächelt. Gleichzeitig. Dreißig Prozent.
 

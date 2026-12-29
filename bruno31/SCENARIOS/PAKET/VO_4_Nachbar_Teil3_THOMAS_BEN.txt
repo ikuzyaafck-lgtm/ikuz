@@ -4,7 +4,7 @@
 
 [serious] Was bisher geschah.
 
-[calm] Du bist im Körper von Thomas aufgewacht. Du hast aufgeräumt, gearbeitet, jeden Tag hundert Euro verdient. Und Lena ist zurückgekommen.
+[calm] Du bist Thomas. Du hast dich geändert. Und Lena ist zurück.
 
 [tense] Doch dann kam Kralle. Zweihunderttausend Euro. Bis Freitag. Sonst ist die Wohnung weg.
 
@@ -58,9 +58,11 @@
 
 [excited] Du trittst in die Pedale wie noch nie. Das Büro schließt gerade.
 
+[tense] Einundzwanzig Uhr neunundfünfzig. Die Tür geht zu. Du schiebst deine Hand dazwischen.
+
 [breathless] Du stürmst rein. Ich will meine Frau anmelden. Lena…
 
-[surprised] Die Frau am Empfang hebt die Augenbrauen. Die Lena? Die hat seit fünf Jahren nicht mehr gekocht. Na, da bin ich gespannt. Freitag, zwölf Uhr.
+[surprised] Die Frau am Empfang schaut auf die Uhr. Zwei Sekunden vor zehn. Dann hebt sie die Augenbrauen. Die Lena? Die hat seit fünf Jahren nicht mehr gekocht. Na, da bin ich gespannt. Freitag, zwölf Uhr.
 
 [calm] Zu Hause erzählst du es Lena.
 

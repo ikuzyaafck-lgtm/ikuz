@@ -24,6 +24,8 @@ Und dann schreit eine Frau.
 
 [sad] Vertrauen: minus hundert Prozent.
 
+[whispers] Und bis zum Ende erfährst du, was dieser Mann getan hat. Und warum ihn wirklich alle hassen.
+
 [calm] Du gehst in die Küche. Leere Flaschen. Ein Berg dreckiges Geschirr. Müll bis unter die Decke.
 
 Im dunklen Fenster siehst du dein Spiegelbild. Ein fremder Mann. Ein Unterhemd voller Flecken. Bartstoppeln. Augenringe bis zum Kinn.
@@ -143,6 +145,8 @@ Dann kommt sie. Frisst. Und schnuppert an deiner Hand.
 Sie steht auf einer großen Bühne. In einer weißen Kochjacke. Mit einem Pokal in der Hand. Erster Platz. Hunderttausend Euro.
 
 Darunter ihr Name: Lena. Und der ganze Saal steht auf und klatscht.
+
+[tense] Nur ganz hinten klatscht einer nicht. Ein Mann in Lederjacke. Merk dir sein Gesicht.
 
 [whispers] Sie kann das. Sie war die Beste. Warum leben wir dann so?
 
