@@ -1,0 +1,20 @@
+[cold] Ich gehe. Für immer.
+
+[shouting] Ich kann nicht mehr! Ich halte das nicht mehr aus!
+
+[bitter] Ja. Ich hab Hunger. Morgen fahre ich zu meiner Mutter. Dort esse ich.
+
+[shocked] Was… ist hier passiert? Er hat aufgeräumt?
+
+[suspicious] Nein. Irgendwas stimmt nicht. Bestimmt will er wieder Geld.
+
+[bitter] Du weißt es nicht mehr? Du warst betrunken. Du hast ihn verkauft. Fürs Kasino. Wie unser ganzes Geld. Wie unser Auto.
+
+[tired] Doch. Du warst betrunken. Wie immer.
+
+[cold] Nichts.
+
+[sad] Das sagst du mir jedes Mal.
+
+[quietly] Ich gehe.
+
