@@ -1,0 +1,176 @@
+   0.00    4.46 Ein Koffer im Flur, eine Frau in der Tür, gestern Abend bist du
+   4.64    5.10 LENA Ich gehe.
+   5.68    6.38 LENA Für immer.
+   6.78   13.62 ganz normal eingeschlafen und in einem fremden Leben aufgewacht, in einem Leben, in dem dich alle hassen.
+  14.12   23.00 Die Nacht davor, du machst die Augen auf, fremde Decke, fremdes Sofa, es riecht nach Bier und kaltem Rauch und dann schreit eine Frau.
+  23.65   24.73 LENA Ich kann nicht mehr!
+  25.13   26.49 LENA Ich halte das nicht mehr aus!
+  27.23   30.63 Du hast keine Ahnung, wer sie ist und keine Ahnung, wer du bist.
+  30.63   33.17 Sie dreht sich weg und geht ins Schlafzimmer.
+  33.67   36.77 Du fragst ganz vorsichtig, hast du Hunger?
+  37.35   38.05 Sie bleibt stehen.
+  38.82   40.34 LENA Ja, ich hab Hunger.
+  41.10   42.40 LENA Morgen fahre ich zu meiner Mutter.
+  42.92   43.62 LENA Dort esse ich.
+  44.30   45.68 Die Tür knallt.
+  46.04   47.50 Unter dem Tisch knurrt etwas.
+  48.04   49.74 Ein kleiner Dackel, Wurst.
+  50.30   53.28 Sie fletscht die Zähne, als wärst du der schlimmste Mensch der Welt.
+  53.78   56.08 Vertrauen minus 100 Prozent.
+  56.64   61.70 Und bis zum Ende erfährst du, was dieser Mann getan hat und warum ihn wirklich alle hassen.
+  61.70   68.08 Du gehst in die Küche, leere Flaschen, ein bergdreckiges Geschirr, Müll bis unter die Decke.
+  68.54   76.90 Im dunklen Fenster siehst du dein Spiegelbild, ein fremder Mann, ein Unterhemd voller Flecken, Bartstoppeln, Augenringe bis zum Kinn.
+  77.32   78.04 Wer bin ich?
+  78.50   79.34 Was ist hier passiert?
+  79.96   82.22 Auf einem Brief steht ein Name, Thomas.
+  82.78   84.48 An der Wand hängt ein Hochzeitsfoto.
+  84.96   87.96 Die Frau von eben, lachend in einem weißen Kleid.
+  87.96   90.56 Daneben ein Mann, der glücklich aussieht.
+  90.94   92.02 Du erkennst ihn kaum.
+  92.64   93.80 Das bist du.
+  94.36   96.30 Aus dem Schlafzimmer kommt kein Laut mehr.
+  96.84   97.30 Sie schläft.
+  97.78  100.70 Und du denkst, okay, dann fang ich mit dem Müll an.
+ 101.12  103.44 Du schleppst vier volle Müllsäcke ins Treppenhaus.
+ 103.92  104.74 Das Licht flackert.
+ 105.22  107.88 Von oben kommt eine ältere Frau mit einem kleinen Hund.
+ 108.32  109.66 Frau Meier, die Nachbarin.
+ 109.66  110.60 Du lächelst.
+ 110.78  111.30 Guten Abend.
+ 111.80  112.46 Sie zuckt zurück.
+ 112.96  113.76 Du lächelst?
+ 114.06  115.08 Hast du wieder getrunken?
+ 115.50  117.34 Du lächelst doch nur, wenn du betrunken bist.
+ 117.82  118.72 Und weg ist sie.
+ 119.24  120.54 Unten geht eine Tür auf.
+ 121.00  122.42 Ein Typ mit türkiser Mütze.
+ 122.72  124.04 Felix aus dem Erdgeschoss.
+ 124.50  127.58 Er sieht dich, schüttelt nur den Kopf und macht die Tür wieder zu.
+ 128.24  130.18 Du stehst da mit deinen Müllsäcken.
+ 130.74  132.60 Minus 110%.
+ 132.60  137.32 Was würdest du tun, wenn du in einem fremden Leben aufwachst und alle dich hassen?
+ 138.78  139.94 Du krempelst die Ärmel hoch.
+ 140.36  141.00 Du spühlst.
+ 141.30  142.12 Du wischst den Boden.
+ 142.66  144.36 Du trägst Flasche um Flasche raus.
+ 144.86  145.92 Du machst das Fenster auf.
+ 146.44  148.84 Zum ersten Mal riecht es hier nach frischer Luft.
+ 149.28  152.50 Im Schrank findest du Nudeln, zwei Eier und ein bisschen Käse.
+ 152.84  154.28 Daraus kochst du ein Abendessen.
+ 154.72  156.30 Du bringst den Teller ins Schlafzimmer.
+ 156.52  157.54 Aber sie schläft schon.
+ 158.12  160.36 Also willst du das Essen in den Kühlschrank stellen.
+ 160.36  166.24 Aber da, wo der Kühlschrank sein sollte, ist nur eine leere Ecke und Kratzer auf dem Boden.
+ 166.90  168.36 Wo ist der Kühlschrank?
+ 169.00  171.80 Du stellst den Teller auf den Tisch und schreibst einen Zettel.
+ 172.38  173.08 Bin einkaufen.
+ 173.56  174.62 Essen steht auf dem Tisch.
+ 175.16  178.90 Am Morgen kommt sie in die Küche und bleibt wie angewurzelt stehen.
+ 179.62  181.08 LENA Was ist hier passiert?
+ 181.74  182.82 LENA Er hat aufgeräunt?
+ 183.58  187.58 Sie schaut auf die saubere Küche, auf den Teller, auf den Zettel.
+ 188.26  188.60 LENA Nein.
+ 189.32  190.32 LENA Irgendwas stimmt nicht.
+ 190.82  191.94 LENA Bestimmt will er wieder Geld.
+ 192.64  194.32 Du gehst in den Supermarkt um die Ecke.
+ 194.88  197.34 Kaum bist du drin, fangen die Leute an zu tuscheln.
+ 197.34  199.22 Jemand ruft, da ist er wieder.
+ 199.66  201.84 Die Kassiererin, hast du wieder was geklaut?
+ 202.18  202.92 Ich hab nichts.
+ 203.74  204.24 Sicherheitsdienst.
+ 204.72  205.90 Ein Wachmann durchsucht dich.
+ 206.24  207.02 Vor allen Leuten.
+ 207.52  208.16 Jede Tasche.
+ 208.64  209.04 Leer.
+ 209.52  210.02 Nichts.
+ 210.26  211.60 Trotzdem bringt er dich zur Tür.
+ 212.08  213.22 Lass dich hier nicht mehr blicken.
+ 213.64  214.46 Also läufst du.
+ 214.96  215.82 Zwei Kilometer.
+ 216.34  218.48 Bist zu einem Laden, in dem dich keiner kennt.
+ 218.96  221.50 Ein Nachbar sieht dich und wechselt die Straßenseite.
+ 222.04  223.66 Eine Mutter zieht ihr Kind zur Seite.
+ 223.66  225.62 Du zählst deine letzten Münzen.
+ 226.24  228.84 Brot, Milch, ein bisschen Gemüse.
+ 229.30  232.76 Und von den letzten zwei Euro kaufst du eine kleine Tüte Hundefutter.
+ 233.24  235.06 Die Kassiererin fragt, für deinen Hund?
+ 235.50  236.08 Für Wurst.
+ 236.56  237.14 Sie hat Hunger.
+ 237.66  240.10 Für einen Kühlschrank reicht es natürlich nicht.
+ 240.56  242.06 Minus 95 Prozent.
+ 242.60  244.76 Zu Hause setzt du dich im Flur auf den Boden.
+ 245.38  246.24 Wurst knurrt.
+ 246.74  250.80 Du schüttest das Futter in ihren Napf, rutscht ein Stück zurück und wartest.
+ 250.80  251.96 Ich tu dir nichts.
+ 252.34  252.88 Versprochen.
+ 253.38  254.50 Sie schaut dich lange an.
+ 255.08  255.62 Sehr lange.
+ 256.34  257.00 Dann kommt sie.
+ 257.58  259.54 Frisst und schnuppert an deiner Hand.
+ 259.94  260.84 Ihr Schwanz wackelt.
+ 261.18  261.62 Einmal.
+ 262.00  265.70 Zum ersten Mal in diesem fremden Leben schreit dich jemand nicht an.
+ 266.12  268.42 In der Küche sitzt sie vor dem Teller von gestern.
+ 268.96  271.56 Sie hat so einen Hunger, dass sie ganz schnell ist.
+ 271.96  273.00 Sie weint fast dabei.
+ 273.44  275.96 Aber danach packt sie trotzdem ihren Koffer.
+ 276.36  277.52 Hättest du ihm geglaubt?
+ 277.70  278.94 Nach allem, was passiert ist?
+ 279.94  282.76 Du kommst mit vollen Tüten rein und lächelst.
+ 282.96  283.50 Guten Morgen.
+ 283.84  284.64 Ich hab eingekauft.
+ 285.22  287.56 Sag mal, wo ist eigentlich unser Kühlschrank?
+ 288.00  290.24 Sie schaut dich an, als wärst du verrückt geworden.
+ 290.94  292.00 LENA Du weißt es nicht mehr?
+ 292.42  293.40 LENA Du warst betrunken.
+ 293.92  294.88 LENA Du hast ihn verkauft.
+ 295.26  295.88 LENA Fürs Casino.
+ 296.38  297.46 LENA Wie unser ganzes Geld.
+ 297.80  298.50 LENA Wie unser Auto.
+ 299.13  299.85 Du setzt dich.
+ 300.37  301.63 Das war ich nicht.
+ 302.22  302.50 LENA Doch.
+ 303.22  304.14 LENA Du warst betrunken.
+ 304.62  304.94 LENA Wie immer.
+ 305.66  307.48 Haben wir gar kein Geld mehr?
+ 308.22  308.78 LENA Nichts.
+ 309.32  310.98 Minus 120 Prozent.
+ 311.50  312.72 Erst jetzt siehst du es.
+ 313.20  314.54 Keine Bilder an den Wänden.
+ 314.86  315.76 Kein Fernseher.
+ 316.10  318.32 Nur helle Flecken, wo früher etwas hing.
+ 318.60  320.84 Am Abend scrollst du durch das Handy von Thomas.
+ 320.84  322.52 Und findest ein Video.
+ 323.16  324.00 5 Jahre alt.
+ 324.64  326.12 Sie steht auf einer großen Bühne.
+ 326.46  327.84 In einer weißen Kochjacke.
+ 328.22  329.44 Mit einem Pokal in der Hand.
+ 329.92  330.60 Erster Platz.
+ 331.06  332.24 100 .000 Euro.
+ 332.88  333.74 Darunter ihr Name.
+ 334.30  334.54 Lena.
+ 335.18  337.58 Und der ganze Saal steht auf und klatscht.
+ 338.04  339.86 Nur ganz hinten klatscht einer nicht.
+ 340.44  341.58 Ein Mann in Lederjacke.
+ 342.02  342.90 Merkt ihr sein Gesicht?
+ 343.52  344.26 Sie kann das.
+ 344.72  345.58 Sie war die Beste.
+ 345.58  347.50 Warum leben wir dann so?
+ 347.96  350.76 Du sagst, Lena, ich werde mich ändern.
+ 351.34  353.18 Aus dem Schlafzimmer hörst du sie packen.
+ 353.42  354.44 Und leise weinen.
+ 354.90  355.70 Du gehst zu ihr.
+ 356.25  357.61 LENA Das sagst du mir jedes Mal.
+ 358.38  359.22 Sie nimmt den Koffer.
+ 359.97  360.33 LENA Ich gehe.
+ 360.97  362.15 Die Tür fällt ins Schloss.
+ 362.61  364.29 Du sitzt allein auf dem Küchenboden.
+ 364.77  365.45 Da kommt Wurst.
+ 365.97  369.03 Sie legt ihren Kopf auf dein Knie und wedelt mit dem Schwanz.
+ 369.51  370.69 Eine glaubt ihr schon.
+ 371.21  371.99 Kein Kühlschrank.
+ 372.43  372.95 Kein Geld.
+ 373.47  373.95 Keine Frau.
+ 374.53  375.29 Wo fängst du an?
+ 376.29  377.73 Teil 2 kommt bald.
+ 378.07  379.79 Abonnier, damit du ihn nicht verpasst.

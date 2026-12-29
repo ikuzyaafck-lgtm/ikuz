@@ -1,0 +1,204 @@
+   0.00    0.62 Regen.
+   1.16    2.50 Du auf dem Fahrrad.
+   2.92    3.52 Auf dem Handy.
+   4.12    5.90 Das Foto von einem neuen Kühlschrank.
+   6.42    8.90 Und darunter, Nachricht nicht zugestellt.
+   9.22   10.16 Du wurdest blockiert.
+  10.92   11.94 Was bisher geschah.
+  12.52   15.16 Du bist Thomas, der schlimmste Nachbar im Haus.
+  15.70   16.38 Alles verspielt.
+  16.86   17.56 Die Frau ist weg.
+  18.14   19.12 Nur eine glaubt dir.
+  19.68   20.04 Wurst.
+  20.72   21.22 Badezimmer.
+  21.68   22.76 Du schaust in den Spiegel.
+  23.24   26.04 Bartstoppeln, Augenringe, fettige Haare.
+  26.04   28.16 So stellt mich keiner ein.
+  28.84   29.40 Rasierschaum.
+  29.88   30.44 Rasierer.
+  30.74   31.54 Ganz langsam.
+  32.16   32.88 Du kämpfst dich.
+  33.30   34.14 Du wäschst das Hemd.
+  34.58   36.26 Du ziehst ein sauberes T -Shirt an.
+  36.76   39.22 Wurst sitzt auf dem Bartvorleger und schaut zu.
+  39.66   41.76 Im Spiegel steht jetzt ein ganz anderer Mann.
+  42.30   44.20 In einer Schublade findest du ein Diplom.
+  44.66   45.88 Thomas ist Ingenieur.
+  46.32   47.38 Er war mal klug.
+  47.92   49.60 Okay, dann suche ich mir Arbeit.
+  50.14   52.98 Im Supermarkt um die Ecke fragst du nach einem Job an der Kasse.
+  52.98   53.56 Du?
+  54.22   54.72 Niemals.
+  55.18   55.76 Zweiter Laden.
+  56.02   56.52 Weiter weg.
+  56.88   57.78 Wir haben von dir gehört.
+  58.36   59.42 Und die Tür geht zu.
+  59.82   61.64 Irgendwas stimmt mit diesem Leben nicht.
+  62.18   63.58 Ein Kurierdienst am Stadtrand.
+  64.02   65.86 Der Chef schaut dich an wie einen Unfall.
+  66.22   67.70 Bitte bezahlen sie mich jeden Tag.
+  68.02   69.16 Ich brauche das Geld wirklich.
+  69.68   71.34 Er sagt, ein Tag Probe.
+  71.74   72.32 Dann sehen wir.
+  72.78   73.38 Und noch was.
+  73.74   75.42 Verlierst du ein einziges Paket?
+  75.78   76.24 Bist du raus?
+  76.74   78.28 Würdest du ganz unten anfangen?
+  78.60   80.06 Für jemanden, der dich verlassen hat?
+  81.06   81.98 Tag 1.
+  82.36   82.86 Regen.
+  83.12   83.40 Treppen.
+  83.74   85.52 Pakete, die schwerer sind als du.
+  85.80   87.72 Ein Hund jagt dich durch einen Vorgarten.
+  88.08   89.52 Am Abend 100 Euro.
+  89.82   90.44 Bar auf die Hand.
+  90.86   91.38 Tag 2.
+  91.70   92.14 200.
+  92.84   94.46 Wurst fährt jetzt im Fahrradkorb mit.
+  94.84   95.38 Tag 3.
+  95.70   97.16 Die anderen Kuriere winken schon.
+  97.44   98.02 Hallo Wurst!
+  98.42  100.38 Eine alte Dame schenkt dir ein Stück Kuchen.
+ 100.84  102.04 Für den Hund, sagt sie.
+ 102.44  103.74 Wurst ist begeistert.
+ 104.00  105.56 Abends tun dir die Beine weh.
+ 105.80  108.54 Aber du hast nicht ein einziges Mal an Bier gedacht.
+ 108.54  109.48 Tag 4.
+ 109.78  110.38 400.
+ 110.94  112.28 Der Chef kratzt sich am Kopf.
+ 112.62  114.44 Du lieferst mehr als alle anderen.
+ 114.84  115.44 Tag 5.
+ 115.78  116.68 500 Euro.
+ 117.00  118.92 Und du weißt genau, was du damit machst.
+ 119.30  121.50 Du schleppst einen gebrauchten Kühlschrank in den 3.
+ 121.68  121.90 Stock.
+ 122.32  122.82 Allein.
+ 123.22  124.56 Stufe für Stufe.
+ 124.82  127.44 Dann machst du ein Foto und schreibst Liebling, schau!
+ 127.74  128.68 Ein neuer Kühlschrank.
+ 129.08  129.36 Pling!
+ 129.84  131.22 Nachricht nicht zugestellt.
+ 131.60  132.58 Du wurdest blockiert.
+ 133.04  135.18 Du sitzt auf dem Boden neben dem Kühlschrank.
+ 135.18  137.92 Wurst legt sich zu dir und legt dir die Hand.
+ 138.42  139.38 Vielleicht hat sie recht.
+ 139.98  141.40 Vielleicht glaubt ihr niemand mehr.
+ 141.64  144.56 Am nächsten Morgen stehst du trotzdem wieder um 6 Uhr auf.
+ 145.16  146.30 Am anderen Ende der Stadt.
+ 146.96  148.16 Die Wohnung von Lena's Mutter.
+ 148.82  150.34 Die Oma stellt Tee auf den Tisch.
+ 150.82  153.06 Weißt du, ich hab heute deinen Thomas gesehen.
+ 153.32  154.06 Auf dem Fahrrad.
+ 154.30  154.96 Mit Paketen.
+ 155.30  156.46 Er arbeitet als Kurier.
+ 156.91  159.27 LENA Nein, Mama, da hast du dich verguckt.
+ 159.73  162.53 LENA Mein Mann arbeiten niemals,
+ 163.21  164.71 Die Oma rührt in ihrem Tee.
+ 165.43  166.51 Ich weiß nicht.
+ 167.03  168.51 Und Lena schaut aus dem Fenster.
+ 168.51  169.39 Lange.
+ 169.99  172.39 Wie oft würdest du jemandem eine zweite Chance geben?
+ 173.81  174.93 Ein Stockwerk über dir.
+ 175.45  178.89 Frau Meyer und Frau Becker wollen einen riesigen alten Schrank verschieben.
+ 179.27  180.29 Frau Becker stöhnt.
+ 180.69  181.77 Das schaffen wir nie.
+ 182.21  184.03 Im ganzen Haus gibt's keinen Mann mehr.
+ 184.33  185.51 Nur den Thomas.
+ 186.07  186.59 Frau Meyer?
+ 186.97  187.31 Den?
+ 187.79  189.47 Aber er schreit nicht mehr.
+ 189.85  190.89 Er ist nicht mehr betrunken.
+ 191.35  192.45 Er klopft nicht mehr nachts.
+ 193.01  194.23 Vielleicht hat er sich geändert?
+ 194.81  195.37 Kurze Pause.
+ 195.37  197.03 Dann beide gleichzeitig.
+ 197.71  197.87 Nein.
+ 198.43  199.33 Das schaffen wir allein.
+ 199.79  200.25 Sie ziehen.
+ 200.75  203.17 Der Schrank wackelt und kracht auf den Boden.
+ 203.75  204.95 Unten hörst du den Knall.
+ 205.41  206.67 Du gehst hoch und klopfst.
+ 207.05  208.31 Hinter der Tür flüstert es.
+ 208.79  209.25 Oh nein.
+ 209.73  210.85 Der beschwert sich jetzt wieder.
+ 211.43  211.95 Verschwinde!
+ 212.43  213.55 Du sagst ganz ruhig.
+ 213.97  215.25 Ich will mich nicht beschweren.
+ 215.51  216.09 Ich will helfen.
+ 216.55  217.99 Der Schrank ist zu schwer für euch.
+ 218.49  219.55 Die beiden schauen sich an.
+ 220.07  221.75 Ganz langsam geht die Tür auf.
+ 221.75  225.61 Du hebst den Schrank an, trägst ihn an seinen Platz und stellst ihn hin.
+ 226.03  228.77 Wurst ist ihr nachgelaufen und gibt bellend die Kommandos.
+ 229.23  231.53 Frau Becker fragt, was ist mit dir passiert?
+ 231.99  234.19 Vor einer Woche warst du ein ganz anderer Mensch.
+ 234.65  238.51 Manchmal wacht man auf und entscheidet sich ein besserer Mensch zu sein.
+ 239.01  239.47 Vertrauen?
+ 240.01  240.49 Null Prozent.
+ 241.07  241.95 Dann 20.
+ 242.57  244.91 Am selben Abend ruft Frau Meyer bei Lena an.
+ 245.23  246.49 Lena kommt zurück.
+ 246.97  249.57 Er arbeitet jeden Tag von früh bis spät.
+ 249.57  250.89 Er hat uns geholfen.
+ 251.48  253.12 LENA da ist bestimmt ein Haken.
+ 253.77  255.01 Er ist anders.
+ 255.71  257.87 Aber spät in der Nacht drückt sie doch auf.
+ 258.23  258.83 Entsperren.
+ 259.25  260.29 Und dann kommen sie.
+ 261.07  261.79 30 Nachrichten.
+ 262.27  263.39 Ein Foto vom Kühlschrank.
+ 263.87  265.97 Liebling, ich habe einen neuen Kühlschrank gekauft.
+ 266.41  267.79 Heute 14 Pakete.
+ 268.21  269.41 Ich habe die Küche gestrichen.
+ 269.73  271.05 Hier sind 100 Euro für dich.
+ 271.41  272.43 Hier sind 100 Euro.
+ 272.79  273.65 100 Euro.
+ 274.11  274.93 Ich vermisse dich.
+ 275.47  276.53 Und die letzte Nachricht.
+ 276.95  277.47 Ein Foto.
+ 278.07  278.39 Wurst.
+ 278.97  279.41 Schlafend.
+ 279.81  281.35 Im Karton vom neuen Kühlschrank.
+ 281.35  282.43 Sie weint.
+ 282.77  283.49 Und lächelt.
+ 283.99  284.59 Gleichzeitig.
+ 285.11  285.97 30 Prozent.
+ 286.43  288.65 Zwei Tage später geht die Wohnungstür auf.
+ 289.17  290.57 Lena mit ihrem Koffer.
+ 291.03  291.89 Alles ist sauber.
+ 292.29  293.49 Ein Kühlschrank in der Ecke.
+ 293.85  295.67 Und am Herd steht ihr Mann und kocht.
+ 296.13  296.65 Nüchtern.
+ 297.35  298.81 LENA Du trinkst nicht mehr?
+ 299.09  299.67 LENA Seit wann?
+ 300.33  302.57 Du denkst, ich habe noch nie getrunken.
+ 303.01  305.01 Aber du sagst, ich habe aufgehört.
+ 305.45  307.11 Ich bin ein neuer Mensch.
+ 307.67  308.61 40 Prozent.
+ 308.95  311.31 Wurst rennt zu ihr und springt ein ihr hoch.
+ 311.31  314.05 Und zum ersten Mal seit langem äst ihr zusammen.
+ 314.43  315.35 Am selben Tisch.
+ 315.95  316.33 Samstag.
+ 317.01  317.59 Es klingelt.
+ 317.99  319.99 In der Tür steht ein Mann in Lederjacke.
+ 320.43  321.73 Mit einer dicken Goldkette.
+ 322.13  322.47 Kralle.
+ 322.87  324.47 Bei ihm hat Thomas Geld geliehen.
+ 324.75  325.41 Fürs Casino.
+ 325.87  327.11 50 .000 Euro.
+ 327.59  329.51 70 .000 hat er schon zurückgezahlt.
+ 329.87  332.69 Du sagst, ich habe dir die 70 .000 zurückgezahlt.
+ 333.03  333.85 Kralle grinst.
+ 334.31  335.21 Du warst betrunken.
+ 335.63  336.97 Du erinnerst dich an gar nichts.
+ 337.47  338.97 Ich krieg 200 .000.
+ 339.33  340.29 Bis nächsten Freitag.
+ 340.29  341.85 Sonst gehört mir die Wohnung.
+ 342.25  343.29 Du hast sie mir unterschrieben.
+ 343.69  346.95 Du rechnest auf dem Konto 1 .003 Euro.
+ 347.37  349.01 In der Küche fällt ein Teller zu Boden.
+ 349.43  350.79 Lena hat alles gehört.
+ 351.19  351.87 10 Prozent.
+ 352.47  353.65 Was würdest du jetzt tun?
+ 354.70  356.12 Teil 3 kommt bald.
+ 356.40  358.84 Abonnier, sonst erfährst du nie, wie es ausgeht.

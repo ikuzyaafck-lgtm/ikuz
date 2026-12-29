@@ -1,0 +1,6 @@
+asr/T1_lena.json 11 segs
+asr/T2_lena.json 2 segs
+asr/T3_lena.json 10 segs
+asr/T1_ben.json 74 segs
+asr/T2_ben.json 100 segs
+asr/T3_ben.json 101 segs
