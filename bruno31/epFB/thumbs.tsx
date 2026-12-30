@@ -7,7 +7,7 @@ import {wurst} from '../core/actors'
 import {shadow} from '../core/style'
 import {view2,light,PI,sin,cos} from '../epMIL/kit'
 import {crowdP} from '../epMIL/people'
-import {brunoKit,kitMan,KIT_KEEPER,KIT_HOME,ball} from './fit'
+import {brunoKit,kitMan,KIT_KEEPER,KIT_HOME,KIT_COACH,ball,whistle} from './fit'
 import * as SN from './loc/stadiumNightFB'
 import * as FS from './loc/finalStadiumFB'
 const F='Montserrat, sans-serif',INK='#211424',W=1920,H=1080
@@ -66,14 +66,81 @@ function keeperBig(c,x,y,h,pose){const o2=document.createElement('canvas');o2.wi
   c.fillStyle='#ff7a1a';c.fillRect(-h*.05,h*.02,h*.1,h*.035);c.strokeRect(-h*.05,h*.02,h*.1,h*.035)
   for(let k=-1;k<=1;k++){c.beginPath();c.moveTo(k*h*.025,-h*.06);c.lineTo(k*h*.025,-h*.02);c.lineWidth=h*.006;c.stroke()}c.restore()}}
 const B=(c,x,y,h,o)=>{shadow(c,x,y,h*.26);brunoKit(c,x,y,h,.3,o)}
+
+// knee zoom circle (thumb ref: zoom insets): Bruno drawn big inside a clipped circle, knee at the centre
+function zoomKnee(c,x,y,r,lx,ly){ c.save();c.beginPath();c.arc(x,y,r,0,2*PI);c.clip();const g=c.createLinearGradient(0,y-r,0,y+r);g.addColorStop(0,'#3fae4a');g.addColorStop(1,'#2a8a3a');c.fillStyle=g;c.fillRect(x-r,y-r,2*r,2*r)
+ const h=2300;brunoKit(c,x-h*.035,y+h*.093,h,.3,{pose:'idle',face:'scared'});pain(c,x+20,y,.9);bandage(c,x+20,y,2.2,.15);c.restore()
+ c.save();c.lineWidth=26;c.strokeStyle='#0b0710';c.beginPath();c.arc(x,y,r,0,2*PI);c.stroke();c.lineWidth=12;c.strokeStyle='#ffffff';c.stroke();c.restore()}
+// giant LED scoreboard (screen space)
+function bigBoard(c,x,y,w){const h=w*.42;c.save();c.lineJoin='round';c.beginPath();c.roundRect(x-w/2+10,y+14,w,h,30);c.fillStyle='#0b0710';c.fill()
+ c.beginPath();c.roundRect(x-w/2,y,w,h,30);c.fillStyle='#10131f';c.fill();c.lineWidth=14;c.strokeStyle='#0b0710';c.stroke()
+ c.font='900 '+(w*.07)+'px '+F;c.textAlign='center';c.textBaseline='middle';c.fillStyle='#9fc3ff';c.fillText('BLITZ',x-w*.3,y+h*.2);c.fillStyle='#ff6a6a';c.fillText('ADLER',x+w*.3,y+h*.2)
+ c.shadowColor='#ffd23f';c.shadowBlur=40;c.font='900 '+(w*.24)+'px '+F;c.fillStyle='#ffd23f';c.fillText('4:4',x,y+h*.52);c.shadowColor='#ff3b3b';c.font='900 '+(w*.09)+'px '+F;c.fillStyle='#ff5a4a';c.fillText("90+4'",x,y+h*.85);c.restore()}
+// crutch from the armpit (ax,ay) to the floor (fx,fy)
+function crutch(c,ax,ay,fx,fy,s){const an=Math.atan2(fy-ay,fx-ax),L=Math.hypot(fx-ax,fy-ay);c.save();c.translate(ax,ay);c.rotate(an-PI/2);c.lineJoin='round'
+ const R2=(x,y,w,h,f,r=6)=>{c.beginPath();c.roundRect(x,y,w,h,r);c.fillStyle=f;c.fill();c.lineWidth=7*s;c.strokeStyle=INK;c.stroke()}
+ R2(-14*s,10*s,10*s,L*.75,'#c9ced9');R2(4*s,10*s,10*s,L*.75,'#c9ced9');R2(-6*s,L*.7,12*s,L*.3,'#aeb4c2');R2(-30*s,-6*s,60*s,22*s,'#3a4152',10);R2(-20*s,L*.42,40*s,14*s,'#3a4152',6);R2(-11*s,L-12*s,22*s,22*s,'#22232a',8);c.restore()}
+// speech bubble (white, ink), tail to (tx,ty)
+function shout(c,s,x,y,n,tx,ty,col='#e8132b'){c.save();c.font='900 italic '+n+'px '+F;const w=c.measureText(s).width+n*1.0,h=n*1.5;c.lineJoin='round'
+ c.beginPath();c.moveTo(x-n*.5,y+h/2-6);c.lineTo(tx,ty);c.lineTo(x+n*.5,y+h/2-6);c.closePath();c.fillStyle='#fff';c.fill();c.lineWidth=12;c.strokeStyle='#0b0710';c.stroke()
+ c.beginPath();c.roundRect(x-w/2,y-h/2,w,h,h*.45);c.fill();c.stroke();c.fillStyle='#fff';c.beginPath();c.moveTo(x-n*.5+8,y+h/2-14);c.lineTo(tx,ty);c.lineTo(x+n*.5-8,y+h/2-14);c.fill()
+ c.textAlign='center';c.textBaseline='middle';c.fillStyle=col;c.fillText(s,x,y+n*.04);c.restore()}
+// glowing ECG line across the frame
+function ecg(c,y,a=1){c.save();c.globalAlpha=a;c.lineJoin='round';c.lineCap='round';const P:number[][]=[];for(let x=-20;x<=W+20;x+=8){const u=((x+120)%640)/640;let d=0;if(u>.40&&u<.44)d=-.3;else if(u>.44&&u<.47)d=1;else if(u>.47&&u<.5)d=-.55;else if(u>.56&&u<.62)d=.18*sin((u-.56)/.06*PI);P.push([x,y-d*170])}
+ for(const [w,cc,b] of [[26,'#0b0710',0],[12,'#ff3b4a',30],[4,'#ffd0d4',0]] as const){c.shadowColor='#ff3b4a';c.shadowBlur=b;c.lineWidth=w;c.strokeStyle=cc;c.beginPath();P.forEach(([x,yy],i)=>i?c.lineTo(x,yy):c.moveTo(x,yy));c.stroke()}c.restore()}
+const NEW=[
+ (c)=>{ // 6 · zoom circle on the knee + big scared face + keeper in the goal
+  const v=stadium(c,1.5,1300,820,true,null,3);const [tx,ty,sc]=v.tr(1),gy=890;keeperBig(c,tx+1300*sc,ty+gy*sc,640*SN.fbS(gy)*sc,'shrug')
+  light(c,480,600,800,'#ffd9a0',.35)
+  B(c,470,1900,1650,{pose:'idle',face:'scared'});sweat(c,700,320,1.1)
+  zoomKnee(c,1460,690,270,880,900)
+  fat(c,"90+4'",1000,170,150,'y',-.03);fat(c,'KNIE KAPUTT!',1040,1040,120,'w',-.03)
+  vign(c,.55);saturate(c,1.3)},
+ (c)=>{ // 7 · giant scoreboard 4:4 · 90+4, Bruno small and alone limping to the spot
+  const v=stadium(c,1.25,1300,820,true,null,2);const [tx,ty,sc]=v.tr(1),gy=890;keeperBig(c,tx+1300*sc,ty+gy*sc,640*SN.fbS(gy)*sc,'shrug')
+  bigBoard(c,960,40,760)
+  light(c,820,780,500,'#fff1c0',.4)
+  c.save();c.translate(760,1050);c.rotate(.07);B(c,0,0,640,{pose:'walk',face:'scared'});c.restore();bandage(c,800,990,.7,.2);pain(c,800,990,.6)
+  ball(c,1130,1000,40,.3)
+  fat(c,'DU SCHIESST.',1480,1000,120,'w',-.03,'center')
+  vign(c,.5);saturate(c,1.3)},
+ (c)=>{ // 8 · on crutches to the penalty spot
+  const v=stadium(c,1.5,1300,820,true,null,1);const [tx,ty,sc]=v.tr(1),gy=890;keeperBig(c,tx+1300*sc,ty+gy*sc,640*SN.fbS(gy)*sc,'shrug')
+  light(c,560,700,700,'#ffe6a8',.35)
+  const bx=560,by=1050,h=960;crutch(c,bx+h*.2,by-h*.6,bx+h*.36,by,1.3)
+  c.save();c.translate(bx,by);c.rotate(.05);B(c,0,0,h,{pose:'idle',face:'scared'});c.restore()
+  crutch(c,bx-h*.2,by-h*.6,bx-h*.34,by,1.3)
+  bandage(c,bx+50,by-90,1.0,.2);sweat(c,440,330,1.1);sweat(c,760,345,.95)
+  ball(c,1030,880,50,.4)
+  fat(c,'ELFMETER',1000,200,130,'w',-.03);fat(c,'MIT KRÜCKEN?!',960,350,108,'y',-.03)
+  vign(c,.5);saturate(c,1.3)},
+ (c)=>{ // 9 · the coach screams NEIN!, Bruno takes the ball anyway
+  stadium(c,1.4,1300,820,true,null,3)
+  light(c,1200,600,700,'#ffe6a8',.4)
+  shadow(c,380,1150,120);kitMan(c,'officer',380,1150,1050,.3,{pose:'point',face:'annoyed'},KIT_COACH);whistle(c,380,1150-1050*.54,1050/400)
+  B(c,1250,1100,960,{pose:'idle',face:'scared',flip:true});ball(c,1500,1060,62,.2)
+  bandage(c,1235,1010,1.0,-.15)
+  shout(c,'NEIN!',520,170,110,440,400)
+  fat(c,'TROTZDEM!',1100,165,135,'y',-.03)
+  vign(c,.5);saturate(c,1.3)},
+ (c)=>{ // 10 · heartbeat: dark red, ECG line, big face, eyes wide open
+  stadium(c,1.4,1300,860,true,null,6)
+  c.save();c.globalCompositeOperation='multiply';c.fillStyle='#7a2a38';c.fillRect(0,0,W,H);c.restore()
+  ecg(c,640,.95)
+  light(c,960,560,700,'#ffd9a0',.35)
+  B(c,960,1900,1650,{pose:'idle',face:'scared'});sweat(c,1200,330,1.2);sweat(c,720,360,1)
+  ball(c,1520,980,80,.2)
+  fat(c,'LETZTER SCHUSS.',960,170,140,'w',-.03,'center')
+  vign(c,.75,'40,0,8');saturate(c,1.2)},
+]
 let KP='shrug'
 const DRAW=[
  (c)=>{ // 1 · KNIE KAPUTT — v4: Bruno full body (bandage + feet visible), limping, tilted, scared; keeper ON the goal line, arms wide, gloves
   const v=stadium(c,1.5,1300,820,true,null,1)
   const [tx,ty,sc]=v.tr(1),gy=890;keeperBig(c,tx+1300*sc,ty+gy*sc,640*SN.fbS(gy)*sc,'shrug')
   light(c,560,700,700,'#ffe6a8',.35)
-  c.save();c.translate(540,1010);c.rotate(.08);B(c,0,0,860,{pose:'walk',face:'scared'});c.restore()
-  pain(c,598,930,.85);bandage(c,598,930,.95,.2);sweat(c,380,330,1.2);sweat(c,690,350,.95)
+  c.save();c.translate(560,1035);c.rotate(.07);B(c,0,0,950,{pose:'walk',face:'scared'});c.restore()
+  pain(c,620,946,.9);bandage(c,620,946,1.0,.2);sweat(c,440,330,1.1);sweat(c,760,345,.95)
   ball(c,965,860,48,.4);light(c,965,860,170,'#ffffff',.35)
   fat(c,"90+4'",1380,190,140,'y')
   fat(c,'KNIE KAPUTT!',960,1035,128,'w',-.03)
@@ -116,6 +183,6 @@ const DRAW=[
   fat(c,'ICH',1060,230,180,'y');fat(c,'SCHIESSE!',1060,420,170,'y')
   badge(c,'90+4 · 4:4',1500,560,60,'#1f56c8')
   vign(c,.5);saturate(c,1.3)},
-]
-const V=()=>{const f0=useCurrentFrame(),f=f0<5?f0:0,r=useRef<HTMLCanvasElement>(null);KP=f0===6?'panic':'shrug';useLayoutEffect(()=>{const c=r.current!.getContext('2d')!;c.fillStyle='#000';c.fillRect(0,0,W,H);DRAW[f](c)},[f]);return <canvas ref={r} width={W} height={H}/>}
-registerRoot(()=><Composition id="ThumbsFB" component={V} durationInFrames={7} fps={30} width={W} height={H}/>)
+];DRAW.push(...NEW)
+const V=()=>{const f0=useCurrentFrame(),f=f0,r=useRef<HTMLCanvasElement>(null);useLayoutEffect(()=>{const c=r.current!.getContext('2d')!;c.fillStyle='#000';c.fillRect(0,0,W,H);DRAW[f](c)},[f]);return <canvas ref={r} width={W} height={H}/>}
+registerRoot(()=><Composition id="ThumbsFB" component={V} durationInFrames={10} fps={30} width={W} height={H}/>)
