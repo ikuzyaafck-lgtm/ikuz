@@ -38,7 +38,7 @@ export function brunoKit(c,x,y,h,t,o:any={},num='9'){
  const X=W/2,Y=(f)=>FY-f*h,u=h/100
  g.fillStyle='#f6f8fc';g.fillRect(X-8.8*u,Y(.6),17.6*u,Y(.26)-Y(.6))        // plain front (covers '?' + pouch)
  g.fillStyle='#1f56c8';g.fillRect(X-30*u,Y(.268),60*u,Y(.245)-Y(.268))       // blue hem band
- g.fillRect(X-2.6*u,Y(.64),5.2*u,Y(.6)-Y(.64))                                // blue collar V-strip
+ // (removed 2026-12-30: blue collar strip sat on the chin — Kuzya)
  g.font='900 italic '+(16*u)+'px Montserrat, sans-serif';g.textAlign='center';g.textBaseline='middle';g.lineJoin='round'
  g.lineWidth=2.2*u;g.strokeStyle='#0d1a3a';g.strokeText(num,X,Y(.43));g.fillStyle='#1f56c8';g.fillText(num,X,Y(.43))
  g.restore()
