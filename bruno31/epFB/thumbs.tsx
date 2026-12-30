@@ -1,0 +1,103 @@
+// epFB — 5 thumbnails (1920×1080) for «VERLETZT IN DER LETZTEN MINUTE – UND DU MUSST DEN ELFMETER SCHIESSEN!»
+// Style after Kuzya's YouTube references: one big emotional face, 1–3 huge CAPS words with fat outline, saturated colours,
+// one clear object (ball / knee / goal), ✓ / ✗ marks, number badge. Core characters through brunoKit/kitMan only.
+import React,{useRef,useLayoutEffect} from 'react'
+import {Composition,registerRoot,useCurrentFrame} from 'remotion'
+import {wurst} from '../core/actors'
+import {shadow} from '../core/style'
+import {view2,light,PI,sin,cos} from '../epMIL/kit'
+import {crowdP} from '../epMIL/people'
+import {brunoKit,kitMan,KIT_KEEPER,KIT_HOME,ball} from './fit'
+import * as SN from './loc/stadiumNightFB'
+import * as FS from './loc/finalStadiumFB'
+const F='Montserrat, sans-serif',INK='#211424',W=1920,H=1080
+const COL={w:['#ffffff','#f2f2f8','#c9cde8'],y:['#fff37a','#ffc21a','#ff9a00'],g:['#d8ff5a','#7cf03a','#22b14c'],r:['#ff8a6a','#ff3b3b','#d4001f'],c:['#c8fbff','#3fe3ff','#0a9bd6']}
+// fat italic CAPS with black outline + gradient + gloss
+function fat(c,s,x,y,n,k,rot=-.035,align:CanvasTextAlign='left'){const g0=COL[k];c.save();c.translate(x,y);c.rotate(rot);c.transform(1,0,-.2,1,0,0);c.scale(.92,1)
+ c.font='900 '+n+'px '+F;c.textAlign=align;c.textBaseline='alphabetic';c.lineJoin='round'
+ c.fillStyle='#0b0710';c.strokeStyle='#0b0710';c.lineWidth=n*.4;c.strokeText(s,n*.06,n*.09);c.fillText(s,n*.06,n*.09)
+ c.lineWidth=n*.3;c.strokeStyle='#120c18';c.strokeText(s,0,0)
+ const g=c.createLinearGradient(0,-n*.75,0,0);g.addColorStop(0,g0[0]);g.addColorStop(.5,g0[1]);g.addColorStop(1,g0[2])
+ c.fillStyle=g;c.fillText(s,0,0);c.globalAlpha=.35;c.fillStyle='#fff';c.beginPath();c.rect(-3000,-n*.78,6000,n*.2);c.clip();c.fillText(s,0,0);c.restore()}
+// red/yellow pill badge
+function badge(c,s,x,y,n,bg='#e8132b',fg='#fff',rot=-.04){c.save();c.translate(x,y);c.rotate(rot);c.font='900 '+n+'px '+F;const w=c.measureText(s).width+n*1.1,h=n*1.45
+ c.beginPath();c.roundRect(-w/2+8,-h/2+10,w,h,h*.3);c.fillStyle='#0b0710';c.fill()
+ c.beginPath();c.roundRect(-w/2,-h/2,w,h,h*.3);c.fillStyle=bg;c.fill();c.lineWidth=n*.12;c.strokeStyle='#0b0710';c.stroke()
+ c.textAlign='center';c.textBaseline='middle';c.fillStyle=fg;c.fillText(s,0,n*.05);c.restore()}
+// curved arrow
+function arrow(c,sx,sy,ax,ay,bend=1,col='#ffd23f'){const mx=(sx+ax)/2+bend*140,my=(sy+ay)/2-bend*60,ang=Math.atan2(ay-my,ax-mx)
+ for(const [w,cc] of [[30,'#0b0710'],[14,col]] as const){c.save();c.lineCap='round';c.lineJoin='round';c.lineWidth=w;c.strokeStyle=cc
+  c.beginPath();c.moveTo(sx,sy);c.quadraticCurveTo(mx,my,ax,ay);c.stroke()
+  c.beginPath();c.moveTo(ax-60*Math.cos(ang-.5),ay-60*Math.sin(ang-.5));c.lineTo(ax,ay);c.lineTo(ax-60*Math.cos(ang+.5),ay-60*Math.sin(ang+.5));c.stroke();c.restore()}}
+function check(c,x,y,s){c.save();c.translate(x,y);c.scale(s,s);c.lineCap='round';c.lineJoin='round'
+ for(const [w,cc] of [[70,'#0b0710'],[44,'#36e05a']] as const){c.lineWidth=w;c.strokeStyle=cc;c.beginPath();c.moveTo(-90,0);c.lineTo(-25,70);c.lineTo(110,-110);c.stroke()}c.restore()}
+function cross(c,x,y,s){c.save();c.translate(x,y);c.scale(s,s);c.lineCap='round'
+ for(const [w,cc] of [[70,'#0b0710'],[44,'#ff2b2b']] as const){c.lineWidth=w;c.strokeStyle=cc;c.beginPath();c.moveTo(-85,-85);c.lineTo(85,85);c.moveTo(85,-85);c.lineTo(-85,85);c.stroke()}c.restore()}
+// pain burst at a point
+function pain(c,x,y,s){c.save();light(c,x,y,200*s,'#ff3a2a',.85);c.lineCap='round'
+ for(let k=0;k<10;k++){const an=k/10*2*PI+.2,r0=55*s,r1=(k%2?130:165)*s
+  for(const [w,cc] of [[20*s,'#0b0710'],[10*s,'#ff2b2b']] as const){c.lineWidth=w;c.strokeStyle=cc;c.beginPath();c.moveTo(x+cos(an)*r0,y+sin(an)*r0);c.lineTo(x+cos(an)*r1,y+sin(an)*r1);c.stroke()}}c.restore()}
+function bandage(c,x,y,s,rot=0){c.save();c.translate(x,y);c.rotate(rot);c.scale(s,s);c.lineJoin='round'
+ c.beginPath();c.roundRect(-48,-30,96,60,16);c.fillStyle='#f6f1e6';c.fill();c.lineWidth=6;c.strokeStyle=INK;c.stroke()
+ c.strokeStyle='#d9cfbd';c.lineWidth=4;for(let k=-1;k<=1;k++){c.beginPath();c.moveTo(-44,k*14);c.lineTo(44,k*14+6);c.stroke()}
+ c.fillStyle='#e8132b';c.fillRect(-9,-22,18,44);c.fillRect(-22,-9,44,18);c.restore()}
+function sweat(c,x,y,s){c.save();c.translate(x,y);c.scale(s,s);c.beginPath();c.moveTo(0,-40);c.quadraticCurveTo(28,0,0,26);c.quadraticCurveTo(-28,0,0,-40);c.fillStyle='#7fd4ff';c.fill();c.lineWidth=7;c.strokeStyle=INK;c.stroke();c.restore()}
+function vign(c,a=.6,col='8,4,16'){const g=c.createRadialGradient(960,560,420,960,560,1200);g.addColorStop(0,'#00000000');g.addColorStop(1,'rgba('+col+','+a+')');c.fillStyle=g;c.fillRect(0,0,W,H)}
+function saturate(c,k){const o=document.createElement('canvas');o.width=W;o.height=H;o.getContext('2d')!.drawImage(c.canvas,0,0);c.save();c.filter='saturate('+k+') contrast(1.08)';c.drawImage(o,0,0);c.restore()}
+// stadium background: final, night, scoreboard 4:4 90+4
+function stadium(c,Z,fx,fy,goal=false,keeper:any=null,blur=0){const v=view2(c,'finalStadiumFB',Z,fx,fy,blur)
+ v.far(()=>FS.scoreboardFB(c,4,4,'90+4',9))
+ v.mid(()=>{if(goal)SN.goalFB(c,0);if(keeper){const y=890,h=640*SN.fbS(y);shadow(c,1300,y,h*.24);kitMan(c,'drafter2',1300,y,h,.4,keeper,KIT_KEEPER)}})
+ v.front();SN.floodPass(c,v,1,0);return v}
+const B=(c,x,y,h,o)=>{shadow(c,x,y,h*.26);brunoKit(c,x,y,h,.3,o)}
+const DRAW=[
+ (c)=>{ // 1 · KNIE KAPUTT — full body, hurt knee, ball on the spot, 90+4'
+  stadium(c,1.25,1300,820,true,{pose:'idle',face:'grin'})
+  light(c,620,700,700,'#ffe6a8',.35)
+  B(c,560,1060,900,{pose:'idle',face:'ouch'})
+  pain(c,600,975,.9);bandage(c,600,975,1.0,.1);sweat(c,420,330,1.3);sweat(c,700,360,1)
+  ball(c,1330,1000,46,.4);light(c,1330,1000,160,'#ffffff',.35)
+  fat(c,"90+4'",1060,190,170,'y');fat(c,'KNIE KAPUTT!',1000,360,140,'r')
+  badge(c,'UND DU SCHIESST?!',1470,560,64,'#ffd23f','#0b0710',-.03)
+  arrow(c,1470,640,1350,940,-.6)
+  vign(c,.55);saturate(c,1.3)},
+ (c)=>{ // 2 · ELFMETER?! — big scared face left, laughing keeper in the goal right
+  stadium(c,1.35,1300,860,true,{pose:'wave',face:'laugh'},2)
+  light(c,500,600,800,'#ffd9a0',.35)
+  B(c,470,1900,1650,{pose:'idle',face:'scared'})
+  sweat(c,260,250,1.5);sweat(c,700,300,1.1)
+  fat(c,'ELFMETER?!',820,210,180,'w',-.03)
+  badge(c,'MIT KAPUTTEM KNIE',1360,800,66)
+  ball(c,1300,960,60,.2)
+  vign(c,.6);saturate(c,1.3)},
+ (c)=>{ // 3 · 1 SCHUSS — ✓ TOR = SIEG / ✗ KEIN TOR, Bruno in the middle
+  stadium(c,1.15,1300,840,true,null,3)
+  c.save();c.globalAlpha=.25;c.fillStyle='#36e05a';c.fillRect(0,0,W/2,H);c.fillStyle='#ff2b2b';c.fillRect(W/2,0,W/2,H);c.restore()
+  light(c,960,650,700,'#fff1c0',.4)
+  B(c,960,1760,1500,{pose:'idle',face:'worried'})
+  check(c,260,560,1.3);cross(c,1660,560,1.2)
+  fat(c,'TOR',150,860,150,'g',-.03);fat(c,'KEIN TOR',1380,860,120,'r',-.03)
+  fat(c,'1 SCHUSS.',960,190,170,'y',-.03,'center')
+  sweat(c,1150,330,1.2)
+  vign(c,.5);saturate(c,1.3)},
+ (c)=>{ // 4 · ALLE LACHEN — the stand laughs and points, Bruno alone with the bandage
+  stadium(c,1.5,1300,780,false,null,4)
+  for(let i=0;i<9;i++){const x=-60+i*250,y=1250+(i%2)*40;crowdP(c,x,y,700,.2+i*.3,i,{pose:'point',face:i%2?'laugh':'grin',flip:x>960})}
+  light(c,960,600,600,'#fff1c0',.45)
+  B(c,960,1180,920,{pose:'idle',face:'stunned'})
+  bandage(c,995,1085,1.0,-.1)
+  fat(c,'ALLE LACHEN.',960,200,170,'w',-.03,'center')
+  badge(c,'NOCH…',1560,380,80,'#ffd23f','#0b0710',-.03)
+  vign(c,.55);saturate(c,1.3)},
+ (c)=>{ // 5 · ICH SCHIESSE! — Bruno points at the ball, determined; Wurst on the field barks
+  stadium(c,1.2,1300,820,true,{pose:'idle',face:'smug'},2)
+  light(c,700,600,800,'#ffd36a',.5)
+  B(c,620,1650,1400,{pose:'point',face:'proud'})
+  ball(c,1230,900,90,.3);light(c,1230,900,230,'#ffffff',.4)
+  shadow(c,1640,1040,60);wurst(c,1640,1040,230,.4,{pose:'bark',flip:true})
+  fat(c,'ICH',1060,230,180,'y');fat(c,'SCHIESSE!',1060,420,170,'y')
+  badge(c,'90+4 · 4:4',1500,560,60,'#1f56c8')
+  vign(c,.5);saturate(c,1.3)},
+]
+const V=()=>{const f=useCurrentFrame(),r=useRef<HTMLCanvasElement>(null);useLayoutEffect(()=>{const c=r.current!.getContext('2d')!;c.fillStyle='#000';c.fillRect(0,0,W,H);DRAW[f](c)},[f]);return <canvas ref={r} width={W} height={H}/>}
+registerRoot(()=><Composition id="ThumbsFB" component={V} durationInFrames={5} fps={30} width={W} height={H}/>)
