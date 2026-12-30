@@ -47,20 +47,38 @@ function saturate(c,k){const o=document.createElement('canvas');o.width=W;o.heig
 // stadium background: final, night, scoreboard 4:4 90+4
 function stadium(c,Z,fx,fy,goal=false,keeper:any=null,blur=0){const v=view2(c,'finalStadiumFB',Z,fx,fy,blur)
  v.far(()=>FS.scoreboardFB(c,4,4,'90+4',9))
- v.mid(()=>{if(goal)SN.goalFB(c,0);if(keeper){const y=890,h=640*SN.fbS(y);shadow(c,1300,y,h*.24);kitMan(c,'drafter2',1300,y,h,.4,keeper,KIT_KEEPER)}})
+ v.mid(()=>{if(goal)SN.goalFB(c,0);if(keeper){const y=890,h=640*SN.fbS(y);shadow(c,1300,y,h*.24);keeperG(c,1300,y,h,.4,keeper)}})
  v.front();SN.floodPass(c,v,1,0);return v}
+function keeperG(c,x,y,h,t,o){const o2=document.createElement('canvas');o2.width=W;o2.height=H;const q=o2.getContext('2d',{willReadFrequently:true})!
+ q.setTransform(c.getTransform());kitMan(q,'drafter2',x,y,h,t,o,KIT_KEEPER);q.setTransform(1,0,0,1,0,0)
+ const m=c.getTransform(),sx=m.a*x+m.e,sy=m.d*y+m.f,sh=h*m.d,top=Math.max(0,Math.floor(sy-sh*.66)),bot=Math.min(H,Math.ceil(sy-sh*.1)),x0=Math.max(0,Math.floor(sx-sh*.8)),x1=Math.min(W,Math.ceil(sx+sh*.8))
+ const im=q.getImageData(x0,top,x1-x0,bot-top),d=im.data
+ for(let i=0;i<d.length;i+=4){if(d[i+3]<20)continue;const R=d[i],G=d[i+1],Bb=d[i+2];if(R>190&&G>130&&Bb>90&&R>Bb+35&&R>G){const L=(R+G+Bb)/600;d[i]=255*L;d[i+1]=120*L;d[i+2]=20*L}}
+ q.putImageData(im,x0,top);c.save();c.setTransform(1,0,0,1,0,0);c.drawImage(o2,0,0);c.restore()}
+// big keeper in screen space: arms wide (shrug), serious face, gloves on the outermost hand pixels
+function keeperBig(c,x,y,h,pose){const o2=document.createElement('canvas');o2.width=W;o2.height=H;const q=o2.getContext('2d',{willReadFrequently:true})!
+ shadow(q,x,y,h*.24);kitMan(q,'drafter2',x,y,h,.4,{pose,face:'annoyed'},KIT_KEEPER)
+ const y0=Math.floor(y-h*.8),y1=Math.floor(y-h*.3),im=q.getImageData(0,y0,W,y1-y0).data;let L=[W,0],R=[0,0]
+ for(let yy=0;yy<y1-y0;yy++)for(let xx=0;xx<W;xx++){if(im[(yy*W+xx)*4+3]>200){if(xx<L[0])L=[xx,yy+y0];if(xx>R[0])R=[xx,yy+y0]}}
+ c.drawImage(o2,0,0)
+ for(const [gx,gy,d] of [[L[0],L[1],-1],[R[0],R[1],1]] as const){c.save();c.translate(gx-d*h*.035,gy);c.lineJoin='round'
+  c.beginPath();c.roundRect(-h*.05,-h*.06,h*.1,h*.12,h*.03);c.fillStyle='#f4f4f4';c.fill();c.lineWidth=h*.012;c.strokeStyle=INK;c.stroke()
+  c.fillStyle='#ff7a1a';c.fillRect(-h*.05,h*.02,h*.1,h*.035);c.strokeRect(-h*.05,h*.02,h*.1,h*.035)
+  for(let k=-1;k<=1;k++){c.beginPath();c.moveTo(k*h*.025,-h*.06);c.lineTo(k*h*.025,-h*.02);c.lineWidth=h*.006;c.stroke()}c.restore()}}
 const B=(c,x,y,h,o)=>{shadow(c,x,y,h*.26);brunoKit(c,x,y,h,.3,o)}
+let KP='shrug'
 const DRAW=[
- (c)=>{ // 1 · KNIE KAPUTT — full body, hurt knee, ball on the spot, 90+4'
-  stadium(c,1.25,1300,820,true,{pose:'idle',face:'grin'})
-  light(c,620,700,700,'#ffe6a8',.35)
-  B(c,560,1060,900,{pose:'idle',face:'ouch'})
-  pain(c,600,975,.9);bandage(c,600,975,1.0,.1);sweat(c,420,330,1.3);sweat(c,700,360,1)
-  ball(c,1330,1000,46,.4);light(c,1330,1000,160,'#ffffff',.35)
-  fat(c,"90+4'",1060,190,170,'y');fat(c,'KNIE KAPUTT!',1000,360,140,'r')
-  badge(c,'UND DU SCHIESST?!',1470,560,64,'#ffd23f','#0b0710',-.03)
-  arrow(c,1470,640,1350,940,-.6)
-  vign(c,.55);saturate(c,1.3)},
+ (c)=>{ // 1 · KNIE KAPUTT — v3: Bruno close, limping to the ball (tilted, scared, eyes open); big serious keeper, arms wide, gloves
+  stadium(c,1.7,1300,850,true,null,2)
+  keeperBig(c,1290,760,560,'shrug')
+  light(c,620,650,800,'#ffe6a8',.35)
+  c.save();c.translate(540,1130);c.rotate(.09);B(c,0,0,1180,{pose:'walk',face:'scared'});c.restore()
+  pain(c,620,1010,1.05);bandage(c,620,1010,1.15,.2);sweat(c,310,300,1.4);sweat(c,780,330,1.1)
+  ball(c,1030,870,62,.4);light(c,1030,870,200,'#ffffff',.35)
+  fat(c,"90+4'",1440,190,140,'y')
+  fat(c,'KNIE KAPUTT!',840,1040,150,'r',-.03)
+  badge(c,'UND DU SCHIESST?!',1560,790,60,'#ffd23f','#0b0710',-.03)
+  vign(c,.5);saturate(c,1.3)},
  (c)=>{ // 2 · ELFMETER?! — big scared face left, laughing keeper in the goal right
   stadium(c,1.35,1300,860,true,{pose:'wave',face:'laugh'},2)
   light(c,500,600,800,'#ffd9a0',.35)
@@ -99,5 +117,5 @@ const DRAW=[
   badge(c,'90+4 · 4:4',1500,560,60,'#1f56c8')
   vign(c,.5);saturate(c,1.3)},
 ]
-const V=()=>{const f=useCurrentFrame(),r=useRef<HTMLCanvasElement>(null);useLayoutEffect(()=>{const c=r.current!.getContext('2d')!;c.fillStyle='#000';c.fillRect(0,0,W,H);DRAW[f](c)},[f]);return <canvas ref={r} width={W} height={H}/>}
-registerRoot(()=><Composition id="ThumbsFB" component={V} durationInFrames={5} fps={30} width={W} height={H}/>)
+const V=()=>{const f0=useCurrentFrame(),f=f0<5?f0:0,r=useRef<HTMLCanvasElement>(null);KP=f0===6?'panic':'shrug';useLayoutEffect(()=>{const c=r.current!.getContext('2d')!;c.fillStyle='#000';c.fillRect(0,0,W,H);DRAW[f](c)},[f]);return <canvas ref={r} width={W} height={H}/>}
+registerRoot(()=><Composition id="ThumbsFB" component={V} durationInFrames={7} fps={30} width={W} height={H}/>)
