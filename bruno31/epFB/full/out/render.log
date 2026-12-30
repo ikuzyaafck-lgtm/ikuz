@@ -1,0 +1,19 @@
+chunk 0 0-1799 23:48:10
+FAIL chunk 0
+[Error: ENOSPC: no space left on device, write] {
+  errno: -28,
+  code: 'ENOSPC',
+  syscall: 'write'
+}
+chunk 0 0-1799 00:00:02
+chunk 1 1800-3599 00:02:08
+chunk 2 3600-5399 00:04:37
+chunk 3 5400-7199 00:06:39
+chunk 4 7200-8999 00:08:33
+chunk 5 9000-10799 00:10:37
+chunk 6 10800-12247 00:12:47
+mixed 789 cues, END 408.256
+DONE 00:23:04
+-rw-r--r-- 1 root root 921330737 Dec 30 00:15 epFB/full/out/Bruno_Fussball_Final.mp4
+-rw-r--r-- 1 root root 360096153 Dec 30 00:23 epFB/full/out/Bruno_Fussball_Light.mp4
+-rw-r--r-- 1 root root 907827993 Dec 30 00:14 epFB/full/out/video.mp4

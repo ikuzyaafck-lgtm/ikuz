@@ -1,0 +1,17 @@
+chunk 0 0-1799 23:32:40
+chunk 1 1800-3599 23:35:00
+chunk 2 3600-5399 23:36:58
+chunk 3 5400-7199 23:38:46
+chunk 4 7200-8999 23:40:48
+chunk 5 9000-10799 23:43:05
+chunk 6 10800-12599 23:45:54
+chunk 7 12600-12749 23:47:55
+[vost#0:0/copy @ 0x562421faa600] Error submitting a packet to the muxer: No space left on device
+[out#0/mp4 @ 0x562421e9d140] Error muxing a packet
+[out#0/mp4 @ 0x562421e9d140] Error writing trailer: No space left on device
+[out#0/mp4 @ 0x562421e9d140] Error closing file: No space left on device
+mixed 760 cues, END 424.979
+DONE 00:00:01
+-rw-r--r-- 1 root root 596891464 Dec 29 23:53 epNB/e3/out/Bruno_Nachbar3_Final.mp4
+-rw-r--r-- 1 root root 315745323 Dec 30 00:00 epNB/e3/out/Bruno_Nachbar3_Light.mp4
+-rw-r--r-- 1 root root 582844021 Dec 29 23:52 epNB/e3/out/video.mp4

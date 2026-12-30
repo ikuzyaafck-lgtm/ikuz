@@ -45,3 +45,10 @@
 - Общие соседи: epNB/cast.ts (MEYER, BECKER, OMA, VOGEL, COP, KRALLE). HUD/сборка: epNB/longkit.ts, epNB/make_full.py, рендер+микс: epNB/render_long.sh <EP> <Comp> <Name>, микс epNB/audio/mixLong.py (music_plan.json), SRT epNB/audio/srt.py, музыка epNB/audio/music4.py (pluck, courier, drama, epic, warm, heart).
 - Новые локации: epFB/loc/billboardStreetFB, loewenFB (готовы); epNB/loc/discountNB, longStreetNB; brunoRoomNB, epFB/loc/gymFB, gardenFB (в работе).
 - Точка продолжения: дождаться частей e1/e2 → make_full → проверка кадров → render_long. Затем агенты e3 и FB.
+
+## 2026-12-30 — ПАЧКА 4 ЛОНГОВ ОТРЕНДЕРЕНА
+- Готово: epFB/full/out/Bruno_Fussball_{Final,Light}.mp4 (6:48), epNB/e1..e3/out/Bruno_Nachbar{1,2,3}_{Final,Light}.mp4 (6:22 / 6:02 / 7:05), −12 LUFS, 1080p30.
+- SRT по точному тексту сценария: epNB/audio/srt_script.py (выравнивание сценария по словам ASR).
+- Исправлено: HUD не появлялся в e1/e2 (нет hide:0); лица happy/sad/angry у людей → маппинг в chars.ts/fit.ts; render_long.sh resume (.done -e).
+- Важно: облачный контейнер выключается при простое сессии — рендер держать активным ожиданием; tools/queue_long.sh — очередь.
+- Осталось (завтра вместе с Кузей): 3 превью на видео, названия/описания/хештеги/закреп (черновики e1/e2 Texte.md есть).

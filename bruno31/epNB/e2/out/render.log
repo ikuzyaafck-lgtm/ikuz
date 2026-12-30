@@ -1,0 +1,12 @@
+chunk 0 0-1799 23:13:08
+chunk 1 1800-3599 23:15:35
+chunk 2 3600-5399 23:17:54
+chunk 3 5400-7199 23:19:52
+chunk 4 7200-8999 23:22:06
+chunk 5 9000-10799 23:24:18
+chunk 6 10800-10846 23:26:30
+mixed 497 cues, END 361.561
+DONE 23:32:40
+-rw-r--r-- 1 root root 467900743 Dec 29 23:27 epNB/e2/out/Bruno_Nachbar2_Final.mp4
+-rw-r--r-- 1 root root 253777244 Dec 29 23:32 epNB/e2/out/Bruno_Nachbar2_Light.mp4
+-rw-r--r-- 1 root root 456011883 Dec 29 23:26 epNB/e2/out/video.mp4
