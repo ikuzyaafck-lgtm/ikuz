@@ -45,8 +45,9 @@ function sweat(c,x,y,s){c.save();c.translate(x,y);c.scale(s,s);c.beginPath();c.m
 function vign(c,a=.6,col='8,4,16'){const g=c.createRadialGradient(960,560,420,960,560,1200);g.addColorStop(0,'#00000000');g.addColorStop(1,'rgba('+col+','+a+')');c.fillStyle=g;c.fillRect(0,0,W,H)}
 function saturate(c,k){const o=document.createElement('canvas');o.width=W;o.height=H;o.getContext('2d')!.drawImage(c.canvas,0,0);c.save();c.filter='saturate('+k+') contrast(1.08)';c.drawImage(o,0,0);c.restore()}
 // stadium background: final, night, scoreboard 4:4 90+4
+let NOBOARD=false
 function stadium(c,Z,fx,fy,goal=false,keeper:any=null,blur=0){const v=view2(c,'finalStadiumFB',Z,fx,fy,blur)
- v.far(()=>FS.scoreboardFB(c,4,4,'90+4',9))
+ if(!NOBOARD)v.far(()=>FS.scoreboardFB(c,4,4,'90+4',9))
  v.mid(()=>{if(goal)SN.goalFB(c,0);if(keeper){const y=890,h=640*SN.fbS(y);shadow(c,1300,y,h*.24);keeperG(c,1300,y,h,.4,keeper)}})
  v.front();SN.floodPass(c,v,1,0);return v}
 function keeperG(c,x,y,h,t,o){const o2=document.createElement('canvas');o2.width=W;o2.height=H;const q=o2.getContext('2d',{willReadFrequently:true})!
@@ -89,12 +90,16 @@ function shout(c,s,x,y,n,tx,ty,col='#e8132b'){c.save();c.font='900 italic '+n+'p
 function ecg(c,y,a=1){c.save();c.globalAlpha=a;c.lineJoin='round';c.lineCap='round';const P:number[][]=[];for(let x=-20;x<=W+20;x+=8){const u=((x+120)%640)/640;let d=0;if(u>.40&&u<.44)d=-.3;else if(u>.44&&u<.47)d=1;else if(u>.47&&u<.5)d=-.55;else if(u>.56&&u<.62)d=.18*sin((u-.56)/.06*PI);P.push([x,y-d*170])}
  for(const [w,cc,b] of [[26,'#0b0710',0],[12,'#ff3b4a',30],[4,'#ffd0d4',0]] as const){c.shadowColor='#ff3b4a';c.shadowBlur=b;c.lineWidth=w;c.strokeStyle=cc;c.beginPath();P.forEach(([x,yy],i)=>i?c.lineTo(x,yy):c.moveTo(x,yy));c.stroke()}c.restore()}
 const NEW=[
- (c)=>{ // 6 · zoom circle on the knee + big scared face + keeper in the goal
-  const v=stadium(c,1.5,1300,820,true,null,3);const [tx,ty,sc]=v.tr(1),gy=890;keeperBig(c,tx+1300*sc,ty+gy*sc,640*SN.fbS(gy)*sc,'shrug')
-  light(c,480,600,800,'#ffd9a0',.35)
-  B(c,470,1900,1650,{pose:'idle',face:'scared'});sweat(c,700,320,1.1)
-  zoomKnee(c,1460,690,270,880,900)
-  fat(c,"90+4'",1000,170,150,'y',-.03);fat(c,'KNIE KAPUTT!',1040,1040,120,'w',-.03)
+ (c)=>{ // 6 · v2: big scared face, zoom circle on the knee (red glow, bolder ring), keeper in the goal, rim light
+  NOBOARD=true;const v=stadium(c,1.5,1300,820,true,null,4);NOBOARD=false;const [tx,ty,sc]=v.tr(1),gy=890;keeperBig(c,tx+1300*sc,ty+gy*sc,640*SN.fbS(gy)*sc,'shrug')
+  ball(c,tx+SN.SPOT.x*sc,ty+(SN.SPOT.y-14)*sc,16*sc,.3)
+  light(c,480,600,900,'#ffd9a0',.4);light(c,140,500,500,'#9fd0ff',.35)
+  B(c,470,1900,1650,{pose:'idle',face:'scared'});sweat(c,215,420,1.2);sweat(c,745,330,1.05)
+  light(c,1470,600,420,'#ff2a2a',.55)
+  zoomKnee(c,1470,600,280,0,0)
+  badge(c,'AUTSCH!',1690,330,52,'#e8132b','#fff',.06)
+  fat(c,"90+4'",870,170,150,'y',-.03)
+  fat(c,'KNIE KAPUTT!',1010,1040,130,'w',-.03)
   vign(c,.55);saturate(c,1.3)},
  (c)=>{ // 7 · giant scoreboard 4:4 · 90+4, Bruno small and alone limping to the spot
   const v=stadium(c,1.25,1300,820,true,null,2);const [tx,ty,sc]=v.tr(1),gy=890;keeperBig(c,tx+1300*sc,ty+gy*sc,640*SN.fbS(gy)*sc,'shrug')
@@ -123,15 +128,16 @@ const NEW=[
   shout(c,'NEIN!',520,170,110,440,400)
   fat(c,'TROTZDEM!',1100,165,135,'y',-.03)
   vign(c,.5);saturate(c,1.3)},
- (c)=>{ // 10 · heartbeat: dark red, ECG line, big face, eyes wide open
-  stadium(c,1.4,1300,860,true,null,6)
+ (c)=>{ // 10 · v3: heartbeat — dark red; Bruno left of centre, the keeper waiting in the goal on the right, ECG, ball in front
+  NOBOARD=true;const v=stadium(c,1.4,1020,860,true,null,4);NOBOARD=false;const [tx,ty,sc]=v.tr(1),gy=890,kx=tx+1300*sc,ky=ty+gy*sc
   c.save();c.globalCompositeOperation='multiply';c.fillStyle='#7a2a38';c.fillRect(0,0,W,H);c.restore()
-  ecg(c,640,.95)
-  light(c,960,560,700,'#ffd9a0',.35)
-  B(c,960,1900,1650,{pose:'idle',face:'scared'});sweat(c,1200,330,1.2);sweat(c,720,360,1)
-  ball(c,1520,980,80,.2)
-  fat(c,'LETZTER SCHUSS.',960,170,140,'w',-.03,'center')
-  vign(c,.75,'40,0,8');saturate(c,1.2)},
+  light(c,kx,ky-200,360,'#ffffff',.22);keeperBig(c,kx,ky,640*SN.fbS(gy)*sc,'shrug')
+  ecg(c,700,.95)
+  light(c,700,560,700,'#ffd9a0',.38);light(c,260,600,420,'#ff3b4a',.45);light(c,1140,600,420,'#ff3b4a',.45)
+  B(c,700,1900,1650,{pose:'idle',face:'scared'});sweat(c,965,330,1.2);sweat(c,445,420,1)
+  ball(c,1330,960,90,.2);light(c,1330,960,230,'#ffffff',.25)
+  fat(c,'LETZTER SCHUSS.',960,180,140,'w',-.03,'center')
+  vign(c,.7,'40,0,8');saturate(c,1.2)},
 ]
 let KP='shrug'
 const DRAW=[
