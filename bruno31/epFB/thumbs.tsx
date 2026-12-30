@@ -68,16 +68,16 @@ function keeperBig(c,x,y,h,pose){const o2=document.createElement('canvas');o2.wi
 const B=(c,x,y,h,o)=>{shadow(c,x,y,h*.26);brunoKit(c,x,y,h,.3,o)}
 let KP='shrug'
 const DRAW=[
- (c)=>{ // 1 · KNIE KAPUTT — v3: Bruno close, limping to the ball (tilted, scared, eyes open); big serious keeper, arms wide, gloves
-  stadium(c,1.7,1300,850,true,null,2)
-  keeperBig(c,1290,760,560,'shrug')
-  light(c,620,650,800,'#ffe6a8',.35)
-  c.save();c.translate(540,1130);c.rotate(.09);B(c,0,0,1180,{pose:'walk',face:'scared'});c.restore()
-  pain(c,620,1010,1.05);bandage(c,620,1010,1.15,.2);sweat(c,310,300,1.4);sweat(c,780,330,1.1)
-  ball(c,1030,870,62,.4);light(c,1030,870,200,'#ffffff',.35)
-  fat(c,"90+4'",1440,190,140,'y')
-  fat(c,'KNIE KAPUTT!',840,1040,150,'r',-.03)
-  badge(c,'UND DU SCHIESST?!',1560,790,60,'#ffd23f','#0b0710',-.03)
+ (c)=>{ // 1 · KNIE KAPUTT — v4: Bruno full body (bandage + feet visible), limping, tilted, scared; keeper ON the goal line, arms wide, gloves
+  const v=stadium(c,1.5,1300,820,true,null,1)
+  const [tx,ty,sc]=v.tr(1),gy=890;keeperBig(c,tx+1300*sc,ty+gy*sc,640*SN.fbS(gy)*sc,'shrug')
+  light(c,560,700,700,'#ffe6a8',.35)
+  c.save();c.translate(540,1010);c.rotate(.08);B(c,0,0,860,{pose:'walk',face:'scared'});c.restore()
+  pain(c,598,930,.85);bandage(c,598,930,.95,.2);sweat(c,380,330,1.2);sweat(c,690,350,.95)
+  ball(c,965,860,48,.4);light(c,965,860,170,'#ffffff',.35)
+  fat(c,"90+4'",1380,190,140,'y')
+  fat(c,'KNIE KAPUTT!',960,1035,128,'w',-.03)
+  badge(c,'UND DU SCHIESST?!',1560,820,58,'#ffd23f','#0b0710',-.03)
   vign(c,.5);saturate(c,1.3)},
  (c)=>{ // 2 · ELFMETER?! — big scared face left, laughing keeper in the goal right
   stadium(c,1.35,1300,860,true,{pose:'wave',face:'laugh'},2)
