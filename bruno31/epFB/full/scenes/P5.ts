@@ -41,9 +41,7 @@ const B={t0:208.3,tag6:w('Tag',208),augen:w('machst',210.4),hoert:w('hörst',211
 function pl(c,kind,x,y,h,t,o:any={},K:any=KIT_HOME,num=''){
  const SP:any=(B0 as any).SPECS[kind],bak={hat:SP.hat,moustache:SP.moustache,hairStyle:SP.hairStyle,glasses:SP.glasses}
  SP.hat='none';SP.moustache=false;if(SP.hairStyle==='bun')SP.hairStyle='short'
- try{kitMan(c,kind,x,y,h,t,o,K)}finally{Object.assign(SP,bak)}
- if(num){const u=h/100;c.save();c.font='900 italic '+(15*u)+'px '+F;c.textAlign='center';c.textBaseline='middle';c.lineJoin='round';c.lineWidth=2.2*u;c.strokeStyle='#0d1a3a'
-  c.strokeText(num,x,y-h*.43);c.fillStyle=K===KIT_AWAY?'#ffffff':'#1f56c8';c.fillText(num,x,y-h*.43);c.restore()}}
+ try{kitMan(c,kind,x,y,h,t,{...o,num},K)}finally{Object.assign(SP,bak)}}
 const coach=(c,x,y,h,t,o:any={})=>{pl(c,'officer',x,y,h,t,o,KIT_COACH);whistle(c,x,y-h*.54,h/400)}
 const TEAM=['astro','drafter2','kid','newsboy','operator','astro2']
 // ---------------------------------------------------------------- small props / UI

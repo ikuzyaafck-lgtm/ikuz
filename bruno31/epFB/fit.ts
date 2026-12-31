@@ -9,47 +9,99 @@ import {bruno} from '../core/actors'
 import * as B from '../core/b'
 import {man} from '../epMIL/people'
 let off:HTMLCanvasElement|null=null
+const {sin,cos,PI}=Math
+function disc(c,x,y,r,fill,w=0){c.beginPath();c.arc(x,y,r,0,PI*2);c.fillStyle=fill;c.fill();if(w){c.lineWidth=w;c.strokeStyle='#000';c.stroke()}}
+function prop(c,pose){}
 const hexRGB=(h)=>[parseInt(h.slice(1,3),16),parseInt(h.slice(3,5),16),parseInt(h.slice(5,7),16)]
+// Bruno in the FC Blitz kit = the core outfit variant (bruno(…,{outfit:'kit'})): shirt, #9, shorts, socks and boots are part of the
+// model and move with it (no pixel recolour / overlays any more — Kuzya 2026-12-30).
 export function brunoKit(c,x,y,h,t,o:any={},num='9'){
  const _FX:any={happy:'smile',sad:'worried',angry:'annoyed',shock:'shocked',scream:'aah'};if(o&&_FX[o.face])o={...o,face:_FX[o.face]}
- const m=c.getTransform(),sc0=Math.hypot(m.a,m.b)||1
- const W=h*1.5,H=h*1.16,FY=H-h*.05
- const s=Math.min(sc0,2200/W)
- if(!off)off=document.createElement('canvas')
- const pw=Math.ceil(W*s),ph=Math.ceil(H*s);if(off.width<pw||off.height<ph){off.width=Math.max(pw,off.width);off.height=Math.max(ph,off.height)}
- const g=off.getContext('2d',{willReadFrequently:true})!;g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,off.width,off.height)
- g.setTransform(s,0,0,s,0,0);bruno(g,W/2,FY,h,t,o)
- const img=g.getImageData(0,0,pw,ph),d=img.data,cx=W/2*s,fy=FY*s,hh=h*s
- const WH=hexRGB('#f6f8fc'),BL=hexRGB('#1f56c8'),BOOT=hexRGB('#1e1e26')
- const map=(i,col,ref)=>{const L=Math.min(1.08,(d[i]+d[i+1]+d[i+2])/ref);d[i]=Math.min(255,col[0]*L);d[i+1]=Math.min(255,col[1]*L);d[i+2]=Math.min(255,col[2]*L)}
- for(let py=0;py<ph;py++){const f=(fy-py)/hh
-  for(let px=0;px<pw;px++){const i=(py*pw+px)*4;if(d[i+3]<20)continue
-   const R=d[i],G=d[i+1],Bb=d[i+2],dx=Math.abs(px-cx)/hh
-   if(f>.64&&dx<.24)continue                                   // cap + head: never touched
-   const red=R>130&&G<95&&Bb<90&&R>G*2,yel=R>190&&G>140&&Bb<100
-   if(f<.125&&red){map(i,BOOT,312);continue}
-   if(f<.06)continue                  // boots
-   if(f<.24){if(yel)map(i,BL,480);continue}                    // shorts
-   if(red)map(i,dx>.115?BL:WH,dx>.115?300:282)                 // jersey: white body, blue sleeves
-   else if(yel)map(i,WH,480)
-  }}
- g.setTransform(1,0,0,1,0,0);g.putImageData(img,0,0)
- g.save();g.setTransform(s,0,0,s,0,0);g.globalCompositeOperation='source-atop'
- const X=W/2,Y=(f)=>FY-f*h,u=h/100
- g.fillStyle='#f6f8fc';g.fillRect(X-8.8*u,Y(.6),17.6*u,Y(.26)-Y(.6))        // plain front (covers '?' + pouch)
- g.fillStyle='#1f56c8';g.fillRect(X-30*u,Y(.268),60*u,Y(.245)-Y(.268))       // blue hem band
- // (removed 2026-12-30: blue collar strip sat on the chin — Kuzya)
- g.font='900 italic '+(16*u)+'px Montserrat, sans-serif';g.textAlign='center';g.textBaseline='middle';g.lineJoin='round'
- g.lineWidth=2.2*u;g.strokeStyle='#0d1a3a';g.strokeText(num,X,Y(.43));g.fillStyle='#1f56c8';g.fillText(num,X,Y(.43))
- g.restore()
- c.drawImage(off,0,0,pw,ph,x-W/2,y-FY,W,H)
+ bruno(c,x,y,h,t,{...o,outfit:'kit'})
 }
-export const KIT_HOME={shirt:'#f4f6fb',dark:'#1f56c8',pants:'#1f56c8'}
-export const KIT_AWAY={shirt:'#d92a2a',dark:'#a81818',pants:'#f2f2f2'}
-export const KIT_KEEPER={shirt:'#38d16a',dark:'#1f9a4a',pants:'#1b1b22'}
+export const KIT_HOME={shirt:'#f4f6fb',dark:'#1f56c8',pants:'#1f56c8',kit:true,socks:'#1f56c8',num:'#1f56c8'}
+export const KIT_AWAY={shirt:'#d92a2a',dark:'#a81818',pants:'#f2f2f2',kit:true,socks:'#d92a2a',num:'#ffffff'}
+export const KIT_KEEPER={shirt:'#38d16a',dark:'#1f9a4a',pants:'#1b1b22',kit:true,socks:'#38d16a',num:'#0d3a1c',gloves:true}
 export const KIT_COACH={shirt:'#26324f',dark:'#1a2340',pants:'#26324f'}
+// Players (K.kit): ONE model — the core kit rig (same body as Bruno's kit: shirt + number, shorts, bare knee, socks, boots) with the
+// player's own head (kind). Colours/number are a runtime spec patch of 'bruno_kit' for this one draw (core file untouched).
+// Everyone else (coach, medics, barkeeper, fans): core man() with runtime colours as before.
+function rigKit(c,HK,x,y,h,t,o:any={}){
+  const K='bruno_kit' as any;
+  const pose=o.pose||'idle', run=pose==='run', walk=pose==='walk', moving=run||walk;
+  const f=(o.face||(pose==='listen'?'curious':run||pose==='panic'?'panic':'neutral')) as any;
+  const face=B.EXPRESSIONS.includes(f)?f:'neutral';
+  const blink=(t+0.9)%3.29<.095&&!B.NO_BLINK.includes(face);
+  const variant=blink?'blink':B.FLAP.includes(face)&&sin(31*t)>.1?'flap':'base';
+  const d=o.flip?-1:1, k=h/1156, lw=Math.min(9,Math.max(5.4,4/k));
+  const ph=(run?15:8)*t, beat=sin(ph), breath=sin(t*3.1), listen=pose==='listen'?(o.listen??1):0;
+  const lift=moving?(run?33:8)*beat*beat:0;
+  const lean=(o.tilt||0)+d*(listen*.78+(run?.16:walk?.03:0)+.017*sin(t*3));
+  c.save();c.translate(x,y);c.scale(k,k);c.translate(0,-756-lift);
+  // Articulated legs use the original shin and mirrored thigh sections.
+  for(const s of [-1,1]){
+    const stride=moving?(run?.57:.28)*beat:0, angle=moving?Math.min(.09,-.15-s*stride):0;
+    const knee=moving?Math.max(0,cos(ph)*s)*(run?.92:.45):0;
+    c.save();c.scale(s*d,1); c.translate(56,470);
+    c.rotate(angle); c.translate(-4,126); c.rotate(s*knee);
+    c.translate(-46,-50); B.drawShin(c,K,lw);c.restore();
+  }
+  c.save();c.translate(-126,386);B.drawPelvis(c,K,lw);c.restore();
+  for(const s of [-1,1]){
+    const angle=moving?Math.min(.09,-.15-s*(run?.57:.28)*beat):0;
+    c.save();c.scale(s*d,1);c.translate(56,470); c.rotate(angle);
+    c.translate(-80,-90);B.drawThigh(c,K,lw);c.restore();
+  }
+  c.translate(0,460);c.rotate(lean);c.scale(1,1+.009*breath);c.translate(0,-460);
+  c.save();c.translate(-256,0);B.drawBody(c,K,lw,false);c.restore();
+  // Preserve the question mark orientation even when changing the direction of the action.
+  for(const s of [-1,1]){
+    const main=s===1;
+    let a=.14+.032*sin(3*t+s),hold:B.Hold='none';
+    if(moving)a=(run?.94:.43)+s*beat*(run?.82:.35);
+    if(pose==='panic'||(run&&f==='panic'))a=2.24+.77*sin(16*t+2*s);
+    if(pose==='listen')a=main?.13+.15*listen:.2+1.54*listen;
+    if(pose==='shrug'){a=1.69+.14*sin(6*t);hold='open'}
+    if(main){
+      if(pose==='point'){a=1.58+.06*sin(6*t);hold='point'}
+      if(pose==='wave')a=2.30+.24*sin(13*t);
+      if(pose==='hold'||pose==='phone')a=1.67+.1*sin(4*t);
+      if(pose==='leash')a=.76+.09*sin(5*t);
+    }
+    const angle=-a*s*d;
+    c.save();c.translate(111*s*d,73);c.rotate(angle);
+    c.save(); c.translate(-128,-20);B.drawArm(c,K,lw,hold);c.restore();
+    if(main&&['phone','hold','leash'].includes(pose)){
+      c.translate(0,272);c.rotate(-angle-lean);
+      if(pose==='leash'){
+        c.strokeStyle="#270f0a";c.lineWidth=10;
+        c.beginPath();c.ellipse(0,-18,27,42,.35,0,2*PI);c.stroke();
+        const [tx,ty]=o.leashTo??[x+d*h*.47,y-h*.13];
+        const X=(tx-x)/k,Y=(ty-y)/k;
+        // Local target conversion also supports drawing under a parent transform.
+        const co=cos(lean),si=sin(lean);
+        const rx=co*X+si*(Y+296+lift);
+        const ry=(-si*X+co*(Y+296+lift))/(1+.009*breath)+460;
+        const ux=rx-111*d+272*sin(angle),uy=ry-73-272*cos(angle);
+        const xx=co*ux-si*uy,yy=si*ux+co*uy;
+        c.beginPath();c.moveTo(0,0);c.quadraticCurveTo(.4*xx,.9*yy+40,xx,yy);c.stroke();
+        c.strokeStyle='#ed4222';c.lineWidth=4;c.stroke();
+      }else prop(c,pose);
+      disc(c,0,0,19,'#f4d0ae',lw);
+    }
+    c.restore()
+  }
+  c.translate(0,17); c.rotate(.036*sin(3.4*t)+d*(.29*listen+(run?.055*sin(ph):0)+(pose==='panic'?.11*sin(12*t):0)));
+  c.translate(-256,-438); B.drawHead(c,HK,face,lw,variant);
+  c.restore()
+}
+
+
 export function kitMan(c,kind,x,y,h,t,o:any={},K:any=KIT_HOME){
  const _FX:any={happy:'smile',sad:'worried',angry:'annoyed',shock:'shocked',scream:'aah'};if(o&&_FX[o.face])o={...o,face:_FX[o.face]}
+ if(K.kit){const S:any=(B as any).SPECS,BK=S.bruno_kit,KS=S[kind],keys=['shirt','shirtDark','shorts','socks','shoes','jersey','numCol','skin','hoodie'],bak=keys.map(k=>BK[k])
+  Object.assign(BK,{shirt:K.shirt,shirtDark:K.dark,shorts:K.pants,socks:K.socks||K.dark,shoes:'#1e1e26',jersey:o.num||' ',numCol:K.num||K.dark,skin:KS.skin,hoodie:K.dark})
+  try{rigKit(c,kind,x,y,h,t,o)}finally{keys.forEach((k,i)=>BK[k]=bak[i])};return}
  const SP:any=(B as any).SPECS[kind],bak=[SP.shirt,SP.shirtDark,SP.pants]
  SP.shirt=K.shirt;SP.shirtDark=K.dark;SP.pants=K.pants
  try{man(c,kind,x,y,h,t,o)}finally{SP.shirt=bak[0];SP.shirtDark=bak[1];SP.pants=bak[2]}

@@ -17,16 +17,23 @@ import {part as P7} from './scenes/P7'
 import H7 from './scenes/P7.hud.json'
 import {makeTrack,hudFB,endFade} from '../../epNB/longkit'
 import {T} from './T'
+import {oneShot,cheer} from './scenes/P6'
+import WP from './audio/warp.json'
+import V2 from './audio/vo_final.json'
+// V2 (2026-12-31): new Ben lines inserted → V2 time t maps to the V1 scene time; the inserts draw their own shots
+const END2=(V2 as any).end as number
+const toV1=(t)=>{let u=t;for(const [a,d] of (WP as any).ins){if(u<a)break;if(u<a+d)return a;u-=d}return u}
 const PARTS=[P1,P2,P3,P4,P5,P6,P7],W=1920,H=1080,track=makeTrack(([] as any[]).concat(H1 as any,H2 as any,H3 as any,H4 as any,H5 as any,H6 as any,H7 as any))
 export function paintAt(c,t){
- let p=PARTS[0];for(const q of PARTS)if(t>=q.t0)p=q
- c.save();p.draw(c,t);c.restore()
- c.save();hudFB(c,t,track(t));c.restore()
- endFade(c,t,T.end,1.8)
+ const o=toV1(t),OS=(WP as any).oneshot,CH=(WP as any).cheer
+ let p=PARTS[0];for(const q of PARTS)if(o>=q.t0)p=q
+ c.save();if(t>=OS[0]&&t<OS[1])oneShot(c,t);else if(t>=CH[0]&&t<CH[1])cheer(c,t);else p.draw(c,o);c.restore()
+ c.save();hudFB(c,o,track(o));c.restore()
+ endFade(c,t,END2,1.8)
 }
 const V=({t0}:{t0:number})=>{const f=useCurrentFrame(),r=useRef<HTMLCanvasElement>(null)
  useLayoutEffect(()=>{const c=r.current!.getContext('2d',{alpha:false})!;c.fillStyle='#000';c.fillRect(0,0,W,H);paintAt(c,t0+f/30)},[f])
  return <canvas ref={r} width={W} height={H}/>}
 registerRoot(()=><>
- <Composition id="LongFB" component={V} defaultProps={{t0:0}} durationInFrames={Math.ceil(T.end*30)} fps={30} width={W} height={H}/>
+ <Composition id="LongFB" component={V} defaultProps={{t0:0}} durationInFrames={Math.ceil(END2*30)} fps={30} width={W} height={H}/>
 </>)

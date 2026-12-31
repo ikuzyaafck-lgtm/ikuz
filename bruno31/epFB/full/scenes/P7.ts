@@ -41,14 +41,20 @@ const st=(c,x,y,h)=>shadow(c,x,y,h*.28)
 function pman(c,kind,x,y,h,t,o:any={},K:any=null,patch:any={}){const SP:any=(BB as any).SPECS[kind],ks=Object.keys(patch),bak=ks.map(k=>SP[k])
  ks.forEach(k=>SP[k]=patch[k]);try{K?kitMan(c,kind,x,y,h,t,o,K):man(c,kind,x,y,h,t,o)}finally{ks.forEach((k,i)=>SP[k]=bak[i])}}
 const SCRUB={shirt:'#8fd3c1',dark:'#62b29e',pants:'#5fae9a'}, MEDIC={shirt:'#e3262f',dark:'#b81a22',pants:'#2a2e3a'}
-const GUARDK={shirt:'#24262e',dark:'#15161c',pants:'#24262e'}, GOLDK={shirt:'#e8b83a',dark:'#c9922a',pants:'#1c1c24'}
+const GUARDK={shirt:'#24262e',dark:'#15161c',pants:'#24262e'}, GOLDK={shirt:'#e8b83a',dark:'#c9922a',pants:'#1c1c24',kit:true,socks:'#e8b83a',num:'#5a3a0a'}
 // female doctor in mint scrubs (no hat, no bun)
 const doctor=(c,x,y,h,t,o:any={})=>{st(c,x,y,h);pman(c,'astro2',x,y,h,t,{...o,trousers:{c:'#5fae9a'}},SCRUB,{hairStyle:'bob'})}
 const medic=(c,x,y,h,t,o:any={})=>{st(c,x,y,h);pman(c,'astro',x,y,h,t,{...o,trousers:{c:'#2a2e3a'}},MEDIC,{})}
+// new hospital extras (Kuzya 2026-12-31: more different people) — all core kinds, runtime colours only
+const NURSE={shirt:'#9fc8ff',dark:'#6f9fe0',pants:'#6f9fe0'}, COAT={shirt:'#f4f6fb',dark:'#d6dae6',pants:'#3a4152'}, ROBE={shirt:'#c9a2d8',dark:'#a47cb8',pants:'#c9a2d8'}, GREEN={shirt:'#4fae7a',dark:'#3a8a5e',pants:'#3a8a5e'}
+const nurse=(c,x,y,h,t,o:any={})=>{st(c,x,y,h);pman(c,'mum',x,y,h,t,{...o,trousers:{c:'#6f9fe0'}},NURSE,{hat:'none'})}
+const porter=(c,x,y,h,t,o:any={})=>{st(c,x,y,h);pman(c,'newsboy',x,y,h,t,{...o,trousers:{c:'#3a4152'}},COAT,{hat:'none',hairStyle:'spiky'})}
+const patient=(c,x,y,h,t,o:any={})=>{st(c,x,y,h);pman(c,'drafter',x,y,h,t,{...o,trousers:{c:'#c9a2d8'}},ROBE,{hat:'none'})}
+const anest=(c,x,y,h,t,o:any={})=>{st(c,x,y,h);pman(c,'operator',x,y,h,t,{...o,trousers:{c:'#3a8a5e'}},GREEN,{hat:'none',moustache:false})}
 const guard=(c,x,y,h,t,o:any={})=>{st(c,x,y,h);pman(c,'officer',x,y,h,t,{...o,trousers:{c:'#24262e'}},GUARDK,{hat:'none',moustache:false})}
 const scoutM=(c,x,y,h,t,o:any={})=>{st(c,x,y,h);man(c,'rival',x,y,h,t,o)}
 const keeperG=(c,x,y,h,t,o:any={})=>kitMan(c,'astro',x,y,h,t,o,GOLDK)
-const brunoC=(c,x,y,h,t,o:any={})=>{st(c,x,y,h);brunoFit(c,x,y,h,t,o,'clean')}
+const brunoC=(c,x,y,h,t,o:any={})=>{st(c,x,y,h);brunoKit(c,x,y,h,t,o)} // Kuzya 2026-12-31: Bruno stays in the #9 kit until the end (vibe)
 const felixS=(c,x,y,h,t,pose='smile')=>{st(c,x,y,h);felix(c,x,y,h,t,pose)}
 const wurstS=(c,x,y,h,t,o:any={})=>{shadow(c,x,y,h*.7);wurst(c,x,y,h,t,o)}
 // big italic word (teaser look)
@@ -102,12 +108,14 @@ add(B.t0,B.kh-.02,(c,t,u)=>{const ax=420+(t-B.t0)*1250,ay=HS.LANE_NEAR,s=HS.rdS(
 // 2 · Krankenhaus: corridor, the stretcher is rushed towards the OP door (medic pushes, doctor leads)
 add(B.kh-.02,B.arzt-.06,(c,t,u)=>{const k=clamp((t-B.kh)/(B.arzt-B.kh)),sx=mix(520,1080,k),sy=HS.STRETCHER_Y,s=HS.hcS(sy)
  cam(c,HS.hospitalCorrKind('night'),[.95,1150,800],[1.1,1250,860],u,'inside',()=>{
+  {const by=1120,bh=560*HS.hcS(by);patient(c,2080-(t-B.kh)*40,by,bh,t,{pose:'walk',face:'surprised',flip:true});nurse(c,300+(t-B.kh)*60,by+10,bh,t,{pose:'walk',face:'worried'})}
+  {const py=1330,ph=560*HS.hcS(py);porter(c,sx+260,py,ph,t,{pose:'run',face:'aah'})}
   const dy=1240,dh=560*HS.hcS(dy);doctor(c,sx+560,dy,dh,t,{pose:'walk',face:'talk'})
   const my=1290,mh=560*HS.hcS(my);medic(c,sx-460,my,mh,t,{pose:'walk',face:'worried'})
   HS.onStretcher(c,sx,sy,s,t,{face:'ouch'});HS.corrLights(c,1,t)},{lin:1})})
 // 3 · OP room: «Die Ärztin sagt, Narkose zählen Sie rückwärts» — doctor behind the table, ECG beeps, IV drip
 const TB=HS.TABLE,TS=HS.hcS(TB.y),TL=560*TS,HEAD=[TB.x-.44*TL,TB.top-.17*TL]
-function opScene(c,t,face,dface){const dy=1175,dh=560*HS.hcS(dy);doctor(c,1560,dy,dh,t,{pose:t>B.nark?'point':'idle',face:dface,flip:true})
+function opScene(c,t,face,dface){const dy=1175,dh=560*HS.hcS(dy);{const ay=1150,ah=560*HS.hcS(ay);anest(c,620,ay,ah,t,{pose:'idle',face:'curious'})}doctor(c,1560,dy,dh,t,{pose:t>B.nark?'point':'idle',face:dface,flip:true})
  ivPole(c,880,1230,560,t);HS.ecg(c,t,t<B.n10?96:t<B.n8?78:62);HS.onStretcher(c,TB.x,TB.y,TS,t,{face,table:true});HS.opLights(c,1,t)}
 add(B.arzt-.06,B.zaehl-.05,(c,t,u)=>{cam(c,HS.hospitalOpKind(),[1.05,1300,820],[1.25,1340,860],u,'inside',()=>opScene(c,t,'worried',t<B.nark+.9?'talk':'smile'))})
 add(B.zaehl-.05,B.n10-.12,(c,t,u)=>{cam(c,HS.hospitalOpKind(),[1.7,1300,820],[1.85,1290,830],u,'inside',()=>opScene(c,t,'worried','talk'))})

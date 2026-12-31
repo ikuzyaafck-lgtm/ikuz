@@ -49,8 +49,7 @@ const pS=(y)=>640*SN.fbS(y)
 // kitMan with NO hat / bun / moustache (runtime-only SPECS patch, restored after the draw)
 function kp(c,kind,x,y,h,t,o:any={},K:any=KIT_HOME,num=''){const SP:any=(Bc as any).SPECS[kind],bak=[SP.hat,SP.moustache,SP.hairStyle]
  SP.hat='none';SP.moustache=false;if(SP.hairStyle==='bun'||SP.hairStyle==='bob'&&kind!=='kid')SP.hairStyle='short'
- try{kitMan(c,kind,x,y,h,t,o,K)}finally{SP.hat=bak[0];SP.moustache=bak[1];SP.hairStyle=bak[2]}
- if(num)chestNum(c,x,y,h,num,K===KIT_AWAY?'#ffffff':'#1f56c8',o.tilt||0)}
+ try{kitMan(c,kind,x,y,h,t,{...o,num},K)}finally{SP.hat=bak[0];SP.moustache=bak[1];SP.hairStyle=bak[2]}}
 // shirt number on the chest (body only, far below the face)
 function chestNum(c,x,y,h,num,col,tilt=0){c.save();c.translate(x,y-h*.37);c.rotate(tilt*.5);c.font='900 italic '+(h*(num==='9'&&col==='#1f56c8'&&h<700&&h>500?.15:.11))+'px '+F;c.textAlign='center';c.textBaseline='middle';c.lineJoin='round'
  c.lineWidth=h*.016;c.strokeStyle='#0d1a3a';c.strokeText(num,0,0);c.fillStyle=col;c.fillText(num,0,0);c.restore()}
@@ -144,7 +143,7 @@ add(B.t0,B.jonas-.15,(c,t,u)=>{const v=stad(c,t,[1.02,1000,930],[1.08,1060,930],
   const rise=E((t-B.auf-.05)/.5),step=clamp((t-B.auf-.6)/.9)
   c.save();c.beginPath();c.rect(DUG.x0-100,0,DUG.x1-DUG.x0+200,DUG.y-.02*h);c.clip()
   kp(c,'drafter2',300,DUG.y+.24*h,h,t,{face:'sad'},KIT_HOME,'')
-  felix(c,520,DUG.y+.24*h,h*.97,t,t<B.auf+.3?'smile':'shock')
+  felix(c,520,DUG.y+.24*h,h*.97,t,t<B.auf+.3?'smile':'shock','12')
   const bx=mix(780,1260,E(step)),by=DUG.y+.24*h*(1-rise)
   if(step<.45)brunoKit(c,bx,by,h,t,{pose:step>0?'walk':'idle',face:rise<1?'think':'proud'})
   c.restore()
@@ -230,7 +229,7 @@ add(B.wurstW-.1,B.kneipe-.1,(c,t,u)=>{const v=cam(c,'finalStadiumFB',[1.25,1300,
  fans(c,t,1260,640,6,0,30,'cheer',[2,3])
  barrier(c,1000)
  const wx=960,sy=1150;seat(c,wx,sy,1.1);const jump=Math.abs(sin((t-B.wurstW)*7.5)),wy=sy-150*1.1-jump*170;shadow(c,wx,sy-150*1.1,110*(1-jump*.5))
- wurst(c,wx,wy,250,t,{pose:'run',face:'happy'})
+ wurst(c,wx,wy,250,t,{pose:'run',face:'happy',outfit:'kit'})
  fans(c,t,1560,880,5,-100,50,'cheer',[2,3])
  confetti(c,t,.7,30)
 },)
@@ -427,7 +426,7 @@ function toss(c,t,u,a,b,o:any={}){stad(c,t,a,b,u,(v)=>{const cx=1300,cy=1150,h=p
   shadow(c,cx,cy+10,h*(.4-air*.15));for(let i=0;i<6;i++){const x=cx-h*.75+i*h*.3,y=cy+(i%2?30:-10),hh=pS(y);if(i%2===0)mate(c,i,x,y,hh,t+i,{pose:'panic',face:'laugh',flip:i>2})}
   for(let i=0;i<6;i++){const x=cx-h*.75+i*h*.3,y=cy+(i%2?30:-10),hh=pS(y);if(i%2===1){if(i===3)jonas(c,x,y,hh,t,{pose:'panic',face:'laugh'});else mate(c,i,x,y,hh,t+i,{pose:'panic',face:'laugh',flip:i>2})}}
   rot(c,cx,fy,-1.4+sin(t*3)*.2,()=>brunoKit(c,0,h*.4,h,t,{pose:'panic',face:o.face(t)}))
-  if(o.felix){const fy2=1180,fh=pS(fy2);st(c,830,fy2,fh);felix(c,830,fy2,fh*.97,t,'smile');const wy=1110,wj=Math.abs(sin(t*8))*pS(wy)*.12;shadow(c,1830,wy,pS(wy)*.25);wurst(c,1830,wy-wj,pS(wy)*.28,t,{pose:'run',face:'happy'})}},{fw:1})
+  if(o.felix){const fy2=1180,fh=pS(fy2);st(c,830,fy2,fh);felix(c,830,fy2,fh*.97,t,'smile','12');const wy=1110,wj=Math.abs(sin(t*8))*pS(wy)*.12;shadow(c,1830,wy,pS(wy)*.25);wurst(c,1830,wy-wj,pS(wy)*.28,t,{pose:'run',face:'happy',outfit:'kit'})}},{fw:1})
  confetti(c,t,1)}
 add(B.mann-.1,B.tut-.1,(c,t,u)=>{toss(c,t,u,[1.0,1300,820],[1.08,1300,860],{face:()=> 'laugh'})},)
 add(B.tut-.1,B.mannA-.1,(c,t,u)=>{toss(c,t,u,[1.45,1300,780],[1.55,1300,760],{face:(t)=>t<B.lachst?'ouch':'laugh',felix:1,amp:.45})
@@ -436,9 +435,9 @@ add(B.tut-.1,B.mannA-.1,(c,t,u)=>{toss(c,t,u,[1.45,1300,780],[1.55,1300,760],{fa
 const SC={bx:1150,by:1220}
 function afterMatch(c,t,u,a,b,o:any={}){return stad(c,t,a,b,u,(v)=>{
   o.pre&&o.pre();const sy=1000;HO.stretcher(c,600,sy,pS(sy)/560);medic(c,380,sy+10,pS(sy+10),t,{pose:'idle',face:'neutral'},0);medic(c,820,sy+10,pS(sy+10),t,{pose:'idle',face:'curious',flip:true},1)
-  const {bx,by}=SC,bh=pS(by);st(c,bx-bh*.45,by,bh);felix(c,bx-bh*.45,by,bh*.97,t,o.felixP||'smile')
+  const {bx,by}=SC,bh=pS(by);st(c,bx-bh*.45,by,bh);felix(c,bx-bh*.45,by,bh*.97,t,o.felixP||'smile','12')
   bk(c,bx,by,bh,t,{pose:o.bp||'idle',face:o.bf||'laugh',flip:o.bflip});icePack(c,bx+bh*.06,by-bh*.17,bh/420)
-  const wy=by+40,wh=pS(wy)*.28;shadow(c,bx+bh*.4,wy,wh*.9);wurst(c,bx+bh*.4,wy,wh,t,{pose:o.wp||'idle',face:o.wf||'happy',flip:true})
+  const wy=by+40,wh=pS(wy)*.28;shadow(c,bx+bh*.4,wy,wh*.9);wurst(c,bx+bh*.4,wy,wh,t,{pose:o.wp||'idle',face:o.wf||'happy',flip:true,outfit:'kit'})
   const sk=clamp(o.sk??1),sx=mix(2050,bx+bh*.95,E(sk)),sh=pS(by-10);scout(c,sx,by-10,sh,t,{pose:sk<1?'walk':(o.sp||'idle'),face:o.sf||'smug',flip:true})
   o.extra&&o.extra(sx,by-10,sh)})}
 add(B.mannA-.1,B.groesste-.1,(c,t,u)=>{const v=afterMatch(c,t,u,[1.12,1350,960],[1.2,1450,960],{sk:(t-B.mannA)/1.6,bf:t<B.scout?'laugh':'surprised',felixP:t<B.scout?'smile':'shock'})
@@ -467,3 +466,58 @@ export function draw(c,t){c0=c;let i=0;S.forEach((s,j)=>{if(t>=s.t0)i=j});const 
  c.save();s.draw(c,t,u);c.restore()
  if(i&&t<s.t0+.1){c.save();c.globalAlpha=.22*(1-(t-s.t0)/.1);c.fillStyle='#fff';c.fillRect(0,0,W,H);c.restore()}}
 export const part={t0:285.5,t1:361.6,draw}
+// ================================================================ V2 (Kuzya 2026-12-31): new penalty ONE-SHOT + «Bleib dran» cheer insert
+// Called from full.tsx with V2 time t (the V1 shots are not drawn there). τ = t − 341.15.
+// Beats (τ): L1 «Fünfzigtausend Menschen… ganz still» 1.0–5.1 · L2 «Nur du, der Ball und dein kaputtes Knie» 6.8–10.1 · «Augen zu» 11.38
+// · «Die Ecke» 12.46 · run 12.75 → kick 13.9 → ball in the top corner (Tor) 14.84.
+// 1 face close-up (fear, eyes open, heartbeat) → 2 pull back: Bruno right at the run-up, goal + keeper left → 3 low down to the ball
+// → 4 he runs TOWARDS the lens and kicks right in front of it → 5 the camera flies after the ball into the top corner.
+const OS={bx:1640,by:1075,kx:1352,ky:1052,ball:[1300,1011],corner:[1075,738],kick:13.9,goal:14.84}
+const lerpZ=(a,b,k)=>Math.exp(mix(Math.log(a),Math.log(b),k))
+export function oneShot(c,t){c0=c;const tau=t-341.15,bh=pS(OS.by),head=[OS.bx,OS.by-bh*.83]
+ const hb=hbeat(tau,0)
+ // camera keys
+ let Z,fx,fy,bl
+ const k2=E(clamp((tau-5.6)/2.2)),k3=E(clamp((tau-7.8)/2.4)),k4=E(clamp((tau-12.75)/1.15)),k5=clamp((tau-OS.kick)/(OS.goal-OS.kick))
+ Z=lerpZ(6.2+tau*.1,1.15,k2);fx=mix(head[0],1450,k2);fy=mix(head[1],930,k2);bl=8*(1-k2)
+ if(tau>7.8){Z=lerpZ(1.15,2.6,k3);fx=mix(1450,1460,k3);fy=mix(930,1000,k3)}
+ if(tau>12.75){Z=lerpZ(2.6,3.5,k4);fx=mix(1460,1330,k4);fy=mix(1000,1015,k4)}
+ const bf=k5<=0?OS.ball:[mix(OS.ball[0],OS.corner[0],E(k5)),mix(OS.ball[1],OS.corner[1],k5)-sin(k5*PI)*40]
+ if(tau>OS.kick){const f=E(clamp(k5*1.25));Z=lerpZ(3.5,4.4,f);fx=mix(1330,bf[0]+40,f);fy=mix(1015,bf[1]+20,f)}
+ Z*=1+.018*hb*(tau<11)
+ const v=cam(c,'finalStadiumFB',[Z,fx,fy],[Z,fx,fy],0,{blur:bl});v.far(()=>FS.scoreboardFB(c0,4,4,'90+4',99));v.mid(()=>{
+  // keeper on the line: dances, then dives the WRONG way (to his left = screen right)
+  const dv=E((tau-OS.kick-.05)/.35),kx=1300+(tau<OS.kick?sin(tau*4.5)*60:dv*150)
+  rot(c,kx,890,dv*1.15,()=>keeperM(c,0,0,pS(890),t,{pose:tau<OS.kick-1.5?'idle':'panic',face:dv>0?'shocked':'sly',flip:sin(tau*4.5)<0}))
+  // goal net (bulges when the ball hits the top corner)
+  SN.goalFB(c,tau>OS.goal?Math.exp(-(tau-OS.goal)*4):0,OS.corner[0],OS.corner[1])
+  // ball: on the spot, then into the top corner
+  const r=k5>0?mix(24,13,k5):24;st(c,bf[0],k5>0?mix(OS.ball[1]+24,890,k5):OS.ball[1]+24,r*1.7,.6);ball(c,bf[0],bf[1],r,k5>0?t*16:0)
+  if(k5>0&&k5<1)speed(c,bf[0]+r*3,bf[1]+r*.8,90,2,.5)
+  // Bruno: stands at the run-up (scared → eyes closed), limps/runs at the ball, kicks
+  const run=clamp((tau-12.75)/(OS.kick-12.75)),L=limp(tau),x=mix(OS.bx,OS.kx,run),y=mix(OS.by,OS.ky+18,run)
+  const face=tau<11.3?(tau<6?'scared':'worried'):tau<12.6?'smile':tau<OS.kick+.2?'proud':'surprised'
+  const pose=run>0&&run<1?'run':tau>OS.kick?'point':'idle'
+  const off=E(clamp(k5*1.7)),xo=x+off*520,yo=y+off*380                    // camera flies past him (foreground parallax)
+  st(c,xo,yo,bh*(1+off*.6));brunoKit(c,xo,yo-(run>0&&run<1?L.bob*bh:0),bh*(1+run*.04+off*.6),t,{pose,face,flip:true,tilt:run>0&&run<1?L.tilt:(tau<11?.02*sin(tau*1.3):0)})
+  if(tau>9.5&&tau<10.6)pain(c,x-bh*.05,y-bh*.25,bh/600,t,.8*Math.sin(clamp((tau-9.5)/1.1)*PI))
+ })
+ v.front();SN.floodPass(c,v,1,t)
+ // stadium goes silent on «ganz still» and stays silent until the goal; heartbeat vignette
+ quiet(c,clamp((tau-4.4)/.9)*(.6-.3*clamp((tau-12.6)/1.2)))
+ vign(c,'#5a0010',(.35+.45*hb)*(1-clamp((tau-11.2)/.6))+.25*clamp((tau-12.6)/.4)*(1-clamp((tau-OS.kick)/.4)))
+ if(tau>11.3&&tau<12.75){const [x,y]=toScr(v,OS.bx,OS.by-bh*.55);aura(c,x,y-40,260*v.tr(1)[2]/2.6,t,.65*smooth((tau-11.3)/.3))}
+ if(tau<5.6&&tau>.6){c.save();c.globalAlpha=.5*smooth((tau-.6)/.4)*(1-smooth((tau-5.2)/.4));const [x,y]=toScr(v,head[0]+bh*.2,head[1]-bh*.02);c.fillStyle='#bfe6ff';c.beginPath();c.ellipse(x,y+(tau%1.6)*30,14,22,0,0,7);c.fill();c.restore()}
+ pop(c,tau,1.0,4.3,'50.000',960,180,150,'#ffffff')
+ pop(c,tau,8.0,9.7,'DER BALL',960,170,120,'#ffd23f')
+ pop(c,tau,9.7,10.9,'DEIN KNIE',960,170,120,'#ff5a4a')
+ flash(c,(tau-OS.goal)/.4)}
+export function cheer(c,t){c0=c;const tau=t-357.75,cx=1300,cy=1150,h=pS(cy)
+ stad(c,t,[1.75,1300,930],[1.95,1300,950],clamp(tau/4.13),(v)=>{
+  for(let i=0;i<6;i++){const side=i%2?1:-1,k=E(clamp((tau-.1*i)/1.4)),x=cx+side*mix(900,h*(.55+.25*(i>>1)),k),y=cy+(i>>1)*24-20,hh=pS(y)
+   mate(c,i,x,y-Math.abs(sin(t*7+i))*hh*.06*k,hh,t+i,{pose:k<1?'run':'panic',face:'laugh',flip:side>0})}
+  const j=Math.abs(sin(tau*5.2))*h*.12;st(c,cx,cy,h*(1-j/h));brunoKit(c,cx,cy-j,h,t,{pose:'wave',face:'laugh'})
+  const wy=cy+40,wj=Math.abs(sin(t*8))*pS(wy)*.12;shadow(c,cx+h*.45,wy,pS(wy)*.25);wurst(c,cx+h*.45,wy-wj,pS(wy)*.28,t,{pose:'run',face:'happy',outfit:'kit'})},{fw:1})
+ confetti(c,t,1)
+ pop(c,tau,.4,2.2,'BLEIB DRAN!',960,150,160,'#ffd23f')
+ pop(c,tau,2.2,4.13,'DAS WAR NOCH NICHT ALLES!',960,150,104,'#ffffff')}

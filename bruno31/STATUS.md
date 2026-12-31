@@ -68,3 +68,15 @@
    e) Раздевалка: у игроков ноги просвечивают через шорты. Нужно: футболка → шорты → голое колено (кожа) → синие гетры → бутсы. Это для ВСЕХ игроков-NPC.
    f) Сцена на ступеньках (Бруно после провала, Вурст носит ему мяч, он отпинывает): ноги овальные, тело кривое → вернуть обычные ноги Бруно; лучше переставить его стоя.
    g) Озвучку 3 фраз Кузя делает сам одним файлом (epFB/audio/NEU_Saetze_Ben.txt), я режу и ставлю.
+
+## 2026-12-31 · Football V2 (items 7a–g) — DONE in code, render running
+- core: outfits as spec variants (bruno_kit, wurst_kit, felix kit '12', person(...,kit)); lock.json updated, verify OK. Rule in CLAUDE.md.
+- epFB/fit.ts: kitMan → one rig (rigKit) for all players: shorts → bare knee → socks → boots; no pixel recolour, no chin square.
+- Stairs (P4 brunoSit): Bruno now STANDS on the tread with the normal model legs.
+- P7: Bruno in the #9 kit to the end; hospital +4 extras (nurse, porter, patient, anaesthetist).
+- V2 timeline: audio/warp.json (inserts at V1 341.15 +11.15 s, 343.0 +1.6 s, 345.0 +4.13 s). T.ts reads vo_v1.json (scene time),
+  full.tsx maps V2→V1 (toV1) and draws P6.oneShot (V2 341.1–356.05) + P6.cheer (357.75–361.88). audio/build_v2.py builds vo.wav,
+  vo_final.json, music_plan.json, shifted scenes/*.cues.json from the *_v1 copies (+ scenes/V2.cues.json). Rerun it if warp changes.
+- New lines: epFB/audio/neu/L1–L3.wav (re-cut 31.12 with atrim — the first L2/L3 cut was silent!). SRT script: SCENARIOS/PAKET/VO_1_Fussball_BEN_V2.txt.
+- V1 light kept as out/Bruno_Fussball_V1_Light.mp4, V1 srt as out/Bruno_Fussball_v1.srt.
+- NEXT: check render → send Light + SRT → FB thumbnails #6/#10 with the new kit → Nachbar fixes (e1 P5/P6 fall, e2 flashback, Thomas bike) → Nachbar thumbs TEIL 1/2/3.

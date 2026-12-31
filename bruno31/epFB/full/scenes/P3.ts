@@ -46,7 +46,7 @@ function wurstShirt(c,x,y,h,t,o:any={}){const k=h/.714,d=o.flip?-1:1,run=o.pose=
  c.save();c.clip();c.fillStyle='#1f56c8';c.fillRect(-.22,.1,.07,.26);c.fillRect(.18,.1,.08,.26);c.fillRect(-.22,.115,.5,.035);c.restore()
  c.beginPath();c.moveTo(.05,.31);c.lineTo(-.01,.22);c.lineTo(.03,.22);c.lineTo(-.01,.14);c.lineTo(.07,.24);c.lineTo(.03,.24);c.closePath();c.fillStyle='#ffd23f';c.fill();c.lineWidth=lw*.7;c.stroke()
  c.restore()}
-function wurstC(c,x,y,h,t,o:any={}){wurst(c,x,y,h,t,o);wurstShirt(c,x,y,h,t,o)}
+function wurstC(c,x,y,h,t,o:any={}){wurst(c,x,y,h,t,{...o,outfit:"kit"})} // the shirt is part of the core model now (wurst_kit)
 // Wurst lying on her belly (legs hidden below the grass line by a clip): she just sinks down
 function wurstLie(c,x,y,h,t,o:any={},k=1){shadow(c,x,y,h*.75);c.save();c.beginPath();c.rect(x-h*3,y-h*3,h*6,h*3+2);c.clip();wurstC(c,x,y+h*.13*k,h,t,o);c.restore()}
 // Bruno sitting on the grass: legs hidden below the ground line + his kit bag and a ball in front

@@ -25,6 +25,8 @@ export type WurstSpec = {
   eye: number; earLen: number; earW: number;
   /** leg thickness, tail length */
   legW: number; tail: number;
+  /** optional outfit (part of the body): shirt colour, trim colour, chest mark colour */
+  shirt?: string; shirtTrim?: string; shirtMark?: string;
 };
 
 const BASE: Omit<WurstSpec, "bl" | "bh" | "leg" | "headR" | "snout" | "snoutH" | "eye" | "earLen" | "earW" | "legW" | "tail"> = {
@@ -40,6 +42,8 @@ export const WURST_SPECS = {
   // C: extra-long sausage on tiny legs, medium head
   wurst_c: { ...BASE, bl: 0.5, bh: 0.24, leg: 0.09, headR: 0.145, snout: 0.215, snoutH: 0.115, eye: 1.18, earLen: 0.24, earW: 0.12, legW: 0.08, tail: 0.25 },
   // FINAL (picked from the sheet: C's long body + tiny legs, B's big eyes/ears)
+  // OUTFIT VARIANT (approved by Kuzya 2026-12-30): tiny FC Blitz shirt, drawn as part of the body
+  wurst_kit: { ...BASE, bl: 0.48, bh: 0.245, leg: 0.1, headR: 0.165, snout: 0.2, snoutH: 0.118, eye: 1.25, earLen: 0.25, earW: 0.125, legW: 0.08, tail: 0.25, shirt: "#f4f6fb", shirtTrim: "#1f56c8", shirtMark: "#ffd23f" },
   wurst: { ...BASE, bl: 0.48, bh: 0.245, leg: 0.1, headR: 0.165, snout: 0.2, snoutH: 0.118, eye: 1.25, earLen: 0.25, earW: 0.125, legW: 0.08, tail: 0.25 },
 } satisfies Record<string, WurstSpec>;
 export type WurstKind = keyof typeof WURST_SPECS;
@@ -116,6 +120,14 @@ export function drawBody(c: CanvasRenderingContext2D, s: WurstSpec, lw: number) 
   c.save(); c.beginPath(); path(); c.clip();
   c.fillStyle = s.furLight; c.beginPath(); ell(c, bl - 0.04, L + 0.05, 0.17, 0.11, 0.25); c.fill();
   c.beginPath(); ell(c, 0.0, L - 0.035, bl * 0.75, 0.06); c.fill();
+  if (s.shirt) { // the shirt covers the torso from the shoulder to the hip (chest patch and rump stay fur)
+    const x0 = -bl + 0.13, x1 = bl - 0.13;
+    c.fillStyle = s.shirt; c.fillRect(x0, L - 0.2, x1 - x0, T - L + 0.4);
+    c.fillStyle = s.shirtTrim!; c.fillRect(x0, L - 0.2, 0.05, T - L + 0.4); c.fillRect(x1 - 0.05, L - 0.2, 0.05, T - L + 0.4); c.fillRect(x0, T - 0.04, x1 - x0, 0.06);
+    c.beginPath(); c.moveTo(0.05, T - 0.06); c.lineTo(-0.01, L + 0.12); c.lineTo(0.03, L + 0.12); c.lineTo(-0.01, L + 0.03); c.lineTo(0.07, L + 0.14); c.lineTo(0.03, L + 0.14); c.closePath();
+    c.fillStyle = s.shirtMark!; c.fill(); c.lineWidth = lw * 0.7; c.strokeStyle = INK; c.stroke();
+    stroke(c, lw * 0.8, () => { c.moveTo(x0, L - 0.2); c.lineTo(x0, T + 0.2); c.moveTo(x1, L - 0.2); c.lineTo(x1, T + 0.2); });
+  }
   c.restore();
   c.beginPath(); path(); c.lineWidth = lw; c.strokeStyle = INK; c.lineJoin = "round"; c.stroke();
   // haunch curve (back thigh) + a shoulder hint: short inner lines

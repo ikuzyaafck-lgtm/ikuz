@@ -9,9 +9,9 @@ const palette=[
  ['#f9d1b7','#ce6225','#0b907a','#413261']
 ];
 const paths=new Map<string,string[]>()
-function person(c:C,x:number,y:number,h:number,t:number,pose:string,i:number){
- const F=i===-1,G=i===-2,E=i>=0;
- const [skin,hair,shirt,pants]=F?['#ffd1a4',ginger,teal,'#23345d']:G?['#ffd8b7','#e3dee0','#b93357','#883858']:palette[i%6];
+function person(c:C,x:number,y:number,h:number,t:number,pose:string,i:number,kit=''){
+ const F=i===-1,G=i===-2,E=i>=0,K=F&&!!kit;
+ const [skin,hair,shirt,pants]=K?['#ffd1a4',ginger,'#f4f6fb','#1f56c8']:F?['#ffd1a4',ginger,teal,'#23345d']:G?['#ffd8b7','#e3dee0','#b93357','#883858']:palette[i%6];
  const phone=pose==='phone',shock=pose==='shock'||pose==='ride',talk=pose==='talk'||phone;
  const phase=t*6+i*1.78, step=pose==='run'?Math.sin(t*14):pose==='ride'?Math.sin(t*43):E?Math.sin(phase):0;
  const bob=E?-5*Math.abs(Math.cos(phase)):1.5*Math.sin(phase*.61);
@@ -38,7 +38,8 @@ function person(c:C,x:number,y:number,h:number,t:number,pose:string,i:number){
   const lift=E?Math.max(0,side*Math.cos(phase))*8:0
   c.translate(0,-lift-6*Math.abs(step))
   p('M17 356 L37 356 L36 413 L19 413 Z',skin)
-  p('M16 427 Q15 402 27 406 Q34 399 47 408 Q59 413 57 427 Q37 431 16 427 Z',G?'#422331':cream)
+  if(K){p('M15 382 L39 382 L38 414 L17 414 Z','#1f56c8');p('M16 389 L38 389','',2)}
+  p('M16 427 Q15 402 27 406 Q34 399 47 408 Q59 413 57 427 Q37 431 16 427 Z',G?'#422331':K?'#1e1e26':cream)
   p('M17 421 Q36 424 57 421 M30 410 L36 406 M35 413 L42 409','',2,G?'#feeaa9':ink)
  })
  c.translate(0,bob)
@@ -54,7 +55,8 @@ function person(c:C,x:number,y:number,h:number,t:number,pose:string,i:number){
  if(phone)p('M40 190 L83 178 L65 146 L91 135 C125 178 122 199 58 225 Z',shirt)
  p('M-76 304 L77 304 L72 328 Q-1 343 -71 328 Z',shirt)
  p('M-52 216 Q-75 268 -78 315 Q0 334 78 315 Q74 270 52 216 L42 191 Q0 176 -42 191 Z',shirt,0)
- if(F||E&&i%3===0)p('M-60 236 Q0 247 60 236 Q66 252 70 274 Q0 286 -70 274 Z',F?butter:cream,0)
+ if(!K&&(F||E&&i%3===0))p('M-60 236 Q0 247 60 236 Q66 252 70 274 Q0 286 -70 274 Z',F?butter:cream,0)
+ if(K){c.save();c.font='900 italic 74px Montserrat, sans-serif';c.textAlign='center';c.textBaseline='middle';c.lineJoin='round';c.lineWidth=5;c.strokeStyle=ink;c.strokeText(kit,0,262);c.fillStyle='#1f56c8';c.fillText(kit,0,262);c.restore()}
  p('M-52 216 Q-75 268 -78 315 Q0 334 78 315 Q74 270 52 216')
  p('M-32 192 C-28 219 27 222 33 192',shirt,2.5)
  if(G){
@@ -118,6 +120,7 @@ function person(c:C,x:number,y:number,h:number,t:number,pose:string,i:number){
  }
  c.restore();c.restore()
 }
-export function felix(c:C,x:number,y:number,h:number,t:number,pose='idle'){person(c,x,y,h,t,pose,-1)}
+// outfit (approved by Kuzya 2026-12-30): felix(...,'12') = FC Blitz kit with that number, drawn as part of the model (beanie + hair unchanged)
+export function felix(c:C,x:number,y:number,h:number,t:number,pose='idle',kit=''){person(c,x,y,h,t,pose,-1,kit)}
 export function granny(c:C,x:number,y:number,h:number,t:number,pose='smile'){person(c,x,y,h,t,pose,-2)}
 export function extra(c:C,x:number,y:number,h:number,t:number,index=0){person(c,x,y,h,t,'idle',Math.abs(Math.floor(index)))}

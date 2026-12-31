@@ -2,7 +2,7 @@ import * as B from "./b";
 import * as W from "./w";
 
 type C = CanvasRenderingContext2D;
-type Options = {pose?:string; face?:string; tilt?:number; flip?:boolean; listen?:number; leashTo?:[number,number]};
+type Options = {pose?:string; face?:string; tilt?:number; flip?:boolean; listen?:number; leashTo?:[number,number]; outfit?:string};
 const {sin,cos,PI}=Math;
 function disc(c:C,x:number,y:number,r:number,fill:string,w=0){
   c.beginPath(); c.arc(x,y,r,0,PI*2); c.fillStyle=fill;c.fill();
@@ -42,6 +42,7 @@ function prop(c:C,pose:string){
   c.restore();
 }
 export function bruno(c:C,x:number,y:number,h:number,t:number,o:Options={}){
+  const K=(o.outfit&&(B.SPECS as any)['bruno_'+o.outfit]?'bruno_'+o.outfit:'bruno') as any;
   const pose=o.pose||'idle', run=pose==='run', walk=pose==='walk', moving=run||walk;
   const f=(o.face||(pose==='listen'?'curious':run||pose==='panic'?'panic':'neutral')) as B.Expression;
   const face=B.EXPRESSIONS.includes(f)?f:'neutral';
@@ -58,16 +59,16 @@ export function bruno(c:C,x:number,y:number,h:number,t:number,o:Options={}){
     const knee=moving?Math.max(0,cos(ph)*s)*(run?.92:.45):0;
     c.save();c.scale(s*d,1); c.translate(56,470);
     c.rotate(angle); c.translate(-4,126); c.rotate(s*knee);
-    c.translate(-46,-50); B.drawShin(c,'bruno',lw);c.restore();
+    c.translate(-46,-50); B.drawShin(c,K,lw);c.restore();
   }
-  c.save();c.translate(-126,386);B.drawPelvis(c,'bruno',lw);c.restore();
+  c.save();c.translate(-126,386);B.drawPelvis(c,K,lw);c.restore();
   for(const s of [-1,1]){
     const angle=moving?Math.min(.09,-.15-s*(run?.57:.28)*beat):0;
     c.save();c.scale(s*d,1);c.translate(56,470); c.rotate(angle);
-    c.translate(-80,-90);B.drawThigh(c,"bruno",lw);c.restore();
+    c.translate(-80,-90);B.drawThigh(c,K,lw);c.restore();
   }
   c.translate(0,460);c.rotate(lean);c.scale(1,1+.009*breath);c.translate(0,-460);
-  c.save();c.translate(-256,0);B.drawBody(c,'bruno',lw,false);c.restore();
+  c.save();c.translate(-256,0);B.drawBody(c,K,lw,false);c.restore();
   // Preserve the question mark orientation even when changing the direction of the action.
   for(const s of [-1,1]){
     const main=s===1;
@@ -84,7 +85,7 @@ export function bruno(c:C,x:number,y:number,h:number,t:number,o:Options={}){
     }
     const angle=-a*s*d;
     c.save();c.translate(111*s*d,73);c.rotate(angle);
-    c.save(); c.translate(-128,-20);B.drawArm(c,"bruno",lw,hold);c.restore();
+    c.save(); c.translate(-128,-20);B.drawArm(c,K,lw,hold);c.restore();
     if(main&&['phone','hold','leash'].includes(pose)){
       c.translate(0,272);c.rotate(-angle-lean);
       if(pose==='leash'){
@@ -106,12 +107,12 @@ export function bruno(c:C,x:number,y:number,h:number,t:number,o:Options={}){
     c.restore()
   }
   c.translate(0,17); c.rotate(.036*sin(3.4*t)+d*(.29*listen+(run?.055*sin(ph):0)+(pose==='panic'?.11*sin(12*t):0)));
-  c.translate(-256,-438); B.drawHead(c,'bruno',face,lw,variant);
+  c.translate(-256,-438); B.drawHead(c,K,face,lw,variant);
   c.restore()
 }
 
 export function wurst(c:C,x:number,y:number,h:number,t:number,o:Options={}){
-  const s=W.WURST_SPECS.wurst,r=W.rig(s),d=o.flip?-1:1;
+  const s=(o.outfit&&(W.WURST_SPECS as any)['wurst_'+o.outfit])||W.WURST_SPECS.wurst,r=W.rig(s),d=o.flip?-1:1;
   const pose=o.pose||'idle',run=pose==='run',moving=run||pose==='walk',bark=pose==='bark'||o.face==='bark';
   const f=(o.face||(bark?'bark':'neutral')) as W.WurstExpression;
   const face=W.WURST_EXPRESSIONS.includes(f)?f:'neutral';

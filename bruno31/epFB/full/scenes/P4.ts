@@ -64,18 +64,12 @@ function dugoutBack(c,x,y,w,s){c.save();c.translate(x,y);c.scale(s,s);R(c,-w/2,-
  R(c,-w/2+30,-250,w-60,40,'#1f56c8',5,6);c.restore()}
 function dugoutFront(c,x,y,w,s){c.save();c.translate(x,y);c.scale(s,s);R(c,-w/2,-210,w,210,'#1f56c8',7,10);R(c,-w/2,-210,w,30,'#f4f6fb',5,6)
  c.font='900 italic 64px '+F;c.textAlign='center';c.textBaseline='middle';c.fillStyle='#ffffff';c.lineWidth=10;c.strokeStyle=INK;c.strokeText('FC BLITZ',0,-90);c.fillText('FC BLITZ',0,-90);c.restore()}
-// Bruno sitting on a stair tread (front view): clean outfit torso (clipped at the hip) + bent legs going down to the next step
+// Bruno on the stairs — v2 (Kuzya 2026-12-31): he STANDS on the lower tread (the core model with its own legs, nothing drawn
+// separately). Same call signature as the old sitting pose so the shots keep their framing.
 function brunoSit(c,x,y,h,t,o:any={},drop=.19,dir=1){
- const lw=Math.max(3,h*.01),fy=y+h*drop
- shadow(c,x+dir*h*.18,fy,h*.3)
- const hip=[x+dir*h*.02,y-h*.06],leg=(k,f,w)=>{c.save();c.lineCap='round';c.lineJoin='round'
-   L(c,INK,h*.07+lw*2,k[0],k[1],f[0],f[1]-h*.03);L(c,'#f4d0ae',h*.07,k[0],k[1],f[0],f[1]-h*.03)                       // shin
-   c.beginPath();c.moveTo(hip[0],hip[1]);c.lineTo(k[0],k[1]);c.lineWidth=w+lw*2;c.strokeStyle=INK;c.stroke();c.lineWidth=w;c.strokeStyle='#ffc81e';c.stroke() // thigh in the wide shorts
-   c.beginPath();c.ellipse(f[0]+dir*h*.03,f[1]-h*.02,h*.065,h*.032,0,0,7);c.fillStyle='#e0302a';c.fill();c.lineWidth=lw;c.strokeStyle=INK;c.stroke()
-   c.beginPath();c.ellipse(f[0]+dir*h*.03,f[1]-h*.004,h*.065,h*.012,0,0,7);c.fillStyle='#f4f6fb';c.fill();c.stroke();c.restore()}
- leg([x+dir*h*.25,y-h*.1],[x+dir*h*.33,fy-h*.005],h*.13)                                                                         // far leg
- c.save();c.beginPath();c.rect(x-h,y-h*2,h*2,h*2-h*.03);c.clip();brunoFit(c,x,y+h*.21,h,t,o,'clean');c.restore()
- leg([x+dir*h*.2,y-h*.13],[x+dir*h*.25,fy],h*.14)}                                                                               // near leg (knee up)
+ const fy=y+4,bh=h*1.0
+ shadow(c,x+dir*h*.04,fy,h*.3)
+ brunoFit(c,x+dir*h*.04,fy,bh,t,o,'clean')}
 function sparkle(c,x,y,s,a=1){if(a<=0)return;c.save();c.globalAlpha=a;c.translate(x,y);c.scale(s,s);c.beginPath();for(let i=0;i<8;i++){const r=i%2?10:40,an=i/8*2*PI;c.lineTo(cos(an)*r,sin(an)*r)}c.closePath();c.fillStyle='#fffbe0';c.fill();c.lineWidth=3;c.strokeStyle=INK;c.stroke();c.restore()}
 // screen-space big words
 function bigT(c,s,x,y,n,col='#fff',rot=-.04,a=1,sc=1){if(a<=0)return;c.save();c.globalAlpha=a;c.translate(x,y);c.rotate(rot);c.scale(sc,sc)

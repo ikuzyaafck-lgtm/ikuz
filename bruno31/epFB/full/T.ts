@@ -1,5 +1,5 @@
 // Final-timeline VO timing (seconds, after the 1 s music pauses behind the 3 questions). Source: audio/vo_final.json (whisper words; Ben + Lena spliced).
-import VO from './audio/vo_final.json'
+import VO from './audio/vo_v1.json'   // V2: scenes keep the V1 timeline; full.tsx maps V2 time → V1 time (warp.json)
 const W:any[]=(VO as any).segs.flatMap((s:any)=>s.w)
 const norm=(s:string)=>s.toLowerCase().replace(/[^a-zäöüß0-9]/g,'')
 export const T={

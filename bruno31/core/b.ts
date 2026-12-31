@@ -29,7 +29,7 @@ export type Spec = {
   shirt: string; shirtDark: string; pants: string;
   hat?: "flight" | "cap" | "beret" | "tophat" | "none" | "pith" | "conical" | "kepi" | "baseball";
   /** Bruno: hoodie with a "?", wide knee shorts, sneakers, baseball cap */
-  hoodie?: string; shorts?: string; shoes?: string; capColor?: string; capBack?: boolean; tuft?: boolean; stubble?: boolean;
+  hoodie?: string; shorts?: string; shoes?: string; jersey?: string; socks?: string; numCol?: string; capColor?: string; capBack?: boolean; tuft?: boolean; stubble?: boolean;
   goggles?: boolean; moustache?: boolean; glasses?: boolean; scarf?: string;
 };
 
@@ -51,6 +51,8 @@ export const SPECS: Record<CharacterKind, Spec> = {
   keeper:   { skin: "#f8d9bc", hair: "#6a3a22", hairStyle: "bun", shirt: "#c86a3a", shirtDark: "#a8542a", pants: "#c86a3a", hat: "none" },
   // BRUNO — the channel hero (ALWAYS the same outfit): red hoodie (no hood) with a yellow "?", wide yellow knee shorts, red sneakers, plain cap.
   bruno:    { skin: "#f4d0ae", hair: "#2e2018", hairStyle: "short", shirt: "#e0302a", shirtDark: "#b82220", pants: "#f4d0ae", hat: "baseball", hoodie: "#ffd21e", shorts: "#ffc81e", shoes: "#e0302a", capColor: "#e0302a", capBack: true, tuft: true }, // = variant B, chosen by the user (FINAL)
+  // OUTFIT VARIANT (approved by Kuzya 2026-12-30): FC Blitz home kit as part of the model — white shirt with a blue #9, blue cuffs/hem/collar, blue shorts, white knee skin, blue socks, dark boots. Same head, cap, proportions.
+  bruno_kit: { skin: "#f4d0ae", hair: "#2e2018", hairStyle: "short", shirt: "#f4f6fb", shirtDark: "#1f56c8", pants: "#f4d0ae", hat: "baseball", hoodie: "#1f56c8", shorts: "#1f56c8", shoes: "#1e1e26", capColor: "#e0302a", capBack: true, tuft: true, jersey: "9", socks: "#1f56c8", numCol: "#1f56c8" } as any,
   bruno_nocap: { skin: "#f4d0ae", hair: "#2e2018", hairStyle: "spiky", shirt: "#e0302a", shirtDark: "#b82220", pants: "#f4d0ae", hat: "none", hoodie: "#ffd21e", shorts: "#ffc81e", shoes: "#e0302a" }, // Bruno after his cap flew off
   astro:    { skin: "#f2cfae", hair: "#6a4a30", hairStyle: "short", shirt: "#2f4f8f", shirtDark: "#24406f", pants: "#3a4258", hat: "none" },
   astro2:   { skin: "#e8c09a", hair: "#2a2020", hairStyle: "bun", shirt: "#4a6a9a", shirtDark: "#3a5680", pants: "#3a4258", hat: "none" },
@@ -501,6 +503,7 @@ export function drawShin(c: CanvasRenderingContext2D, kind: CharacterKind, lw = 
   const s = SPECS[kind], cx = 256, footY = 728, legW = 28, sd = 1;
   c.save(); c.translate(-LEG.shin[0], -LEG.shin[1]);
   outlined(c, () => c.roundRect(cx + sd * 52 - legW / 2, 560, legW, footY - 560, legW / 2), s.skin, lw);
+  if (s.socks) { outlined(c, () => c.roundRect(cx + sd * 52 - legW / 2 - 3, 640, legW + 6, footY - 640, 8), s.socks, lw); line(c, Math.max(3, lw * 0.7) * 0.8, [[cx + sd * 52 - legW / 2, 656], [cx + sd * 52 + legW / 2, 656]]); }
   outlined(c, () => { c.moveTo(cx + sd * 30, footY - 24); c.quadraticCurveTo(cx + sd * 64, footY - 40, cx + sd * 104, footY - 6); c.lineTo(cx + sd * 104, footY + 10); c.lineTo(cx + sd * 22, footY + 10); c.closePath(); }, s.shoes!, lw);
   outlined(c, () => c.roundRect(Math.min(cx + sd * 20, cx + sd * 108), footY + 6, 88, 18, 8), "#ffffff", lw * 0.8);
   c.restore();
@@ -529,9 +532,15 @@ function drawBrunoBody(c: CanvasRenderingContext2D, s: Spec, lw: number, withLeg
   outlined(c, torso, s.shirt, lw);
   c.save(); c.beginPath(); torso(); c.clip();
   c.fillStyle = s.shirtDark; c.fillRect(cx - 170, 446, 340, 60); line(c, dl * 0.8, [[cx - 170, 446], [cx + 170, 446]]); // rib hem
-  outlined(c, () => { c.moveTo(cx - 76, 300); c.lineTo(cx + 76, 300); c.lineTo(cx + 104, 420); c.lineTo(cx - 104, 420); c.closePath(); }, s.shirtDark, dl); // kangaroo pocket
+  if (!s.jersey) outlined(c, () => { c.moveTo(cx - 76, 300); c.lineTo(cx + 76, 300); c.lineTo(cx + 104, 420); c.lineTo(cx - 104, 420); c.closePath(); }, s.shirtDark, dl); // kangaroo pocket
+  else { c.fillStyle = s.shirtDark; c.fillRect(cx - 170, 30, 30, 460); c.fillRect(cx + 140, 30, 30, 460); } // kit: blue side panels
   outlined(c, () => { c.moveTo(cx - 52, 38); c.quadraticCurveTo(cx, 78, cx + 52, 38); }, s.shirtDark, dl); // crew neck rib
   c.restore();
+  if (s.jersey) { // kit number on the chest (part of the shirt: drawn with the torso, moves with it)
+    c.save(); c.font = "900 italic 190px Montserrat, sans-serif"; c.textAlign = "center"; c.textBaseline = "middle"; c.lineJoin = "round";
+    c.lineWidth = 18; c.strokeStyle = INK; c.strokeText(s.jersey, cx, 250); c.fillStyle = s.numCol || s.shirtDark; c.fillText(s.jersey, cx, 250); c.restore();
+    return;
+  }
   // the "?" : thick yellow stroke over a thicker black one
   const q = (w: number, col: string) => { c.lineWidth = w; c.strokeStyle = col; c.lineCap = "round"; c.lineJoin = "round";
     c.beginPath(); c.arc(cx, 150, 46, Math.PI * 1.08, Math.PI * 2.32); c.quadraticCurveTo(cx - 2, 200, cx, 226); c.stroke(); };

@@ -36,8 +36,7 @@ function bigT(c,s,x,y,n,col='#fff',rot=-.04,a=1,sc=1,max=1800){if(a<=0)return;c.
 // players without hats / buns / moustaches (runtime-only SPECS patch, core untouched) in the FC Blitz kit; num = small chest number
 function player(c,kind,x,y,h,t,o:any={},K:any=KIT_HOME,num=''){
  const SP:any=(B as any).SPECS[kind],bak=[SP.hat,SP.moustache,SP.hairStyle];SP.hat='none';SP.moustache=false;if(SP.hairStyle==='bun')SP.hairStyle='short'
- try{kitMan(c,kind,x,y,h,t,o,K)}finally{SP.hat=bak[0];SP.moustache=bak[1];SP.hairStyle=bak[2]}
- if(num){c.save();c.font='900 italic '+(h*.1)+'px '+F;c.textAlign='center';c.textBaseline='middle';c.lineJoin='round';c.lineWidth=h*.012;c.strokeStyle='#0d1a3a';c.strokeText(num,x,y-h*.43);c.fillStyle='#1f56c8';c.fillText(num,x,y-h*.43);c.restore()}}
+ try{kitMan(c,kind,x,y,h,t,{...o,num},K)}finally{SP.hat=bak[0];SP.moustache=bak[1];SP.hairStyle=bak[2]}}
 // coach tablet: s = scale, rot, crack 0/1
 function tablet(c,x,y,s,rot=0,crack=0){c.save();c.translate(x,y);c.rotate(rot);c.scale(s,s);c.lineJoin='round'
  R(c,-60,-80,120,160,'#2a2a34',6,14);R(c,-48,-66,96,132,crack?'#5d6c86':'#7fd0ff',3,6)

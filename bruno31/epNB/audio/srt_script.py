@@ -4,7 +4,7 @@
 import sys, json, re, difflib
 EP, OUT = sys.argv[1], sys.argv[2]; P = '/home/user/bruno31/SCENARIOS/PAKET'
 D = {'T1': 'epNB/e1', 'T2': 'epNB/e2', 'T3': 'epNB/e3', 'FB': 'epFB/full'}[EP]
-BENTXT = {'T1': 'VO_2_Nachbar_Teil1_THOMAS_BEN.txt', 'T2': 'VO_3_Nachbar_Teil2_THOMAS_BEN.txt', 'T3': 'VO_4_Nachbar_Teil3_THOMAS_BEN.txt', 'FB': 'VO_1_Fussball_BEN.txt'}[EP]
+BENTXT = {'T1': 'VO_2_Nachbar_Teil1_THOMAS_BEN.txt', 'T2': 'VO_3_Nachbar_Teil2_THOMAS_BEN.txt', 'T3': 'VO_4_Nachbar_Teil3_THOMAS_BEN.txt', 'FB': 'VO_1_Fussball_BEN_V2.txt'}[EP]
 LENATXT = {'T1': 'VO_2_Nachbar_Teil1_LENA.txt', 'T2': 'VO_3_Nachbar_Teil2_LENA.txt', 'T3': 'VO_4_Nachbar_Teil3_LENA.txt'}.get(EP)
 NUM = {'null':'0','eins':'1','zwei':'2','drei':'3','vier':'4','fünf':'5','sechs':'6','sieben':'7','acht':'8','neun':'9','zehn':'10','elf':'11','zwölf':'12','dreizehn':'13','zwanzig':'20','dreißig':'30','vierzig':'40','fünfzig':'50','hundert':'100','tausend':'1000'}
 norm = lambda s: re.sub(r'[^a-zäöüß0-9]', '', s.lower().replace('kasino', 'casino'))
