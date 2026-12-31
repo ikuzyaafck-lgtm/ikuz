@@ -79,4 +79,5 @@
   vo_final.json, music_plan.json, shifted scenes/*.cues.json from the *_v1 copies (+ scenes/V2.cues.json). Rerun it if warp changes.
 - New lines: epFB/audio/neu/L1–L3.wav (re-cut 31.12 with atrim — the first L2/L3 cut was silent!). SRT script: SCENARIOS/PAKET/VO_1_Fussball_BEN_V2.txt.
 - V1 light kept as out/Bruno_Fussball_V1_Light.mp4, V1 srt as out/Bruno_Fussball_v1.srt.
-- NEXT: check render → send Light + SRT → FB thumbnails #6/#10 with the new kit → Nachbar fixes (e1 P5/P6 fall, e2 flashback, Thomas bike) → Nachbar thumbs TEIL 1/2/3.
+- 31.12 11:15 RENDERED + SENT: Light 7:05, 373 MB, −12.2 LUFS, SRT updated.
+- NEXT: FB thumbnails #6/#10 with the new kit → Nachbar fixes (e1 P5/P6 fall, e2 flashback, Thomas bike) → Nachbar thumbs TEIL 1/2/3.
