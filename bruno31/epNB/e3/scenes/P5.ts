@@ -5,6 +5,7 @@
 // Kralle counting 70.000 → «Den kennen wir schon lange» → «DONNERSTAG»: Kralle at the flat door, Thomas calm → night dress rehearsal in
 // Lenas Küche: Wurst tastes, falls on her back paws up, gets up and begs, «10/10» (retention 9), licks the plate shiny → «70 %» →
 // QUESTION 3 (2-line text, picture keeps moving through the music pause 285.25–286.25). HUD is global (top-left kept free).
+import {DOG} from '../../doggate'
 import {wurst} from '../../../core/actors'
 import {shadow} from '../../../core/style'
 import {T} from '../T'
@@ -104,13 +105,13 @@ function door3(c,t,op,face){if(op<=0)return;const D=ST.DOORS[3],w=D.x1-D.x0,lw=w
 // ---------------------------------------------------------------- characters (core models via chars/cast only)
 function thomas(c,x,y,h,t,o){shadow(c,x,y,h*.24);person(c,x,y,h,t,o,THOMAS.t3)}
 function P(c,Lk,x,y,h,t,o){shadow(c,x,y,h*.24);person(c,x,y,h,t,o,Lk)}
-function dog(c,x,y,h,t,o){shadow(c,x,y,h*.5);wurst(c,x,y,h,t,o)}
+function dog(c,x,y,h,t,o){if(!DOG())return;DOG()&&shadow(c,x,y,h*.5);wurst(c,x,y,h,t,o)}
 // Wurst rotated about her middle (a = PI → on her back, paws up); y = floor
-function dogRot(c,x,y,h,t,a,o){shadow(c,x,y,h*.55);c.save();c.translate(x,y-h/2+(a/PI)*h*.18);c.rotate(a);wurst(c,0,h/2,h,t,o);c.restore()}
+function dogRot(c,x,y,h,t,a,o){if(!DOG())return;shadow(c,x,y,h*.55);c.save();c.translate(x,y-h/2+(a/PI)*h*.18);c.rotate(a);wurst(c,0,h/2,h,t,o);c.restore()}
 // ---------------------------------------------------------------- camera
 function cam(c,kind,a,b,u,LK,mid,o:any={}){const k=o.lin?clamp(u):E(u),v=view2(c,kind,mix(a[0],b[0],k),mix(a[1],b[1],k),mix(a[2],b[2],k),o.blur||0);lookBg(c,LK);o.pre&&o.pre(v);v.mid(()=>mid(v));v.front();lookChars(c,LK);o.post&&o.post(v);return v}
 const S:any[]=[]
-const add=(t0,t1,draw)=>S.push({t0,t1,draw})
+const add=(t0,t1,draw)=>S.push({t0,t1,draw:(c,t,u)=>{(globalThis as any).__SHOT=[t0,t1];return draw(c,t,u)}})
 // ================================================================= A · STAIRWELL (morning)
 const SH=560*ST.stS(1130),SWH=SH*.28           // people / Wurst on the stairs + landing
 // walking path on the stairs: k = step index (fractional), 12.4+ = landing
@@ -140,7 +141,7 @@ add(B.unten-.05,B.vor-.05,(c,t,u)=>vogelDoor(c,t,[.95,1350,820],[1.05,1400,840],
   for(let i=0;i<3;i++)ringWaves(c,1400,760,.9,((t-B.unten)%0.5)/.4-i*.0)}}))
 // 3 · «Vor der Tür von Herrn Vogel.» closer on the plate «Dr. H. VOGEL» + Kralle's fist
 add(B.vor-.05,B.du1-.05,(c,t,u)=>vogelDoor(c,t,[1.55,1450,840],[1.7,1480,830],u,{lin:1,mid:()=>{
-  kralle(c,KRD[0],KRD[1],KRDH,t,{pose:sin(t*14)>.2?'point':'idle',face:'annoyed',flip:true});ringWaves(c,1380,780,.9,((t-B.vor)%0.5)/.4)}}))
+  kralle(c,KRD[0],KRD[1],KRDH,t,{pose:'point',face:'annoyed',flip:true});ringWaves(c,1380,780,.9,((t-B.vor)%0.5)/.4)}}))
 // 4 · «Du versteckst dich hinter der Ecke.» landing: Thomas jumps back behind the wall corner, Wurst stays on the stairs
 add(B.du1-.05,B.ecke+.35,(c,t,u)=>cam(c,ST.stairsKind('day'),[1.5,1600,470],[1.62,1640,450],u,'inside',()=>{ST.stairsLights(c,1,1)
   wurstSt(c,t,'curious')
@@ -163,7 +164,7 @@ add(B.klopf-.05,B.er1-.05,(c,t,u)=>{const op=.35*E((t-B.klopf-1)/.5);vogelDoor(c
   if(t>B.klopf+.5&&t<B.klopf+1.1)for(let i=0;i<2;i++)ringWaves(c,1150,760,.8,(t-B.klopf-.5-i*.25)/.35)}})})
 // 8 · «Er erpresst Sie auch?» medium on the gap: Vogel peeks, Thomas asks
 add(B.er1-.05,B.herr-.05,(c,t,u)=>vogelDoor(c,t,[1.35,1150,860],[1.42,1170,850],u,{open:.35+.2*E((t-B.er1)/.6),vface:'worried',mid:()=>{
-  thomas(c,880,1400,560,t,{pose:'shrug',face:sin(t*11)>-.2?'talk':'curious',flip:true})}}))
+  thomas(c,880,1400,560,t,{pose:'shrug',face:'talk',flip:true})}}))
 // 9 · «Herr Vogel zittert. Ja. Ich hab Angst.» close on the peeking Vogel, trembling
 add(B.herr-.05,B.oben-.05,(c,t,u)=>{c.save();shakeOn(c,t,1.2);vogelDoor(c,t,[2.0,1290,830],[2.2,1290,820],u,{open:.62,tremble:1,vface:t<B.ja?'scared':'worried',lin:1});c.restore()
  sweat(c,1380,420,1.2,t)})
@@ -182,7 +183,7 @@ add(B.ich70-.05,B.und1-.05,(c,t,u)=>{c.save();shakeOn(c,t,hit(t,B.n70,.35,10));v
 add(B.und1-.05,B.bei-.05,(c,t,u)=>vogelDoor(c,t,[.95,1100,830],[1.02,1120,830],u,{open:.74,vface:'sad',mid:trio(t,{bface:t>B.wohn1?'shocked':'worried',bpose:t>B.wohn1?'panic':'idle',tface:'worried'}),
   post:()=>kwPill(c,t,B.wohn1-.1,B.bei-.05,'DIE WOHNUNG?',1350,300,64)}))
 // 14 · Thomas: «Bei mir genauso. Er sagt, ich hätte sie ihm betrunken unterschrieben.» medium on Thomas, then a close
-add(B.bei-.05,B.ersagt-.05,(c,t,u)=>vogelDoor(c,t,[1.5,950,880],[1.6,960,870],u,{open:.74,vface:'curious',mid:trio(t,{tpose:'shrug',tface:sin(t*11)>-.2?'talk':'sad',bface:'surprised'}),
+add(B.bei-.05,B.ersagt-.05,(c,t,u)=>vogelDoor(c,t,[1.5,950,880],[1.6,960,870],u,{open:.74,vface:'curious',mid:trio(t,{tpose:'shrug',tface:'talk',bface:'surprised'}),
   post:()=>kwPill(c,t,B.bei+.4,B.ersagt-.05,'BEI MIR AUCH',1000,150,60,'#2f6ad8')}))
 add(B.ersagt-.05,B.brille-.05,(c,t,u)=>{vogelDoor(c,t,[1.9,880,800],[2.05,880,790],u,{open:.74,lin:1,mid:trio(t,{tpose:'idle',tface:t<B.betr?'annoyed':'sad'})})
  kwPill(c,t,B.betr-.05,B.brille-.05,'BETRUNKEN?',900,170,72,'#e5302a')})
@@ -209,7 +210,7 @@ add(B.nein-.05,B.dann-.05,(c,t,u)=>study(c,t,[2.2,700,920],[2.3,690,910],u,{lin:
 // 19 · «Dann kann er sie gar nicht nehmen.» wide, everybody relieved, Wurst wags
 add(B.dann-.05,B.bank-.05,(c,t,u)=>study(c,t,[.95,1350,830],[1.02,1300,840],u,{vpose:'shrug',vface:'smug',bface:'happy',tface:'happy',wface:'happy',tpose:'wave'}))
 // 20 · «Und er ist keine Bank. Er verleiht Geld ohne Vertrag.» Vogel at the desk; bank icon crossed out, VERTRAG crossed out
-add(B.bank-.05,B.das-.05,(c,t,u)=>study(c,t,[1.35,1050,840],[1.42,1080,830],u,{vpose:'point',vface:sin(t*11)>-.2?'talk':'annoyed',tface:'surprised',
+add(B.bank-.05,B.das-.05,(c,t,u)=>study(c,t,[1.35,1050,840],[1.42,1080,830],u,{vpose:'point',vface:'talk',tface:'surprised',
   post:()=>{const ub=(t-B.bank)/.9;if(t<B.verleiht+.2){bankIcon(c,1550,420,1.2,ub);TX(c,'KEINE BANK',1550,610,56,'#ffffff',INK,560,true)}
    if(t>B.verleiht){const a=clamp((t-B.verleiht)/.3);c.save();c.globalAlpha=a;paper(c,1550,420,1.1,-.05,'VERTRAG','—','');const k=clamp((t-B.vertrag)/.3);if(k>0){L(c,'#e5302a',20,1430,280,1430+240*k,280+300*k)}c.restore()
     TX(c,'KEIN VERTRAG',1550,640,56,'#ffffff',INK,560,true)}}}))
@@ -231,7 +232,7 @@ function police(c,t,a,b,u,o:any={}){return cam(c,PO.policeKind('day'),a,b,u,'ins
 // 23 · «… Polizeiwache.» wide, the three come in through the door → line up at the counter
 add(B.wache-.05,B.ihr-.05,(c,t,u)=>police(c,t,[.92,1250,830],[.98,1300,850],u,{cface:'curious',post:()=>kwPill(c,t,B.wache,B.ihr+.2,'POLIZEIWACHE',1250,140,62,'#2c4f86')}))
 // 24 · «Ihr drei erzählt alles.» counter two-shot, everybody talks
-add(B.ihr-.05,B.fb-.05,(c,t,u)=>police(c,t,[1.3,1150,900],[1.36,1200,910],u,{bface:sin(t*9)>0?'talk':'worried',vface:sin(t*8+1)>0?'talk':'neutral',tface:sin(t*10+2)>0?'talk':'neutral',bpose:'point',tpose:'shrug',cface:'think'}))
+add(B.ihr-.05,B.fb-.05,(c,t,u)=>police(c,t,[1.3,1150,900],[1.36,1200,910],u,{bface:'talk',vface:'talk',tface:'talk',bpose:'point',tpose:'shrug',cface:'think'}))
 // 25 · «Frau Becker zeigt die Nachrichten von Kralle.» phone insert left of her
 add(B.fb-.05,B.hv-.05,(c,t,u)=>police(c,t,[1.5,900,900],[1.55,940,900],u,{bpose:'phone',bface:'worried',cface:'curious',post:()=>phoneMsgs(c,t,t-B.fb-.3,1440,560,1.0)}))
 // 26 · «Herr Vogel, die Quittungen.» receipts fan out on the counter
@@ -261,7 +262,7 @@ function doorShot(c,t,a,b,u,o:any={}){const k=o.lin?clamp(u):E(u),op=o.op??1
 add(B.donn-.05,B.sehe-.05,(c,t,u)=>doorShot(c,t,[.9,1250,840],[1.0,1290,820],u,{op:E((t-B.kr2+.2)/.6),tface:t>B.kr2+.3?'annoyed':'neutral',wface:t>B.kr2+.3?'bark':'neutral',wpose:t>B.kr2+.3&&t<B.kr2+1.2?'bark':'idle',
   post:()=>kwPill(c,t,B.donn,B.sehe-.05,'DONNERSTAG',1300,150,70,'#ffd23a',INK)}))
 // 32 · «Ich seh, du arbeitest nicht mehr. Hast wohl aufgegeben, was?» close on Kralle, smug
-add(B.sehe-.05,B.morgen-.05,(c,t,u)=>doorShot(c,t,[1.75,1310,780],[1.9,1310,770],u,{lin:1,noT:1,kpose:t>B.hast?'shrug':'point',kface:sin(t*10)>-.2?'smug':'talk'}))
+add(B.sehe-.05,B.morgen-.05,(c,t,u)=>doorShot(c,t,[1.75,1310,780],[1.9,1310,770],u,{lin:1,noT:1,kpose:t>B.hast?'shrug':'point',kface:'talk'}))
 // 33 · «Morgen ist die Wohnung meine.» low push-in, he points into the flat
 add(B.morgen-.05,B.sagst-.05,(c,t,u)=>{doorShot(c,t,[1.3,1250,850],[1.45,1280,830],u,{kpose:'point',kface:'sly',tface:'neutral'});kwPill(c,t,B.morgen+.1,B.sagst-.05,'MORGEN',1560,260,70,'#e5302a')})
 // 34 · Thomas, calm: «Wir sehen uns morgen.» close, a little smile
@@ -280,7 +281,7 @@ function kitchen(c,t,a,b,u,o:any={}){return cam(c,'studioKitchenNB',a,b,u,'insid
 add(B.nacht-.05,B.lena-.05,(c,t,u)=>{kitchen(c,t,[.9,1300,840],[1.0,1250,860],u,{lface:'think',mid:()=>{thomas(c,1600,FL,FH,t,{pose:'idle',face:'smile',flip:false});dog(c,1880,FL+10,WH,t,{pose:'idle',face:'curious',flip:false})},
   post:()=>{kwPill(c,t,B.probe,B.lena,'GENERALPROBE',1250,880,64,'#ffd23a',INK)}})})
 // 36 · «Lena kocht ihr Hauptgericht.» medium at the stove, she tosses the pan
-add(B.lena-.05,B.serv-.05,(c,t,u)=>kitchen(c,t,[1.5,820,880],[1.6,840,870],u,{lface:sin(t*4)>0?'proud':'happy',lpose:sin(t*6)>0?'point':'wave',mid:()=>{steam(c,790,950,60,t,1);light(c,700,950,220,'#ffb040',.25+.1*sin(t*13))}}))
+add(B.lena-.05,B.serv-.05,(c,t,u)=>kitchen(c,t,[1.5,820,880],[1.6,840,870],u,{lface:'proud',lpose:'point',mid:()=>{steam(c,790,950,60,t,1);light(c,700,950,220,'#ffb040',.25+.1*sin(t*13))}}))
 // 37 · «Du servierst.» Thomas carries the plate, sets it down for Wurst
 add(B.serv-.05,B.wurst-.05,(c,t,u)=>kitchen(c,t,[1.05,1350,950],[1.12,1400,960],u,{lface:'proud',lpose:'idle',mid:()=>{
   const x=servX(t),down=t>B.serv+1.0;thomas(c,x,FL,FH,t,{pose:down?'idle':'walk',face:'proud',flip:true})

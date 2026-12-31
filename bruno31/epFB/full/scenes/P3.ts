@@ -134,7 +134,7 @@ add(B.elf-.1,B.felix-.05,(c,t,u)=>{const [x,y]=SIT,h=hAt(y)
 const FX=[560,1000]
 add(B.felix-.05,B.an-.22,(c,t,u)=>{const fs=sAt(FX[1]),fh=600*fs
  sCam(c,[1.75,700,FX[1]-fh*.55],[1.9,720,FX[1]-fh*.6],u,t,(v)=>{
-  const lev=smooth((t-LEVER+.25)/.25);switchBox(c,FX[0]+fh*.62,FX[1],fs*1.25,lev);shadow(c,FX[0],FX[1],fh*.24);felix(c,FX[0],FX[1],fh,t,t<LEVER?'talk':'smile')
+  const lev=smooth((t-LEVER+.25)/.25);switchBox(c,FX[0]+fh*.62,FX[1],fs*1.25,lev);shadow(c,FX[0],FX[1],fh*.24);felix(c,FX[0],FX[1],fh,t,t<LEVER?'talk':'smile','12')
   // a few balls + ball cart by the side
   for(const [x,y] of [[860,1040],[930,1010]] as any){shadow(c,x,y,40*sAt(y));ball(c,x,y-28*sAt(y),28*sAt(y),x)}},{sh:t>BANG[0]&&t<BANG[0]+.25?6:0})})
 // 5 · wide from high: banks 2–4 bang on, the pitch lights up; Wurst (mascot in the club shirt) races in from the goal with a ball
@@ -224,7 +224,7 @@ const GK=GY.gymKind('day')
 const GB=[860,1330]
 // 10 · wide: «Am Morgen Kraftraum.» — Bruno walks in to the dumbbell rack; Felix folds towels, Wurst naps under the bench
 add(B.morgen-.12,B.hebst-.15,(c,t,u)=>{cam(c,GK,[.92,1320,780],[1.02,1180,830],u,'fresh',()=>{
-  const fy=1300,fh=560*GY.gyS(fy)*.97;shadow(c,2050,fy,fh*.24);felix(c,2050,fy,fh,t,'smile')
+  const fy=1300,fh=560*GY.gyS(fy)*.97;shadow(c,2050,fy,fh*.24);felix(c,2050,fy,fh,t,'smile','12')
   const wy=GY.BENCH.base+20,wh=560*GY.gyS(wy)*.29;wurstLie(c,1470,wy,wh,t,{face:"sleepy"})
   const k=clamp((t-B.morgen+.1)/1.5),x=mix(1700,GB[0]+60,E(k)),y=GB[1],h=560*GY.gyS(y);shadow(c,x,y,h*.24);brunoKit(c,x,y,h,t,{pose:k<1?'walk':'idle',face:'grin',flip:true})
   GY.gymLights(c,'day',1,t)})})
@@ -233,7 +233,7 @@ add(B.hebst-.15,B.tag3-.02,(c,t,u)=>{const DROP=B.hebt+1.05
  cam(c,GK,[1.3,900,965],[1.42,930,975],u,'fresh',()=>{
   const [x,y]=GB,h=560*GY.gyS(y),A=B.hebt-.1
   // Felix in the back, shocked
-  const fy=1220,fh=560*GY.gyS(fy);shadow(c,1450,fy,fh*.24);felix(c,1450,fy,fh,t,t>A?'shock':'smile')
+  const fy=1220,fh=560*GY.gyS(fy);shadow(c,1450,fy,fh*.24);felix(c,1450,fy,fh,t,t>A?'shock':'smile','12')
   const tr=sin(t*60)*(t<DROP?3:0)
   if(t<A){// strain: dumbbell in the hand, shaking, sweat
    shadow(c,x,y,h*.24);brunoKit(c,x+tr,y,h,t,{pose:'idle',face:'ouch'});GY.dumbbell(c,x+h*.14+tr,y-h*.34+sin(t*40)*4,h/560*1.35,.1*sin(t*30),'#e3262f')

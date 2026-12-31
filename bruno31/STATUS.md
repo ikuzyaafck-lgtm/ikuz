@@ -81,3 +81,13 @@
 - V1 light kept as out/Bruno_Fussball_V1_Light.mp4, V1 srt as out/Bruno_Fussball_v1.srt.
 - 31.12 11:15 RENDERED + SENT: Light 7:05, 373 MB, −12.2 LUFS, SRT updated.
 - NEXT: FB thumbnails #6/#10 with the new kit → Nachbar fixes (e1 P5/P6 fall, e2 flashback, Thomas bike) → Nachbar thumbs TEIL 1/2/3.
+
+## 31.12 — Nachbar 1–3 V2 + Fußball V3 (in Arbeit → Render-Batch epNB/render_batch_v2.sh)
+- Core b.ts: drawBody zeichnet statische Beine nur bei withLegs → keine Beine/Schuhe mehr durch Röcke/Hosen (alle Riggs). lock.json aktualisiert.
+- Kleidung = Teil des Modells: Toque als headProp, Kralles Kette als bodyProp, Rock kürzer, keine Quadrate/Innenpanel.
+- Gesichter: keine Timer-Wechsel mehr (tools/calm_faces.py, calm_toggles.py) — beim Sprechen ein Gesicht 'talk'.
+- Wurst-Gate (epNB/doggate.ts + __DOGGATE in e*/full.tsx): Wurst nur in Shots, deren VO Hund/Wurst/bellen… nennt.
+- e1: Wurst kriecht sichtbar unter den Tisch; Frau Meyers Hund = eigener weißer Hund (meyer_dog, ohne Kappe).
+- e2: Hecke — ganze Wurst rennt mit (kein Riesen-Schwanz). e2/e3: kein «2 KM»-Schild (__NOSIGN).
+- e3: Festnahme ohne schwebende Hände; Polizisten stehen direkt neben Kralle. Sitzen = flache Frontpose.
+- FB V3: Felix in der Kabine komplett im Trikot #12 (kein gefaltetes Hemd am Bauch).

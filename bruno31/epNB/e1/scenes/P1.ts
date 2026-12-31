@@ -6,6 +6,7 @@
 // «Morgen fahre ich zu meiner Mutter» (points at her suitcase) → bedroom door SLAM (dust from the ceiling, shake) → growl under the
 // table: glowing eyes, Wurst comes out, bares her teeth (close) → «−100 %» hit → promise plate «AM ENDE: DIE WAHRHEIT ÜBER THOMAS»
 // over a slow push-in on Thomas at the dark window. HUD is global (top-left kept free). Times follow the VO via T.w.
+import {DOG} from '../../doggate'
 import {wurst} from '../../../core/actors'
 import {shadow} from '../../../core/style'
 import {T} from '../T'
@@ -39,7 +40,7 @@ type Cam=[number,number,number]
 // camera a→b (eased by u), look L; mid draws in layer-1 coords; post(v) = light passes after the grade
 function cam(c,kind,a:Cam,b:Cam,u,L,mid,post?,pre?){const k=E(u),v=view2(c,kind,mix(a[0],b[0],k),mix(a[1],b[1],k),mix(a[2],b[2],k));lookBg(c,L);pre&&pre(v);v.mid(()=>mid(v));v.front();lookChars(c,L);post&&post(v);return v}
 const NIGHT=(c)=>tint(c,'#5a64a0',.28)
-const S:any[]=[];const add=(t0,t1,draw)=>S.push({t0,t1,draw})
+const S:any[]=[];const add=(t0,t1,draw)=>S.push({t0,t1,draw:(c,t,u)=>{(globalThis as any).__SHOT=[t0,t1];return draw(c,t,u)}})
 const hS=(y)=>560*LV.lvS(y)                                   // human height at depth y (living room)
 const wS=(y)=>.27*hS(y)                                       // Wurst ≈ knee-high
 
@@ -212,13 +213,14 @@ function rollingBottle(c,t,y=1318){const x=bottleX(t),r=t>ROLL0?(t-ROLL0)*14:0,b
 add(B.halte-.12,B.ahnung-.05,(c,t,u)=>{living(c,t,[1.0,1350,850],[.92,1300,830],u,()=>{
   const [tx,ty]=thomasBack(t),slip=t>STEP&&t<STEP+.7?sin(clamp((t-STEP)/.7)*PI):0
   coffeeTable(c,t)
-  if(t>ROLL0+.3&&wurstX(t)>-200){const wx=wurstX(t),wy=1290;shadow(c,wx,wy,wS(wy)*.6);wurst(c,wx,wy,wS(wy),t,{pose:'run',face:'happy',flip:true})}
+  if(t>ROLL0+.3&&wurstX(t)>-200){const wx=wurstX(t),wy=1290;DOG()&&shadow(c,wx,wy,wS(wy)*.6);wurst(c,wx,wy,wS(wy),t,{pose:'run',face:'happy',flip:true})}
   guy(c,1100,1330,hS(1330),t,{pose:'point',face:'aah'},LENA.home)
   rollingBottle(c,t)
   c.save();c.translate(tx,ty);c.rotate(-.22*slip);guy(c,0,0,hS(ty),t,{pose:slip>0?'panic':'walk',face:slip>0?'shocked':'scared',flip:true},THOMAS.t1);c.restore()})})
 // 3h · ahnung–dreht: two-shot: no idea who she is «?», no idea who you are «?»; Wurst trots back under the table
 add(B.ahnung-.05,B.dreht-.12,(c,t,u)=>{const v=living(c,t,[1.2,1450,900],[1.28,1470,905],u,()=>{
-  coffeeTable(c,t);const k=clamp((t-B.ahnung)/2.2),wx=mix(700,1480,k),wy=mix(1300,1195,k);if(k<1){shadow(c,wx,wy,wS(wy)*.6);wurst(c,wx,wy,wS(wy),t,{pose:'walk',face:'sulky'})}
+  coffeeTable(c,t);const k=clamp((t-B.ahnung)/2.4),wx=mix(700,1500,k),wy=mix(1300,1150,E(k)) // V2: she visibly crawls UNDER the tablecloth
+  {c.save();if(wy<CT.y+6){c.beginPath();c.rect(0,CT.hem+6,2600,400);c.clip()}if(wy>CT.y)shadow(c,wx,wy,wS(wy)*.6);wurst(c,wx,wy,wS(wy),t,{pose:'walk',face:'sulky',tilt:wy<CT.y+20?.08:0,other:true});c.restore();if(wy<CT.y+6)coffeeTable(c,t)}
   guy(c,1100,1330,hS(1330),t,{pose:'idle',face:'annoyed'},LENA.home);guy(c,1880,1300,hS(1300),t,{pose:'shrug',face:'worried',flip:true},THOMAS.t1)})
  const [x,y,s]=v.tr(1);qmark(c,x+1100*s,y+(1330-hS(1330)-80)*s,t,B.wer1);qmark(c,x+1880*s,y+(1300-hS(1300)-80)*s,t,B.wer2)})
 // Lena leaves towards the hallway: position
@@ -264,19 +266,19 @@ add(B.unter-.05,B.dackel-.05,(c,t,u)=>{living(c,t,[1.55,1560,1080],[1.75,1540,11
 const WOUT=(t)=>{const k=E((t-B.dackel)/1.3);return [mix(1500,1580,k),mix(1200,1300,k)]}
 // 4b · dackel–fletscht: a small dachshund, Wurst — walks out from under the tablecloth, sulky
 add(B.dackel-.05,B.fletscht-.05,(c,t,u)=>{living(c,t,[1.45,1600,1020],[1.55,1620,1040],u,()=>{coffeeTable(c,t,1)
-  const [wx,wy]=WOUT(t);c.save();if(wy<CT.y+6){c.beginPath();c.rect(0,CT.hem+6,2600,400);c.clip()}shadow(c,wx,wy,wS(wy)*.6);wurst(c,wx,wy,wS(wy),t,{pose:t<B.dackel+1.3?'walk':'idle',face:'sulky'});c.restore()
+  const [wx,wy]=WOUT(t);c.save();if(wy<CT.y+6){c.beginPath();c.rect(0,CT.hem+6,2600,400);c.clip()}DOG()&&shadow(c,wx,wy,wS(wy)*.6);wurst(c,wx,wy,wS(wy),t,{pose:t<B.dackel+1.3?'walk':'idle',face:'sulky'});c.restore()
   if(wy<CT.y+6)coffeeTable(c,t,1)
   guy(c,1880,1300,hS(1300),t,{pose:'idle',face:'surprised',flip:true},THOMAS.t1)})})
 // 4c · fletscht–vertr: close on Wurst baring her teeth (bark / sulky growl), low; Thomas' legs back off
 add(B.fletscht-.05,B.vertr-.06,(c,t,u)=>{living(c,t,[2.5,1640,1235],[2.75,1620,1240],u,()=>{coffeeTable(c,t,1)
-  const ph=Math.floor((t-B.fletscht)/.55)%2,wx=1580,wy=1300;shadow(c,wx,wy,wS(wy)*.6);wurst(c,wx,wy,wS(wy),t,{pose:ph?'bark':'idle',face:ph?'bark':'sulky'})
+  const ph=Math.floor((t-B.fletscht)/.55)%2,wx=1580,wy=1300;DOG()&&shadow(c,wx,wy,wS(wy)*.6);wurst(c,wx,wy,wS(wy),t,{pose:ph?'bark':'idle',face:ph?'bark':'sulky'})
   growl(c,wx-70,wy-wS(wy)*.7,1.3,t,1)
   const bx=mix(1880,1990,E((t-B.fletscht)/2.5));guy(c,bx,1300,hS(1300),t,{pose:'walk',face:'scared',flip:true},THOMAS.t1)})})
 // 4d · vertr–und: medium wide: Thomas pressed against the wall by the window, hands up; Wurst barks; «−100 %» hit
 add(B.vertr-.06,B.und-.06,(c,t,u)=>{const [sx,sy]=t>B.hundert?shake(t,14*Math.exp(-(t-B.hundert)*3)):[0,0];c.save();c.translate(sx,sy)
  living(c,t,[1.2,1700,900],[1.32,1720,920],u,()=>{coffeeTable(c,t,1)
   guy(c,2060,1250,hS(1250),t,{pose:'panic',face:'scared',flip:true},THOMAS.t1)
-  const j=Math.abs(sin((t-B.vertr)*7))*14,wx=1780,wy=1300;shadow(c,wx,wy,wS(wy)*.6);wurst(c,wx,wy-j,wS(wy),t,{pose:'bark',face:'bark',flip:false})})
+  const j=Math.abs(sin((t-B.vertr)*7))*14,wx=1780,wy=1300;DOG()&&shadow(c,wx,wy,wS(wy)*.6);wurst(c,wx,wy-j,wS(wy),t,{pose:'bark',face:'bark',flip:false})})
  c.restore();flash(c,(t-B.hundert)/.4)
  kwI(c,t,B.hundert-.05,B.und-.06,'−100 %',720,560,230,'#ffb0a0','#e5001a');kwI(c,t,B.vertr,B.und-.06,'VERTRAUEN',720,340,90,'#ffffff')})
 

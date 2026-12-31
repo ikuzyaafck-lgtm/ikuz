@@ -5,6 +5,7 @@
 // → discountNB «FRISCHMARKT» where nobody knows him: last coins (insert, 5,73 €), bread / milk / veg into the basket, last 2 € → small
 // bag of dog food, friendly cashier «Für deinen Hund?» – «Für Wurst. Sie hat Hunger.» (thought cloud with Wurst), fridge «899 €» vs
 // «0,00 €», walk out → «−95 %». HUD (VERTRAUEN) is drawn by the lead: top-left kept free. Times follow the VO via T.w.
+import {DOG} from '../../doggate'
 import {wurst} from '../../../core/actors'
 import {shadow} from '../../../core/style'
 import {T} from '../T'
@@ -98,7 +99,7 @@ const guard=(c,x,y,h,t,o)=>sideP(c,'officer',x,y,h,t,o,GUARD,'#1e222c')
 type Cam=[number,number,number]
 function cam(c,kind,a:Cam,b:Cam,u,LK,mid,o:any={}){const k=(o.lin?clamp(u):E(u)),v=view2(c,kind,mix(a[0],b[0],k),mix(a[1],b[1],k),mix(a[2],b[2],k),o.blur||0);lookBg(c,LK);o.pre&&o.pre(v);v.mid(()=>mid(v));v.front();lookChars(c,LK);o.post&&o.post(v);return v}
 const S:any[]=[]
-const add=(t0,t1,draw)=>S.push({t0,t1,draw})
+const add=(t0,t1,draw)=>S.push({t0,t1,draw:(c,t,u)=>{(globalThis as any).__SHOT=[t0,t1];return draw(c,t,u)}})
 const shopPost=(a=.32)=>(v)=>{v.mid(()=>SH.shopLights(c0,1));vignette(c0,a)}
 let c0:any=null
 // shop customers: [x,y,i,face] — the aisle crowd
@@ -164,7 +165,7 @@ add(B.wach-.08,B.jede-.06,(c,t,u)=>{
   const RING=[[880,1180,6,'shocked'],[1040,1150,2,'curious'],[1560,1145,3,'annoyed'],[1760,1165,4,'surprised'],[1940,1200,5,'curious'],[2140,1260,7,'shocked']]
   RING.forEach(([x,y,i,f]:any,j)=>customer(c,x,y,shH(y),t,i,{flip:x>1350,face:f,pose:j===3?'phone':'idle'}))
   const tx=1210;guy(c,tx,1370,shH(1370),t,{pose:'shrug',face:'worried'},TH)
-  guard(c,1520+8*sin(t*16),1385,shH(1385)*1.1,t,{pose:Math.floor(t*2.4)%2?'point':'idle',face:'annoyed',flip:true})
+  guard(c,1520+8*sin(t*16),1385,shH(1385)*1.1,t,{pose:1?'point':'idle',face:'annoyed',flip:true})
   if(t>B.vor){const ph=(t*1.3)%1;if(ph<.12){c.save();c.globalAlpha=.6*(1-ph/.12);light(c,1760,1165-shH(1165)*.6,90,'#ffffff',1);c.restore()}}
  },{post:shopPost(.35)})})
 

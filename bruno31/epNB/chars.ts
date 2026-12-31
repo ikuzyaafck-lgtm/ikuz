@@ -9,8 +9,14 @@ const rgb=(h)=>[parseInt(h.slice(1,3),16),parseInt(h.slice(3,5),16),parseInt(h.s
 const near=(d,i,c,t=26)=>Math.abs(d[i]-c[0])<t&&Math.abs(d[i+1]-c[1])<t&&Math.abs(d[i+2]-c[2])<t
 let off:any=null,pat:any=null
 export type Look={kind:string,patch:any,inner?:string,stubble?:number,stains?:number,flannel?:string,torn?:boolean,buttons?:string,toque?:boolean,stripe?:string,label?:string,trousers?:any,skirt?:any,pstains?:number}
+const TOQUE=(g,lw)=>{g.save();g.lineJoin='round';g.fillStyle='#ffffff';g.strokeStyle='#211424';g.lineWidth=lw*1.1
+ g.beginPath();g.roundRect(256-92,40,184,70,12);g.fill();g.stroke()
+ for(const [ox,oy,r] of [[-60,-6,62],[0,-40,74],[60,-6,62]]){g.beginPath();g.arc(256+ox,40+oy,r,0,7);g.fill();g.stroke()}
+ g.fillRect(256-88,30,176,64);g.beginPath();g.moveTo(256-92,104);g.lineTo(256+92,104);g.stroke();g.restore()}
 export function person(c,x,y,h,t,o:any,L:Look){
- const _FX:any={happy:'smile',sad:'worried',angry:'annoyed',shock:'shocked',scream:'aah'};if(o&&_FX[o.face])o={...o,face:_FX[o.face]}
+ L={...L,buttons:undefined,inner:undefined}  // V2 (Kuzya 31.12): no squares on clothes, no inner panel — one clean outfit
+ if(L.toque)o={...o,headProp:TOQUE}
+ const _FX:any={happy:'smile',sad:'worried',angry:'annoyed',shock:'shocked',scream:'talk',aah:'talk'}  // V2: shouting = eyes open + mouth (no half-shut 'aah');if(o&&_FX[o.face])o={...o,face:_FX[o.face]}
  const m=c.getTransform(),sc0=Math.hypot(m.a,m.b)||1,W=h*1.3,H=h*1.25,FY=H-h*.05,s=Math.min(sc0,1600/W)
  if(!off){off=document.createElement('canvas');pat=document.createElement('canvas')}
  const pw=Math.ceil(W*s),ph=Math.ceil(H*s);for(const cv of [off,pat]){if(cv.width<pw)cv.width=pw;if(cv.height<ph)cv.height=ph}
@@ -48,7 +54,7 @@ export function person(c,x,y,h,t,o:any,L:Look){
   g.save();g.globalCompositeOperation='source-atop';g.drawImage(pat,0,0);g.restore()}
  if(L.torn){g.save();g.setTransform(1,0,0,1,0,0);for(const side of [0,1]){let x0=1e9,x1=-1,y0=1e9,y1=-1;for(let py=0;py<ph;py++)for(let px=side?Math.floor(cx):0;px<(side?pw:Math.floor(cx));px++)if(mask[py*pw+px]===3){if(px<x0)x0=px;if(px>x1)x1=px;if(py<y0)y0=py;if(py>y1)y1=py}
   if(x1<0)continue;const tx=side?x1-(x1-x0)*.18:x0+(x1-x0)*.18,ty=y0+(y1-y0)*.62,r=(y1-y0)*.26;g.fillStyle='#f0c8a8';g.strokeStyle='#211424';g.lineWidth=Math.max(1.5,hh*.0035);g.beginPath();g.ellipse(tx,ty,r*1.1,r*.8,0,0,7);g.fill();g.stroke();g.fillStyle='#e8e2d4';g.beginPath();g.ellipse(tx,y1-r*.15,r*1.4,r*.35,side?-.25:.25,0,7);g.fill();g.stroke()}g.restore()}
- if(L.toque){g.save();g.setTransform(s,0,0,s,0,0);const hx=W/2,hy=FY-h*1.0;g.fillStyle='#ffffff';g.strokeStyle='#211424';g.lineWidth=h*.008
+ if(false&&L.toque){g.save();g.setTransform(s,0,0,s,0,0);const hx=W/2,hy=FY-h*1.0;g.fillStyle='#ffffff';g.strokeStyle='#211424';g.lineWidth=h*.008
   g.beginPath();g.roundRect(hx-h*.075,hy-h*.02,h*.15,h*.06,h*.01);g.fill();g.stroke()
   for(const [ox,oy,r] of [[-.05,-.05,.05],[0,-.08,.06],[.05,-.05,.05]]){g.beginPath();g.arc(hx+ox*h,hy+oy*h,r*h,0,7);g.fill();g.stroke()}
   g.fillRect(hx-h*.072,hy-h*.04,h*.144,h*.05);g.restore()}

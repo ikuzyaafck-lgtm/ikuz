@@ -5,6 +5,7 @@
 // Lena → she stirs her tea «Hm. Ich weiß nicht…» → Lena behind the rainy window, seen from outside, slow push-in → QUESTION 2
 // over a slow push-in on the lit window in the rainy street (+1 s music pause, picture keeps moving).
 // Characters only via chars.ts person() (LENA.home, THOMAS.t2), cast.ts OMA, nb1kit sideP (passers-by in long trousers).
+import {DOG} from '../../doggate'
 import {shadow} from '../../../core/style'
 import {layer} from '../../../ep97/kit'
 import {view2,light,smooth,clamp,mix,sin,cos,PI} from '../../../epMIL/kit'
@@ -99,7 +100,7 @@ function qcard(c,t,t0,t1){if(t<t0||t>t1)return;const a=E((t-t0)/.3)*(1-E((t-t1+.
  TX(c,'Wie oft würdest du jemandem',0,-58,92,INK,'');TX(c,'eine zweite Chance geben?',0,62,92,'#c4001a','');c.restore()}
 // ---------------------------------------------------------------- shots
 const S:any[]=[]
-const add=(t0,t1,draw)=>S.push({t0,t1,draw})
+const add=(t0,t1,draw)=>S.push({t0,t1,draw:(c,t,u)=>{(globalThis as any).__SHOT=[t0,t1];return draw(c,t,u)}})
 // 1 · «Am anderen Ende der Stadt. Die Wohnung von Lenas Mutter.» — wide red-brick street, evening, tram passes, push into the lit window
 add(B.t0,B.oma-.35,(c,t,u)=>{const k=u<.55?E(u/.55)*.35:.35+.65*clamp((u-.55)/.45)**2
  streetShot(c,t,'evening',mix(.78,3.2,k),mix(1300,WIN.cx,clamp(k*1.3)),mix(790,WIN.cy,clamp(k*1.3)),{tram:mix(3000,-1300,clamp((t-B.t0)/1.7)),rain:.5,lena:true,walkers:[[0,300,90],[1,2300,-70]]})

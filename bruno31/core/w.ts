@@ -27,6 +27,8 @@ export type WurstSpec = {
   legW: number; tail: number;
   /** optional outfit (part of the body): shirt colour, trim colour, chest mark colour */
   shirt?: string; shirtTrim?: string; shirtMark?: string;
+  /** other dogs (not Wurst): no cap */
+  noCap?: boolean;
 };
 
 const BASE: Omit<WurstSpec, "bl" | "bh" | "leg" | "headR" | "snout" | "snoutH" | "eye" | "earLen" | "earW" | "legW" | "tail"> = {
@@ -44,6 +46,8 @@ export const WURST_SPECS = {
   // FINAL (picked from the sheet: C's long body + tiny legs, B's big eyes/ears)
   // OUTFIT VARIANT (approved by Kuzya 2026-12-30): tiny FC Blitz shirt, drawn as part of the body
   wurst_kit: { ...BASE, bl: 0.48, bh: 0.245, leg: 0.1, headR: 0.165, snout: 0.2, snoutH: 0.118, eye: 1.25, earLen: 0.25, earW: 0.125, legW: 0.08, tail: 0.25, shirt: "#f4f6fb", shirtTrim: "#1f56c8", shirtMark: "#ffd23f" },
+  // OTHER DOG (V2, Kuzya 31.12): Frau Meyer's little dog — white/grey terrier-ish, black collar, NO cap (must not look like Wurst)
+  meyer_dog: { ...BASE, fur: "#ecebe6", furFar: "#c9c7c0", furLight: "#ffffff", earCol: "#8f8a84", earFar: "#6f6a64", collar: "#2a5ad8", collarDark: "#1c3e9e", tag: "#c8ccd4", bl: 0.33, bh: 0.29, leg: 0.17, headR: 0.17, snout: 0.15, snoutH: 0.12, eye: 1.1, earLen: 0.13, earW: 0.1, legW: 0.085, tail: 0.17, noCap: true },
   wurst: { ...BASE, bl: 0.48, bh: 0.245, leg: 0.1, headR: 0.165, snout: 0.2, snoutH: 0.118, eye: 1.25, earLen: 0.25, earW: 0.125, legW: 0.08, tail: 0.25 },
 } satisfies Record<string, WurstSpec>;
 export type WurstKind = keyof typeof WURST_SPECS;

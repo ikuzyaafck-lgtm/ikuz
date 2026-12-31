@@ -6,6 +6,7 @@
 // corner, Thomas cooking, sober → «Du trinkst nicht mehr?» / thought «Ich hab noch nie getrunken.» / «Ich bin ein neuer Mensch.» → «40 %»
 // → Wurst jumps out of the fridge box, runs and jumps up at Lena → first dinner together at the table (warm light, steam).
 // HUD (VERTRAUEN/KONTO) is drawn by the lead: top-left kept free. Times follow the VO via T.w.
+import {DOG} from '../../doggate'
 import {wurst} from '../../../core/actors'
 import {shadow} from '../../../core/style'
 import {T} from '../T'
@@ -51,7 +52,7 @@ const K3=(a,b,u)=>[mix(a[0],b[0],E(u)),mix(a[1],b[1],E(u)),mix(a[2],b[2],E(u))]
 // split screen half (side 0 left / 1 right): the view is centred at x 480 of the half
 function half(c,side,fn){c.save();c.beginPath();c.rect(side?960:0,0,960,1080);c.clip();c.translate(side?480:-480,0);fn();c.restore()}
 // talking face toggle while a line is spoken
-const talk=(t,a,b,base='neutral')=>t>a&&t<b&&Math.floor(t*7)%2?'talk':base
+const talk=(t,a,b,base='neutral')=>t>a&&t<b&&1?'talk':base
 // ---------------------------------------------------------------- props
 // new fridge (bottom centre x,y; s 1 ≈ 520 px tall) — shiny, with a little red bow at the top
 function fridge(c,x,y,s,bow=0){c.save();c.translate(x,y);c.scale(s,s);O(c,0,4,170,18,'#00000033',0)
@@ -194,7 +195,7 @@ function lenaK(c,t,face,pose='idle',x=LX){castP(c,x,LY,560,t,{pose,face},LE);sui
 // ---------------------------------------------------------------- shot list
 type Shot={t0:number,t1:number,d:(c,t,u)=>void}
 const S:Shot[]=[]
-const add=(t0,t1,d)=>S.push({t0,t1,d})
+const add=(t0,t1,d)=>S.push({t0,t1,d:(c,t,u)=>{(globalThis as any).__SHOT=[t0,t1];return d(c,t,u)}})
 // 1 · Meyer's flat, evening: she dials Lena (Becker listens)
 add(B.t0,B.an+.3,(c,t,u)=>{const [Z,fx,fy]=K3([.95,1450,820],[1.15,1600,880],u);meyerRoom(c,t,Z,fx,fy,t<B.ruft?'neutral':'smile','phone')
  kwPill(c,t,B.ruft,B.an+.3,'Frau Meyer ruft an …',560,980,48,'#2f6ad8')})
@@ -290,15 +291,15 @@ add(B.rennt-.05,B.erst-.1,(c,t,u)=>{const [Z,fx,fy]=K3([.92,1350,800],[1.0,1250,
   thomasCook(c,t,'grin');lenaK(c,t,t>ta?'grin':'surprised',t>ta?'wave':'idle')
   const h=165
   if(t<tj){}
-  else if(t<tr){const k=q/.45,x=mix(BOX[0],BOX[0]-260,k),y=BOX[1]-150*sin(k*PI);shadow(c,x,BOX[1],h*.6);wurst(c,x,y,h,t,{pose:'run',face:'happy',flip:true})}
-  else if(t<ta){const k=E((t-tr)/1.15),x=mix(BOX[0]-260,LX+170,k);shadow(c,x,LY,h*.6);wurst(c,x,LY,h,t,{pose:'run',face:'happy',flip:true})}
-  else{const hop=Math.abs(sin((t-ta)*7)),x=LX+150;shadow(c,x,LY,h*.6*(1-hop*.4));wurst(c,x,LY-hop*110,h,t,{pose:hop>.5?'bark':'idle',face:hop>.3?'bark':'happy',flip:true})}})})
+  else if(t<tr){const k=q/.45,x=mix(BOX[0],BOX[0]-260,k),y=BOX[1]-150*sin(k*PI);DOG()&&shadow(c,x,BOX[1],h*.6);wurst(c,x,y,h,t,{pose:'run',face:'happy',flip:true})}
+  else if(t<ta){const k=E((t-tr)/1.15),x=mix(BOX[0]-260,LX+170,k);DOG()&&shadow(c,x,LY,h*.6);wurst(c,x,LY,h,t,{pose:'run',face:'happy',flip:true})}
+  else{const hop=Math.abs(sin((t-ta)*7)),x=LX+150;DOG()&&shadow(c,x,LY,h*.6*(1-hop*.4));wurst(c,x,LY-hop*110,h,t,{pose:hop>.5?'bark':'idle',face:hop>.3?'bark':'happy',flip:true})}})})
 // 17 · first dinner together at the same table: warm evening light, steam, Wurst eats at her bowl
 add(B.erst-.1,B.t1,(c,t,u)=>{const [Z,fx,fy]=K3([1.15,1760,880],[1.3,1830,920],u)
  kitchen(c,t,Z,fx,fy,()=>{
-  atTable(c,1985,t,{pose:'idle',face:Math.floor(t*1.3)%3===0?'grin':'smile'},LE);atTable(c,2215,t+.6,{pose:'idle',face:Math.floor(t*1.1)%3===1?'grin':'smile',flip:true},TH)
+  atTable(c,1985,t,{pose:'idle',face:1?'grin':'smile'},LE);atTable(c,2215,t+.6,{pose:'idle',face:1?'grin':'smile',flip:true},TH)
   tableFront(c);plate(c,1990,KI.TABLE.top+14,.85,t);plate(c,2210,KI.TABLE.top+14,.85,t);steam(c,1990,KI.TABLE.top-6,70,t,.6);steam(c,2210,KI.TABLE.top-6,70,t+.4,.6)
-  const wh=125;shadow(c,KI.BOWL[0]-60,KI.BOWL[1]+8,wh*.6);wurst(c,KI.BOWL[0]-70,KI.BOWL[1]+8,wh,t,{pose:'idle',face:'happy'})},
+  const wh=125;DOG()&&shadow(c,KI.BOWL[0]-60,KI.BOWL[1]+8,wh*.6);wurst(c,KI.BOWL[0]-70,KI.BOWL[1]+8,wh,t,{pose:'idle',face:'happy'})},
   {tod:'evening',look:'evening',la:.9,bow:0,lights:()=>{light(c,KI.LAMPK[0],KI.LAMPK[1]+320,520,'#ffb050',.35+.03*sin(t*5));light(c,2100,1180,300,'#ffd890',.12)}})
  vignette(c,.35)})
 

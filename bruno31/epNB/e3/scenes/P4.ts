@@ -4,6 +4,7 @@
 // doorway «Sie nehmen uns die Wohnung?» → «100.000 €» → long pause (Wurst looks from one to the other) → «Okay. Ein letztes Mal.»
 // (she takes the paper) → QUESTION 2 card over a slow push-in (+1 s music pause, picture keeps moving).
 // Locations: houseFacadeNB (night), flatNB_living (night), bedroomNB (night), cityRainNB (night, Kralle's car). HUD is global.
+import {DOG} from '../../doggate'
 import {wurst} from '../../../core/actors'
 import {shadow,text} from '../../../core/style'
 import {T} from '../T'
@@ -29,14 +30,14 @@ const B={
  steht:W('Lena',181), gehoert:W('Sie',182.5), wohnung:W('Sie',184), wohnE:WE('Wohnung',184.9), ja:W('Ja',185.9), hundert:W('100',188), rest:W('Den',189.3), restE:WE('irgendwie',190.5),
  pause:W('Eine',191.5), okay:W('Okay',193), letztes:W('ein',194.3), malE:WE('Mal',195), q:W('Hättest',195.9), qe:WE('vertraut',197.5), t1:199.6}
 // speaking mouth (alternates while a line runs)
-const say=(t,a,b,rest='neutral',open='talk')=>t>=a&&t<=b?(Math.floor(t*9)%3?open:rest):rest
+const say=(t,a,b,rest='neutral',open='talk')=>t>=a&&t<=b?(1?open:rest):rest
 // ---------------------------------------------------------------- small helpers / props (episode part only)
 const R=(c,x,y,w,h,f,l=6,d=0)=>{c.beginPath();if(d)c.roundRect(x,y,w,h,d);else c.rect(x,y,w,h);if(f){c.fillStyle=f;c.fill()}if(l){c.lineWidth=l;c.strokeStyle=INK;c.stroke()}}
 const O=(c,x,y,a,b,f,l=6)=>{c.beginPath();c.ellipse(x,y,a,b,0,0,2*PI);if(f){c.fillStyle=f;c.fill()}if(l){c.lineWidth=l;c.strokeStyle=INK;c.stroke()}}
 const Q=(c,f,l,...p)=>{c.beginPath();c.moveTo(p[0],p[1]);for(let i=2;i<p.length;i+=2)c.lineTo(p[i],p[i+1]);c.closePath();if(f){c.fillStyle=f;c.fill()}if(l){c.lineWidth=l;c.strokeStyle=INK;c.lineJoin='round';c.stroke()}}
 function thomas(c,x,y,h,t,o){shadow(c,x,y,h*.24);person(c,x,y,h,t,o,THOMAS.t3)}
 function lena(c,x,y,h,t,o){shadow(c,x,y,h*.24);person(c,x,y,h,t,o,LENA.home)}
-function dog(c,x,y,h,t,o){shadow(c,x,y,h*.55);wurst(c,x,y,h,t,o)}
+function dog(c,x,y,h,t,o){if(!DOG())return;DOG()&&shadow(c,x,y,h*.55);wurst(c,x,y,h,t,o)}
 // hand positions of the core poses (units of h, facing right = unflipped): point / wave / phone / idle
 const HAND={point:[.34,.61],wave:[.30,.72],phone:[.33,.70],idle:[.135,.36]}
 const hand=(x,y,h,pose,flip=false)=>{const [a,b]=HAND[pose];return [x+(flip?-a:a)*h,y-b*h]}
@@ -90,7 +91,7 @@ function cam(c,kind,a,b,u,LK,mid,o:any={}){const k=E(u),v=view2(c,kind,mix(a[0],
 const LIV=LV.livingKind('night'),BED=BD.bedroomKind('night'),FAC=FA.facadeKind('night')
 const lv=(y)=>560*LV.lvS(y)
 const S:any[]=[]
-const add=(t0,t1,draw)=>S.push({t0,t1,draw})
+const add=(t0,t1,draw)=>S.push({t0,t1,draw:(c,t,u)=>{(globalThis as any).__SHOT=[t0,t1];return draw(c,t,u)}})
 // fixed spots in the living room
 const TH=[1650,1390], LE_DOOR=[945,1185], LE_IN=[1160,1330], WU=[1380,1410]
 // ================================================================= 1 · facade at night: Thomas runs home waving the paper

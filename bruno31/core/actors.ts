@@ -112,7 +112,8 @@ export function bruno(c:C,x:number,y:number,h:number,t:number,o:Options={}){
 }
 
 export function wurst(c:C,x:number,y:number,h:number,t:number,o:Options={}){
-  const s=(o.outfit&&(W.WURST_SPECS as any)['wurst_'+o.outfit])||W.WURST_SPECS.wurst,r=W.rig(s),d=o.flip?-1:1;
+  if(!(o as any).other&&(globalThis as any).__DOGGATE&&!(globalThis as any).__DOGGATE())return; // episode-level screen-time gate (unset = always draw)
+  const s=(o.outfit&&((W.WURST_SPECS as any)['wurst_'+o.outfit]||(W.WURST_SPECS as any)[o.outfit]))||W.WURST_SPECS.wurst,r=W.rig(s),d=o.flip?-1:1;
   const pose=o.pose||'idle',run=pose==='run',moving=run||pose==='walk',bark=pose==='bark'||o.face==='bark';
   const f=(o.face||(bark?'bark':'neutral')) as W.WurstExpression;
   const face=W.WURST_EXPRESSIONS.includes(f)?f:'neutral';
@@ -143,6 +144,6 @@ export function wurst(c:C,x:number,y:number,h:number,t:number,o:Options={}){
   c.save();c.translate(...r.collarAt);W.drawCollar(c,s,lw);c.restore();
   ear(false);
   c.translate(...r.cran);c.translate(0,s.headR-.01);
-  c.rotate(.10+(run?.07*cos(ph):0));W.drawCap(c,s,lw);
+  c.rotate(.10+(run?.07*cos(ph):0));if(!(s as any).noCap)W.drawCap(c,s,lw);
   c.restore()
 }

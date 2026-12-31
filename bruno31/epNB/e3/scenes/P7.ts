@@ -7,6 +7,7 @@
 // everything (silent gestures + icon bubbles), «Deine Seele» → silhouettes against the sun, a heart pop («Ein Kuss») → Wurst barks →
 // Felix waves from the corner → CTA over the moving sunset: «GLAUBST DU AN ZWEITE CHANCEN?» + comment icon + red «ABONNIEREN» pill,
 // the camera cranes up into the sunset sky. No HUD in the epilogue (hud.json hides it). The lead adds the final fade.
+import {DOG} from '../../doggate'
 import {wurst} from '../../../core/actors'
 import {felix} from '../../../core/friends'
 import {shadow} from '../../../core/style'
@@ -96,7 +97,7 @@ function aboPill(c,t,ta,x,y){const u=t-ta;if(u<=0)return;const pr=u-.8,press=pr>
 // ---------------------------------------------------------------- camera / shot machinery
 function cam(c,kind,a,b,u,LK,mid,o:any={}){const k=(o.lin?clamp(u):E(u)),sh=o.shake||[0,0],v=(o.view||view2)(c,kind,mix(a[0],b[0],k),mix(a[1],b[1],k)+sh[0],mix(a[2],b[2],k)+sh[1],o.blur||0);lookBg(c,LK);o.pre&&o.pre(v);v.mid(()=>mid(v));v.front();lookChars(c,LK);o.post&&o.post(v);return v}
 const S:any[]=[]
-const add=(t0,t1,draw)=>S.push({t0,t1,draw})
+const add=(t0,t1,draw)=>S.push({t0,t1,draw:(c,t,u)=>{(globalThis as any).__SHOT=[t0,t1];return draw(c,t,u)}})
 // ================================================================ 1 · BEDROOM (night): Thomas + Lena fall asleep happy
 add(B.t0,B.auf,(c,t,u)=>{const dim=E((t-B.nacht-.6)/1.0)
  cam(c,BD.bedroomKind('night'),[1.25,1500,930],[1.55,1500,960],u,'inside',()=>{
@@ -159,7 +160,7 @@ add(B.lena-.05,B.bin-.05,(c,t,u)=>{const k=E((t-B.neben)/1.2)
 add(B.bin-.05,B.rennst-.05,(c,t,u)=>{const y=1390,h=560*BR.brS(y),war=t>=B.war-.05
  cam(c,BRK,war?[1.75,1820,900]:[1.3,1700,1010],war?[1.95,1820,890]:[1.4,1720,1000],war?(t-B.war)/1:(t-B.bin)/1.3,'fresh',()=>{
   tvReport(c,t,1)
-  const wx=1340,wh=h*.28;shadow(c,wx,y,wh*.5);wurst(c,wx,y,wh,t,{pose:'idle',face:'surprised'})
+  const wx=1340,wh=h*.28;DOG()&&shadow(c,wx,y,wh*.5);wurst(c,wx,y,wh,t,{pose:'idle',face:'surprised'})
   shadow(c,1560,y,h*.24);brunoFit(c,1560,y,h,t,{pose:'point',face:war?'shocked':'surprised'},'clean');BR.brunoRoomLights(c,'day',1,t,1)},{shake:war&&t<B.war+.3?shake(t,4):[0,0]})})
 // ================================================================ 4 · HAUS 12 (day): the stranger
 const FK=FA.facadeKind('day')
@@ -172,18 +173,18 @@ function doorOpen(c,k){const D=FA.DOOR;if(k<=0)return;const w=D.x1-D.x0;c.save()
 // 4a · «Du rennst zu dem Haus.» — wide street, Bruno + Wurst run in from the left
 add(B.rennst-.05,B.fremde-.05,(c,t,u)=>{const k=clamp((t-B.rennst+.05)/(B.fremde-B.rennst)),x=mix(300,1180,k),y=FA.LANE_NEAR,h=560*FA.fcS(y)
  cam(c,FK,[1.0,1150,960],[1.15,1250,1010],u,'fresh',()=>{FA.facadeCarsOver(c,'day')
-  const wx=x-h*.55,wh=h*.28;shadow(c,wx,y,wh*.5);wurst(c,wx,y,wh,t,{pose:'run',face:'happy'})
+  const wx=x-h*.55,wh=h*.28;DOG()&&shadow(c,wx,y,wh*.5);wurst(c,wx,y,wh,t,{pose:'run',face:'happy'})
   shadow(c,x,y,h*.24);brunoFit(c,x,y,h,t,{pose:'run',face:'worried'},'clean')},{view:FA.facadeView})})
 // 4b · «Eine fremde Frau macht die Tür auf.» — at the door
 add(B.fremde-.05,B.wohnung-.05,(c,t,u)=>{const k=E((t-B.fremde-.3)/.5)
  cam(c,FK,[2.2,1300,1040],[2.5,1300,1050],u,'fresh',()=>{doorOpen(c,k);if(k>.3)stranger(c,t,'surprised')
   const y=1192,h=560*FA.fcS(y);shadow(c,1252,y,h*.24);brunoFit(c,1252,y,h,t,{pose:'idle',face:'worried'},'clean')
-  const wy=1200,wh=h*.28;shadow(c,1170,wy,wh*.5);wurst(c,1170,wy,wh,t,{pose:'idle',face:'curious'})},{view:FA.facadeView})})
+  const wy=1200,wh=h*.28;DOG()&&shadow(c,1170,wy,wh*.5);wurst(c,1170,wy,wh,t,{pose:'idle',face:'curious'})},{view:FA.facadeView})})
 // 4c · her lines (closer), Bruno's face falls; «WEGGEZOGEN»
 add(B.wohnung-.05,B.adr-.05,(c,t,u)=>{const late=t>=B.frau-.05
  cam(c,FK,late?[3.3,1260,1060]:[3.0,1300,1050],late?[3.5,1250,1065]:[3.2,1290,1055],late?(t-B.frau)/2.4:(t-B.wohnung)/2.4,'fresh',()=>{doorOpen(c,1);stranger(c,t,late?'neutral':'talk',t>B.gekauft&&t<B.gekauft+1.2?'point':'idle')
   const y=1192,h=560*FA.fcS(y);shadow(c,1252,y,h*.24);brunoFit(c,1252,y,h,t,{pose:late?'idle':'shrug',face:t<B.gekauft?'surprised':late?'worried':'worried'},'clean')
-  const wy=1200,wh=h*.28;shadow(c,1170,wy,wh*.5);wurst(c,1170,wy,wh,t,{pose:'idle',face:late?'sulky':'listening'})},{view:FA.facadeView})
+  const wy=1200,wh=h*.28;DOG()&&shadow(c,1170,wy,wh*.5);wurst(c,1170,wy,wh,t,{pose:'idle',face:late?'sulky':'listening'})},{view:FA.facadeView})
  kwPill(c,t,B.weg,B.adr-.05,'WEGGEZOGEN',1300,190,72,'#e5302a')})
 // 4d · «Sie gibt dir eine Adresse.» — note insert over the blurred door
 add(B.adr-.05,B.bahnhof-.05,(c,t,u)=>{cam(c,FK,[3.5,1250,1065],[3.6,1250,1060],u,'fresh',()=>{doorOpen(c,1);stranger(c,t,'smile','point')
@@ -193,13 +194,13 @@ add(B.adr-.05,B.bahnhof-.05,(c,t,u)=>{cam(c,FK,[3.5,1250,1065],[3.6,1250,1060],u
 add(B.bahnhof-.05,B.zug-.05,(c,t,u)=>{const k=clamp((t-B.bahnhof+.05)/(B.zug-B.bahnhof)),y=1330,h=640*BH.bahnS(y),x=mix(500,1900,k)
  cam(c,'bahnhofMIL',[.95,1250,800],[1.05,1350,820],u,'fresh',()=>{
   for(let i=0;i<4;i++){const wy=[960,1020,1100,1250][i],wx=[650,1950,1600,2250][i]+(i%2?-200:200)*u,wh=640*BH.bahnS(wy);shadow(c,wx,wy,wh*.2);crowdP(c,wx,wy,wh,t+i,[2,6,9,13,16][i],{pose:'walk',flip:i%2===0})}
-  const wx=x-h*.5,wh=h*.28;shadow(c,wx,y,wh*.5);wurst(c,wx,y,wh,t,{pose:'run',face:'happy'})
+  const wx=x-h*.5,wh=h*.28;DOG()&&shadow(c,wx,y,wh*.5);wurst(c,wx,y,wh,t,{pose:'run',face:'happy'})
   shadow(c,x,y,h*.24);brunoFit(c,x,y,h,t,{pose:'run',face:'grin'},'clean')})})
 add(B.zug-.05,B.rest-.05,(c,t,u)=>{cam(c,TR.trainKind('evening'),[1.4,860,860],[1.65,780,860],u,'gold',()=>{TR.trainWindows(c,t,2.2,'evening')
   const [bx,by,bh]=TR.seatPt(TR.BRUNO_SEAT) as number[];brunoFit(c,bx,by,bh,t,{pose:'idle',face:'think'},'clean')
   const [p2x,p2y,p2h]=TR.seatPt(2) as number[];crowdP(c,p2x,p2y,p2h*1.1,t+2,9,{face:'neutral',flip:true})
   TR.seatFront(c)
-  const wx=TR.SEATS[0]+50,wy=TR.SEAT.seat+8,wh=bh*.28;shadow(c,wx,wy,wh*.5);wurst(c,wx,wy,wh,t,{pose:'idle',face:'listening'})
+  const wx=TR.SEATS[0]+50,wy=TR.SEAT.seat+8,wh=bh*.28;DOG()&&shadow(c,wx,wy,wh*.5);wurst(c,wx,wy,wh,t,{pose:'idle',face:'listening'})
   TR.trainLights(c,1,'evening')})
  kwI(c,t,B.zug+.15,B.rest-.1,'EINE ANDERE STADT',1000,150,96,'#ffd34a','#ff9a00')})
 // ================================================================ 6 · LENAS KÜCHE at sunset
@@ -207,7 +208,7 @@ const RK='restaurantNB'
 const BX=RE.MEET.x-150,LX=RE.MEET.x+150,MY=RE.MEET.y,MH=640*RE.rS(RE.MEET.y)
 function bruno(c,t,o:any={},x=BX,y=MY){const h=640*RE.rS(y);shadow(c,x,y,h*.24);brunoFit(c,x,y,h,t,{pose:'idle',face:'smile',...o},'clean')}
 function lena(c,t,o:any={},x=LX,y=MY){const h=640*RE.rS(y);shadow(c,x,y,h*.24);person(c,x,y,h,t,{pose:'idle',face:'smile',flip:true,...o},LENA.dress)}
-function dog(c,t,o:any={},x=RE.WURST_SPOT[0],y=RE.WURST_SPOT[1]){const h=MH*.28;shadow(c,x,y,h*.5);wurst(c,x,y,h,t,{pose:'idle',face:'happy',flip:true,...o})}
+function dog(c,t,o:any={},x=RE.WURST_SPOT[0],y=RE.WURST_SPOT[1]){if(!DOG())return;const h=MH*.28;DOG()&&shadow(c,x,y,h*.5);wurst(c,x,y,h,t,{pose:'idle',face:'happy',flip:true,...o})}
 function felixC(c,t,pose='smile'){felix(c,RE.CORNER.x,RE.CORNER.y,640*RE.rS(RE.CORNER.y),t,pose);RE.cornerFront(c)}
 function street(c,t,people=1){if(!people)return;const y=1215,x=mix(2080,1720,(t*.05)%1),h=640*RE.rS(y);shadow(c,x,y,h*.2);crowdP(c,x,y,h,t,11,{pose:'walk',flip:true})}
 // 6a · «Ein kleines neues Restaurant.» — wide establishing, Bruno + Wurst walk in from the left
@@ -232,7 +233,7 @@ add(B.aber-.05,B.erz-.05,(c,t,u)=>{const k=E((t-B.aber)/.8)
  cam(c,RK,[1.9,1300,1040],[1.75,1300,1050],u,'gold',()=>{RE.restaurantLights(c,t,1);bruno(c,t,{face:'worried'});lena(c,t,{face:'worried'},LX+30*k);dog(c,t,{face:'sulky'})})})
 // 6h · «Und du erzählst ihr alles.» — wide-medium, Bruno gestures, icon bubbles (no words), sunset
 add(B.erz-.05,B.wusste-.05,(c,t,u)=>{const P=['point','shrug','wave','point','shrug'],ph=Math.floor((t-B.erz)/.55)
- cam(c,RK,[1.15,1300,930],[1.3,1250,960],u,'gold',()=>{RE.restaurantLights(c,t,1);street(c,t);bruno(c,t,{pose:P[Math.max(0,ph)%5],face:ph%2?'talk':'worried'});lena(c,t,{face:ph<2?'surprised':'curious'});dog(c,t,{face:'listening'})})
+ cam(c,RK,[1.15,1300,930],[1.3,1250,960],u,'gold',()=>{RE.restaurantLights(c,t,1);street(c,t);bruno(c,t,{pose:P[Math.max(0,ph)%5],face:'talk'});lena(c,t,{face:ph<2?'surprised':'curious'});dog(c,t,{face:'listening'})})
  for(let i=0;i<4;i++)bubble(c,mix(520,1400,i/3),200+(i%2)*40,1,(t-B.erz-i*.42)/1.1,i,t)})
 // 6i · «Ich wusste es. Irgendwas war passiert.» — close Lena, eyes wet → warm smile
 add(B.wusste-.05,B.warst-.05,(c,t,u)=>{cam(c,RK,[2.45,LX+190,935],[2.7,LX+170,930],u,'gold',()=>{RE.restaurantLights(c,t,1);bruno(c,t,{face:'worried'});lena(c,t,{face:t<B.irgend?'surprised':'worried'})})
@@ -253,7 +254,7 @@ add(B.sonne-.05,B.bellt-.05,(c,t,u)=>{const k=E((t-B.sonne)/1.0),gap=mix(150,62,
 add(B.bellt-.05,B.ecke-.05,(c,t,u)=>{cam(c,RK,[2.1,1560,1270],[2.3,1600,1280],u,'gold',()=>{RE.restaurantLights(c,t,1);bruno(c,t,{face:'laugh'});lena(c,t,{face:'laugh'});dog(c,t,{pose:'bark',face:(t*4)%1<.5?'bark':'happy'})})
  kwI(c,t,B.bellt+.15,B.ecke-.05,'WUFF!',1240,330,110,'#ffd34a','#ff9a00')})
 // 6n · «Und um die Ecke winkt Felix.» — pan right to the corner
-add(B.ecke-.05,B.glaubst-.05,(c,t,u)=>{cam(c,RK,[1.35,1650,980],[1.75,1960,960],u,'gold',()=>{RE.restaurantLights(c,t,1);bruno(c,t,{face:'grin',pose:t>B.felix?'wave':'idle'});lena(c,t,{face:'smile'});dog(c,t);felixC(c,t,(t*2.4)%1<.5?'smile':'talk')
+add(B.ecke-.05,B.glaubst-.05,(c,t,u)=>{cam(c,RK,[1.35,1650,980],[1.75,1960,960],u,'gold',()=>{RE.restaurantLights(c,t,1);bruno(c,t,{face:'grin',pose:t>B.felix?'wave':'idle'});lena(c,t,{face:'smile'});dog(c,t);felixC(c,t,'talk')
   if(t>B.felix-.4)ringWaves(c,RE.CORNER.x-150,RE.CORNER.y-500,1.2,((t-B.felix+.4)*1.3)%1)})})
 // ================================================================ 7 · CTA over the moving sunset, crane up into the sky
 add(B.glaubst-.05,B.t1+.5,(c,t,u)=>{const k=E((t-B.glaubst)/(B.t1-B.glaubst)),Z=mix(1.15,.95,k),fy=mix(990,620,k)

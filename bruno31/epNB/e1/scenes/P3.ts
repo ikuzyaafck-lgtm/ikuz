@@ -5,6 +5,7 @@
 // he leaves at dawn → MORNING: Lena in the clean kitchen, freezes, close-up «Was ist hier passiert?», 3 quick inserts (kitchen,
 // plate: she sniffs + slurps ONE noodle, note) → pause → suspicious «Bestimmt will er wieder Geld» («WIEDER GELD?»).
 // Locations: flatNB_kitchen (messy/clean, night/evening/day), bedroomNB (night). HUD is global (top-left kept free).
+import {DOG} from '../../doggate'
 import {wurst} from '../../../core/actors'
 import {shadow} from '../../../core/style'
 import {T} from '../T'
@@ -113,9 +114,9 @@ function cam(c,kind,a:Cam,b:Cam,u,LK,mid,o:any={}){const e=o.lin?clamp(u):E(u),v
  lookBg(c,LK);v.mid(()=>mid(v));v.front();lookChars(c,LK);o.post&&o.post(v);return v}
 // clean amount over the montage: 0 at the sleeves → 1 when the window opens
 const CLEAN=(t)=>E((t-B.spuel)/(B.fen+.3-B.spuel))
-const S:any[]=[];const add=(t0,t1,draw)=>S.push({t0,t1,draw})
+const S:any[]=[];const add=(t0,t1,draw)=>S.push({t0,t1,draw:(c,t,u)=>{(globalThis as any).__SHOT=[t0,t1];return draw(c,t,u)}})
 const WH=(y)=>157*KI.ksS(y)                                         // Wurst height in the kitchen (≈ .28 × the human height)
-const wu=(c,x,y,h,t,o)=>{shadow(c,x,y,h*.6);wurst(c,x,y,h,t,o)}
+const wu=(c,x,y,h,t,o)=>{DOG()&&shadow(c,x,y,h*.6);wurst(c,x,y,h,t,o)}
 // ================================================================= NIGHT CLEAN-UP MONTAGE
 // 1 · 138.7 messy kitchen wide, night: Thomas walks in, stops, rolls up the sleeves (arm up, determined), Wurst growls under the table
 add(B.t0,B.spuel-.08,(c,t,u)=>{kcam(c,t,0,'night',[.82,1300,760],[.96,1200,820],u,'evening',()=>{
@@ -128,7 +129,7 @@ add(B.t0,B.spuel-.08,(c,t,u)=>{kcam(c,t,0,'night',[.82,1300,760],[.96,1200,820],
 add(B.spuel-.08,B.wisch-.12,(c,t,u)=>{const k=CLEAN(t)
  kcam(c,t,k,'night',[1.45,1450,830],[1.55,1500,850],u,'evening',()=>{
   fastClock(c,t,30)
-  guy(c,1240,1400,560,t,{pose:Math.floor(t*6)%2?'point':'idle',face:'proud',flip:false},THOMAS.t1)
+  guy(c,1240,1400,560,t,{pose:1?'point':'idle',face:'proud',flip:false},THOMAS.t1)
   foam(c,KI.SINK[0]-20,KI.SINK[1]-10,1.1,clamp((t-B.spuel)/.25),t);steam(c,KI.SINK[0],KI.SINK[1]-40,110,t,.8)
   const n=Math.floor((t-B.spuel+.1)*7);for(let i=0;i<Math.min(8,n);i++)O(c,1720,KI.SINK[1]-8-i*12,56,10,'#ffffff',4)
   const pu=((t-B.spuel+.1)*7)%1;if(t>B.spuel-.05){const x=mix(KI.SINK[0],1720,pu),y=mix(KI.SINK[1]-40,KI.SINK[1]-20-Math.min(8,n)*12,pu)-sin(pu*PI)*120;O(c,x,y,56,12,'#ffffff',4,pu*2)}
@@ -150,7 +151,7 @@ add(B.trag-.1,B.fen-.08,(c,t,u)=>{const k=CLEAN(t),rip=RIP(),tr=t-rip
   // Wurst: sits in the middle watching → jumps away when the bag tears → barks
   const wy=1370;let wx=1500,wyy=wy,fo:any={face:'sulky',flip:true,pose:'idle'}
   if(tr>0){const j=clamp(tr/.45);wx=mix(1500,2000,E(j));wyy=wy-sin(j*PI)*160;fo={face:j<1?'scared':'bark',flip:false,pose:j<1?'run':'bark'}}
-  shadow(c,wx,wy,WH(wy)*.6*(1-.4*(wy-wyy)/160));wurst(c,wx,wyy,WH(wy),t,fo)
+  DOG()&&shadow(c,wx,wy,WH(wy)*.6*(1-.4*(wy-wyy)/160));wurst(c,wx,wyy,WH(wy),t,fo)
   if(tr<0){
    // ghost trail of the running Thomas (time-lapse) carrying a bag
    const p=(t-B.trag+.1)/(rip-B.trag+.1),ph=p*4.5
@@ -225,7 +226,7 @@ add(B.schrank-.15,B.daraus-.08,(c,t,u)=>{
 // 8 · 152.8 the stove: pan with noodles + eggs, steam → the nice plate is ready
 add(B.daraus-.08,B.bringst-.1,(c,t,u)=>{
  kcam(c,t,1,'night',[1.28,1180,880],[1.4,1080,900],u,'evening',()=>{
-  guy(c,KI.COOK[0]+170,1385,560,t,{pose:Math.floor(t*3)%2?'point':'idle',face:t>B.abend+.3?'grin':'proud',flip:true},THOMAS.t1)
+  guy(c,KI.COOK[0]+170,1385,560,t,{pose:1?'point':'idle',face:t>B.abend+.3?'grin':'proud',flip:true},THOMAS.t1)
   pan(c,KI.STOVE[0]-60,KI.STOVE[1]-8,.9,t);steam(c,KI.STOVE[0]-70,KI.STOVE[1]-40,150,t,1)
   const a=clamp((t-B.abend-.1)/.25);if(a>0){c.save();c.translate(820,KI.STOVE[1]+4);c.scale(E(a)*(1+.2*sin(a*PI)),E(a)*(1+.2*sin(a*PI)));plate(c,0,0,1.2,t);c.restore();steam(c,820,KI.STOVE[1]-30,90,t,.7);sparkle(c,820,KI.STOVE[1]-60,90,(t-B.abend-.1)/.7)}},
   {lights:()=>light(c,KI.STOVE[0]-60,KI.STOVE[1]-10,220,'#ffb050',.35+.1*sin(t*13))})})
@@ -282,7 +283,7 @@ add(B.stellst-.1,B.zettel-.25,(c,t,u)=>{
  kcam(c,t,1,'night',[1.2,1760,900],[1.3,1820,920],u,'evening',()=>{
   const x=1760,y=1360,h=560*KI.ksS(y),pd=clamp((t-B.tisch)/.35)
   if(pd<1){guy(c,x,y,h,t,{pose:'idle',face:'neutral'},THOMAS.t1);const px=mix(x+h*.16,2010,E(pd)),py=mix(y-h*.43,KI.TABLE.top+12,E(pd));plate(c,px,py,h/560*.95,t)}
-  else{plate(c,2010,KI.TABLE.top+12,h/560*.95,t);guy(c,x,y,h,t,{pose:Math.floor(t*4)%2?'point':'idle',face:'think'},THOMAS.t1);if(t>B.schreib)tableNote(c,2150,KI.TABLE.top+18,1)}
+  else{plate(c,2010,KI.TABLE.top+12,h/560*.95,t);guy(c,x,y,h,t,{pose:1?'point':'idle',face:'think'},THOMAS.t1);if(t>B.schreib)tableNote(c,2150,KI.TABLE.top+18,1)}
   steam(c,2010,KI.TABLE.top-10,60,t,.5)
   const wy=1400;wu(c,2380,wy,WH(wy),t,{face:'sleepy',flip:true})})})
 // 16 · 171.0 insert: the note, written in sync with the VO, big and readable
@@ -345,7 +346,7 @@ add(B.nein-.32,B.best-.1,(c,t,u)=>{
  kcam(c,t,1,'day',[1.75,1880,TL[1]-tlh*.66],[1.95,1860,TL[1]-tlh*.7],u,'fresh',()=>{
   plate(c,2010,KI.TABLE.top+12,.83,t)
   const chew=t<B.nein-.05
-  guy(c,TL[0],TL[1],tlh,t,{pose:'idle',face:chew?(Math.floor(t*6)%2?'talk':'neutral'):t<B.irg?'annoyed':'think'},LENA.home)
+  guy(c,TL[0],TL[1],tlh,t,{pose:'idle',face:chew?(1?'talk':'neutral'):t<B.irg?'annoyed':'think'},LENA.home)
   },{vig:.35})})
 // 25 · 190.7 close, suspicious: «Bestimmt will er wieder Geld.» → WIEDER GELD?
 add(B.best-.1,B.t1,(c,t,u)=>{

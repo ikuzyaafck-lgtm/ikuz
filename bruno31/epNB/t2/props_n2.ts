@@ -44,10 +44,12 @@ export function phoneChat(c,t,u0,x,y,s=1){if(u0<0)return;const k=sm(u0/.3),blk=u
   R(c,-165,-52,330,104,'#ffe0e0',5,20);text(c,'⚠ Nicht zugestellt',0,-20,26,'#c4001a',0);text(c,'Blockiert',0,20,30,'#c4001a',0);c.restore()}
  c.restore()}
 // ---- big keyword pill (fat italic, white on red), pops at t0, leaves at t1
+// V2 (Kuzya 31.12): keywords in OUR usual style — fat italic, white or yellow fill, thick black outline (no pill, no black text)
 export function kwPill(c,t,t0,t1,s,x,y,n=84,bg='#e5302a',fg='#ffffff'){if(t<t0||t>t1)return
  const a=sm((t-t0)/.12)*(1-sm((t-t1+.25)/.25)),sc=.7+.3*sm((t-t0)/.16)+.08*Math.exp(-(t-t0)*8)*sin((t-t0)*30)
- c.save();c.globalAlpha=a;c.translate(x,y);c.scale(sc,sc);c.rotate(-.03);c.font='900 italic '+n+'px '+F;const w=c.measureText(s).width+n*1.1
- R(c,-w/2,-n*.78,w,n*1.56,bg,10,n*.5);c.textAlign='center';c.textBaseline='middle';c.lineJoin='round';c.lineWidth=n*.2;c.strokeStyle='#130f1b';c.strokeText(s,0,4);c.fillStyle=fg;c.fillText(s,0,4);c.restore()}
+ const yel=/^#(ff|f[0-9a-f]|e[5-9a-f])[c-f]/i.test(bg)&&!/^#e5302a/i.test(bg),col=yel?'#ffd23f':'#ffffff',N=n*1.25
+ c.save();c.globalAlpha=a;c.translate(x,y);c.scale(sc,sc);c.rotate(-.03);c.font='900 italic '+N+'px '+F;c.textAlign='center';c.textBaseline='middle';c.lineJoin='round'
+ c.lineWidth=N*.24;c.strokeStyle='#130f1b';c.strokeText(s,0,0);c.fillStyle=col;c.fillText(s,0,0);c.restore()}
 // ---- fat italic title text with black outline
 export function fat(c,s,x,y,n,col='#fff',a=1,sc=1){c.save();c.globalAlpha=a;c.translate(x,y);c.scale(sc,sc);c.font='900 italic '+n+'px '+F;c.textAlign='center';c.textBaseline='middle';c.lineJoin='round'
  c.lineWidth=n*.22;c.strokeStyle='#130f1b';c.strokeText(s,0,0);c.fillStyle=col;c.fillText(s,0,0);c.restore()}

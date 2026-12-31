@@ -63,7 +63,7 @@ export function man(c:C,kind:any,x:number,y:number,h:number,t:number,o:Options={
     c.rotate(angle); c.translate(-4,126); c.rotate(s*knee);
     c.translate(-46,-50); B.drawShin(c,kind,lw);c.restore();
   }
-  const TR0:any=kind==='rival'?null:(o as any).trousers, NEWTR=!!(TR0&&TR0.flare)
+  const TR0:any=kind==='rival'?((o as any).trousers||{c:'#22222a',w:1.1,flare:.85}):(o as any).trousers, NEWTR=!!(TR0&&TR0.flare)
   if(!NEWTR){c.save();c.translate(-126,386);B.drawPelvis(c,kind,lw);c.restore();}
   for(const s of [-1,1]){
     const angle=moving?Math.min(.09,-.15-s*(run?.57:.28)*beat):0;
@@ -71,7 +71,7 @@ export function man(c:C,kind:any,x:number,y:number,h:number,t:number,o:Options={
     c.translate(-80,-90);if(!NEWTR)B.drawThigh(c,kind,lw);c.restore();
   }
   // long trousers: rival suit (default) or o.trousers={c,w,ol} for other kinds (Nachbar episode); o.skirt={c,len} draws a dress skirt
-  const TR:any=kind==='rival'?{c:'#22222a',w:1}:(o as any).trousers, TC=TR?TR.c:'#22222a', TW=TR?(TR.w||1):1
+  const TR:any=TR0, TC=TR?TR.c:'#22222a', TW=TR?(TR.w||1):1
   if(TR){c.fillStyle=TC;c.fillRect(-90*TW,380,180*TW,150)}
   if(TR&&TR.flare){ // baggy / straight long trousers: pass 0 = filled+outlined, pass 1 = fill shrunk by the outline width (hides inner overlaps), then one centre seam
     for(const pass of [0,1])for(const s of [-1,1]){
@@ -97,6 +97,7 @@ export function man(c:C,kind:any,x:number,y:number,h:number,t:number,o:Options={
   c.save();c.translate(-256,0);
   if(NEWTR){const rr=(c as any).roundRect;(c as any).roundRect=function(x:number,y:number,w:number,h:number,r:any){if(w===28&&y===440)return;return rr.call(this,x,y,w,h,r)};try{B.drawBody(c,kind,lw,false)}finally{(c as any).roundRect=rr}} // hide the body's thin pant legs under long trousers
   else B.drawBody(c,kind,lw,false);
+  if((o as any).bodyProp)(o as any).bodyProp(c,lw);
   c.restore();
   // Preserve the question mark orientation even when changing the direction of the action.
   for(const s of [-1,1]){
@@ -136,7 +137,7 @@ export function man(c:C,kind:any,x:number,y:number,h:number,t:number,o:Options={
     c.restore()
   }
   c.translate(0,17); c.rotate(.036*sin(3.4*t)+d*(.29*listen+(run?.055*sin(ph):0)+(pose==='panic'?.11*sin(12*t):0)));
-  c.translate(-256,-438); B.drawHead(c,kind,face,lw,variant);
+  c.translate(-256,-438); B.drawHead(c,kind,face,lw,variant);if((o as any).headProp)(o as any).headProp(c,lw);
   c.restore();SP.shorts=bak[0];SP.shoes=bak[1]
 }
 

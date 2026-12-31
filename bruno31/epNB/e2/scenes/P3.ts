@@ -3,6 +3,7 @@
 // corner (x<480, y<220) is kept free. Times follow the VO via T.w.
 // Locations: cityRainNB (rain / gold / evening), stairsNB (day), longStreetNB (day, + front-garden hedge prop), depotNB, bridgeMIL,
 // houseFacadeNB (evening), flatNB_kitchen (clean, night), bedroomNB (day).
+import {DOG} from '../../doggate'
 import {wurst} from '../../../core/actors'
 import {shadow} from '../../../core/style'
 import {T} from '../T'
@@ -135,11 +136,11 @@ const DAME:Look={kind:'mum',patch:{hair:'#f2eee8',shirt:'#d8c49a',shirtDark:'#bb
 const SELLER:Look={kind:'drafter',patch:{hair:'#5a3a24',shirt:'#5a7a5a',shirtDark:'#46624a',pants:'#3a3a44',shoes:'#2a1a14'},trousers:{c:'#3a3a44',w:1.15,flare:.85}}
 const boss=(c,x,y,h,t,o)=>{shadow(c,x,y,h*.24);man(c,'drafter2',x,y,h,t,{...o,trousers:{c:'#2a2a36',w:1.15,flare:.85}} as any)}
 const tho=(c,x,y,h,t,o)=>{shadow(c,x,y,h*.24);person(c,x,y,h,t,o,TH)}
-const dog=(c,x,y,h,t,o)=>{shadow(c,x,y,h*.5);wurst(c,x,y,h,t,o)}
+const dog=(c,x,y,h,t,o)=>{if(!DOG())return;DOG()&&shadow(c,x,y,h*.5);wurst(c,x,y,h,t,o)}
 // ---------------------------------------------------------------- camera helper
 function cam(c,kind,a,b,u,LK,mid,o:any={}){const k=(o.lin?clamp(u):E(u)),v=view2(c,kind,mix(a[0],b[0],k),mix(a[1],b[1],k),mix(a[2],b[2],k),o.blur||0);lookBg(c,LK);o.pre&&o.pre(v);v.mid(()=>mid(v));v.front();lookChars(c,LK);o.post&&o.post(v);return v}
 const S:any[]=[]
-const add=(t0,t1,draw)=>S.push({t0,t1,draw})
+const add=(t0,t1,draw)=>S.push({t0,t1,draw:(c,t,u)=>{(globalThis as any).__SHOT=[t0,t1];return draw(c,t,u)}})
 // ================================================================= TAG 1
 // 1 · rain, wide street: Thomas on the bike comes towards us through the downpour (no Wurst yet)
 add(B.t0,B.treppen-.15,(c,t,u)=>{const v=cam(c,'cityRainNB',[.9,1400,840],[1.05,1480,880],u,'overcast',(v)=>{
@@ -158,8 +159,11 @@ add(B.treppen-.15,B.hund-.1,(c,t,u)=>{const k=mix(1.5,8.5,u),i=Math.floor(k),f=k
 add(B.hund-.1,B.abend-.1,(c,t,u)=>{const uu=mix(.88,.99,u),[x,y,h]=LS.walkPos(uu,.62),d=LS.walkD(uu)
  cam(c,LS.longStreetKind('day'),[1.3,1560,1000],[1.45,1700,1090],u,'gold',()=>{
   hedge(c,1.22,.9,7,.24,t,.6)
-  const dd=Math.max(.95,d-.12),[hx,hy]=LS.lsP(1.25,dd,.24),k=LS.FL/dd/400;hedgeDog(c,hx,hy,k*1.4,t,true)
+  const dd=Math.max(.95,d-.12),[hx,hy]=LS.lsP(1.25,dd,.24),k=LS.FL/dd/400
+  // V2 (Kuzya 31.12): Wurst herself runs along the hedges and hops over the low one — fully visible (no giant tail)
+  const [gx,gy]=LS.lsP(1.2,dd),wh=h*(d/dd)*.5,hop=Math.abs(sin(t*8.5))*wh*.75
   hedge(c,1.18,.9,7,.18,t,0)
+  shadow(c,gx,gy,wh*.5*(1-hop/wh*.5));wurst(c,gx,gy-hop,wh,t,{pose:'run',face:'bark',flip:true,other:true})
   shadow(c,x,y,h*.24);person(c,x,y,h,t,{pose:'run',face:'scared',flip:true},TH);DE.parcel(c,x-h*.02,y-h*.38,h*.32,h*.24,.1*sin(t*12))
   LS.lsOver(c,d,1,'day')
   // barks

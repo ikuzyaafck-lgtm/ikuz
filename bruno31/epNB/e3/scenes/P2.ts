@@ -5,6 +5,7 @@
 // «Leihst du mir dein Fahrrad?» → Felix grins → hands him a KIDS' bike (basket, bell, training wheels) → he rides off anyway under
 // QUESTION 1 «Würdest du alles, was du hast, in den Traum eines anderen stecken?» (+ 1 s music pause, picture keeps moving).
 // No KONTO plate in this episode: the 1.003 → 3 € is shown only in the picture (phone banking insert). HUD corner (x<480,y<220) kept free.
+import {DOG} from '../../doggate'
 import {wurst} from '../../../core/actors'
 import {felix} from '../../../core/friends'
 import {shadow,text} from '../../../core/style'
@@ -44,7 +45,7 @@ const eur=(v)=>Math.round(v).toString().replace(/\B(?=(\d{3})+(?!\d))/g,'.')+' �
 const thomas=(c,x,y,h,t,o)=>{shadow(c,x,y,h*.24);person(c,x,y,h,t,o,THOMAS.t3)}
 const lena=(c,x,y,h,t,o,look='chef')=>{shadow(c,x,y,h*.24);person(c,x,y,h,t,o,(LENA as any)[look])}
 const fel=(c,x,y,h,t,pose)=>{shadow(c,x,y,h*.24);felix(c,x,y,h,t,pose)}
-const wu=(c,x,y,h,t,o)=>{shadow(c,x,y,h*.5);wurst(c,x,y,h,t,o)}
+const wu=(c,x,y,h,t,o)=>{DOG()&&shadow(c,x,y,h*.5);wurst(c,x,y,h,t,o)}
 const SELLER={kind:'operator',patch:{shirt:'#e5302a',shirtDark:'#c0262e',pants:'#2a2a36',hair:'#5a3a24'},trousers:{c:'#2a2a36',w:1.15,flare:.85}}
 const SHOPPER={kind:'mum',patch:{shirt:'#4f9a6a',shirtDark:'#3a7a52',pants:'#3a3a44',hair:'#c8a040'},trousers:{c:'#3a3a44',w:1.15,flare:.85}}
 // ---------------------------------------------------------------- props
@@ -141,7 +142,7 @@ function knock(c,x,y,u){if(u<0||u>1)return;c.save();c.globalAlpha=1-u;for(let k=
 // ---------------------------------------------------------------- camera helper
 function cam(c,kind,a,b,u,LK,mid,o:any={}){const k=o.lin?clamp(u):E(u),Z=mix(a[0],b[0],k),fx=mix(a[1],b[1],k),fy=mix(a[2],b[2],k)
  const v=o.facade?HF.facadeView(c,kind,Z,fx,fy,o.blur||0):view2(c,kind,Z,fx,fy,o.blur||0);lookBg(c,LK);o.far&&v.far(()=>o.far(v));v.mid(()=>mid(v));v.front();lookChars(c,LK);return v}
-const S:any[]=[];const add=(t0,t1,draw)=>S.push({t0,t1,draw})
+const S:any[]=[];const add=(t0,t1,draw)=>S.push({t0,t1,draw:(c,t,u)=>{(globalThis as any).__SHOT=[t0,t1];return draw(c,t,u)}})
 // ================================================================= SHOP
 const kH=(y)=>560*TS.tS(y)
 // shop people: seller behind the counter, a shopper in the aisle; Thomas at x,y with the cart
@@ -191,12 +192,12 @@ add(B.dampf-.1,B.sie-.1,(c,t,u)=>{cam(c,'studioKitchenNB',[2.3,620,820],[2.5,610
 add(B.sie-.1,B.zus-.1,(c,t,u)=>{cam(c,'studioKitchenNB',[1.12,1150,880],[1.25,1100,890],u,'inside',()=>{kitchenBase(c,t,{flames:1,steam:.8})
   const [lx,ly]=KI.LENA_SPOT;lena(c,lx,ly,kh(ly),t,{pose:'point',face:'happy',flip:true})
   const fp=clamp((t-B.kocht)/.9);if(fp>0&&fp<1){const [px,py]=KI.POTS[1];for(let k=0;k<6;k++)O(c,px-50+k*20,py-30-sin(fp*PI)*(260+k*20),12,8,k%2?'#5a9a3a':'#e5302a',3)}
-  const [tx,ty]=KI.THOMAS_SPOT;thomas(c,tx-200,ty,kh(ty),t,{pose:(t*3)%1<.5?'wave':'idle',face:'surprised'});KI.islandFront(c,t,0)
+  const [tx,ty]=KI.THOMAS_SPOT;thomas(c,tx-200,ty,kh(ty),t,{pose:'wave',face:'surprised'});KI.islandFront(c,t,0)
   wu(c,1300,1330,180*KI.kS(1330),t,{face:'surprised',flip:true})},{far:()=>KI.kitchenLights(c,.8)})})
 ;(B as any).kocht=W('kocht',58.3)
 // 9 · two-shot at the island: Thomas types on the laptop, Lena watches
 add(B.zus-.1,B.lenas-.1,(c,t,u)=>{cam(c,'studioKitchenNB',[1.35,1850,980],[1.5,1820,990],u,'inside',()=>{const [tx,ty]=KI.THOMAS_SPOT
-  lena(c,1720,ty-10,kh(ty-10),t,{pose:'idle',face:'curious'});thomas(c,2020,ty,kh(ty),t,{pose:(t*3)%1<.5?'point':'idle',face:'talk',flip:true});KI.islandFront(c,t,0)
+  lena(c,1720,ty-10,kh(ty-10),t,{pose:'idle',face:'curious'});thomas(c,2020,ty,kh(ty),t,{pose:'point',face:'talk',flip:true});KI.islandFront(c,t,0)
   laptop(c,1870,KI.ISLAND.top-8,.27,(w,h)=>site(c,w,h,0,t))},{far:()=>KI.kitchenLights(c,.8)})})
 // 10 · laptop insert: «LENAS KÜCHE – ZU HAUSE» types in, ONLINE
 add(B.lenas-.1,B.nach-.1,(c,t,u)=>{view2(c,'studioKitchenNB',1.6,1850,940,6);lookBg(c,'inside');c.save();c.fillStyle='rgba(30,14,10,.25)';c.fillRect(0,0,1920,1080);c.restore()
@@ -225,15 +226,15 @@ add(B.stadt-.1,B.nacht-.1,(c,t,u)=>{cam(c,'studioKitchenNB',[.95,1250,840],[1.05
 // 14 · Lena cooks until 3 a.m. — clock spins to 3:00
 add(B.nacht-.1,B.spuelst-.1,(c,t,u)=>{const hh=mix(22,27,E(clamp((t-B.nacht)/(B.dreiU+.2-B.nacht))))
  cam(c,'studioKitchenNB',[1.05,1200,880],[1.25,1050,900],u,'evening',()=>{kitchenBase(c,t,{flames:1,steam:1})
-  const [lx,ly]=KI.LENA_SPOT;lena(c,lx,ly,kh(ly),t,{pose:(t*1.4)%1<.5?'point':'idle',face:t<B.dreiU?'happy':'proud',flip:true})
+  const [lx,ly]=KI.LENA_SPOT;lena(c,lx,ly,kh(ly),t,{pose:'point',face:t<B.dreiU?'happy':'proud',flip:true})
   const [tx,ty]=KI.THOMAS_SPOT;thomas(c,tx,ty,kh(ty),t,{pose:'idle',face:'smile'});KI.islandFront(c,t,(t*1.2)%1);for(let i=0;i<4;i++)dBag(c,1660+i*52,KI.ISLAND.top-8,.62)},{far:()=>KI.kitchenLights(c,1.1)})
  wallClock(c,1300,250,120,hh,E(clamp((t-B.nacht)/.3)));kwI(c,t,B.dreiU,B.spuelst-.1,'3:00',1300,480,120,'#ffd84a','#ff9a00')})
 // 15 · «Du spülst» — washing-up tub, foam
-add(B.spuelst-.1,B.redet-.1,(c,t,u)=>{cam(c,'studioKitchenNB',[1.75,1880,940],[1.9,1890,950],u,'evening',()=>{const [tx,ty]=KI.THOMAS_SPOT;thomas(c,tx-90,ty,kh(ty),t,{pose:(t*2)%1<.5?'point':'idle',face:'neutral'});KI.islandFront(c,t,0);washTub(c,tx+130,KI.ISLAND.top-4,t,1)},{far:()=>KI.kitchenLights(c,1.1)})})
+add(B.spuelst-.1,B.redet-.1,(c,t,u)=>{cam(c,'studioKitchenNB',[1.75,1880,940],[1.9,1890,950],u,'evening',()=>{const [tx,ty]=KI.THOMAS_SPOT;thomas(c,tx-90,ty,kh(ty),t,{pose:'point',face:'neutral'});KI.islandFront(c,t,0);washTub(c,tx+130,KI.ISLAND.top-4,t,1)},{far:()=>KI.kitchenLights(c,1.1)})})
 // 16 · they talk about the old days, both laugh, Wurst asleep (warm light)
 add(B.redet-.1,B.nur-.1,(c,t,u)=>{const laugh=t>=B.frueher
  cam(c,'studioKitchenNB',[1.3,1760,960],[1.5,1820,975],u,'evening',()=>{const [tx,ty]=KI.THOMAS_SPOT
-  lena(c,1720,ty-10,kh(ty-10),t,{pose:'idle',face:laugh?'laugh':((t*2.5)%1<.5?'talk':'smile'),flip:false});thomas(c,2020,ty,kh(ty),t,{pose:'idle',face:laugh?'laugh':'curious',flip:true});KI.islandFront(c,t,0);washTub(c,2150,KI.ISLAND.top-4,t,.6)
+  lena(c,1720,ty-10,kh(ty-10),t,{pose:'idle',face:laugh?'laugh':'talk',flip:false});thomas(c,2020,ty,kh(ty),t,{pose:'idle',face:laugh?'laugh':'curious',flip:true});KI.islandFront(c,t,0);washTub(c,2150,KI.ISLAND.top-4,t,.6)
   light(c,tx-120,ty-kh(ty)*.7,520,'#ffb860',.35)
   const wy=1350;wu(c,1420,wy,180*KI.kS(wy),t,{face:'sleepy'});for(let k=0;k<3;k++){const p=((t*.5+k/3)%1);c.save();c.globalAlpha=1-p;TX(c,'z',1420+p*60+k*10,wy-150-p*110,30+k*8,'#ffffff',INK);c.restore()}},{far:()=>KI.kitchenLights(c,1.3)})})
 // ================================================================= NO CAR → FELIX

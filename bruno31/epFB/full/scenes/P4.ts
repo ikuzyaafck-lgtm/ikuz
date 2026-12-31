@@ -139,7 +139,7 @@ add(B.schaut-.05,B.zeigt-.05,(c,t,u)=>{const sh=t>NUT+.5&&t<NUT+.9?shake(t,8):[0
   const bk=clamp((t-NUT)/.6),bl=bk<=0?[mix(1820,1330,clamp((t-B.schaut+.05)/.4)),by]:[mix(1330,880,bk),by]
   shadow(c,lx,ly,lh*.22);lenni(c,lx,ly,lh,t,{pose:k<1?'run':'idle',face:k<1?'grin':'smug',flip:k<1})
   if(bk>0&&bk<1){shadow(c,bl[0],bl[1],26);ball(c,bl[0],bl[1]-bh*.04,bh*.04,-t*14)}
-  const spin=t>NUT+.15&&t<NUT+.55;shadow(c,bx,by,150);brunoFit(c,bx,by,bh,t,{pose:spin?'panic':'idle',face:t<NUT?'smug':t<NUT+.9?'shocked':'sad',flip:spin?Math.floor(t*10)%2===0:true},'clean')
+  const spin=t>NUT+.15&&t<NUT+.55;shadow(c,bx,by,150);brunoFit(c,bx,by,bh,t,{pose:spin?'panic':'idle',face:t<NUT?'smug':t<NUT+.9?'shocked':'sad',flip:spin?1:true},'clean')
   if(bk<=0||bk>=1){const p=bk<=0?bl:[880,by];shadow(c,p[0],p[1],26);ball(c,p[0],p[1]-bh*.04,bh*.04,0)}
   shadow(c,660,1430,130);felix(c,660,1430,yh(1430)*.97,t,lau?'smile':'talk')},
  {post:(v)=>{if(t>NUT+.4&&t<NUT+1.1)pop(c,t,NUT+.4,NUT+1.1,'TUNNEL!',1350,300,120,'#ffd23f')

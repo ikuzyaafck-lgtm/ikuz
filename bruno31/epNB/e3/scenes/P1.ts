@@ -6,6 +6,7 @@
 // pushes the note over «Ich helfe dir. Ein letztes Mal.» → the shopping list unrolls to the floor and beyond, Thomas gulps → list
 // insert, icons pop: Messer · Pfannen · Töpfe · Gewürze → «Du kochst?» → «Ich hatte ein Restaurant…» → cold flashback: «RESTAURANT
 // LENA ★» shutter comes down, «GESCHLOSSEN» → kitchen: «Jetzt verstehst du, warum sie so geworden ist.» HUD global (lead).
+import {DOG} from '../../doggate'
 import {wurst} from '../../../core/actors'
 import {shadow} from '../../../core/style'
 import {T} from '../T'
@@ -41,8 +42,8 @@ const PG=(c,f,l,...a)=>{c.beginPath();c.moveTo(a[0],a[1]);for(let i=2;i<a.length
 const TX=(c,s,x,y,n,f,k:any=INK,wt='900',mw?:number)=>{c.save();c.font=wt+' '+n+'px '+F;c.textAlign='center';c.textBaseline='middle';c.lineJoin='round';if(k){c.lineWidth=n*.18;c.strokeStyle=k;c.strokeText(s,x,y,mw)}c.fillStyle=f;c.fillText(s,x,y,mw);c.restore()}
 type Cam=[number,number,number]
 function cam(c,kind,a:Cam,b:Cam,u,Lk,mid,post?,pre?,blur=0){const k=E(u),v=view2(c,kind,mix(a[0],b[0],k),mix(a[1],b[1],k),mix(a[2],b[2],k),blur);lookBg(c,Lk);pre&&pre(v);v.mid(()=>mid(v));v.front();lookChars(c,Lk);post&&post(v);return v}
-const S:any[]=[];const add=(t0,t1,draw)=>S.push({t0,t1,draw})
-const talk=(t,a,b)=>t>a&&t<b&&Math.floor(t*7)%3!==2?'talk':null
+const S:any[]=[];const add=(t0,t1,draw)=>S.push({t0,t1,draw:(c,t,u)=>{(globalThis as any).__SHOT=[t0,t1];return draw(c,t,u)}})
+const talk=(t,a,b)=>t>a&&t<b&&1?'talk':null
 // white noise
 function staticNoise(c,t,a){if(a<=0)return;c.save();let s=Math.floor(t*30)*7919+13;const rnd=()=>{s=(s*16807)%2147483647;return s/2147483647}
  c.globalAlpha=a*.85;c.fillStyle='#d8d8de';c.fillRect(0,0,1920,1080);for(let i=0;i<2600;i++){const g=Math.floor(rnd()*255);c.fillStyle='rgb('+g+','+g+','+g+')';c.fillRect(rnd()*1920,rnd()*1080,6+rnd()*18,3+rnd()*5)}
@@ -116,7 +117,7 @@ add(B.und-.04,B.geht,(c,t,u)=>{c0=c;const [sx,sy]=shake(t,3);c.save();c.translat
  cam(c,HALL,[2.9,1925,700],[3.1,1925,690],u,'inside',(v)=>{HA.hallBeams(c,t,.9);light(c,1960,640,260,'#fff2c8',.35);hallPeople(c,t,{hostPose:'phone',hostFace:'talk',envelope:envAt(t)})})
  c.restore();kwI(c,t,B.und,B.da,'UND DER ERSTE PLATZ GEHT AN …',960,940,84,'#ffd84a','#ff9a00')})
 // H4b · «… geht an …» Lena at her station, nervous; the cooks around her hold their breath
-add(B.geht,B.da-.04,(c,t,u)=>{const S8=HA.STATIONS[HA.LENA_ST];cam(c,HALL,[2.3,S8.x-40,S8.y-150],[2.5,S8.x-20,S8.y-160],u,'inside',(v)=>{HA.hallBeams(c,t,.9);light(c,S8.x,S8.y-200,200,'#fff2c8',.3);hallPeople(c,t,{lenaFace:Math.floor(t*3)%2?'worried':'scared'})})
+add(B.geht,B.da-.04,(c,t,u)=>{const S8=HA.STATIONS[HA.LENA_ST];cam(c,HALL,[2.3,S8.x-40,S8.y-150],[2.5,S8.x-20,S8.y-160],u,'inside',(v)=>{HA.hallBeams(c,t,.9);light(c,S8.x,S8.y-200,200,'#fff2c8',.3);hallPeople(c,t,{lenaFace:1?'worried':'scared'})})
  kwI(c,t,B.und,B.da,'UND DER ERSTE PLATZ GEHT AN …',960,940,84,'#ffd84a','#ff9a00')})
 // Kralle in the hall: seated → stands (rise) → walks up the aisle to the stage
 const K_UP0=B.leder-.1,K_UP1=B.auf+.25,K_WALK=B.geht2-.3
@@ -158,7 +159,7 @@ function tableFront(c){const TB=KI.TABLE
 // person behind the table: feet at SEAT_Y-drop, clipped at the table top (table front drawn afterwards)
 function atTable(c,x,t,o,Lk,drop=0,h=SEAT_H){c.save();c.beginPath();c.rect(x-600,0,1200,KI.TABLE.top+8);c.clip();person(c,x,SEAT_Y-drop,h,t,o,Lk);c.restore()}
 const LX=2250,TX0=1960
-const wurstK=(c,t,x,y,pose,face,flip=true)=>{const h=.28*560*KI.ksS(y);shadow(c,x,y,h*.6);wurst(c,x,y,h,t,{pose,face,flip})}
+const wurstK=(c,t,x,y,pose,face,flip=true)=>{const h=.28*560*KI.ksS(y);DOG()&&shadow(c,x,y,h*.6);wurst(c,x,y,h,t,{pose,face,flip})}
 const WBARK=B.lena+.35
 add(B.lena-.04,B.doch-.04,(c,t,u)=>{cam(c,KI.kitchenKind('clean','day'),[1.45,1880,990],[1.6,1940,1000],u,'fresh',()=>{KI.kitchenLights(c,'clean',.35,t)
   atTable(c,LX-40,t,{pose:t>B.lena+.4?'wave':'idle',face:'happy',flip:true},LENA.home);tableFront(c)
@@ -220,7 +221,7 @@ function list(c,hx,hy,t){const u=clamp((t-UNROLL)/1.0),k=E(u),b=u<1?0:Math.exp(-
 add(B.kauf-.04,B.messer-.04,(c,t,u)=>{const hit=t>UNROLL+1.2&&t<UNROLL+1.6,[sx,sy]=hit?shake(t,6):[0,0];c.save();c.translate(sx,sy)
  cam(c,KK,[1.3,1820,1060],[1.42,1830,1100],u,KLk,()=>{kL(c,t)
   atTable(c,LX,t,{pose:'idle',face:talk(t,B.kauf,B.messer-.6)||'smug',flip:true},LENA.home)
-  const up=t>B.kauf+.45,gulp=t>UNROLL+1.0;thomasSeat(c,t,{pose:up?'phone':'idle',face:gulp?(Math.floor(t*4)%2?'shocked':'scared'):up?'curious':'neutral'});tableFront(c)
+  const up=t>B.kauf+.45,gulp=t>UNROLL+1.0;thomasSeat(c,t,{pose:up?'phone':'idle',face:gulp?(1?'shocked':'scared'):up?'curious':'neutral'});tableFront(c)
   const hx=TX0+.33*SEAT_H,hy=SEAT_Y-.64*SEAT_H+6
   if(up)list(c,hx,hy,t);else note(c,2030,KI.TABLE.top+22,.8,.02)
   if(gulp){const g=t-UNROLL-1.0;c.save();c.globalAlpha=E(g/.2);O(c,TX0-SEAT_H*.2,SEAT_Y-SEAT_H*.93+g*30,9,14,'#9ad0ff',3);c.restore()}})

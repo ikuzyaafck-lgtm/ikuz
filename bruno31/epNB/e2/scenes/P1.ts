@@ -6,6 +6,7 @@
 // splatters the mirror «HATSCHI!» → hoodie into the washing machine, clean T-shirt grabbed from the basket, Wurst on the mat watching →
 // pull back: THOMAS.t2 in front of the mirror, sparkle «NEUER MANN» → BEDROOM: drawer, big diploma «DIPLOM-INGENIEUR · THOMAS», the
 // wedding photo slips out and falls, he freezes → «Okay, dann such ich mir Arbeit.» «ARBEIT!». HUD global (lead), top-left kept free.
+import {DOG} from '../../doggate'
 import {wurst} from '../../../core/actors'
 import {shadow} from '../../../core/style'
 import {T} from '../T'
@@ -41,7 +42,7 @@ const O=(c,x,y,a,b,f,l=6)=>{c.beginPath();c.ellipse(x,y,Math.max(.1,a),Math.max(
 const TX=(c,s,x,y,n,f,k:any=INK,wt='900')=>{c.save();c.font=wt+' '+n+'px '+F;c.textAlign='center';c.textBaseline='middle';c.lineJoin='round';if(k){c.lineWidth=n*.18;c.strokeStyle=k;c.strokeText(s,x,y)}c.fillStyle=f;c.fillText(s,x,y);c.restore()}
 type Cam=[number,number,number]
 function cam(c,kind,a:Cam,b:Cam,u,L,mid,post?,pre?,blur=0,front=true){const k=E(u),v=view2(c,kind,mix(a[0],b[0],k),mix(a[1],b[1],k),mix(a[2],b[2],k),blur);lookBg(c,L);pre&&pre(v);v.mid(()=>mid(v));if(front)v.front();lookChars(c,L);post&&post(v);return v}
-const S:any[]=[];const add=(t0,t1,draw)=>S.push({t0,t1,draw})
+const S:any[]=[];const add=(t0,t1,draw)=>S.push({t0,t1,draw:(c,t,u)=>{(globalThis as any).__SHOT=[t0,t1];return draw(c,t,u)}})
 // screen static (white noise) a 0..1
 function staticNoise(c,t,a){if(a<=0)return;c.save();let s=Math.floor(t*30)*7919+13;const rnd=()=>{s=(s*16807)%2147483647;return s/2147483647}
  c.globalAlpha=a*.85;c.fillStyle='#d8d8de';c.fillRect(0,0,1920,1080);for(let i=0;i<2600;i++){const g=Math.floor(rnd()*255);c.fillStyle='rgb('+g+','+g+','+g+')';c.fillRect(rnd()*1920,rnd()*1080,6+rnd()*18,3+rnd()*5)}
@@ -221,7 +222,7 @@ add(B.frau,B.nur,(c,t,u)=>{cam(c,BD.bedroomKind('night'),[1.12,980,870],[1.2,900
 function heart(c,x,y,s){c.save();c.translate(x,y);c.scale(s,s);c.beginPath();c.moveTo(0,30);c.bezierCurveTo(-56,-6,-36,-52,0,-26);c.bezierCurveTo(36,-52,56,-6,0,30);c.fillStyle='#e5302a';c.fill();c.lineWidth=5;c.strokeStyle=INK;c.stroke();c.restore()}
 add(B.nur,B.bad,(c,t,u)=>{cam(c,LV.livingKind('night'),[1.25,1500,930],[1.42,1520,960],u,'evening',()=>{LV.livingLights(c,.8,t,.6)
   const h=560*LV.lvS(1330);sitting(c,1380,1330,h,t,{pose:'idle',face:t>B.wurst?'happy':'sad'},THOMAS.t1,1)
-  const k=E((t-B.nur)/1.3),wx=mix(2000,1640,k),wy=1340,arr=k>=1;shadow(c,wx,wy,.27*560*.6);wurst(c,wx,wy-(arr?Math.abs(sin(t*6))*8:0),.27*560,t,{pose:arr?'idle':'walk',face:arr?'happy':'neutral',flip:true})
+  const k=E((t-B.nur)/1.3),wx=mix(2000,1640,k),wy=1340,arr=k>=1;DOG()&&shadow(c,wx,wy,.27*560*.6);wurst(c,wx,wy-(arr?Math.abs(sin(t*6))*8:0),.27*560,t,{pose:arr?'idle':'walk',face:arr?'happy':'neutral',flip:true})
   if(t>B.wurst){const hu=t-B.wurst;c.save();c.globalAlpha=E(hu/.2);heart(c,1560,1080-hu*60,1.1+.1*sin(t*8));c.restore()}})
  oldFilm(c,t);kwI(c,t,B.nur,B.wurst-.1,'NUR EINE GLAUBT DIR',960,230,100,'#ffffff','#ffe2a0');kwI(c,t,B.wurst,B.bad,'WURST.',960,230,140,'#ffd34a','#ff9a00')})
 
@@ -294,12 +295,12 @@ add(B.shirt,B.wurst2,(c,t,u)=>{bath(c,t,[1.42,1840,1060],[1.5,1850,1040],u,()=>{
  kwI(c,t,W('sauberes',34.5),B.wurst2,'SAUBER!',1180,280,96,'#ffffff','#cfefff')})
 // B8 · wurst2–im: low on Wurst on the bath mat, watching (head tilts), drum spinning behind
 add(B.wurst2,B.im,(c,t,u)=>{bath(c,t,[1.85,1900,1160],[2.0,1890,1170],u,()=>{drum(c,t,t-DOOR_SHUT)
-  const wx=BA.MAT.x,wy=BA.MAT.y-6,tl=.1*sin(t*1.8);shadow(c,wx,wy,WH*.6);c.save();c.translate(wx,wy);c.rotate(tl*.4);wurst(c,0,0,WH,t,{pose:'idle',face:Math.floor(t*.8)%2?'listening':'curious' as any,flip:true});c.restore()},null,false)})
+  const wx=BA.MAT.x,wy=BA.MAT.y-6,tl=.1*sin(t*1.8);shadow(c,wx,wy,WH*.6);c.save();c.translate(wx,wy);c.rotate(tl*.4);wurst(c,0,0,WH,t,{pose:'idle',face:1?'listening':'curious' as any,flip:true});c.restore()},null,false)})
 // B9 · im–schub: pull back: THOMAS.t2 in front of the mirror, sparkle — «NEUER MANN»
 add(B.im,B.schub,(c,t,u)=>{bath(c,t,[1.75,1650,1100],[1.0,1320,860],clamp(u*1.3),()=>{drum(c,t,t-DOOR_SHUT)
   shadow(c,TH.x,TH.y,150);person(c,TH.x,TH.y,TH_H,t,{pose:t>B.anderer?'wave':'idle',face:t>B.anderer?'grin':'proud'},THOMAS.t2)
   sparkle(c,TH.x-20,TH.y-560,260,(t-B.im-.7)/.8);sparkle(c,TH.x+40,TH.y-420,200,(t-B.anderer)/.8)
-  const wx=BA.MAT.x,wy=BA.MAT.y-6;shadow(c,wx,wy,WH*.6);wurst(c,wx,wy-(t>B.anderer?Math.abs(sin(t*7))*10:0),WH,t,{pose:'idle',face:t>B.anderer?'happy':'surprised',flip:true})},null,u>.6)
+  const wx=BA.MAT.x,wy=BA.MAT.y-6;DOG()&&shadow(c,wx,wy,WH*.6);wurst(c,wx,wy-(t>B.anderer?Math.abs(sin(t*7))*10:0),WH,t,{pose:'idle',face:t>B.anderer?'happy':'surprised',flip:true})},null,u>.6)
  if(t>B.anderer){flash(c,(t-B.anderer)/.35);kwI(c,t,B.anderer,B.schub,'NEUER MANN',1000,320,150,'#ffd34a','#ff9a00')}})
 
 // ================================================================ 4 · BEDROOM — drawer, diploma, wedding photo, «Arbeit!»

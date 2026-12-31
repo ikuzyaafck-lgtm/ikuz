@@ -7,6 +7,7 @@
 // shoulders: police → «ILLEGALE KREDITE» «ERPRESSUNG» «ZURÜCKGEZAHLT» → handcuffs insert «FESTGENOMMEN» → hall applauds, Lena hugs
 // Thomas «Danke, dass du zurückgekommen bist.» → bittersweet slow push-in on Thomas. HUD global (lead): P6.hud.json.
 // Own set (registered here): 'hallAudP6' = the same hall seen FROM THE STAGE (tiered audience rows, front row, exit door at the top).
+import {DOG} from '../../doggate'
 import {wurst} from '../../../core/actors'
 import {felix} from '../../../core/friends'
 import {shadow} from '../../../core/style'
@@ -42,8 +43,8 @@ const L=(c,col,w,...a)=>{c.beginPath();c.moveTo(a[0],a[1]);for(let i=2;i<a.lengt
 const TX=(c,s,x,y,n,f,k:any=INK,wt='900',mw?:number)=>{c.save();c.font=wt+' '+n+'px '+F;c.textAlign='center';c.textBaseline='middle';c.lineJoin='round';if(k){c.lineWidth=n*.18;c.strokeStyle=k;c.strokeText(s,x,y,mw)}c.fillStyle=f;c.fillText(s,x,y,mw);c.restore()}
 type Cam=[number,number,number]
 function cam(c,kind,a:Cam,b:Cam,u,Lk,mid,post?,o:any={}){const k=o.lin?clamp(u):E(u),v=view2(c,kind,mix(a[0],b[0],k),mix(a[1],b[1],k),mix(a[2],b[2],k),o.blur||0,o.W||1920,o.H||1080);lookBg(c,Lk);v.mid(()=>mid(v));if(!o.noFront)v.front();lookChars(c,Lk);post&&post(v);return v}
-const S:any[]=[];const add=(t0,t1,draw)=>S.push({t0,t1,draw})
-const talk=(t,a,b,f='talk')=>t>a&&t<b&&Math.floor(t*7)%3!==2?f:null
+const S:any[]=[];const add=(t0,t1,draw)=>S.push({t0,t1,draw:(c,t,u)=>{(globalThis as any).__SHOT=[t0,t1];return draw(c,t,u)}})
+const talk=(t,a,b,f='talk')=>t>a&&t<b&&1?f:null
 // whip-pan streaks (screen space), u 0..1
 function whip(c,u,dir=1){if(u<0||u>1)return;const a=(1-u)**1.5;c.save();c.globalAlpha=a*.55;for(let k=0;k<26;k++){const y=(k*389)%1080,w=300+(k*211)%700,x=((k*577+u*2400*dir)%2400+2400)%2400-240
   c.fillStyle=k%3?'#ffffff':'#ffd84a';c.fillRect(x,y,w,6+(k%4)*3)}c.restore()}
@@ -186,7 +187,7 @@ function audience(c,t,v,o:any={}){const [ox,,sc]=v.tr(1),vis=(x,h)=>{const sx=ox
  if(vis(CAST.vogel,fh))castP(c,CAST.vogel,fy-jj(5),fh,t+3,P2('vogel',{face:'neutral'}),VOGEL)
  // Wurst standing on her seat cushion (seat top = lip line), tiny bow on the collar
  if(vis(CAST.wurst,fh)){const p=P2('wurst',{face:'happy'}),wx=CAST.wurst,wy=FR.lip-4-jj(6)*1.4,wh=fh*.28
-  R(c,wx-fh*.2,FR.lip-6,fh*.4,30,'#d8404a',5,10);shadow(c,wx,wy,wh*.45);wurst(c,wx,wy,wh,t,{pose:p.pose,face:p.face,flip:p.flip})
+  R(c,wx-fh*.2,FR.lip-6,fh*.4,30,'#d8404a',5,10);DOG()&&shadow(c,wx,wy,wh*.45);wurst(c,wx,wy,wh,t,{pose:p.pose,face:p.face,flip:p.flip})
   bow(c,wx+(p.flip?-1:1)*wh*.36,wy-wh*.62,wh/260)}
  o.afterFront&&o.afterFront()
  // stage lip
@@ -381,14 +382,14 @@ add(B.gehoert-.04,B.hinter-.04,(c,t,u)=>{const hh=hS(LF[1])
  kwI(c,t,B.noch,B.hinter+.1,'NOCH 100.000 €?!',960,230,120,'#ff5a5a','#c4001a')})
 // 24 · «Hinter ihm legen sich zwei Hände auf seine Schultern.» two officers step out behind him; hands land on his shoulders
 const HANDS=B.haende+.05
-const copPos=(t)=>{const k=E((t-B.hinter-.1)/1.0);return [[mix(KX-200,KX-125,k),mix(830,LF[1]-30,k)],[mix(KX+40,KX+85,k),mix(830,LF[1]-40,k)]]}
+const copPos=(t)=>{const k=E((t-B.hinter-.1)/1.0);return [[mix(KX-200,KX-95,k),mix(830,LF[1]-12,k)],[mix(KX+40,KX+80,k),mix(830,LF[1]-22,k)]]}
 function arrest(c,t,o:any={}){const hh=hS(LF[1]),kh=hS(LF[1]),P=o.cops||copPos(t),on=t>HANDS
  P.forEach(([x,y],k)=>cop(c,x,y,hS(y),t+k,{pose:o.copPose?.[k]||'idle',face:o.copFace?.[k]||'neutral',flip:k===1}))
  lena(c,LF[0]+(o.lenaDx||0),LF[1],hh,t,{pose:'idle',face:o.lenaFace||'shocked',flip:true})
  kralle(c,KX,LF[1]-5,kh,t,{pose:o.kPose||'idle',face:o.kFace||(on?'surprised':'smug')})
  if(o.cheque!==false)cheque(c,o.chX??KX+105,o.chY??LF[1]-hh*.62,.55*HA.hallS(LF[1])*1.4,.12+.05*sin(t*6))
- if(on){const a=E((t-HANDS)/.15);for(const d of [-1,1]){const sx=KX+d*kh*.17,sy=LF[1]-5-kh*.6-(1-a)*30
-   c.save();c.globalAlpha=a;L(c,INK,kh*.075,sx+d*kh*.08,sy+kh*.06,sx,sy);L(c,'#2c4f86',kh*.055,sx+d*kh*.08,sy+kh*.06,sx+d*kh*.01,sy+kh*.01);O(c,sx,sy-kh*.005,kh*.05,kh*.038,'#f5d3b3',Math.max(2,kh*.009));c.restore()}}}
+ // V2: no separate floating hands — the two officers step right up to him and stay at his sides until they lead him away
+}
 add(B.hinter-.04,B.polizei-.04,(c,t,u)=>{const hh=hS(LF[1])
  cam(c,HALL,[2.3,KX+40,LF[1]-hh*.6],[2.6,KX,LF[1]-hh*.7],u,'inside',(v)=>{HA.hallBeams(c,t,.6)
   hallPeople(c,t,{aud:false,lenaFront:true,hostFront:true,front:()=>arrest(c,t,{})})})

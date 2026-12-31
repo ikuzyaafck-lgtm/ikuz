@@ -16,7 +16,13 @@ import H6 from './scenes/P6.hud.json'
 import {makeTrack,hudE1,endFade} from '../longkit'
 import {T} from './T'
 const PARTS=[P1,P2,P3,P4,P5,P6],W=1920,H=1080,track=makeTrack(([] as any[]).concat(H1 as any,H2 as any,H3 as any,H4 as any,H5 as any,H6 as any))
+// V2 (Kuzya 31.12): Wurst ~50–60 % less — she is drawn only in shots whose VO mentions her (Wurst/Hund/lecken/bellen/…)
+const DOGW=/^(wurst|hund|hunde|hundchen|dackel|leck|leckt|lecken|bellt|bellen|kläfft|napf|gassi|schwanz|pfote|pfoten|futter|fressen|frisst|leine|dog)/
+const WORDS:any[]=(T as any).segs.flatMap((s:any)=>s.w).map((w:any)=>[w[0],String(w[2]).toLowerCase().replace(/[^a-zäöüß]/g,'')])
+const GC:any={};(globalThis as any).__DOGGATE=()=>{const s=(globalThis as any).__SHOT;if(!s)return true;const k=s[0]+'_'+s[1]
+ if(!(k in GC))GC[k]=WORDS.some(w=>w[0]>=s[0]-.4&&w[0]<=s[1]+.2&&DOGW.test(w[1]));return GC[k]}
 export function paintAt(c,t){
+ (globalThis as any).__SHOT=null
  let p=PARTS[0];for(const q of PARTS)if(t>=q.t0)p=q
  c.save();p.draw(c,t);c.restore()
  c.save();hudE1(c,t,track(t));c.restore()

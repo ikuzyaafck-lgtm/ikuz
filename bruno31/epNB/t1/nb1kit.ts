@@ -51,18 +51,21 @@ const PANTS=['#2e3240','#3a4a6a','#4a3a2a','#22222a','#5a5a6a','#3a3a44']
 export function customer(c,x,y,h,t,i,o:any={}){const k=CK[i%CK.length],[s1,s2]=SHIRTS[(i*3)%SHIRTS.length],pc=PANTS[(i*5)%PANTS.length]
  const fem=k==='astro2';sideP(c,k,x,y,h,t+i*.7,{face:o.face||'neutral',flip:o.flip,pose:o.pose},{shirt:s1,shirtDark:s2,pants:pc},pc,fem&&i%2?{c:pc,len:250}:undefined)}
 // Thomas / Lena sitting on the floor: upper body via person() (clipped at the hips), bent legs in the look's trouser colour
+// V2 (Kuzya 31.12): sitting = FRONT view, everything flat like the model (no round/oval stroked legs): torso clipped at the hip,
+// a flat trouser lap, two flat trouser shins straight down to the floor, flat shoes. dir shifts the knees a little to one side.
+// V2 (Kuzya 31.12): sitting = FRONT view, everything flat like the model (no round/oval stroked legs). Same placement as before
+// (torso clipped at the hip ≈ y−.065h): a flat trouser lap (thighs towards us) + two flat shoes in front. Knees: two soft bumps.
 export function sitting(c,x,y,h,t,o,L:Look,dir=1){
- shadow(c,x+dir*h*.15,y,h*.4)
- const tc=(L.trousers&&L.trousers.c)||L.patch.pants||'#3a3a44',sc=L.patch.shoes||'#3a2e2a',lw=max(3,h*.009)
- const hip=[x+dir*h*.03,y-h*.07],knee=[x+dir*h*.21,y-h*.24],foot=[x+dir*h*.31,y-h*.03],knee2=[x+dir*h*.28,y-h*.19],foot2=[x+dir*h*.41,y-h*.03]
- const leg=(a,b,w,seed)=>{c.save();c.lineCap='round';c.lineJoin='round';c.beginPath();c.moveTo(hip[0],hip[1]);c.lineTo(a[0],a[1]);c.lineTo(b[0],b[1]);c.lineWidth=w+lw*2;c.strokeStyle='#120c14';c.stroke();c.lineWidth=w;c.strokeStyle=tc;c.stroke()
-  if(L.pstains){c.fillStyle='rgba(70,58,30,.45)';for(let k=0;k<3;k++){const u=.25+k*.3,px=hip[0]+(a[0]-hip[0])*u,py=hip[1]+(a[1]-hip[1])*u;c.beginPath();c.ellipse(px+((seed+k)%2?6:-6),py,h*.018,h*.013,0,0,7);c.fill()}}
-  c.restore()}
- const shoe=(p)=>{c.save();c.beginPath();c.ellipse(p[0]+dir*h*.035,p[1]-h*.005,h*.065,h*.032,0,0,7);c.fillStyle=sc;c.fill();c.lineWidth=lw;c.strokeStyle='#120c14';c.stroke();c.restore()}
- leg(knee2,foot2,h*.12,1);shoe(foot2)                                            // far leg
- c.save();c.beginPath();c.rect(x-h,y-h*2,h*2,h*2-h*.065);c.clip();person(c,x,y+h*.3,h,t,o,L);c.restore()
- leg(knee,foot,h*.125,2);shoe(foot)                                              // near leg (knee up)
- return {knee}}
+ shadow(c,x,y,h*.36)
+ const tc=(L.trousers&&L.trousers.c)||(L.skirt&&L.skirt.c)||L.patch.pants||'#3a3a44',sc=L.patch.shoes||'#3a2e2a',lw=max(3,h*.0075),INKc='#120c14'
+ const hipY=y-h*.065,ox=dir*h*.012
+ c.save();c.beginPath();c.rect(x-h,y-h*2,h*2,h*2-h*.065+h*.004);c.clip();person(c,x,y+h*.3,h,t,o,L);c.restore()
+ c.lineJoin='round'
+ c.beginPath();c.moveTo(x-h*.122,hipY-h*.008);c.lineTo(x+h*.122,hipY-h*.008);c.lineTo(x+ox+h*.132,y-h*.03);c.quadraticCurveTo(x+ox+h*.07,y-h*.0,x+ox,y-h*.022);c.quadraticCurveTo(x+ox-h*.07,y-h*.0,x+ox-h*.132,y-h*.03);c.closePath()
+ c.fillStyle=tc;c.fill();c.lineWidth=lw;c.strokeStyle=INKc;c.stroke()
+ c.beginPath();c.moveTo(x+ox,hipY+h*.004);c.lineTo(x+ox,y-h*.024);c.lineWidth=lw*.8;c.stroke()
+ for(const sd of [-1,1]){c.beginPath();c.roundRect(x+ox+sd*h*.075-h*.05,y-h*.03,h*.1,h*.036,h*.014);c.fillStyle=sc;c.fill();c.lineWidth=lw;c.strokeStyle=INKc;c.stroke()}
+ return {knee:[x+ox+dir*h*.07,y-h*.03]}}
 // ---------- props
 export function suitcase(c,x,y,s){c.save();c.translate(x,y);c.scale(s,s);c.lineJoin='round';c.lineWidth=6;c.strokeStyle='#211424'
  c.beginPath();c.moveTo(-30,-200);c.lineTo(-30,-300);c.lineTo(30,-300);c.lineTo(30,-200);c.lineWidth=8;c.stroke();c.lineWidth=6

@@ -5,6 +5,7 @@
 // (shared cast MEYER) with her little dog comes down; on «Guten Abend» the lamp dies, only the dog's eyes glow (retention 5);
 // «Du lächelst? Hast du wieder getrunken?…», she leaves → ground-floor door: Felix shakes his head, door shut → «MINUS 110 %» →
 // QUESTION 1 (push-in, 1-s music pause 137.55–138.55 keeps moving). HUD top-left is global (lead). Times follow the VO via T.w.
+import {DOG} from '../../doggate'
 import {wurst} from '../../../core/actors'
 import {felix} from '../../../core/friends'
 import {shadow} from '../../../core/style'
@@ -42,7 +43,7 @@ type Cam=[number,number,number]
 const soft=(c,u,a)=>{if(u<0||u>1)return;c.save();c.globalAlpha=a*(u<.15?u/.15:1-(u-.15)/.85);c.fillStyle='#fff';c.fillRect(0,0,1920,1080);c.restore()}
 function cam(c,kind,a:Cam,b:Cam,u,L,mid,post?,lin=false){const k=lin?clamp(u):E(u),v=view2(c,kind,mix(a[0],b[0],k),mix(a[1],b[1],k),mix(a[2],b[2],k));lookBg(c,L);v.mid(()=>mid(v));v.front();lookChars(c,L);if(post)post(v);return v}
 const NIGHT=(c)=>tint(c,'#5a64a0',.28)            // indoor night: cool ambience, lamps carry the warmth (as in the teaser)
-const S:any[]=[];const add=(t0,t1,draw)=>S.push({t0,t1,draw})
+const S:any[]=[];const add=(t0,t1,draw)=>S.push({t0,t1,draw:(c,t,u)=>{(globalThis as any).__SHOT=[t0,t1];return draw(c,t,u)}})
 // blink control: core people blink when (t+0.9)%3.29<.095 → clock that blinks exactly at time b (and every 3.29 s after)
 const blinkClock=(t,b)=>t-b+2.392+3.29*40
 // closed eyes for sleeping (permanent blink window, slight breathing)
@@ -204,7 +205,7 @@ function meierScene(c,t,o:any){const [mx,my,k]=meierPos(t),walk=k<1
  const d1=ST.stairPt(Math.max(0,MS-1)),dh=DOGH(MH);let dx=walk?mx-80:d1[0]-20,dy=walk?my+40:d1[1]
  if(leave>0){dx=mix(dx,dx-1500,leave);dy=mix(dy,1300,leave)}
  const bark=t>B.zuckt&&t<B.zuckt+.9
- shadow(c,dx,dy,dh*.6);wurst(c,dx,dy,dh,t,{pose:leave>0?'run':walk?'walk':bark?'bark':'idle',face:bark?'bark':'neutral',flip:walk||leave>0})
+ shadow(c,dx,dy,dh*.6);wurst(c,dx,dy,dh*.9,t,{pose:leave>0?'run':walk?'walk':bark?'bark':'idle',face:bark?'bark':'neutral',flip:walk||leave>0,outfit:'meyer_dog',other:true}) // V2: her OWN dog, not Wurst
  let x=mx-rec*40,y=my;if(leave>0){x=mix(mx,mx-1500,leave);y=mix(my,1310,leave)}
  castP(c,x,y,MH,t,{pose:leave>0?'walk':walk?'walk':rec&&t<B.du2?'panic':o.pose||'idle',face:o.face||(rec?'shocked':'neutral'),flip:walk||leave>0,tilt:rec&&t<B.du2?-.1:0},MEYER)
  return {dx,dy,dh}}

@@ -341,7 +341,7 @@ function drawCarrotHead(c: CanvasRenderingContext2D, ex: Expression, lw: number,
 }
 
 /** Body canvas: 512x768 logical. Shoulders at y~40, feet at the bottom. Arms drawn separately. */
-/** withLegs=false (Bruno kinds only): torso only — legs come from drawThigh/drawShin/drawPelvis. */
+/** withLegs=false (all kinds): torso only — legs come from drawThigh/drawShin/drawPelvis. */
 export function drawBody(c: CanvasRenderingContext2D, kind: CharacterKind, lw = 8, withLegs = true) {
   const s = SPECS[kind];
   const cx = 256;
@@ -366,7 +366,7 @@ export function drawBody(c: CanvasRenderingContext2D, kind: CharacterKind, lw = 
     return;
   }
   if (s.hoodie) return drawBrunoBody(c, s, lw, withLegs);
-  legs(s.pants);
+  if (withLegs) legs(s.pants); // withLegs=false: articulated rigs (man/person) draw their own legs + shoes (no static legs through clothes)
   // torso (rounded bean) — flat fill, no cel band
   const torso = () => { c.moveTo(cx - 118, 40); c.quadraticCurveTo(cx, 4, cx + 118, 40); c.quadraticCurveTo(cx + 148, 270, cx + 118, 486); c.quadraticCurveTo(cx, 516, cx - 118, 486); c.quadraticCurveTo(cx - 148, 270, cx - 118, 40); c.closePath(); };
   outlined(c, torso, s.shirt, lw);

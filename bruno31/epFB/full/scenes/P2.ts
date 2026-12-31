@@ -198,27 +198,27 @@ add(BT.was-.08,BT.kabine-.15,(c,t,u)=>{const a=(t<BT.was+.4||(t>BT.bist&&t<BT.bi
  kw(c,t,BT.bist,BT.kabine-.15,'KRANK ODER FAUL?',960,950,120,'#ff5a50')})
 // ================================================================= LOCKER ROOM · KIT MAN CORNER
 const FX=1960,FY=1230,FH=620*LK.lockS(FY),BX=1560,BY=1250,BH=640*LK.lockS(BY)
-function felixFold(c,t,mode='idle'){shadow(c,FX,FY,140*LK.lockS(FY));felix(c,FX,FY,FH,t,mode)}
+function felixFold(c,t,mode='idle'){shadow(c,FX,FY,140*LK.lockS(FY));felix(c,FX,FY,FH,t,mode,'12')}
 const lamp=(c,t)=>{for(const [lx,ly] of LK.LAMPS)light(c,lx+18*sin(t*1.3),ly+60,300,'#ffd89a',.12)}
 // 6 · wide: Bruno enters (door), Felix among balls + shirts, folding the No. 9 shirt
 add(BT.kabine-.15,BT.kumpel-.12,(c,t,u)=>{
  cam(c,'lockerFB',[.9,1300,860],[1.02,1460,900],u,'inside',()=>{lamp(c,t);kitCorner(c,t)
-  felixFold(c,t,'idle');shirtFold(c,FX+FH*.02,FY-FH*.36,FH/640*1.1,.5+.5*sin(t*3))
+  felixFold(c,t,'idle')
   const k=clamp((t-BT.kabine-.1)/1.6),bx=mix(500,BX-80,k),by=mix(1200,BY,k),s=LK.lockS(by);shadow(c,bx,by,150*s);brunoKit(c,bx,by,640*s,t,{pose:k<1?'walk':'idle',face:'sad'})})})
 // 7 · «Dein bester Kumpel Felix» — Felix medium, smiles, shirt folded; FELIX keyword
 add(BT.kumpel-.12,BT.schaut-.1,(c,t,u)=>{
  cam(c,'lockerFB',[1.6,1900,990],[1.72,1930,980],u,'inside',()=>{lamp(c,t);kitCorner(c,t)
-  felixFold(c,t,'smile');shirtFold(c,FX+FH*.02,FY-FH*.36,FH/640*1.1,clamp((t-BT.kumpel)/.8))})
+  felixFold(c,t,'smile')})
  kw(c,t,BT.felix-.05,BT.schaut-.1,'FELIX',560,330,170,'#40e0d0')})
 // 8 · two-shot, very slow push: the long look («Er schaut dich lange an. Dann fragt er leise.»)
 add(BT.schaut-.1,BT.du1-.1,(c,t,u)=>{
  cam(c,'lockerFB',[1.3,1760,960],[1.55,1760,950],u,'inside',()=>{lamp(c,t);kitCorner(c,t)
-  felixFold(c,t,'idle');shirtFold(c,FX+FH*.02,FY-FH*.36,FH/640*1.1,1)
+  felixFold(c,t,'idle')
   shadow(c,BX,BY,150*LK.lockS(BY));brunoKit(c,BX,BY,BH,t,{pose:'idle',face:t<BT.fragt?'worried':'scared'})
   const rk=((t-BT.schaut)*.25)%1,rx=mix(1300,1450,rk);ball(c,rx,1370-30,30,rk*6)},{lin:1})})
 // 9 · Felix close: «Du kannst nicht spielen, oder?»
 add(BT.du1-.1,BT.nix-.1,(c,t,u)=>{
- cam(c,'lockerFB',[2.2,1960,880],[2.35,1960,870],u,'inside',()=>{lamp(c,t);kitCorner(c,t);felixFold(c,t,t<BT.oder+.4?'talk':'idle');shirtFold(c,FX+FH*.02,FY-FH*.36,FH/640*1.1,1)},{lin:1})})
+ cam(c,'lockerFB',[2.2,1960,880],[2.35,1960,870],u,'inside',()=>{lamp(c,t);kitCorner(c,t);felixFold(c,t,t<BT.oder+.4?'talk':'idle')},{lin:1})})
 // 10 · Bruno close: he nods (twice)
 add(BT.nix-.1,BT.solft-.1,(c,t,u)=>{const nd=Math.max(0,sin((t-BT.nix)*PI*4))*(t>BT.nix&&t<BT.nix+.5?1:0)
  cam(c,'lockerFB',[2.25,1560,880],[2.4,1560,875],u,'inside',()=>{lamp(c,t)
@@ -226,7 +226,7 @@ add(BT.nix-.1,BT.solft-.1,(c,t,u)=>{const nd=Math.max(0,sin((t-BT.nix)*PI*4))*(t
 // 11 · two-shot: Felix smiles «Ich sag's keinem.»
 add(BT.solft-.1,BT.aber-.1,(c,t,u)=>{
  cam(c,'lockerFB',[1.5,1750,950],[1.62,1790,940],u,'inside',()=>{lamp(c,t);kitCorner(c,t)
-  felixFold(c,t,t<BT.sag?'smile':'talk');shirtFold(c,FX+FH*.02,FY-FH*.36,FH/640*1.1,1)
+  felixFold(c,t,t<BT.sag?'smile':'talk')
   shadow(c,BX,BY,150*LK.lockS(BY));brunoKit(c,BX,BY,BH,t,{pose:'idle',face:t<BT.sag+.5?'surprised':'smile'})})})
 // 12 · «Aber dann musst du es lernen. In sechs Tagen.» — Felix tosses Bruno a ball, Bruno catches it → 6 TAGE (hit)
 const TTOSS=BT.aber+.1,TCATCH=TTOSS+.6

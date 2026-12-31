@@ -5,6 +5,7 @@
 // → «10 %» red hit → QUESTION 3 «Was würdest du jetzt tun?» (slow push-in; 1 s music pause keeps moving)
 // → CTA over a pull-out from the flat window to the night facade of Haus 12, Kralle's silhouette walks away; «FORTSETZUNG FOLGT».
 // HUD (VERTRAUEN / KONTO) is global (lead) — top-left x<480,y<220 kept free. Times follow the VO via T.w. Lead adds the final fade.
+import {DOG} from '../../doggate'
 import {wurst} from '../../../core/actors'
 import {shadow} from '../../../core/style'
 import {T} from '../T'
@@ -96,7 +97,7 @@ function endCard(c,t){const a=E((t-B.teil)/.3)*(1-E((t-FF+.1)/.3));if(a<=0)retur
 // ---------------------------------------------------------------- camera helper
 function cam(c,kind,a,b,u,LK,mid,o:any={}){const k=(o.lin?clamp(u):E(u)),v=view2(c,kind,mix(a[0],b[0],k),mix(a[1],b[1],k),mix(a[2],b[2],k),o.blur||0);lookBg(c,LK);o.far&&v.far(()=>o.far(v));o.pre&&o.pre(v);v.mid(()=>mid(v));v.front();lookChars(c,LK);o.post&&o.post(v);return v}
 const S:any[]=[]
-const add=(t0,t1,draw)=>S.push({t0,t1,draw})
+const add=(t0,t1,draw)=>S.push({t0,t1,draw:(c,t,u)=>{(globalThis as any).__SHOT=[t0,t1];return draw(c,t,u)}})
 const talk=(t,a,b,rate=6)=>t>a&&t<b&&Math.floor(t*rate)%3!==0
 // ================================================================ KITCHEN — Saturday breakfast (clean, day)
 const KC=KI.kitchenKind('clean','day'),KL='fresh'
@@ -109,7 +110,7 @@ function tableFront(c){const TB=KI.TABLE
 const SEAT_Y=1290,SEAT_H=560*KI.ksS(1130)
 function atTable(c,x,t,o,Lk){c.save();c.beginPath();c.rect(x-600,0,1200,KI.TABLE.top+8);c.clip();person(c,x,SEAT_Y,SEAT_H,t,o,Lk);c.restore()}
 function mug(c,x,y,s){c.save();c.translate(x,y);c.scale(s,s);R(c,-22,-44,44,44,'#e5302a',4,6);O(c,26,-24,12,14,'',5);c.restore()}
-const wurstBowl=(c,t)=>{const s=KI.ksS(KI.BOWL[1]),h=.28*560*s,x=KI.BOWL[0]+h*.95;shadow(c,x,KI.BOWL[1]+4,h*.6);wurst(c,x,KI.BOWL[1]+4,h,t,{face:'happy',flip:true,tilt:-.45+.07*sin(t*26)})}
+const wurstBowl=(c,t)=>{const s=KI.ksS(KI.BOWL[1]),h=.28*560*s,x=KI.BOWL[0]+h*.95;DOG()&&shadow(c,x,KI.BOWL[1]+4,h*.6);wurst(c,x,KI.BOWL[1]+4,h,t,{face:'happy',flip:true,tilt:-.45+.07*sin(t*26)})}
 // 1 · «Samstag.» wide warm breakfast: Thomas + Lena at the table, Wurst eats
 add(B.t0,B.es-.06,(c,t,u)=>{cam(c,KC,[1.12,1560,860],[1.2,1690,880],u,KL,()=>{
   wurstBowl(c,t);atTable(c,1990,t,{pose:'idle',face:'smile'},THOMAS.t2);atTable(c,2230,t,{pose:'idle',face:'happy',flip:true},LENA.home);tableFront(c)
@@ -124,7 +125,7 @@ function doorShot(c,t,a,b,u,o:any={}){const op=o.closed?0:OPEN(t),k=o.lin?clamp(
  DO.doorFront(c,v)
  v.mid(()=>{DO.doorLeaf(c,op);o.ring&&o.ring()
   if(!o.noT){const [tx,ty]=o.tpos||DO.SPOTS.thomas;guy(c,tx,ty,640,t,{pose:o.tpose||'idle',face:o.tface||'shocked',flip:o.tflip},o.tlook||THOMAS.t2)}
-  if(!o.noW){const [wx,wy]=DO.SPOTS.wurst;shadow(c,wx,wy,80);wurst(c,wx,wy,180,t,{pose:o.wpose||'idle',face:o.wface||'listening'})}})
+  if(!o.noW){const [wx,wy]=DO.SPOTS.wurst;DOG()&&shadow(c,wx,wy,80);wurst(c,wx,wy,180,t,{pose:o.wpose||'idle',face:o.wface||'listening'})}})
  v.front();lookChars(c,o.L||'inside');DO.doorLights(c,v,0,op);return v}
 // 2 · «Es klingelt.» bell rings, Thomas comes in from the left, Wurst barks at the door
 add(B.es-.06,B.in-.06,(c,t,u)=>{const p=E((t-B.es)/.8);doorShot(c,t,[.9,1250,885],[.96,1270,880],u,{closed:1,tpos:[mix(420,820,p),1440],tpose:p<1?'walk':'idle',tface:'curious',

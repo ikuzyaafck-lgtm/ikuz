@@ -6,6 +6,7 @@
 // cold flashback inserts (old Thomas pushes the fridge out, Spielhalle chips «KASINO», money gone, car towed «AUTO WEG»)
 // → «Du setzt dich. Das… war ich nicht.» → «Doch. Wie immer.» → «Haben wir gar kein Geld mehr?» → «Nichts.» → «MINUS 120 %».
 // HUD (VERTRAUEN) is global (lead) — top-left x<480,y<220 kept free. Times follow the VO via T.w.
+import {DOG} from '../../doggate'
 import {wurst} from '../../../core/actors'
 import {shadow} from '../../../core/style'
 import {T} from '../T'
@@ -83,11 +84,11 @@ function towTruck(c,x,y,s,t){c.save();c.translate(x,y);c.scale(s,s);c.lineJoin='
  c.save();c.globalAlpha=.35;c.fillStyle='#1a1020';c.beginPath();c.ellipse(130,2,260,16,0,0,7);c.fill();c.restore()
  R(c,-60,-110,300,60,'#e8a030',6,8);PG(c,'#f2b23a',6,240,-50,240,-200,330,-200,380,-130,390,-50);PG(c,'#9fdcff',5,255,-185,322,-185,360,-132,255,-132)
  L(c,INK,14,40,-110,-60,-230,-110,-150);L(c,'#5a5a64',8,40,-110,-60,-230,-110,-150);L(c,INK,4,-110,-150,-110,-90);O(c,-110,-86,8,8,'',4)
- const bl=Math.floor(t*4)%2;O(c,285,-210,14,8,bl?'#ff9a2a':'#7a4a1a',4);for(const w of [0,300]){O(c,w,-36,40,40,'#2a2238',6);O(c,w,-36,15,15,'#cfd3dc',3)}
+ const bl=1;O(c,285,-210,14,8,bl?'#ff9a2a':'#7a4a1a',4);for(const w of [0,300]){O(c,w,-36,40,40,'#2a2238',6);O(c,w,-36,15,15,'#cfd3dc',3)}
  TX(c,'ABSCHLEPP',90,-80,30,'#211424',0);c.restore()}
 // Wurst; tw (optional) = separate time for the rump + tail (keeps the tail still / lets it wag exactly once while head, ears and
 // legs live on t). Split line at rig x −.40 (between the back legs and the tail pivot).
-function dog(c,x,y,h,t,o:any,tw?:number){shadow(c,x,y,h*.6)
+function dog(c,x,y,h,t,o:any,tw?:number){if(!DOG())return;shadow(c,x,y,h*.6)
  if(tw===undefined){wurst(c,x,y,h,t,o);return}
  const d=o.flip?-1:1,k=h/.714,sx=x-d*.40*k
  c.save();c.beginPath();if(d<0)c.rect(x-3*h,y-3*h,sx-(x-3*h),4*h);else c.rect(sx,y-3*h,3*h,4*h);c.clip();wurst(c,x,y,h,t,o);c.restore()
@@ -119,7 +120,7 @@ function qcard(c,t,t0,t1){if(t<t0||t>t1)return;const a=E((t-t0)/.3)*(1-E((t-t1+.
 function cam(c,kind,a,b,u,LK,mid,o:any={}){const k=(o.lin?clamp(u):E(u)),v=view2(c,kind,mix(a[0],b[0],k),mix(a[1],b[1],k),mix(a[2],b[2],k),o.blur||0);lookBg(c,LK);o.pre&&o.pre(v);v.mid(()=>mid(v));v.front();lookChars(c,LK);o.post&&o.post(v);return v}
 const scr=(v,X,Y)=>{const [x,y,s]=v.tr(1);return [x+X*s,y+Y*s]}
 const S:any[]=[]
-const add=(t0,t1,draw)=>S.push({t0,t1,draw})
+const add=(t0,t1,draw)=>S.push({t0,t1,draw:(c,t,u)=>{(globalThis as any).__SHOT=[t0,t1];return draw(c,t,u)}})
 // ================================================================ HALLWAY (flatNB_living day, warm)
 const HK=LV.livingKind('day'),HL='gold'
 const SY=1340,TH=540,BX=980,BY=1348,WY=1310,WH=.29*TH
@@ -148,7 +149,7 @@ add(B.schuett-.08,B.ich-.05,(c,t,u)=>{cam(c,HK,[1.45,780,1060],[1.5,740,1070],u,
   hallLight(c)})})
 // 5 · «Ich tu dir nichts. Versprochen.» close on Thomas (sitting), soft push
 add(B.ich-.05,B.schaut-.45,(c,t,u)=>{const x=thX(t);cam(c,HK,[2.0,560,1060],[2.2,555,1050],u,HL,()=>{
-  dogBowl(c,BX,BY,120,1);sitting(c,x,SY,TH,t,{pose:'idle',face:(t>B.verspr-.05&&t<B.verspr+.55)||(t<WE('nichts',251)&&Math.floor(t*6)%2)?'talk':'smile'},THOMAS.t1,1);pouch(c,x-TH*.2,SY+4,.7,-1.45);hallLight(c)},
+  dogBowl(c,BX,BY,120,1);sitting(c,x,SY,TH,t,{pose:'idle',face:(t>B.verspr-.05&&t<B.verspr+.55)||(t<WE('nichts',251)&&1)?'talk':'smile'},THOMAS.t1,1);pouch(c,x-TH*.2,SY+4,.7,-1.45);hallLight(c)},
   {post:()=>warm(c,700,420,700,.5)})})
 // 6 · «Sie schaut dich lange an. Sehr lange.» hold on her face, very slow push-in, ears + head move, tail still
 add(B.schaut-.45,B.kommt-.06,(c,t,u)=>{cam(c,HK,[2.3,WX0-90,WY-95],[3.1,WX0-110,WY-100],u,HL,()=>{
@@ -198,7 +199,7 @@ add(B.weint-.08,B.aber-.06,(c,t,u)=>{cam(c,KC,[2.4,1960,1010],[2.7,1960,1005],u,
 const BK=BD.bedroomKind('day'),BL='fresh',CX=880,CY=1320
 const bLight=(c,t)=>BD.bedroomLights(c,.35,t)
 function packing(c,t,close){const lx=640,ly=1330
- openCase(c,CX,CY,.95,close,1);guy(c,lx,ly,560,t,{pose:close>0?'point':Math.floor(t*2.4)%2?'point':'idle',face:'sad',flip:false},LENA.home)
+ openCase(c,CX,CY,.95,close,1);guy(c,lx,ly,560,t,{pose:close>0?'point':1?'point':'idle',face:'sad',flip:false},LENA.home)
  // clothes flying from her hand into the case
  if(close<=0)for(let k=0;k<3;k++){const p=((t-B.aber)*1.2+k/3)%1;if(p<0)continue;const x=mix(lx+120,CX-40+k*30,p),y=mix(ly-330,CY-90,p)-sin(p*PI)*80;c.save();c.translate(x,y);c.rotate(p*3);R(c,-30,-12,60,24,['#3e7ab0','#e0a83a','#f4f0ea'][k],4,6);c.restore()}}
 // 13 · «Aber danach packt sie trotzdem ihren Koffer.»
@@ -232,7 +233,7 @@ add(B.schaut2-.05,B.weisst-.3,(c,t,u)=>{cam(c,KC,[2.0,lenaStand[0]-30,lenaStand[
   lenaS(c,t,{face:t<B.schaut2+1?'surprised':'annoyed'});kLight(c,t)},{lin:1})})
 // 18 · Lena: «Du weißt es nicht mehr? Du warst betrunken.» over-shoulder two-shot
 add(B.weisst-.3,B.verkauft-.1,(c,t,u)=>{cam(c,KC,[1.45,1420,930],[1.55,1460,930],u,KL,()=>{
-  lenaS(c,t,{face:Math.floor(t*5)%3?'aah':'annoyed',pose:t>B.betr?'point':'idle',flip:t>B.betr})
+  lenaS(c,t,{face:1?'aah':'annoyed',pose:t>B.betr?'point':'idle',flip:t>B.betr})
   guy(c,1020,1410,580,t,{pose:'idle',face:'worried',flip:false},THOMAS.t1);kLight(c,t)})})
 // ---------- FLASHBACKS (cold, desaturated)
 // 19 · «Du hast ihn verkauft.» old Thomas pushes the fridge out of the kitchen at night (hand truck), drunk grin
@@ -265,14 +266,14 @@ add(B.auto-.26,B.setzt-.04,(c,t,u)=>{const fk=FA.facadeKind('day'),v=FA.facadeVi
 // 23 · «Du setzt dich. Das… war ich nicht.» he drops onto the chair behind the table
 add(B.setzt-.04,B.doch-.06,(c,t,u)=>{cam(c,KC,[1.4,1820,960],[1.55,1860,950],u,KL,()=>{
   const drop=E((t-B.setzt)/.35);lenaS(c,t,{face:'sad'})
-  atTable(c,LX+40,t,{pose:'idle',face:t<B.war?'shocked':(t<WE('nicht',301)&&Math.floor(t*6)%2)?'surprised':'sad'},THOMAS.t1,mix(-60,0,drop));tableFront(c);plate(c,LX+10,KI.TABLE.top+18,.9,.05);zettel(c,LX+190,KI.TABLE.top+20,.7)
+  atTable(c,LX+40,t,{pose:'idle',face:t<B.war?'shocked':(t<WE('nicht',301)&&1)?'surprised':'sad'},THOMAS.t1,mix(-60,0,drop));tableFront(c);plate(c,LX+10,KI.TABLE.top+18,.9,.05);zettel(c,LX+190,KI.TABLE.top+20,.7)
   kLight(c,t)},{post:()=>vignette(c,.35)})})
 // 24 · Lena «Doch. Du warst betrunken. Wie immer.» medium, looking down at him
 add(B.doch-.06,B.haben-.06,(c,t,u)=>{cam(c,KC,[1.75,1600,940],[1.95,1610,930],u,KL,()=>{
-  lenaS(c,t,{face:(t>B.doch&&t<B.doch+.4)||(t>B.doch+1&&t<B.immer+.4&&Math.floor(t*5)%3)?'aah':'sad'});kLight(c,t)},{lin:1})})
+  lenaS(c,t,{face:(t>B.doch&&t<B.doch+.4)||(t>B.doch+1&&t<B.immer+.4&&1)?'aah':'sad'});kLight(c,t)},{lin:1})})
 // 25 · «Haben wir… gar kein Geld mehr?» close on Thomas at the table
 add(B.haben-.06,B.nichts-.06,(c,t,u)=>{cam(c,KC,[2.1,LX+40,970],[2.3,LX+40,965],u,KL,()=>{
-  atTable(c,LX+40,t,{pose:'idle',face:t<WE('mehr',307)&&Math.floor(t*6)%2?'surprised':'worried'},THOMAS.t1);tableFront(c);plate(c,LX+10,KI.TABLE.top+18,.9,.05);kLight(c,t)},{lin:1,post:()=>vignette(c,.45)})})
+  atTable(c,LX+40,t,{pose:'idle',face:t<WE('mehr',307)&&1?'surprised':'worried'},THOMAS.t1);tableFront(c);plate(c,LX+10,KI.TABLE.top+18,.9,.05);kLight(c,t)},{lin:1,post:()=>vignette(c,.45)})})
 // 26 · Lena «Nichts.» close-up of her tired face
 add(B.nichts-.06,B.minus-.04,(c,t,u)=>{cam(c,KC,[2.6,lenaStand[0]-10,lenaStand[1]-LH*.85],[2.8,lenaStand[0]-10,lenaStand[1]-LH*.86],u,KL,()=>{
   lenaS(c,t,{face:t<B.nichts+.55?'aah':'sad'});kLight(c,t)},{lin:1,post:()=>vignette(c,.6)})})

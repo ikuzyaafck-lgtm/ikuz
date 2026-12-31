@@ -3,6 +3,7 @@
 // the «AUSHILFE GESUCHT» poster disappears → courier depot at the edge of town (depotNB): the boss stares «wie einen Unfall»,
 // «Bitte bezahlen Sie mich jeden Tag» (empty pockets), «Ein Tag Probe», «1 PAKET WEG = RAUS» → QUESTION 1 over a slow push-in on
 // Thomas in front of a parcel mountain (+1 s music pause, picture keeps moving). HUD is global (top-left kept free). Times via T.w.
+import {DOG} from '../../doggate'
 import {wurst} from '../../../core/actors'
 import {shadow} from '../../../core/style'
 import {T} from '../T'
@@ -29,9 +30,9 @@ const B={t0:50.1,kasse:W('Kasse',51.5),du:W('Du',52.9),niemals:W('Niemals',54),z
 // ---------------------------------------------------------------- helpers
 function cam(c,kind,a,b,u,LK,mid,o:any={}){const k=o.lin?clamp(u):E(u),v=view2(c,kind,mix(a[0],b[0],k),mix(a[1],b[1],k),mix(a[2],b[2],k),o.blur||0);lookBg(c,LK);o.pre&&o.pre(v);v.mid(()=>mid(v));v.front();lookChars(c,LK);o.post&&o.post(v);return v}
 const S:any[]=[]
-const add=(t0,t1,draw)=>S.push({t0,t1,draw})
+const add=(t0,t1,draw)=>S.push({t0,t1,draw:(c,t,u)=>{(globalThis as any).__SHOT=[t0,t1];return draw(c,t,u)}})
 const TH=(c,x,y,h,t,o)=>{shadow(c,x,y,h*.27);person(c,x,y,h,t,o,THOMAS.t2)}
-const WU=(c,x,y,h,t,o)=>{shadow(c,x,y,h*.45);wurst(c,x,y,h,t,o)}
+const WU=(c,x,y,h,t,o)=>{DOG()&&shadow(c,x,y,h*.45);wurst(c,x,y,h,t,o)}
 // shopNB cashier (same as Teil 1: teal shirt), FRISCHMARKT manager (green polo), depot boss (grey shirt), couriers (yellow jackets)
 const cashier=(c,x,y,h,t,o)=>sideP(c,'mum',x,y,h,t,o,{shirt:'#2a9d8f',shirtDark:'#1f7a70',pants:'#22222a'},'#22222a')
 const manager=(c,x,y,h,t,o)=>sideP(c,'operator',x,y,h,t,o,{shirt:'#2f8a4a',shirtDark:'#246e3a',pants:'#2a2a36',hair:'#3a2a1e'},'#2a2a36')

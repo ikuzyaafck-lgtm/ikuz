@@ -4,6 +4,7 @@
 // → stairs, knock → whispering behind the door, «Verschwinde!» → «Ich will helfen» → the door opens slowly → Thomas lifts (effort, then
 // easy), carries, Wurst barks the commands → «Was ist mit dir passiert?» (sepia flashback «VOR EINER WOCHE») → «ein besserer Mensch»
 // → «Vertrauen? 0 % … 20 %». HUD is global (top-left kept free). Times follow the VO via T.w.
+import {DOG} from '../../doggate'
 import {wurst} from '../../../core/actors'
 import {shadow} from '../../../core/style'
 import {T} from '../T'
@@ -65,7 +66,7 @@ function door3(c,t,op,peek){if(op<=0)return;const D=ST.DOORS[3],w=D.x1-D.x0,lw=w
 const LH=600
 function lady(c,L,x,y,t,o,h=LH){shadow(c,x,y,h*.24);person(c,x,y,h,t,o,L)}
 function thomas(c,x,y,t,o,h=640,look=THOMAS.t2){shadow(c,x,y,h*.24);person(c,x,y,h,t,o,look)}
-function dog(c,x,y,h,t,o){shadow(c,x,y,h*.5);wurst(c,x,y,h,t,o)}
+function dog(c,x,y,h,t,o){if(!DOG())return;DOG()&&shadow(c,x,y,h*.5);wurst(c,x,y,h,t,o)}
 // wardrobe (draw with its own shadow); state before the crash
 const WX=1200
 function wr(c,x,ang,piv='l',lift=0){shadow(c,x,NF.WR.y,300);NF.wardrobe(c,x,NF.WR.y-lift,1,ang,piv)}
@@ -84,7 +85,7 @@ function shakeOn(c,t,amp){if(amp<=0)return;const s=1+amp/300;c.translate(960,540
 const flatLights=(v,n=.6)=>NF.neighbourLights(c0,v,n)
 let c0:any=null
 const S:any[]=[]
-const add=(t0,t1,draw)=>S.push({t0,t1,draw})
+const add=(t0,t1,draw)=>S.push({t0,t1,draw:(c,t,u)=>{(globalThis as any).__SHOT=[t0,t1];return draw(c,t,u)}})
 // ================================================================= 1 · stairwell: crane up to the upper landing door «3»
 add(B.t0,B.frau-.05,(c,t,u)=>cam(c,ST.stairsKind('day'),[1.0,1250,900],[1.12,1620,560],u,'inside',()=>{
   ST.stairsLights(c,1,1)},{post:()=>{kwPill(c,t,B.t0+.25,B.frau,'1 STOCK HÖHER',1240,880,56,'#ffd23a',INK)}}))
@@ -166,11 +167,11 @@ add(B.versch-.1,B.sagst-.05,(c,t,u)=>{const amp=clamp(1-(t-B.versch)/.4)*12;c.sa
  c.restore();kwI(c,t,B.versch,B.sagst,'VERSCHWINDE!',1160,880,110,'#ff5a50','#c4001a')})
 // 16 · Thomas calm at the door: «Ich will mich nicht beschweren. Ich will helfen.» — close, slow push-in
 add(B.sagst-.05,B.schrank2-.05,(c,t,u)=>cam(c,ST.stairsKind('day'),[1.85,1830,400],[2.05,1820,390],u,'inside',()=>{ST.stairsLights(c,1,1)
-  const talk=t>B.sagst+1.4;thomas(c,1775,ST.LANDING,t,{pose:t>B.helfen-.1?'shrug':'idle',face:talk?(sin(t*11)>0?'talk':'smile'):'smile',flip:true},H2)
+  const talk=t>B.sagst+1.4;thomas(c,1775,ST.LANDING,t,{pose:t>B.helfen-.1?'shrug':'idle',face:talk?'talk':'smile',flip:true},H2)
   dog(c,1646,600,WH2,t,{pose:'idle',face:'listening'})},{lin:1}))
 // 17 · «Der Schrank ist zu schwer für euch.» — wider on the landing, he points at the door
 add(B.schrank2-.05,B.schauen-.05,(c,t,u)=>cam(c,ST.stairsKind('day'),[1.4,1900,500],[1.46,1930,480],u,'inside',()=>{ST.stairsLights(c,1,1)
-  thomas(c,1770,ST.LANDING,t,{pose:'point',face:sin(t*11)>0?'talk':'smile'},H2);dog(c,1646,600,WH2,t,{pose:'idle',face:'happy'})}))
+  thomas(c,1770,ST.LANDING,t,{pose:'point',face:'talk'},H2);dog(c,1646,600,WH2,t,{pose:'idle',face:'happy'})}))
 // 18 · inside: the two look at each other
 add(B.schauen-.05,B.ganz-.05,(c,t,u)=>cam(c,'neighbourFlatNB',[1.55,1720,1000],[1.62,1710,990],u,'inside',(v)=>{
   wr(c,WX,-PI/2,'l');crashProps(c,99);const k=t>B.schauen+.5
@@ -213,7 +214,7 @@ add(B.vor-.05,B.manch-.05,(c,t,u)=>{cam(c,ST.stairsKind('night'),[.98,1150,900],
  kwPill(c,t,B.vor,B.manch,'VOR EINER WOCHE',1240,300,60)})
 // 24 · «Manchmal wacht man auf und entscheidet sich, ein besserer Mensch zu sein.» — close on Thomas, warm light, push-in
 add(B.manch-.05,B.vert-.05,(c,t,u)=>cam(c,'neighbourFlatNB',[1.75,1240,930],[1.95,1220,900],u,'inside',(v)=>{
-  wr(c,TGT,0,'l');thomas(c,1180,1450,t,{pose:'idle',face:sin(t*10)>-.2?'smile':'talk'});dog(c,1000,1460,180,t,{pose:'idle',face:'proud'})
+  wr(c,TGT,0,'l');thomas(c,1180,1450,t,{pose:'idle',face:'talk'});dog(c,1000,1460,180,t,{pose:'idle',face:'proud'})
   light(c,1180,880,420,'#ffd890',.35)},{pre:(v)=>flatLights(v,.4),lin:1}))
 // 25 · «Vertrauen? Null Prozent. Dann 20.» — wide, the ladies smile, big numbers
 add(B.vert-.05,B.t1,(c,t,u)=>{const hit=t-B.zw,amp=hit>0&&hit<.35?12*(1-hit/.35):0;c.save();shakeOn(c,t,amp)

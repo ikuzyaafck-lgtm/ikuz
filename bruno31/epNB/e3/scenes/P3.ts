@@ -4,6 +4,7 @@
 // night square poster «KOCH-MEISTERSCHAFT …» → clock 21:52 → race (corner clock 21:52 → 21:59) → office closing, door insert: hand in
 // the gap at 21:59:58 → storms in, clerk: «Zwei Sekunden vor zehn.» … «Na, da bin ich gespannt.»
 // HUD (top-left x<480,y<220) is drawn globally by the lead — kept free here. Times follow the VO via T.w.
+import {DOG} from '../../doggate'
 import {wurst} from '../../../core/actors'
 import {shadow} from '../../../core/style'
 import {T} from '../T'
@@ -136,7 +137,7 @@ function cornerClock(c,t,str,a=1){if(a<=0)return;c.save();c.globalAlpha=a;const 
 function cam(c,kind,a,b,u,LK,mid,o:any={}){const k=(o.lin?clamp(u):E(clamp(u))),v=view2(c,kind,mix(a[0],b[0],k),mix(a[1],b[1],k),mix(a[2],b[2],k),o.blur||0)
  if(o.far)v.far(()=>o.far(v));lookBg(c,LK);o.pre&&o.pre(v);v.mid(()=>mid(v));v.front();lookChars(c,LK);o.post&&o.post(v);return v}
 const S:any[]=[]
-const add=(t0,t1,draw,o:any={})=>S.push({t0,t1,draw,...o})
+const add=(t0,t1,draw,o:any={})=>S.push({t0,t1,...o,draw:(c,t,u)=>{(globalThis as any).__SHOT=[t0,t1];return draw(c,t,u)}})
 const PTS=[[.15,.62],[.3,.38],[.72,.22],[.84,.5],[.62,.84],[.9,.83],[.25,.86],[.55,.3],[.38,.18]]
 const STORNO=4
 const DOTS=(t)=>t<B.karte+.9?0:t<B.eine?mix(0,3.2,clamp((t-B.karte-.9)/(B.eine-B.karte-.9))):mix(3.2,9,clamp((t-B.eine)/(B.faehrst-.15-B.eine)))
@@ -182,14 +183,14 @@ function kitchen(c,t,o:any={}){KI.stoveFlames(c,t,o.fl??1);KI.kitchenSteam(c,t,o
  const [lx,ly]=KI.LENA_SPOT;if(o.lena!==false)lena(c,lx+(o.lx||0),ly,640*KI.kS(ly),t,o.lo||{pose:'idle',face:'neutral',flip:true})
  const [tx,ty]=KI.THOMAS_SPOT;thomas(c,tx,ty,640*KI.kS(ty),t,o.to||{pose:'idle',face:'neutral'});KI.islandFront(c,t,o.chop||0)
  if(o.calc)calculator(c,tx-210,KI.ISLAND.top-4,.42,o.calc,(Math.floor(t*6))%16,-.05)
- if(o.wurst!==false){const [wx0,wy]=KI.WURST_SPOT,wx=wx0+(o.wx||0),wh=180*KI.kS(wy);shadow(c,wx,wy,wh*.5);wurst(c,wx,wy,wh,t,o.wo||{pose:'idle',face:'sleepy'})}}
+ if(o.wurst!==false){const [wx0,wy]=KI.WURST_SPOT,wx=wx0+(o.wx||0),wh=180*KI.kS(wy);DOG()&&shadow(c,wx,wy,wh*.5);wurst(c,wx,wy,wh,t,o.wo||{pose:'idle',face:'sleepy'})}}
 const tix=(t)=>clamp((t-B.acht)/.9)*8
 function slips(c,t,n){const X0=1790,DX=78;for(let i=0;i<8;i++){const a=clamp(n-i);if(a<=0)continue;const b=1+.3*Math.exp(-a*6)*sin(a*20);c.save();c.translate(X0+i*DX,KI.SLIPS.y);c.scale(b,b);ticket(c,0,0,.8,i+1,.08*sin(t*3+i));c.restore()}}
 // 3a · wide kitchen at night: Lena at the stove, Thomas types on the calculator
 add(B.nacht-.05,B.r5-.12,(c,t,u)=>cam(c,'studioKitchenNB',[.95,1300,840],[1.08,1500,880],u,KL,()=>kitchen(c,t,{calc:'4.850',to:{pose:'idle',face:'think'},lo:{pose:'idle',face:'neutral',flip:true}}),{far:()=>{KI.kitchenLights(c,.6);slips(c,t,3)},post:()=>vignette(c,.45)}))
 // 3b · calculator insert: 5.000
 add(B.r5-.12,B.bis-.05,(c,t,u)=>{view2(c,'studioKitchenNB',1.6,1850,1000,14);c.save();c.globalAlpha=.35;c.fillStyle='#120c18';c.fillRect(0,0,1920,1080);c.restore()
- const s=2.1+.12*u;calculator(c,960,980+20*sin(t*2),s,t<B.r5+.05?'4.995':'5.000',Math.floor(t*8)%16,-.04)
+ const s=2.1+.12*u;calculator(c,960,980+20*sin(t*2),s,t<B.r5+.05?'4.995':'5.000',1,-.04)
  kwI(c,t,B.r5+.05,B.bis,'5.000 €',1520,330,150,'#eaffb0','#22b14c');vignette(c,.6)})
 // 3c · medium on Thomas: «Bis Freitag schaffen wir nie 200.000» — 5.000 vs 200.000
 add(B.bis-.05,B.ich-.08,(c,t,u)=>{cam(c,'studioKitchenNB',[1.55,1700,960],[1.7,1720,940],u,KL,()=>kitchen(c,t,{calc:'5.000',lena:false,wurst:false,to:{pose:t<B.z200?'shrug':'idle',face:t<B.z200?'worried':'sad'}}),{far:()=>{KI.kitchenLights(c,.6);slips(c,t,3)},post:()=>vignette(c,.5)})
@@ -228,7 +229,7 @@ add(B.auf-.05,B.koch-.1,(c,t,u)=>{c0=c;const k=E(clamp((t-B.auf)/1.6))
  cam(c,'nightSquareMIL',[.95,1250,860],[1.15,1420,850],u,SQL,()=>{sqLights();SQ.sqClockHands(c,21,52,(t*6)%60)
   poster(c,COL.x,COL.y,SQ.sqS(COL.y),t);const y=1330,s=SQ.sqS(y)
   if(k<1)rider(c,mix(300,1000,k),y,s,t,{dir:1,face:'neutral',bag:1,pose:'walk'})
-  else{shadow(c,1000,y,250*s);wurst(c,1000-235*s,y-226*s,175*s,t,{face:'curious',flip:true});kidsBike(c,1000,y,s,t,{spin:0,dir:-1});thomas(c,1220,y+10,640*SQ.sqS(y+10),t,{pose:'idle',face:'curious'})}})})
+  else{DOG()&&shadow(c,1000,y,250*s);wurst(c,1000-235*s,y-226*s,175*s,t,{face:'curious',flip:true});kidsBike(c,1000,y,s,t,{spin:0,dir:-1});thomas(c,1220,y+10,640*SQ.sqS(y+10),t,{pose:'idle',face:'curious'})}})})
 // 5c · poster close, header + «Freitag 12 Uhr»
 add(B.koch-.1,B.preis-.1,(c,t,u)=>{c0=c;cam(c,'nightSquareMIL',[2.0,1480,560],[2.05,1480,580],u,SQL,()=>{sqLights();poster(c,COL.x,COL.y,SQ.sqS(COL.y),t,t<B.frei?0:1)})})
 // 5d · price «100.000 €» (hit)
@@ -238,7 +239,7 @@ add(B.preis-.1,B.anm-.1,(c,t,u)=>{c0=c;cam(c,'nightSquareMIL',[2.2,1480,730],[2.
 add(B.anm-.1,B.schaust-.1,(c,t,u)=>{c0=c;cam(c,'nightSquareMIL',[2.3,1480,930],[2.2,1460,920],u,SQL,()=>{sqLights();poster(c,COL.x,COL.y,SQ.sqS(COL.y),t,3)})})
 // 5f · medium: he looks up at the public clock
 add(B.schaust-.1,B.u2152-.1,(c,t,u)=>{c0=c;cam(c,'nightSquareMIL',[1.35,1450,900],[1.4,1520,860],u,SQL,()=>{sqLights();SQ.sqClockHands(c,21,52,(t*6)%60)
-  poster(c,COL.x,COL.y,SQ.sqS(COL.y),t);const y=1330,s=SQ.sqS(y);shadow(c,1000,y,250*s);wurst(c,1000-235*s,y-226*s,175*s,t,{face:'curious',flip:true});kidsBike(c,1000,y,s,t,{spin:0,dir:-1})
+  poster(c,COL.x,COL.y,SQ.sqS(COL.y),t);const y=1330,s=SQ.sqS(y);DOG()&&shadow(c,1000,y,250*s);wurst(c,1000-235*s,y-226*s,175*s,t,{face:'curious',flip:true});kidsBike(c,1000,y,s,t,{spin:0,dir:-1})
   thomas(c,1220,y+10,640*SQ.sqS(y+10),t,{pose:'point',face:t<B.schaust+.5?'curious':'surprised'})})})
 // 5g · clock close: 21:52
 add(B.u2152-.1,B.tritt-.08,(c,t,u)=>{c0=c;cam(c,'nightSquareMIL',[2.3,SQ.CLOCK.x-60,560],[2.5,SQ.CLOCK.x-60,540],u,SQL,()=>{sqLights();SQ.sqClockHands(c,21,52,(t*6)%60)})

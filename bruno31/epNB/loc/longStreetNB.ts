@@ -36,7 +36,9 @@ export const D_FAR=12, D_NEAR=1.0
 export const walkD=(u:number)=>D_FAR+(D_NEAR-D_FAR)*Math.max(0,Math.min(1,u))
 export function walkPos(u:number,X=1.08){const d=walkD(u),[x,y]=lsP(X,d);return [x,y,.38*FL/d]}
 export const BUS_STOP={X:-1.05,d:2.8}, SIGN2KM={X:.7,d:1.6}
-export const longStreetKind=(tod:TOD='day')=>'longStreetNB:'+tod
+// V2: Teil 2/3 set globalThis.__NOSIGN → the Teil-1 «2 KM · FRISCHMARKT» sign is not drawn (separate layer kind ':ns')
+const NS=()=>!!(globalThis as any).__NOSIGN
+export const longStreetKind=(tod:TOD='day')=>'longStreetNB:'+tod+(NS()?':ns':'')
 const SKYTOP:any={day:'#6fb4ec',evening:'#2e2f6e',night:'#0b1230'}
 // ---------- street furniture (shared between the layer and lsOver)
 type Prop={X:number,d:number,k:'tree'|'lamp'|'sign'}
@@ -62,7 +64,7 @@ function drawProp(c,P,q:Prop,tod:TOD){const {r,o,p,line,txt}=P,N=tod==='night',E
   txt('2 KM',bx+bw*.1,py-bh*.62,bh*.5,'#211424',0);p('#211424',0,bx-bw*.4,py-bh*.48,bx-bw*.22,py-bh*.48,bx-bw*.31,py-bh*.86)
   txt('FRISCHMARKT',bx,py-bh*.2,bh*.2,'#211424',0)}}
 // redraw props nearer than depth d (side: 1 right, −1 left, 0 both) — call after the walker
-export function lsOver(c,d:number,side=1,tod:TOD='day'){const P=pen(c);for(const q of PROPS)if(q.d<d-.02&&(side===0||Math.sign(q.X)===side))drawProp(c,P,q,tod)}
+export function lsOver(c,d:number,side=1,tod:TOD='day'){const P=pen(c);for(const q of PROPS)if(!(NS()&&q.k==='sign')&&q.d<d-.02&&(side===0||Math.sign(q.X)===side))drawProp(c,P,q,tod)}
 // ---------- far layer
 function farSky(c,P,tod:TOD){const {r,o,p,glow,grad}=P;let s=31;const rnd=()=>{s=(s*16807)%2147483647;return (s-1)/2147483646}
  const N=tod==='night',E=tod==='evening'
@@ -122,7 +124,7 @@ function busStop(P,c,tod:TOD){const {o,line,txt,r}=P,B=BUS_STOP,lw=3,a=lsP(B.X-.
  const bn=lsP(B.X+.1,B.d+.05,.12),bn2=lsP(B.X+.1,B.d+.45,.12);line('#7a4a2a',6,bn[0],bn[1],bn2[0],bn2[1])
  const [px,py]=lsP(B.X+.17,B.d-.25),k=FL/(B.d-.25);line('#211424',Math.max(3,k*.02),px,py,px,py-k*.66);o(px,py-k*.66,k*.075,k*.075,'#ffcf3f',4);txt('H',px,py-k*.66,k*.1,'#2f8a4a',0)
  r(px-k*.07,py-k*.54,k*.14,k*.08,'#ffffff',3,4);txt('BUS',px,py-k*.5,k*.045,'#211424',0)}
-function build(c,j,P,tod:TOD){
+function build(c,j,P,tod:TOD,ns=false){
  const {r,o,p,line,glow,txt,grad}=P;let s=73;const rnd=()=>{s=(s*16807)%2147483647;return (s-1)/2147483646}
  const N=tod==='night',E=tod==='evening'
  if(j===0){farSky(c,P,tod);return}
@@ -147,7 +149,7 @@ function build(c,j,P,tod:TOD){
   const HS:any[]=[];for(const sd of [-1,1]){let d=.38,i=sd>0?3:0;while(d<62){const len=1.6+((i*7)%5)*.35,H=2.0+((i*5)%4)*.38;HS.push([sd,d,d+len,H,i]);d+=len+.02;i++}}
   HS.sort((a,b)=>b[1]-a[1]);for(const h of HS)house(c,P,h[0],h[1],h[2],h[3],h[4],tod,rnd)
   // parked cars (rear view, left lane), bus stop, trees, lamps, 2-KM sign — all depth-sorted far → near
-  const ITEMS:any[]=PROPS.map(q=>({d:q.d,f:()=>drawProp(c,P,q,tod)}))
+  const ITEMS:any[]=PROPS.filter(q=>!(ns&&q.k==='sign')).map(q=>({d:q.d,f:()=>drawProp(c,P,q,tod)}))
   for(let k=7;k>=0;k--){const d=1.7+k*1.9+k*k*.35;ITEMS.push({d,f:()=>rearCar(P,-.5,d,CARC[k%CARC.length],N)})}
   ITEMS.push({d:BUS_STOP.d,f:()=>busStop(P,c,tod)})
   for(const [X,d] of [[1.2,4.2],[-1.22,6]])ITEMS.push({d,f:()=>{const [x,y]=lsP(X,d),k=FL/d;r(x-k*.05,y-k*.18,k*.1,k*.18,'#3a7a52',3,k*.015);r(x-k*.06,y-k*.2,k*.12,k*.03,'#2a5a3a',3,4)}})
@@ -161,7 +163,7 @@ function build(c,j,P,tod:TOD){
   for(const [x,y,rx,ry,g] of [[420,1420,200,110,0],[640,1460,180,100,1],[300,1300,160,100,1],[560,1330,120,80,0]] as number[][])o(x,y,rx,ry,G[g],6)
   c.restore()}
 }
-for(const tod of TODS)registerLoc(longStreetKind(tod),(c,j,P)=>build(c,j,P,tod))
+for(const tod of TODS){registerLoc('longStreetNB:'+tod,(c,j,P)=>build(c,j,P,tod));registerLoc('longStreetNB:'+tod+':ns',(c,j,P)=>build(c,j,P,tod,true))}
 // light pass (mid coords, AFTER lookBg/people): lamp heads + cones, lit windows. Day: nothing.
 export function longStreetLights(c,tod:TOD='night',a=1){if(tod==='day'||a<=0)return
  const k=tod==='night'?1:.6

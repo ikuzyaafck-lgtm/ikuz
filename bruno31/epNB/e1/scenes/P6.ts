@@ -7,6 +7,7 @@
 // → CTA over moving action: camera pulls back out of the kitchen window to the night facade of Haus 12, one lit window,
 // «TEIL 2 KOMMT BALD» + «ABONNIEREN», last ~1.5 s «FORTSETZUNG FOLGT». The lead adds the global HUD and the final fade.
 // Characters only via code: person()/THOMAS.t1/LENA.home/LENA.chef (epNB/chars), kralle (epNB/cast), man()/crowdP (epMIL/people), core wurst.
+import {DOG} from '../../doggate'
 import {wurst} from '../../../core/actors'
 import {shadow} from '../../../core/style'
 import {T} from '../T'
@@ -51,7 +52,7 @@ const NIGHT=(c)=>tint(c,'#5a64a0',.28)            // indoor night: cool ambience
 // ---------------------------------------------------------------- camera helper: a→b [Z,fx,fy] eased over u
 function cam(c,kind,a,b,u,LK,mid,o:any={}){const k=o.lin?clamp(u):E(u),v=view2(c,kind,mix(a[0],b[0],k),mix(a[1],b[1],k),mix(a[2],b[2],k),o.blur||0)
  if(o.far)v.far(()=>o.far(v));lookBg(c,LK);o.pre&&o.pre(v);v.mid(()=>mid(v));v.front();lookChars(c,LK);o.post&&o.post(v);return v}
-const S:any[]=[];const add=(t0,t1,draw)=>S.push({t0,t1,draw})
+const S:any[]=[];const add=(t0,t1,draw)=>S.push({t0,t1,draw:(c,t,u)=>{(globalThis as any).__SHOT=[t0,t1];return draw(c,t,u)}})
 // ================================================================ BARE LIVING ROOM (layer-1 overlay, call first inside v.mid)
 // covers the wedding photo + side table, draws bright «ghost» rectangles where pictures and the TV hung, an empty TV bench + cable
 const TVG={x0:1000,x1:1162,y0:640,y1:742},GHOSTS=[[1030,420,120,160,'p'],[295,395,140,110,'h'],[655,385,170,170,'h'],[1008,640,154,102,'t']]
@@ -298,7 +299,7 @@ function kitchenFloor(c,t,o:any={}){
  let pose='walk',face='curious',tilt=0
  const k=E((t-B.da)/(B.legt-B.da+.2)),x=mix(KI.DOORK.x0+150,kneeX,k),y=mix(1150,WY,k)
  if(k>=1){pose='idle';face=t>B.wedelt?'happy':'sleepy';tilt=-.2+.04*sin(t*3)}
- const h=150*KI.ksS(y)/KI.ksS(WY);shadow(c,x,y,h*.6);wurst(c,x,y,h,t,{pose,face,flip:true,tilt})
+ const h=150*KI.ksS(y)/KI.ksS(WY);DOG()&&shadow(c,x,y,h*.6);wurst(c,x,y,h,t,{pose,face,flip:true,tilt})
  if(k>=1)wagLines(c,x+h*.55,y-h*.55,h/150,t,E((t-B.knie)/.3))
  return r}
 const kLight=(c,t,warm=0)=>(v)=>{NIGHT(c);v.mid(()=>{KI.kitchenLights(c,'clean',.8,t);if(warm>0){light(c,SX+150,SY-250,520,'#ffb060',.5*warm);light(c,SX+180,SY-150,200,'#fff0c0',.35*warm)}});vignette(c,.55-.15*warm)}
