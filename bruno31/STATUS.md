@@ -82,7 +82,7 @@
 - 31.12 11:15 RENDERED + SENT: Light 7:05, 373 MB, −12.2 LUFS, SRT updated.
 - NEXT: FB thumbnails #6/#10 with the new kit → Nachbar fixes (e1 P5/P6 fall, e2 flashback, Thomas bike) → Nachbar thumbs TEIL 1/2/3.
 
-## 31.12 — Nachbar 1–3 V2 + Fußball V3 (in Arbeit → Render-Batch epNB/render_batch_v2.sh)
+## 31.12 — Nachbar 1–3 V2 + Fußball V3 — GERENDERT + GESENDET (Batch epNB/render_batch_v2.sh; alte Lights als *_V1/_V2_Light.mp4)
 - Core b.ts: drawBody zeichnet statische Beine nur bei withLegs → keine Beine/Schuhe mehr durch Röcke/Hosen (alle Riggs). lock.json aktualisiert.
 - Kleidung = Teil des Modells: Toque als headProp, Kralles Kette als bodyProp, Rock kürzer, keine Quadrate/Innenpanel.
 - Gesichter: keine Timer-Wechsel mehr (tools/calm_faces.py, calm_toggles.py) — beim Sprechen ein Gesicht 'talk'.
