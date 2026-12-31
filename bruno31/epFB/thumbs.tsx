@@ -190,5 +190,27 @@ const DRAW=[
   badge(c,'90+4 · 4:4',1500,560,60,'#1f56c8')
   vign(c,.5);saturate(c,1.3)},
 ];DRAW.push(...NEW)
-const V=()=>{const f0=useCurrentFrame(),f=f0,r=useRef<HTMLCanvasElement>(null);useLayoutEffect(()=>{const c=r.current!.getContext('2d')!;c.fillStyle='#000';c.fillRect(0,0,W,H);DRAW[f](c)},[f]);return <canvas ref={r} width={W} height={H}/>}
-registerRoot(()=><Composition id="ThumbsFB" component={V} durationInFrames={10} fps={30} width={W} height={H}/>)
+
+// ---- 31.12: 10 variants of the red heartbeat thumb (#10) with extra text + click hook
+function redBase(c,kp='shrug',face='scared'){NOBOARD=true;const v=stadium(c,1.4,1020,860,true,null,4);NOBOARD=false;const [tx,ty,sc]=v.tr(1),gy=890,kx=tx+1300*sc,ky=ty+gy*sc
+ c.save();c.globalCompositeOperation='multiply';c.fillStyle='#7a2a38';c.fillRect(0,0,W,H);c.restore()
+ light(c,kx,ky-200,360,'#ffffff',.22);keeperBig(c,kx,ky,640*SN.fbS(gy)*sc,kp)
+ ecg(c,700,.95)
+ light(c,700,560,700,'#ffd9a0',.38);light(c,260,600,420,'#ff3b4a',.45);light(c,1140,600,420,'#ff3b4a',.45)
+ B(c,700,1900,1650,{pose:'idle',face});sweat(c,965,330,1.2);sweat(c,445,420,1)
+ ball(c,1330,960,90,.2);light(c,1330,960,230,'#ffffff',.25)}
+const redEnd=(c)=>{vign(c,.7,'40,0,8');saturate(c,1.2)}
+const RED=[
+ (c)=>{redBase(c);fat(c,'LETZTER SCHUSS.',960,180,140,'w',-.03,'center');badge(c,'MIT KAPUTTEM KNIE?!',1480,430,62,'#ffd23f','#0b0710',-.04);redEnd(c)},
+ (c)=>{redBase(c);fat(c,'TRIFFT ER?',960,190,170,'y',-.03,'center');badge(c,'4:4 · 90+4\'',1500,440,66,'#e8132b');redEnd(c)},
+ (c)=>{redBase(c);fat(c,'90+4\'',1500,260,190,'y',-.04,'center');fat(c,'ER MUSS SCHIESSEN.',960,1000,110,'w',-.02,'center');redEnd(c)},
+ (c)=>{redBase(c);fat(c,'1 SCHUSS.',1430,230,160,'w',-.04,'center');check(c,1260,470,.75);cross(c,1620,470,.75);fat(c,'ALLES ODER NICHTS',960,1010,100,'y',-.02,'center');redEnd(c)},
+ (c)=>{redBase(c);fat(c,'KEINER',1450,200,150,'w',-.04,'center');fat(c,'GLAUBT AN IHN',1450,360,105,'r',-.04,'center');badge(c,'BIS ZUM SCHLUSS!',1450,520,56,'#ffd23f','#0b0710',-.04);redEnd(c)},
+ (c)=>{redBase(c);fat(c,'50.000 SCHAUEN ZU',960,180,125,'w',-.03,'center');badge(c,'…UND ER IST VERLETZT',1470,430,58,'#e8132b');redEnd(c)},
+ (c)=>{redBase(c);fat(c,'SEIN HERZ RAST…',960,180,135,'r',-.03,'center');badge(c,'PULS 180',1480,430,74,'#e8132b');redEnd(c)},
+ (c)=>{redBase(c);fat(c,'TOR',1220,240,170,'g',-.05,'center');fat(c,'ODER',1430,390,90,'w',-.05,'center');fat(c,'BLAMAGE?',1390,540,140,'r',-.05,'center');redEnd(c)},
+ (c)=>{redBase(c);fat(c,'LETZTER SCHUSS.',960,180,140,'w',-.03,'center');fat(c,'DAS ENDE IST VERRÜCKT!',960,1010,100,'y',-.02,'center');redEnd(c)},
+ (c)=>{redBase(c,'shrug','worried');fat(c,'WAS WÄRE, WENN…',960,170,120,'y',-.03,'center');fat(c,'DU DEN LETZTEN',1380,360,84,'w',-.04,'center');fat(c,'ELFMETER SCHIESST?',1360,480,84,'w',-.04,'center');redEnd(c)},
+]
+const V=()=>{const f0=useCurrentFrame(),f=f0,r=useRef<HTMLCanvasElement>(null);useLayoutEffect(()=>{const c=r.current!.getContext('2d')!;c.fillStyle='#000';c.fillRect(0,0,W,H);(f>=100?RED[f-100]:DRAW[f])(c)},[f]);return <canvas ref={r} width={W} height={H}/>}
+registerRoot(()=><Composition id="ThumbsFB" component={V} durationInFrames={110} fps={30} width={W} height={H}/>)
