@@ -57,8 +57,8 @@ function keeperG(c,x,y,h,t,o){const o2=document.createElement('canvas');o2.width
  for(let i=0;i<d.length;i+=4){if(d[i+3]<20)continue;const R=d[i],G=d[i+1],Bb=d[i+2];if(R>190&&G>130&&Bb>90&&R>Bb+35&&R>G){const L=(R+G+Bb)/600;d[i]=255*L;d[i+1]=120*L;d[i+2]=20*L}}
  q.putImageData(im,x0,top);c.save();c.setTransform(1,0,0,1,0,0);c.drawImage(o2,0,0);c.restore()}
 // big keeper in screen space: arms wide (shrug), serious face, gloves on the outermost hand pixels
-function keeperBig(c,x,y,h,pose){const o2=document.createElement('canvas');o2.width=W;o2.height=H;const q=o2.getContext('2d',{willReadFrequently:true})!
- shadow(q,x,y,h*.24);kitMan(q,'drafter2',x,y,h,.4,{pose,face:'annoyed'},KIT_KEEPER)
+function keeperBig(c,x,y,h,pose,face='annoyed'){const o2=document.createElement('canvas');o2.width=W;o2.height=H;const q=o2.getContext('2d',{willReadFrequently:true})!
+ shadow(q,x,y,h*.24);kitMan(q,'drafter2',x,y,h,.4,{pose,face},KIT_KEEPER)
  const y0=Math.floor(y-h*.8),y1=Math.floor(y-h*.3),im=q.getImageData(0,y0,W,y1-y0).data;let L=[W,0],R=[0,0]
  for(let yy=0;yy<y1-y0;yy++)for(let xx=0;xx<W;xx++){if(im[(yy*W+xx)*4+3]>200){if(xx<L[0])L=[xx,yy+y0];if(xx>R[0])R=[xx,yy+y0]}}
  c.drawImage(o2,0,0)
@@ -212,5 +212,19 @@ const RED=[
  (c)=>{redBase(c);fat(c,'LETZTER SCHUSS.',960,180,140,'w',-.03,'center');fat(c,'DAS ENDE IST VERRÜCKT!',960,1010,100,'y',-.02,'center');redEnd(c)},
  (c)=>{redBase(c,'shrug','worried');fat(c,'WAS WÄRE, WENN…',960,170,120,'y',-.03,'center');fat(c,'DU DEN LETZTEN',1380,360,84,'w',-.04,'center');fat(c,'ELFMETER SCHIESST?',1360,480,84,'w',-.04,'center');redEnd(c)},
 ]
+
+// 31.12 v2 of «50.000 SCHAUEN ZU»: text BEHIND Bruno (he overlaps it a bit), serious bigger keeper, badge low-right
+function red50(c,kp,kface,kk,layout){NOBOARD=true;const v=stadium(c,1.4,1020,860,true,null,4);NOBOARD=false;const [tx,ty,sc]=v.tr(1),gy=890,kx=tx+1300*sc,ky=ty+gy*sc
+ c.save();c.globalCompositeOperation='multiply';c.fillStyle='#7a2a38';c.fillRect(0,0,W,H);c.restore()
+ light(c,kx,ky-260,420,'#ffffff',.3);keeperBig(c,kx,ky,640*SN.fbS(gy)*sc*kk,kp,kface)
+ ecg(c,700,.95)
+ light(c,700,560,700,'#ffd9a0',.38);light(c,260,600,420,'#ff3b4a',.45)
+ if(layout===0){fat(c,'50.000',650,200,220,'y',-.04,'center');fat(c,'SCHAUEN ZU',690,335,118,'w',-.04,'center')}
+ else {fat(c,'50.000 SCHAUEN ZU',880,320,150,'w',-.03,'center')}
+ B(c,700,1900,1650,{pose:'idle',face:'scared'});sweat(c,985,470,1.2);sweat(c,430,480,1)
+ ball(c,1330,960,90,.2);light(c,1330,960,230,'#ffffff',.25)
+ badge(c,'…UND ER IST VERLETZT',1520,800,60,'#e8132b','#fff',-.04)
+ vign(c,.7,'40,0,8');saturate(c,1.2)}
+RED.push((c)=>red50(c,'shrug','angry',1.6,0),(c)=>red50(c,'shrug','angry',1.6,1))
 const V=()=>{const f0=useCurrentFrame(),f=f0,r=useRef<HTMLCanvasElement>(null);useLayoutEffect(()=>{const c=r.current!.getContext('2d')!;c.fillStyle='#000';c.fillRect(0,0,W,H);(f>=100?RED[f-100]:DRAW[f])(c)},[f]);return <canvas ref={r} width={W} height={H}/>}
-registerRoot(()=><Composition id="ThumbsFB" component={V} durationInFrames={110} fps={30} width={W} height={H}/>)
+registerRoot(()=><Composition id="ThumbsFB" component={V} durationInFrames={112} fps={30} width={W} height={H}/>)
