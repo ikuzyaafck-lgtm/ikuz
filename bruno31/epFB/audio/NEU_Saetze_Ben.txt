@@ -1,0 +1,13 @@
+ФУТБОЛ — 3 новые фразы для Бена (ElevenLabs: Ben – Effortless and Casual, та же модель и настройки, что в выпуске)
+Можно одним файлом подряд, между фразами пауза 2 секунды — я сам разрежу.
+
+1) перед пенальти (тихо, напряжённо):
+[quietly] Fünfzigtausend Menschen. Und plötzlich ist es ganz still.
+
+2) перед разбегом (шёпотом):
+[whispers] Nur du… der Ball… und dein kaputtes Knie.
+
+3) сразу после гола (живо, с интригой):
+[excited] Aber bleib bis zum Ende dran – das war noch nicht alles!
+
+(~170 символов всего)
